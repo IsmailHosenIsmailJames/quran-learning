@@ -24,3 +24,4 @@ quran_learning_app/ios/.symlinks/
 *.swo
 *~
 .DS_Store
+*.apk
