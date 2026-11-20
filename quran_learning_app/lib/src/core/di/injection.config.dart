@@ -22,10 +22,10 @@ import 'package:quran_learning/src/features/qaida/data/datasources/qaida_manifes
     as _i760;
 import 'package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart'
     as _i215;
+import 'package:quran_learning/src/features/qaida/data/datasources/storage/cloudflare_r2_audio_uploader.dart'
+    as _i888;
 import 'package:quran_learning/src/features/qaida/data/datasources/storage/qaida_audio_uploader.dart'
     as _i820;
-import 'package:quran_learning/src/features/qaida/data/datasources/storage/stub_audio_uploader.dart'
-    as _i207;
 import 'package:quran_learning/src/features/qaida/data/repositories/qaida_admin_repository_impl.dart'
     as _i986;
 import 'package:quran_learning/src/features/qaida/data/repositories/qaida_repository_impl.dart'
@@ -81,7 +81,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i215.QaidaProgressHiveDataSource>(
         () => _i215.QaidaProgressHiveDataSource());
     gh.lazySingleton<_i820.IQaidaAudioUploader>(
-        () => _i207.StubAudioUploader());
+        () => _i888.CloudflareR2AudioUploader());
     gh.lazySingleton<_i803.QaidaHostBridge>(
         () => _i855.StandaloneQaidaHostBridge());
     gh.lazySingleton<_i301.QaidaAudioEngine>(() => _i301.QaidaAudioEngine(

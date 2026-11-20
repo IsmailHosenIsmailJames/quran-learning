@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "quran-learning-backend",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-11-20",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "r2_buckets": [
+    {
+      "binding": "AUDIO_BUCKET",
+      "bucket_name": "quran-audio-r2"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "quran-learning-db",
+      "database_id": "091bbb7b-fa4e-4651-a547-6cb6b00a6d8c"
+    }
+  ],
+  "vars": {
+    "CDN_BASE_URL": "https://pub-c7e31c0be2124376a054e24302b00a4b.r2.dev",
+    "ENVIRONMENT": "production"
+  }
+}

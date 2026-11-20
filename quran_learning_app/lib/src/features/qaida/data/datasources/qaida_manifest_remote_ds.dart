@@ -1,4 +1,5 @@
 import "dart:async";
+import "package:dio/dio.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
 import "package:firebase_database/firebase_database.dart";
@@ -8,6 +9,15 @@ import "package:injectable/injectable.dart";
 
 @lazySingleton
 class QaidaManifestRemoteDataSource {
+  static const String defaultApiUrl =
+      "https://quran-learning-backend.albayan-quran.workers.dev";
+  static const String defaultCdnBaseUrl =
+      "https://pub-c7e31c0be2124376a054e24302b00a4b.r2.dev";
+
+  final Dio _dio = Dio();
+
+  QaidaManifestRemoteDataSource();
+
   FirebaseDatabase? get _database {
     try {
       return FirebaseDatabase.instance;
@@ -25,44 +35,70 @@ class QaidaManifestRemoteDataSource {
     }
   }
 
-  /// Base public storage URL configured in Firebase Realtime Database.
+  /// Base public storage URL configured in Cloudflare R2 / Backend.
   Future<String?> getStorageBaseUrl() async {
-    final db = _database;
-    if (db == null) return null;
-    try {
-      final snapshot =
-          await db.ref("qaida_config/storage_base_url").get();
-      if (snapshot.exists && snapshot.value != null) {
-        return snapshot.value.toString();
-      }
-    } catch (e) {
-      debugPrint("Error fetching storage_base_url: $e");
-    }
-    return null;
+    return defaultCdnBaseUrl;
   }
 
-  /// Checks whether an email address has admin privileges.
+  /// Checks whether an email address has admin privileges via Cloudflare API.
   Future<bool> isUserAdmin(String email) async {
     if (email.trim().isEmpty) return false;
-    final db = _database;
-    if (db == null) return false;
     try {
-      final sanitized = email.trim().toLowerCase().replaceAll(".", "_");
-      final snapshot =
-          await db.ref("qaida_config/admins/$sanitized").get();
-      if (snapshot.exists && snapshot.value == true) {
-        return true;
+      final response = await _dio.get(
+        "$defaultApiUrl/api/v1/admin/verify",
+        queryParameters: {"email": email.trim()},
+      );
+      if (response.statusCode == 200 && response.data != null) {
+        return response.data["isAdmin"] == true;
       }
     } catch (e) {
-      debugPrint("Error verifying admin status for $email: $e");
+      debugPrint("Cloudflare admin check failed ($email): $e");
+    }
+
+    // Secondary fallback to Firebase RTDB if configured
+    final db = _database;
+    if (db != null) {
+      try {
+        final sanitized = email.trim().toLowerCase().replaceAll(".", "_");
+        final snapshot =
+            await db.ref("qaida_config/admins/$sanitized").get();
+        if (snapshot.exists && snapshot.value == true) {
+          return true;
+        }
+      } catch (_) {}
     }
     return false;
   }
 
-  /// Retrieves the audio manifest for an entire lesson (online with offline Hive fallback).
+  /// Retrieves the audio manifest for an entire lesson (online via Cloudflare edge with offline Hive fallback).
   Future<Map<String, QaidaAudioEntry>> getLessonManifest(String lessonId) async {
     await _ensureBoxOpen();
 
+    // 1. Primary: Cloudflare Workers Edge API (Ultra fast & Edge cached)
+    try {
+      final response = await _dio.get(
+        "$defaultApiUrl/api/v1/manifest/noorani/$lessonId",
+      );
+      if (response.statusCode == 200 && response.data != null) {
+        final entriesRaw = response.data["entries"] as Map<String, dynamic>;
+        final Map<String, QaidaAudioEntry> entries = {};
+
+        for (final entry in entriesRaw.entries) {
+          if (entry.value is Map) {
+            final entryMap = Map<String, dynamic>.from(entry.value as Map);
+            entries[entry.key] = QaidaAudioEntry.fromJson(entryMap);
+          }
+        }
+
+        // Cache into local Hive box for offline use
+        await _manifestBox.put(lessonId, entriesRaw);
+        return entries;
+      }
+    } catch (e) {
+      debugPrint("Cloudflare manifest fetch failed ($lessonId): $e, trying fallbacks.");
+    }
+
+    // 2. Secondary fallback: Firebase RTDB
     final db = _database;
     if (db != null) {
       try {
@@ -89,7 +125,7 @@ class QaidaManifestRemoteDataSource {
       }
     }
 
-    // Fallback to local Hive cache
+    // 3. Tertiary fallback: Local Hive cache
     return _getCachedLessonManifest(lessonId);
   }
 

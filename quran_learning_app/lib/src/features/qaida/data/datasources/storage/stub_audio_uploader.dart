@@ -1,10 +1,9 @@
 import "dart:io";
 import "package:quran_learning/src/features/qaida/data/datasources/storage/qaida_audio_uploader.dart";
 import "package:flutter/foundation.dart";
-import "package:injectable/injectable.dart";
 import "package:path_provider/path_provider.dart";
 
-@LazySingleton(as: IQaidaAudioUploader)
+// Fallback simulated uploader for testing/offline scenarios
 class StubAudioUploader implements IQaidaAudioUploader {
   @override
   Future<QaidaUploadResult> uploadAudio({

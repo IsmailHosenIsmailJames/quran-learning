@@ -131,17 +131,21 @@ The app contains an integrated recording and mastering suite for Qaris:
 
 ---
 
-## ⚡ 5. Firebase & Backend Configuration
+## ⚡ 5. Cloudflare & Backend Infrastructure
 
-- **Firebase Project:** `alquranwithaudio`
-- **Package / Application ID:** `com.ismail_hosen_james.al_bayan_quran`
-- **Services Enabled:**
-  - `firebase_core`: Platform bootstrap.
-  - `firebase_auth`: Authentication for Hafiz/Qari studio roles.
-  - `firebase_database`: Realtime Database for instant manifest updates.
-- **Config Files:**
-  - `android/app/google-services.json` (Active)
-  - `lib/firebase_options.dart` (Active)
+The project operates as a monorepo with the backend hosted on **Cloudflare Workers (Hono + TypeScript)**, **Cloudflare R2** for zero-egress audio storage, and **Cloudflare D1** for edge-distributed SQL metadata:
+
+- **Cloudflare Worker API:** `https://quran-learning-backend.albayan-quran.workers.dev`
+- **Cloudflare R2 Storage Bucket:** `quran-audio-r2` (APAC region, zero egress bandwidth costs)
+- **Public Audio CDN Domain:** `https://pub-c7e31c0be2124376a054e24302b00a4b.r2.dev`
+- **Cloudflare D1 Database:** `quran-learning-db` (`091bbb7b-fa4e-4651-a547-6cb6b00a6d8c`)
+- **Backend Directory:** `/backend`
+- **Client Audio Uploader:** `CloudflareR2AudioUploader` (`lib/src/features/qaida/data/datasources/storage/cloudflare_r2_audio_uploader.dart`)
+- **Manifest Synchronization:** `QaidaManifestRemoteDataSource` directly fetches from the Cloudflare edge manifest endpoint with automatic Hive CE offline caching and Firebase fallback.
+
+- **Firebase Legacy/Auth Services:**
+  - `alquranwithaudio` for Firebase Auth.
+  - Active configuration in `android/app/google-services.json` and `lib/firebase_options.dart`.
 
 ---
 
