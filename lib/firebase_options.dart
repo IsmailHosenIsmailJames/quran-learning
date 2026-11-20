@@ -50,19 +50,17 @@ class DefaultFirebaseOptions {
     databaseURL: 'https://alquranwithaudio-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'alquranwithaudio.appspot.com',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyA5QqTpPsslnVbQQv0blQJWWNOnh7RaCTM',
-    appId: '1:562324718404:ios:d2707ed437a712c269cd11',
+    appId: '1:562324718404:ios:00646df62d79d1b569cd11',
     messagingSenderId: '562324718404',
     projectId: 'alquranwithaudio',
     databaseURL: 'https://alquranwithaudio-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'alquranwithaudio.appspot.com',
     androidClientId: '562324718404-airjj0ovl6jp5nk3g823qmslo0mm71n7.apps.googleusercontent.com',
-    iosClientId: '562324718404-4s2sokj9dls2qtc2t5ph95vrdgic6obr.apps.googleusercontent.com',
-    iosBundleId: 'com.ismail-hosen-james.al-bayan-quran',
+    iosClientId: '562324718404-6e48qnqk9n2n7i7g9aacenh5umatree8.apps.googleusercontent.com',
+    iosBundleId: 'com.ismailhosenjames.quranLearning',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyA5QqTpPsslnVbQQv0blQJWWNOnh7RaCTM',
     appId: '1:562324718404:ios:d2707ed437a712c269cd11',

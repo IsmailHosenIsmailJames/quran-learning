@@ -15,6 +15,22 @@
       },
       "oauth_client": [
         {
+          "client_id": "562324718404-airjj0ovl6jp5nk3g823qmslo0mm71n7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ismail_hosen_james.al_bayan_quran",
+            "certificate_hash": "a4570595a20fbed15e8487c9abaccd9b13db479c"
+          }
+        },
+        {
+          "client_id": "562324718404-ar4cfv4f923h0ddmkbc6dh6hfbs73dnp.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.ismail_hosen_james.al_bayan_quran",
+            "certificate_hash": "49173322427696a280b21150ce0681a47eb3e150"
+          }
+        },
+        {
           "client_id": "562324718404-qcit8fhnjk81cvgj1b6k8sbargh5ohdm.apps.googleusercontent.com",
           "client_type": 3
         }
