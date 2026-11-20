@@ -1,0 +1,86 @@
+{
+  "lessonId": "nadiatul_l01",
+  "trackId": "nadiatul",
+  "order": 1,
+  "titleEn": "Individual Letters (Huroof Tahajji)",
+  "titleBn": "হরফে তাহাজ্জী (একক হরফ পরিচয়)",
+  "subtitleBn": "সহজ নিয়মে আরবি হরফ চেনার প্রথম ধাপ",
+  "subtitleEn": "Fundamental letter recognition in the Nadiatul method",
+  "ruleSummaryBn": "আরবি হরফ মোট ২৯টি। ডান দিক থেকে সুন্দর ও বিশুদ্ধভাবে প্রতিটি হরফের নাম উচ্চারণ করুন।",
+  "ruleSummaryEn": "There are 29 Arabic letters. Practice articulating each letter cleanly from right to left.",
+  "gridColumns": 4,
+  "items": [
+    {
+      "itemId": "nadiatul_l01_i01",
+      "arabicIndopak": "ا",
+      "arabicUthmani": "ا",
+      "transliterationEn": "Alif",
+      "transliterationBn": "আলিফ",
+      "tajweedTag": "none",
+      "displayOrder": 1
+    },
+    {
+      "itemId": "nadiatul_l01_i02",
+      "arabicIndopak": "ب",
+      "arabicUthmani": "ب",
+      "transliterationEn": "Baa",
+      "transliterationBn": "বা",
+      "tajweedTag": "qalqalah",
+      "displayOrder": 2
+    },
+    {
+      "itemId": "nadiatul_l01_i03",
+      "arabicIndopak": "ت",
+      "arabicUthmani": "ت",
+      "transliterationEn": "Taa",
+      "transliterationBn": "তা",
+      "tajweedTag": "none",
+      "displayOrder": 3
+    },
+    {
+      "itemId": "nadiatul_l01_i04",
+      "arabicIndopak": "ث",
+      "arabicUthmani": "ث",
+      "transliterationEn": "Thaa",
+      "transliterationBn": "ছা",
+      "tajweedTag": "none",
+      "displayOrder": 4
+    },
+    {
+      "itemId": "nadiatul_l01_i05",
+      "arabicIndopak": "ج",
+      "arabicUthmani": "ج",
+      "transliterationEn": "Jeem",
+      "transliterationBn": "জীম",
+      "tajweedTag": "qalqalah",
+      "displayOrder": 5
+    },
+    {
+      "itemId": "nadiatul_l01_i06",
+      "arabicIndopak": "ح",
+      "arabicUthmani": "ح",
+      "transliterationEn": "Haa",
+      "transliterationBn": "হা",
+      "tajweedTag": "none",
+      "displayOrder": 6
+    },
+    {
+      "itemId": "nadiatul_l01_i07",
+      "arabicIndopak": "خ",
+      "arabicUthmani": "خ",
+      "transliterationEn": "Khaa",
+      "transliterationBn": "খা",
+      "tajweedTag": "istila",
+      "displayOrder": 7
+    },
+    {
+      "itemId": "nadiatul_l01_i08",
+      "arabicIndopak": "د",
+      "arabicUthmani": "د",
+      "transliterationEn": "Daal",
+      "transliterationBn": "দাল",
+      "tajweedTag": "qalqalah",
+      "displayOrder": 8
+    }
+  ]
+}

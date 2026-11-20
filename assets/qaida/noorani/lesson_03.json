@@ -1,0 +1,129 @@
+{
+  "lessonId": "noorani_l03",
+  "trackId": "noorani",
+  "order": 3,
+  "titleEn": "Articulation & Similar Sounds Contrast",
+  "titleBn": "উচ্চারণ ও সদৃশ হরফের পার্থক্য",
+  "subtitleBn": "মাখরাজের নিয়মে উচ্চারণ এবং কাছাকাছি উচ্চারণের হরফের পার্থক্য",
+  "subtitleEn": "Pronunciation points and distinguishing similar-sounding Arabic letters",
+  "ruleSummaryBn": "নিকটবর্তী উচ্চারণের হরফগুলোর মাখরাজ সতর্কতার সাথে পার্থক্য করতে হয়। ভুল উচ্চারণে কুরআনের অর্থ বিকৃত হয়ে নামায নষ্ট হতে পারে।",
+  "ruleSummaryEn": "Carefully distinguish letters with similar sounds. Incorrect pronunciation can alter the Quranic meaning and invalidate Salah.",
+  "lessonType": "similar_sounds_comparison",
+  "gridColumns": 2,
+  "items": [
+    {
+      "itemId": "noorani_l03_i01",
+      "arabicIndopak": "ث  س  ص",
+      "arabicUthmani": "ث  س  ص",
+      "transliterationEn": "Thaa vs Seen vs Saad",
+      "transliterationBn": "ছা  বনাম  সীন  বনাম  স্বাদ",
+      "tajweedTag": "heavy",
+      "breakdownComponents": [
+        "ث",
+        "س",
+        "ص"
+      ],
+      "hintBn": "ছা: নরম সুরে জিহ্বার আগা • সীন: বাতাস সহ শিস ধ্বনি • স্বাদ: মোটা ও ভারী",
+      "displayOrder": 1
+    },
+    {
+      "itemId": "noorani_l03_i02",
+      "arabicIndopak": "ت  ط",
+      "arabicUthmani": "ت  ط",
+      "transliterationEn": "Taa vs Twaa",
+      "transliterationBn": "তা  বনাম  ত্ওয়া",
+      "tajweedTag": "heavy",
+      "breakdownComponents": [
+        "ت",
+        "ط"
+      ],
+      "hintBn": "তা: সাধারণ পাতলা আওয়াজ • তওয়া: কড়া ও সবচেয়ে ভারী হরফ",
+      "displayOrder": 2
+    },
+    {
+      "itemId": "noorani_l03_i03",
+      "arabicIndopak": "ذ  ز  ظ",
+      "arabicUthmani": "ذ  ز  ظ",
+      "transliterationEn": "Dhaal vs Zaa vs Zwaa",
+      "transliterationBn": "যা  বনাম  যা  বনাম  যোয়া",
+      "tajweedTag": "heavy",
+      "breakdownComponents": [
+        "ذ",
+        "ز",
+        "ظ"
+      ],
+      "hintBn": "যাল: নরম সুরে দাঁতের আগা • যা: শিস দিয়ে শক্ত • যোয়া: দাঁতের আগা সহ মোটা",
+      "displayOrder": 3
+    },
+    {
+      "itemId": "noorani_l03_i04",
+      "arabicIndopak": "ح  هـ",
+      "arabicUthmani": "ح  هـ",
+      "transliterationEn": "Haa vs Haa (Throat vs Deep)",
+      "transliterationBn": "পরিচ্ছন্ন হা  বনাম  গভীর হা",
+      "tajweedTag": "none",
+      "breakdownComponents": [
+        "ح",
+        "هـ"
+      ],
+      "hintBn": "হা (ح): হলকের মধ্যভাগ থেকে চেপে • হা (هـ): বুকের দিক থেকে বুক চেরা গভীর",
+      "displayOrder": 4
+    },
+    {
+      "itemId": "noorani_l03_i05",
+      "arabicIndopak": "ع  ء",
+      "arabicUthmani": "ع  ء",
+      "transliterationEn": "Ayn vs Hamzah",
+      "transliterationBn": "আইন  বনাম  হামযাহ",
+      "tajweedTag": "none",
+      "breakdownComponents": [
+        "ع",
+        "ء"
+      ],
+      "hintBn": "আইন (ع): হলকের মধ্যখান চেপে স্বর • হামযাহ (ء): স্বাভাবিক কণ্ঠে বাধা ছাড়া",
+      "displayOrder": 5
+    },
+    {
+      "itemId": "noorani_l03_i06",
+      "arabicIndopak": "ق  ك",
+      "arabicUthmani": "ق  ك",
+      "transliterationEn": "Qaaf vs Kaaf",
+      "transliterationBn": "ক্বাফ  বনাম  কাফ",
+      "tajweedTag": "heavy",
+      "breakdownComponents": [
+        "ق",
+        "ك"
+      ],
+      "hintBn": "ক্বাফ (ق): জিহ্বার গোড়ার নরম তালু মোটা • কাফ (ك): শক্ত তালু পাতলা আওয়াজ",
+      "displayOrder": 6
+    },
+    {
+      "itemId": "noorani_l03_i07",
+      "arabicIndopak": "ض  د",
+      "arabicUthmani": "ض  د",
+      "transliterationEn": "Daad vs Daal",
+      "transliterationBn": "দ্বাদ  বনাম  দাল",
+      "tajweedTag": "heavy",
+      "breakdownComponents": [
+        "ض",
+        "د"
+      ],
+      "hintBn": "দ্বাদ (ض): জিহ্বার গোড়ার পাশ মাড়ির দাঁত • দাল (د): জিহ্বার আগা সামনের দাঁত",
+      "displayOrder": 7
+    },
+    {
+      "itemId": "noorani_l03_i08",
+      "arabicIndopak": "غ  خ",
+      "arabicUthmani": "غ  خ",
+      "transliterationEn": "Ghayn vs Khaa",
+      "transliterationBn": "গাইন  বনাম  খা",
+      "tajweedTag": "heavy",
+      "breakdownComponents": [
+        "غ",
+        "خ"
+      ],
+      "hintBn": "গাইন (غ): হলকের শুরু থেকে মোটা ঘর্ষিত • খা (خ): হলকের শুরু থেকে খসখসে",
+      "displayOrder": 8
+    }
+  ]
+}

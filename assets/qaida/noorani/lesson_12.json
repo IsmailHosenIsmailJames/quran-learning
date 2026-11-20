@@ -1,0 +1,149 @@
+{
+  "lessonId": "noorani_l12",
+  "trackId": "noorani",
+  "order": 12,
+  "titleEn": "Rules & Symbols of Waqf (Stopping)",
+  "titleBn": "ওয়াকফ বা থামার নিয়ম ও সংকেত",
+  "subtitleBn": "শেষ হরকতের রূপান্তর ও কুরআনী ওয়াকফের সংকেতসমূহ",
+  "subtitleEn": "Phonetic Transformations on Stopping and Quranic Waqf Punctuation Signs",
+  "ruleSummaryBn": "ওয়াকফে শেষ হরকতের যবর, যের, পেশ ও দুই পেশ জযম (সুকুন) হয়ে যায়। গোল ‘তা’ (ة) ‘হ্’ সাকিনে (هْ) রূপান্তর হয়। দুই যবর ১ আলিফ মাদ্দে এওয়াজে পরিণত হয়। কুরআনী সংকেত: م (অবশ্যই থামতে হবে), ط (থামা উত্তম), ج (থামা বা চলা উভয়টি বৈধ), لا (থামা নিষেধ)।",
+  "ruleSummaryEn": "On Waqf, single vowels and double Kasrah/Dammah turn into Sukoon. Round Taa (ة) transforms into Haa Sakinah (هْ). Double Fathah becomes a 1-Alif stretch. Common signs: م (compulsory stop), ط (preferred stop), ج (permissible stop), لا (do not stop).",
+  "lessonType": "waqf_simulator",
+  "gridColumns": 2,
+  "items": [
+    {
+      "itemId": "noorani_l12_i01",
+      "arabicIndopak": "اَلْعٰلَمِيْنَ",
+      "arabicUthmani": "ٱلْعَٰلَمِينَ",
+      "transliterationEn": "Al-'Aalameen -> Al-'Aalameen",
+      "transliterationBn": "আল-'আলামীনা -> আল-'আলামী-ন্ (সুকুন)",
+      "tajweedTag": "waqf_sukoon",
+      "vowelCategory": "sukoon_transform",
+      "breakdownComponents": [
+        "اَلْعٰلَمِيْنَ",
+        "اَلْعٰلَمِيْنْ"
+      ],
+      "hintBn": "ওয়াসলে: আল-'আলামীনা। ওয়াকফে: নূন হরকত বাদ হয়ে জযম হবে এবং ৩ আলিফ টেনে থামবেন (আল-'আলামী-ন্)।",
+      "displayOrder": 1
+    },
+    {
+      "itemId": "noorani_l12_i02",
+      "arabicIndopak": "كِتَابٌ",
+      "arabicUthmani": "كِتَٰبٌ",
+      "transliterationEn": "Kitaabun -> Kitaab",
+      "transliterationBn": "কিতা-বুন্ -> কিতা-ব্ (ক্বলক্বলাহ)",
+      "tajweedTag": "waqf_qalqalah",
+      "vowelCategory": "sukoon_transform",
+      "breakdownComponents": [
+        "كِتَابٌ",
+        "كِتَابْ"
+      ],
+      "hintBn": "ওয়াসলে: কিতা-বুন্। ওয়াকফে: দুই পেশ বাদ দিয়ে বা সাকিন হবে এবং বা-তে ক্বলক্বলাহর ধাক্কা দিয়ে থামতে হবে।",
+      "displayOrder": 2
+    },
+    {
+      "itemId": "noorani_l12_i03",
+      "arabicIndopak": "رَحْمَةً",
+      "arabicUthmani": "رَحْمَةً",
+      "transliterationEn": "Rahmatan -> Rahmah",
+      "transliterationBn": "রহমাতান্ -> রহমাহ্ (গোল তা রূপান্তর)",
+      "tajweedTag": "waqf_taa_marbootah",
+      "vowelCategory": "taa_to_haa",
+      "breakdownComponents": [
+        "رَحْمَةً",
+        "رَحْمَهْ"
+      ],
+      "hintBn": "গোল ‘তা’ (ة)-এর উপর হরকত যাই থাকুক, ওয়াকফ করলে তা সম্পূর্ণভাবে ‘হ্’ (هْ) সাকিনে রূপান্তরিত হয়ে কণ্ঠনালীর গোড়া থেকে উচ্চারিত হয়।",
+      "displayOrder": 3
+    },
+    {
+      "itemId": "noorani_l12_i04",
+      "arabicIndopak": "جَنَّةٍ",
+      "arabicUthmani": "جَنَّةٍ",
+      "transliterationEn": "Jannatin -> Jannah",
+      "transliterationBn": "জান্নাতিন্ -> জান্নাহ্ (গোল তা রূপান্তর)",
+      "tajweedTag": "waqf_taa_marbootah",
+      "vowelCategory": "taa_to_haa",
+      "breakdownComponents": [
+        "جَنَّةٍ",
+        "جَنَّهْ"
+      ],
+      "hintBn": "ওয়াসলে: জান্নাতিন্। ওয়াকফে: ওয়াজিব গুন্নাহ বহাল রেখে শেষে ‘হ্’ সাকিন করে থামবেন (জান্নাহ্)।",
+      "displayOrder": 4
+    },
+    {
+      "itemId": "noorani_l12_i05",
+      "arabicIndopak": "عَفُوًّا",
+      "arabicUthmani": "عَفُوًّا",
+      "transliterationEn": "'Afoo-wan -> 'Afoo-waa",
+      "transliterationBn": "'আফুও-ওয়ান্ -> 'আফুও-ওয়া (মাদ্দে এওয়াজ)",
+      "tajweedTag": "waqf_alif_stretch",
+      "vowelCategory": "two_fathah_stretch",
+      "breakdownComponents": [
+        "عَفُوًّا",
+        "عَفُوَّا"
+      ],
+      "hintBn": "দুই যবরের উপর ওয়াকফ করলে তানবীন উঠে গিয়ে ১ আলিফ খালি আলিফে পরিণত হয় (মাদ্দে এওয়াজ)।",
+      "displayOrder": 5
+    },
+    {
+      "itemId": "noorani_l12_i06",
+      "arabicIndopak": "هُدًى",
+      "arabicUthmani": "هُدًى",
+      "transliterationEn": "Hudan -> Hudaa",
+      "transliterationBn": "হুদান্ -> হুদা (১ আলিফ মাদ)",
+      "tajweedTag": "waqf_alif_stretch",
+      "vowelCategory": "two_fathah_stretch",
+      "breakdownComponents": [
+        "هُدًى",
+        "هُدَى"
+      ],
+      "hintBn": "দুই যবরসহ খাড়া আলিফে ওয়াকফ করলে ১ আলিফ টেনে থামতে হয়।",
+      "displayOrder": 6
+    },
+    {
+      "itemId": "noorani_l12_i07",
+      "arabicIndopak": "مـ",
+      "arabicUthmani": "مـ",
+      "transliterationEn": "Meem (Waqf Lazim)",
+      "transliterationBn": "মীম (ওয়াকফে লাযিম)",
+      "tajweedTag": "waqf_symbol",
+      "vowelCategory": "symbol",
+      "hintBn": "ওয়াকফে লাযিম: এখানে থামা আবশ্যক (জরুরী)। না থামলে অর্থ বিকৃত হতে পারে।",
+      "displayOrder": 7
+    },
+    {
+      "itemId": "noorani_l12_i08",
+      "arabicIndopak": "ط",
+      "arabicUthmani": "ط",
+      "transliterationEn": "Twa (Waqf Mutlaq)",
+      "transliterationBn": "ত্বোয়া (ওয়াকফে মুতলাক্ব)",
+      "tajweedTag": "waqf_symbol",
+      "vowelCategory": "symbol",
+      "hintBn": "ওয়াকফে মুতলাক্ব: এখানে বাক্য পূর্ণ হয়েছে, তাই থামা উত্তম।",
+      "displayOrder": 8
+    },
+    {
+      "itemId": "noorani_l12_i09",
+      "arabicIndopak": "ج",
+      "arabicUthmani": "ج",
+      "transliterationEn": "Jeem (Waqf Ja'iz)",
+      "transliterationBn": "জীম (ওয়াকফে জায়েয)",
+      "tajweedTag": "waqf_symbol",
+      "vowelCategory": "symbol",
+      "hintBn": "ওয়াকফে জায়েয: এখানে থামা বা মিলিয়ে পড়া উভয়টিই বৈধ।",
+      "displayOrder": 9
+    },
+    {
+      "itemId": "noorani_l12_i10",
+      "arabicIndopak": "لا",
+      "arabicUthmani": "لا",
+      "transliterationEn": "Laa (No Stop)",
+      "transliterationBn": "লা (ওয়াকফ নিষেধ)",
+      "tajweedTag": "waqf_symbol",
+      "vowelCategory": "symbol",
+      "hintBn": "ওয়াকফে লা: এখানে থামা নিষেধ। শ্বাস শেষ হলে থেমে পুনরায় পিছন থেকে মিলিয়ে পড়তে হবে।",
+      "displayOrder": 10
+    }
+  ]
+}

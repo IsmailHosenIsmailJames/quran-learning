@@ -1,0 +1,36 @@
+[
+  {
+    "trackId": "noorani",
+    "titleBn": "নূরানী কায়দা",
+    "titleEn": "Noorani Qaida",
+    "descriptionBn": "সহজ ও বিজ্ঞানসম্মত পদ্ধতিতে কোরআন মাজীদ তিলাওয়াত শেখার বিশ্বস্ত পাঠ্যক্রম।",
+    "descriptionEn": "The most widely recognized structured curriculum to master Quran reading.",
+    "totalLessons": 13,
+    "lessonFileNames": [
+      "lesson_01.json",
+      "lesson_02.json",
+      "lesson_03.json",
+      "lesson_04.json",
+      "lesson_05.json",
+      "lesson_06.json",
+      "lesson_07.json",
+      "lesson_08.json",
+      "lesson_09.json",
+      "lesson_10.json",
+      "lesson_11.json",
+      "lesson_12.json",
+      "lesson_13.json"
+    ]
+  },
+  {
+    "trackId": "nadiatul",
+    "titleBn": "নাদিয়াতুল কায়দা",
+    "titleEn": "Nadiatul Qaida",
+    "descriptionBn": "সহজ নিয়মে বানান ও উচ্চারণ শেখার জনপ্রিয় কায়দা।",
+    "descriptionEn": "A popular, accessible method for learning Arabic letters and pronunciation.",
+    "totalLessons": 25,
+    "lessonFileNames": [
+      "lesson_01.json"
+    ]
+  }
+]

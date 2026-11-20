@@ -1,0 +1,147 @@
+{
+  "lessonId": "noorani_l09",
+  "trackId": "noorani",
+  "order": 9,
+  "titleEn": "Rules of Noon Sakinah & Tanween",
+  "titleBn": "নূন সাকিন ও তানবীন",
+  "subtitleBn": "ইযহার, ইদগাম, ইক্বলাব ও ইখফার ৪টি নিয়ম",
+  "subtitleEn": "The 4 Core Tajweed Rules: Izhar, Idgham, Iqlab, and Ikhfa",
+  "ruleSummaryBn": "নূন সাকিন ও তানবীন ৪ নিয়মে পড়তে হয়: ১. ইযহার (ء ه ع ح غ خ আসলে স্পষ্ট), ২. ইদগাম (ي ن م و গুন্নাহসহ মিলানো; ل ও ر গুন্নাহ ছাড়া মিলানো), ৩. ইক্বলাব (ب আসলে মীমে পরিবর্তন করে গুন্নাহ), ৪. ইখফা (বাকি ১৫ হরফে নাকের বাঁশিতে গোপন করে গুন্নাহ)।",
+  "ruleSummaryEn": "Noon Sakinah & Tanween follow 4 rules: 1. Izhar (clear without Ghunnah before Throat letters), 2. Idgham (merged with Ghunnah before ي ن م و, without Ghunnah before ل ر), 3. Iqlab (converted to Meem before ب), 4. Ikhfa (concealed with nasal Ghunnah before remaining 15 letters).",
+  "lessonType": "nun_sakin_rules",
+  "gridColumns": 2,
+  "items": [
+    {
+      "itemId": "noorani_l09_i01",
+      "arabicIndopak": "مَنْ اٰمَنَ",
+      "arabicUthmani": "مَنْ ءَامَنَ",
+      "transliterationEn": "Man Aamana",
+      "transliterationBn": "মান্ আ-মানা (ইযহার)",
+      "tajweedTag": "izhar",
+      "vowelCategory": "izhar",
+      "hintBn": "ইযহার (স্পষ্ট পড়া): নূন সাকিনের পর হলকের হরফ হামযাহ এসেছে। গুন্নাহ ছাড়া সম্পূর্ণ স্পষ্ট করে পড়ুন।",
+      "displayOrder": 1
+    },
+    {
+      "itemId": "noorani_l09_i02",
+      "arabicIndopak": "مِنْ خَوْفٍ",
+      "arabicUthmani": "مِنْ خَوْفٍ",
+      "transliterationEn": "Min Khawf",
+      "transliterationBn": "মিন্ খওফ্ (ইযহার)",
+      "tajweedTag": "izhar",
+      "vowelCategory": "izhar",
+      "hintBn": "ইযহার (স্পষ্ট পড়া): নূন সাকিনের পর হলকের হরফ খা (خ) আসায় স্পষ্ট পড়ুন।",
+      "displayOrder": 2
+    },
+    {
+      "itemId": "noorani_l09_i03",
+      "arabicIndopak": "مَنْ يَّقُوْلُ",
+      "arabicUthmani": "مَن يَقُولُ",
+      "transliterationEn": "May-Yaqoolu",
+      "transliterationBn": "মাইঁ-ইয়াক্বূলু (ইদগাম বাগুন্নাহ)",
+      "tajweedTag": "idgham_ghunnah",
+      "vowelCategory": "idgham",
+      "hintBn": "ইদগাম বাগুন্নাহ: নূন সাকিনের পর ইয়া আসায় নূনকে ইয়া-র সাথে মিলিয়ে ১ আলিফ গুন্নাহসহ পড়ুন।",
+      "displayOrder": 3
+    },
+    {
+      "itemId": "noorani_l09_i04",
+      "arabicIndopak": "مِنْ مَّالٍ",
+      "arabicUthmani": "مِّن مَّالٍ",
+      "transliterationEn": "Mim-Maalin",
+      "transliterationBn": "মিম-মা-লিন্ (ইদগাম বাগুন্নাহ)",
+      "tajweedTag": "idgham_ghunnah",
+      "vowelCategory": "idgham",
+      "hintBn": "ইদগাম বাগুন্নাহ: নূন সাকিনের পর মীম আসায় মীমের সাথে মিলিয়ে গুন্নাহ করুন।",
+      "displayOrder": 4
+    },
+    {
+      "itemId": "noorani_l09_i05",
+      "arabicIndopak": "مِّنْ لَّدُنْهُ",
+      "arabicUthmani": "مِّن لَّدُنْهُ",
+      "transliterationEn": "Mil-Ladunhu",
+      "transliterationBn": "মিল্-লাদুনহু (ইদগাম বেলাগুন্নাহ)",
+      "tajweedTag": "idgham_no_ghunnah",
+      "vowelCategory": "idgham",
+      "hintBn": "ইদগাম বেলাগুন্নাহ: নূন সাকিনের পর লাম আসায় গুন্নাহ ছাড়া সরাসরি লামের সাথে মিলিয়ে পড়ুন।",
+      "displayOrder": 5
+    },
+    {
+      "itemId": "noorani_l09_i06",
+      "arabicIndopak": "غَفُوْرٌ رَّحِيْمٌ",
+      "arabicUthmani": "غَفُورٌ رَّحِيمٌ",
+      "transliterationEn": "Ghafoorur-Raheem",
+      "transliterationBn": "গফূরুর-রহীম (ইদগাম বেলাগুন্নাহ)",
+      "tajweedTag": "idgham_no_ghunnah",
+      "vowelCategory": "idgham",
+      "hintBn": "ইদগাম বেলাগুন্নাহ: তানবীনের পর 'র' আসায় গুন্নাহ ছাড়া সরাসরি র-এর সাথে মিলবে।",
+      "displayOrder": 6
+    },
+    {
+      "itemId": "noorani_l09_i07",
+      "arabicIndopak": "مِۢنْ بَعْدِ",
+      "arabicUthmani": "مِنۢ بَعْدِ",
+      "transliterationEn": "Mim Ba'di",
+      "transliterationBn": "মিম্ বা'দি (ইক্বলাব)",
+      "tajweedTag": "iqlab",
+      "vowelCategory": "iqlab",
+      "hintBn": "ইক্বলাব (রূপান্তর): নূন সাকিনের পর বা (ب) আসায় নূনকে ছোট মীম (ۢ) বানিয়ে গুন্নাহসহ ঠোঁট স্পর্শ করে পড়ুন।",
+      "displayOrder": 7
+    },
+    {
+      "itemId": "noorani_l09_i08",
+      "arabicIndopak": "سَمِيْعٌۢ بَصِيْرٌ",
+      "arabicUthmani": "سَمِيعٌۢ بَصِيرٌ",
+      "transliterationEn": "Samee'um Baseer",
+      "transliterationBn": "সামী'উম-বাছীর (ইক্বলাব)",
+      "tajweedTag": "iqlab",
+      "vowelCategory": "iqlab",
+      "hintBn": "ইক্বলাব: তানবীনের পর বা আসায় মীম বানিয়ে গুন্নাহ করুন।",
+      "displayOrder": 8
+    },
+    {
+      "itemId": "noorani_l09_i09",
+      "arabicIndopak": "مَنْ كَانَ",
+      "arabicUthmani": "مَن كَانَ",
+      "transliterationEn": "Mang Kaana",
+      "transliterationBn": "মাং কানা (ইখফা)",
+      "tajweedTag": "ikhfa",
+      "vowelCategory": "ikhfa",
+      "hintBn": "ইখফা (গোপন করা): নূন সাকিনের পর কাফ আসায় নাকের বাঁশিতে লুকিয়ে ১ আলিফ গুন্নাহ করে পড়ুন।",
+      "displayOrder": 9
+    },
+    {
+      "itemId": "noorani_l09_i10",
+      "arabicIndopak": "كُنْتُمْ",
+      "arabicUthmani": "كُنتُمْ",
+      "transliterationEn": "Kuntum",
+      "transliterationBn": "কুংতুম্ (ইখফা)",
+      "tajweedTag": "ikhfa",
+      "vowelCategory": "ikhfa",
+      "hintBn": "ইখফা: নূন সাকিনের পর তা আসায় জিহ্বার আগা আলতো করে রেখে নাকের বাঁশিতে গুন্নাহ করুন।",
+      "displayOrder": 10
+    },
+    {
+      "itemId": "noorani_l09_i11",
+      "arabicIndopak": "مِنۢ شَرِّ",
+      "arabicUthmani": "مِن شَرِّ",
+      "transliterationEn": "Min Sharri",
+      "transliterationBn": "মিং শারি (ইখফা)",
+      "tajweedTag": "ikhfa",
+      "vowelCategory": "ikhfa",
+      "hintBn": "ইখফা: নূন সাকিনের পর শীন আসায় গোপন করে গুন্নাহ করুন।",
+      "displayOrder": 11
+    },
+    {
+      "itemId": "noorani_l09_i12",
+      "arabicIndopak": "دُنْيَا",
+      "arabicUthmani": "دُنْيَا",
+      "transliterationEn": "Dunya",
+      "transliterationBn": "দুনইয়া (ইযহারে মুতলাক্ব)",
+      "tajweedTag": "izhar_mutlaq",
+      "vowelCategory": "izhar",
+      "hintBn": "ইযহারে মুতলাক্ব (ব্যতিক্রম): একই শব্দের ভেতরে নূন সাকিনের পর ইয়া আসলে ইদগাম না করে স্পষ্ট পড়া ওয়াজিব।",
+      "displayOrder": 12
+    }
+  ]
+}

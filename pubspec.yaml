@@ -1,0 +1,78 @@
+name: quran_learning
+description: "Quran Learning & Tajweed Master Platform (Noorani & Nadiatul Qaida with Hafiz Studio)"
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Architecture & State Management
+  flutter_bloc: ^9.1.0
+  bloc: ^9.0.0
+  get_it: ^9.2.1
+  injectable: ^3.0.0
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.9.0
+
+  # Firebase Ecosystem (configured under alquranwithaudio)
+  firebase_core: ^4.15.0
+  firebase_auth: ^6.7.0
+  firebase_database: ^12.6.0
+
+  # Storage & Offline Persistence
+  hive_ce: ^2.15.1
+  hive_ce_flutter: ^2.3.3
+  path_provider: ^2.1.5
+  path: ^1.9.1
+  dio: ^5.8.0+1
+
+  # Audio Playback & Voice Studio Recording
+  just_audio: ^0.10.3
+  record: ^7.2.0
+  file_picker: ^13.4.0
+
+  # UI Enhancement & Feedback
+  gap: ^3.0.1
+  fluentui_system_icons: ^1.1.273
+  flutter_animate: ^4.5.2
+  fluttertoast: ^10.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.4.15
+  injectable_generator: ^3.0.2
+  freezed: ^4.0.0-dev.3
+  json_serializable: ^6.9.5
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/qaida/
+    - assets/qaida/noorani/
+    - assets/qaida/nadiatul/
+
+  fonts:
+    - family: QPC_Hafs
+      fonts:
+        - asset: assets/fonts/Quran/QPC Hafs font.ttf
+    - family: IndopakNastaleeq
+      fonts:
+        - asset: assets/fonts/Quran/Indopak Nastaleeq font.ttf
+    - family: me_quran_volt_newmet
+      fonts:
+        - asset: assets/fonts/Quran/me_quran_volt_newmet copy.ttf
+    - family: noorehuda
+      fonts:
+        - asset: assets/fonts/Quran/noorehuda Regular.ttf
+    - family: noorehira
+      fonts:
+        - asset: assets/fonts/Quran/noorehira Regular.ttf

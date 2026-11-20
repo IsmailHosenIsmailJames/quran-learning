@@ -1,0 +1,136 @@
+{
+  "lessonId": "noorani_l08",
+  "trackId": "noorani",
+  "order": 8,
+  "titleEn": "Advanced Tajweed Madd (1, 3 & 4 Alif)",
+  "titleBn": "মাদ্দের বিস্তারিত তাজবীদ",
+  "subtitleBn": "১, ৩ ও ৪ আলিফ মাদের প্রকারভেদ ও সঠিক মাত্রা",
+  "subtitleEn": "Rules & Scales of 1, 3, and 4 Alif Madd (Muttasil, Munfasil, Lazim & Aridi)",
+  "ruleSummaryBn": "মাদের কারণ হামযাহ বা সুকুন/তাশদীদ। একই শব্দে গোল হামযাহ হলে মাদ্দে মুত্তাসিল (৪ আলিফ)। পৃথক শব্দে লম্বা হামযাহ হলে মাদ্দে মুনফাসিল (৩ আলিফ)। মাদের পর আসল সুকুন বা তাশদীদ থাকলে মাদ্দে লাযিম (৪ আলিফ)। ওয়াকফজনিত সুকুন হলে মাদ্দে আরেযী (৩ আলিফ)।",
+  "ruleSummaryEn": "Madd causes are Hamzah and Sukoon/Tashdid. Connected Hamzah in same word is Madd Muttasil (4 Alif). Separated Hamzah across words is Madd Munfasil (3 Alif). Permanent Sukoon or Tashdid is Madd Lazim (4 Alif). Temporary stop Sukoon is Madd Aridi (3 Alif).",
+  "lessonType": "advanced_madd",
+  "gridColumns": 2,
+  "items": [
+    {
+      "itemId": "noorani_l08_i01",
+      "arabicIndopak": "جَآءَ",
+      "arabicUthmani": "جَاءَ",
+      "transliterationEn": "Jaaa'a",
+      "transliterationBn": "জা-আ (মাদ্দে মুত্তাসিল)",
+      "tajweedTag": "madd_muttasil",
+      "vowelCategory": "4_alif",
+      "hintBn": "মাদ্দে মুত্তাসিল (৪ আলিফ): মাদের হরফের পর একই শব্দে গোল হামযাহ এসেছে। ৪ আলিফ টেনে পড়ুন।",
+      "displayOrder": 1
+    },
+    {
+      "itemId": "noorani_l08_i02",
+      "arabicIndopak": "سُوْٓءٌ",
+      "arabicUthmani": "سُوءٌ",
+      "transliterationEn": "Sooo'un",
+      "transliterationBn": "সূ-উন্ (মাদ্দে মুত্তাসিল)",
+      "tajweedTag": "madd_muttasil",
+      "vowelCategory": "4_alif",
+      "hintBn": "মাদ্দে মুত্তাসিল (৪ আলিফ): ওয়াও মাদের পর একই শব্দে হামযাহ এসেছে।",
+      "displayOrder": 2
+    },
+    {
+      "itemId": "noorani_l08_i03",
+      "arabicIndopak": "سِيْٓئَتْ",
+      "arabicUthmani": "سِيئَتْ",
+      "transliterationEn": "Seee'at",
+      "transliterationBn": "সী-আত্ (মাদ্দে মুত্তাসিল)",
+      "tajweedTag": "madd_muttasil",
+      "vowelCategory": "4_alif",
+      "hintBn": "মাদ্দে মুত্তাসিল (৪ আলিফ): ইয়া মাদের পর একই শব্দে হামযাহ এসেছে।",
+      "displayOrder": 3
+    },
+    {
+      "itemId": "noorani_l08_i04",
+      "arabicIndopak": "فِىْٓ اَنْفُسِكُمْ",
+      "arabicUthmani": "فِي أَنفُسِكُمْ",
+      "transliterationEn": "Feeee Anfusikum",
+      "transliterationBn": "ফী-আন্ফুসিকুম্ (মাদ্দে মুনফাসিল)",
+      "tajweedTag": "madd_munfasil",
+      "vowelCategory": "3_alif",
+      "hintBn": "মাদ্দে মুনফাসিল (৩ আলিফ): মাদের হরফ এক শব্দে এবং লম্বা হামযাহ পরের শব্দের শুরুতে এসেছে।",
+      "displayOrder": 4
+    },
+    {
+      "itemId": "noorani_l08_i05",
+      "arabicIndopak": "قُوْٓا اَنْفُسَكُمْ",
+      "arabicUthmani": "قُو أَنفُسَكُمْ",
+      "transliterationEn": "Qoooo Anfusakum",
+      "transliterationBn": "ক্বূ-আন্ফুসাকুম্ (মাদ্দে মুনফাসিল)",
+      "tajweedTag": "madd_munfasil",
+      "vowelCategory": "3_alif",
+      "hintBn": "মাদ্দে মুনফাসিল (৩ আলিফ): ৩ আলিফ পরিমিত টেনে সুন্দর সুরে পড়ুন।",
+      "displayOrder": 5
+    },
+    {
+      "itemId": "noorani_l08_i06",
+      "arabicIndopak": "يٰٓاَيُّهَا",
+      "arabicUthmani": "يَٰأَيُّهَا",
+      "transliterationEn": "Yaaaa Ayyuha",
+      "transliterationBn": "ইয়া-আইয়ুহা (মাদ্দে মুনফাসিল)",
+      "tajweedTag": "madd_munfasil",
+      "vowelCategory": "3_alif",
+      "hintBn": "মাদ্দে মুনফাসিল (৩ আলিফ): ইয়া নিদা ও আইয়ুহা পৃথক শব্দ হওয়ায় ৩ আলিফ মাদ।",
+      "displayOrder": 6
+    },
+    {
+      "itemId": "noorani_l08_i07",
+      "arabicIndopak": "الضَّآلِّيْنَ",
+      "arabicUthmani": "الضَّالِّينَ",
+      "transliterationEn": "Addoooalleen",
+      "transliterationBn": "আদ-দোয়াল্লীন (মাদ্দে লাযিম)",
+      "tajweedTag": "madd_lazim",
+      "vowelCategory": "4_alif",
+      "hintBn": "মাদ্দে লাযিম কালমী মুছাক্কাল (৪ আলিফ): মাদের হরফের পর তাশদীদ এসেছে। পূর্ণ ৪ আলিফ টেনে লামে চাপ দিতে হবে।",
+      "displayOrder": 7
+    },
+    {
+      "itemId": "noorani_l08_i08",
+      "arabicIndopak": "صٓ",
+      "arabicUthmani": "صٓ",
+      "transliterationEn": "Swaaaad",
+      "transliterationBn": "সোয়া-দ্ (মাদ্দে লাযিম হারফী)",
+      "tajweedTag": "madd_lazim",
+      "vowelCategory": "4_alif",
+      "hintBn": "হরুফে মুক্বাত্ত্বা'আত (৪ আলিফ): সোয়াদ হরফ পড়ার সময় পূর্ণ ৪ আলিফ টেনে শেষে দাল ক্বলক্বলাহ করতে হবে।",
+      "displayOrder": 8
+    },
+    {
+      "itemId": "noorani_l08_i09",
+      "arabicIndopak": "الرَّحِيْمِ",
+      "arabicUthmani": "الرَّحِيمِ",
+      "transliterationEn": "Ar-Raheem (Waqf)",
+      "transliterationBn": "আর-রহী-ম্ (মাদ্দে আরেযী)",
+      "tajweedTag": "madd_aridi",
+      "vowelCategory": "3_alif",
+      "hintBn": "মাদ্দে আরেযী (৩ আলিফ): মাদের হরফের পরের হরফে ওয়াকফ করার কারণে সাকিন হলে ৩ আলিফ টেনে থামতে হয়।",
+      "displayOrder": 9
+    },
+    {
+      "itemId": "noorani_l08_i10",
+      "arabicIndopak": "اٰمَنَ",
+      "arabicUthmani": "ءَامَنَ",
+      "transliterationEn": "Aamana",
+      "transliterationBn": "আ-মানা (মাদ্দে বদল)",
+      "tajweedTag": "madd_badal",
+      "vowelCategory": "1_alif",
+      "hintBn": "মাদ্দে বদল (১ আলিফ): হামযাহর উপর খাড়া যবর হলে তাকে মাদ্দে বদল বলে, সাধারণ ১ আলিফ টান হবে।",
+      "displayOrder": 10
+    },
+    {
+      "itemId": "noorani_l08_i11",
+      "arabicIndopak": "عَفُوًّا",
+      "arabicUthmani": "عَفُوًّا",
+      "transliterationEn": "'Afoo-waa (Waqf)",
+      "transliterationBn": "'আফুও-ওয়া (মাদ্দে এওয়াজ)",
+      "tajweedTag": "madd_ewad",
+      "vowelCategory": "1_alif",
+      "hintBn": "মাদ্দে এওয়াজ (১ আলিফ): দুই যবরের উপর ওয়াকফ করলে এক যবর ও এক আলিফ মাদের মতো ১ আলিফ টেনে থামতে হয়।",
+      "displayOrder": 11
+    }
+  ]
+}

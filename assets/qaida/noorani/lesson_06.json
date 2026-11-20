@@ -1,0 +1,213 @@
+{
+  "lessonId": "noorani_l06",
+  "trackId": "noorani",
+  "order": 6,
+  "titleEn": "Jazm (Sukoon) & Qalqalah",
+  "titleBn": "জযম (সুকুন) ও ক্বলক্বলাহ",
+  "subtitleBn": "জযমযুক্ত হরফের উচ্চারণ ও ক্বলক্বলাহর ৫টি হরফে প্রতিধ্বনি",
+  "subtitleEn": "Pronunciation of Sukoon and the 5 Echoing Qalqalah Letters",
+  "ruleSummaryBn": "জযমযুক্ত হরফ তার ডানদিকের হরকতের সাথে মিলিয়ে পড়তে হয়। ক্বলক্বলাহর হরফ ৫টি (ق ط ب ج د - ক্বত্ববু জাদ্বিন)। এই ৫ হরফে জযম হলে ধাক্কা বা প্রতিধ্বনি দিয়ে পড়তে হয়।",
+  "ruleSummaryEn": "A letter with Jazm (Sukoon) is joined with the preceding vowel. The 5 Qalqalah letters (ق ط ب ج د) produce a sharp bounce or echoing sound when marked with Sukoon.",
+  "lessonType": "qalqalah_bounce",
+  "gridColumns": 3,
+  "items": [
+    {
+      "itemId": "noorani_l06_i01",
+      "arabicIndopak": "اَقْ",
+      "arabicUthmani": "أَقْ",
+      "transliterationEn": "Aq",
+      "transliterationBn": "আক্ব (ক্বলক্বলাহ)",
+      "tajweedTag": "qalqalah",
+      "vowelCategory": "qalqalah",
+      "hintBn": "ক্বাফ (ق) ক্বলক্বলাহ: জিহ্বার গোড়া তালুর সাথে লাগিয়ে ধাক্কা দিয়ে প্রতিধ্বনি করুন",
+      "displayOrder": 1
+    },
+    {
+      "itemId": "noorani_l06_i02",
+      "arabicIndopak": "اَطْ",
+      "arabicUthmani": "أَطْ",
+      "transliterationEn": "Atw",
+      "transliterationBn": "আত্ব (ক্বলক্বলাহ)",
+      "tajweedTag": "qalqalah",
+      "vowelCategory": "qalqalah",
+      "hintBn": "ত্বোয়া (ط) ক্বলক্বলাহ: জিহ্বার আগা সামনের দাঁতের গোড়ায় লাগিয়ে মোটা করে প্রতিধ্বনি করুন",
+      "displayOrder": 2
+    },
+    {
+      "itemId": "noorani_l06_i03",
+      "arabicIndopak": "اَبْ",
+      "arabicUthmani": "أَبْ",
+      "transliterationEn": "Ab",
+      "transliterationBn": "আব্ (ক্বলক্বলাহ)",
+      "tajweedTag": "qalqalah",
+      "vowelCategory": "qalqalah",
+      "hintBn": "বা (ب) ক্বলক্বলাহ: দুই ঠোঁটের ভিজা অংশ বন্ধ করে সজোরে ধাক্কা দিয়ে খুলুন",
+      "displayOrder": 3
+    },
+    {
+      "itemId": "noorani_l06_i04",
+      "arabicIndopak": "اَجْ",
+      "arabicUthmani": "أَجْ",
+      "transliterationEn": "Aj",
+      "transliterationBn": "আজ্ (ক্বলক্বলাহ)",
+      "tajweedTag": "qalqalah",
+      "vowelCategory": "qalqalah",
+      "hintBn": "জীম (ج) ক্বলক্বলাহ: জিহ্বার মধ্যখান শক্ত তালুর সাথে চেপে ধাক্কা দিয়ে ছাড়ুন",
+      "displayOrder": 4
+    },
+    {
+      "itemId": "noorani_l06_i05",
+      "arabicIndopak": "اَدْ",
+      "arabicUthmani": "أَدْ",
+      "transliterationEn": "Ad",
+      "transliterationBn": "আদ্ (ক্বলক্বলাহ)",
+      "tajweedTag": "qalqalah",
+      "vowelCategory": "qalqalah",
+      "hintBn": "দাল (د) ক্বলক্বলাহ: জিহ্বার আগা সামনের ওপরের দাঁতের গোড়ায় লাগিয়ে হালকা প্রতিধ্বনি করুন",
+      "displayOrder": 5
+    },
+    {
+      "itemId": "noorani_l06_i06",
+      "arabicIndopak": "اِقْ",
+      "arabicUthmani": "إِقْ",
+      "transliterationEn": "Iq",
+      "transliterationBn": "ইক্ব (ক্বলক্বলাহ)",
+      "tajweedTag": "qalqalah",
+      "vowelCategory": "qalqalah",
+      "hintBn": "যেরসহ ক্বাফ ক্বলক্বলাহ: ইক্ব-বউন্স",
+      "displayOrder": 6
+    },
+    {
+      "itemId": "noorani_l06_i07",
+      "arabicIndopak": "اِطْ",
+      "arabicUthmani": "إِطْ",
+      "transliterationEn": "Itw",
+      "transliterationBn": "ইত্ব (ক্বলক্বলাহ)",
+      "tajweedTag": "qalqalah",
+      "vowelCategory": "qalqalah",
+      "hintBn": "যেরসহ ত্বোয়া ক্বলক্বলাহ: ইত্ব-বউন্স",
+      "displayOrder": 7
+    },
+    {
+      "itemId": "noorani_l06_i08",
+      "arabicIndopak": "اِبْ",
+      "arabicUthmani": "إِبْ",
+      "transliterationEn": "Ib",
+      "transliterationBn": "ইব্ (ক্বলক্বলাহ)",
+      "tajweedTag": "qalqalah",
+      "vowelCategory": "qalqalah",
+      "hintBn": "যেরসহ বা ক্বলক্বলাহ: ইব্-বউন্স",
+      "displayOrder": 8
+    },
+    {
+      "itemId": "noorani_l06_i09",
+      "arabicIndopak": "اِجْ",
+      "arabicUthmani": "إِجْ",
+      "transliterationEn": "Ij",
+      "transliterationBn": "ইজ্ (ক্বলক্বলাহ)",
+      "tajweedTag": "qalqalah",
+      "vowelCategory": "qalqalah",
+      "hintBn": "যেরসহ জীম ক্বলক্বলাহ: ইজ্-বউন্স",
+      "displayOrder": 9
+    },
+    {
+      "itemId": "noorani_l06_i10",
+      "arabicIndopak": "اِدْ",
+      "arabicUthmani": "إِدْ",
+      "transliterationEn": "Id",
+      "transliterationBn": "ইদ্ (ক্বলক্বলাহ)",
+      "tajweedTag": "qalqalah",
+      "vowelCategory": "qalqalah",
+      "hintBn": "যেরসহ দাল ক্বলক্বলাহ: ইদ্-বউন্স",
+      "displayOrder": 10
+    },
+    {
+      "itemId": "noorani_l06_i11",
+      "arabicIndopak": "اَلْ",
+      "arabicUthmani": "أَلْ",
+      "transliterationEn": "Al",
+      "transliterationBn": "আল্ (সাধারণ জযম)",
+      "tajweedTag": "normal_jazm",
+      "vowelCategory": "normal_jazm",
+      "hintBn": "সাধারণ জযম: প্রতিধ্বনি ছাড়া সোজা উচ্চারণ হবে, জিহ্বার আগা তালুর সাথে লেগে থাকবে",
+      "displayOrder": 11
+    },
+    {
+      "itemId": "noorani_l06_i12",
+      "arabicIndopak": "اَمْ",
+      "arabicUthmani": "أَمْ",
+      "transliterationEn": "Am",
+      "transliterationBn": "আম্ (সাধারণ জযম)",
+      "tajweedTag": "normal_jazm",
+      "vowelCategory": "normal_jazm",
+      "hintBn": "মীম সাকিন: দুই ঠোঁট মিশিয়ে সাধারণ আওয়াজ",
+      "displayOrder": 12
+    },
+    {
+      "itemId": "noorani_l06_i13",
+      "arabicIndopak": "اَنْ",
+      "arabicUthmani": "أَنْ",
+      "transliterationEn": "An",
+      "transliterationBn": "আন্ (সাধারণ জযম)",
+      "tajweedTag": "normal_jazm",
+      "vowelCategory": "normal_jazm",
+      "hintBn": "নূন সাকিন: জিহ্বার আগা ওপরে লাগিয়ে স্পষ্ট আওয়াজ",
+      "displayOrder": 13
+    },
+    {
+      "itemId": "noorani_l06_i14",
+      "arabicIndopak": "اَعْ",
+      "arabicUthmani": "أَعْ",
+      "transliterationEn": "A'",
+      "transliterationBn": "আ' (আইন সাকিন)",
+      "tajweedTag": "normal_jazm",
+      "vowelCategory": "normal_jazm",
+      "hintBn": "আইন সাকিন: হলকের মধ্যখান চেপে পরিষ্কারভাবে আওয়াজ বন্ধ করুন",
+      "displayOrder": 14
+    },
+    {
+      "itemId": "noorani_l06_i15",
+      "arabicIndopak": "يَأْكُلُ",
+      "arabicUthmani": "يَأْكُلُ",
+      "transliterationEn": "Ya'kulu",
+      "transliterationBn": "ইয়া'কুলু (হামযাহ সাকিনের ঝটকা)",
+      "tajweedTag": "hamzah_jazm",
+      "vowelCategory": "hamzah_jazm",
+      "hintBn": "হামযাহ সাকিন হলে কণ্ঠনালীর গোড়া চেপে ঝটকা দিয়ে আওয়াজ থামাতে হয়",
+      "displayOrder": 15
+    },
+    {
+      "itemId": "noorani_l06_i16",
+      "arabicIndopak": "يَطْبَعُ",
+      "arabicUthmani": "يَطْبَعُ",
+      "transliterationEn": "Yatwba'u",
+      "transliterationBn": "ইয়াত্ববা'উ (ত্বোয়া ক্বলক্বলাহ)",
+      "tajweedTag": "qalqalah",
+      "vowelCategory": "qalqalah",
+      "hintBn": "ত্বোয়ায় ক্বলক্বলাহর ধাক্কা দিন, তারপর আইন হরকত পড়ুন",
+      "displayOrder": 16
+    },
+    {
+      "itemId": "noorani_l06_i17",
+      "arabicIndopak": "حَبْلٌ",
+      "arabicUthmani": "حَبْلٌ",
+      "transliterationEn": "Hablun",
+      "transliterationBn": "হাবলুন্ (বা ক্বলক্বলাহ)",
+      "tajweedTag": "qalqalah",
+      "vowelCategory": "qalqalah",
+      "hintBn": "বা সাকিনে সজোরে ধাক্কা (হাব্-লুন্)",
+      "displayOrder": 17
+    },
+    {
+      "itemId": "noorani_l06_i18",
+      "arabicIndopak": "يَجْعَلْ",
+      "arabicUthmani": "يَجْعَلْ",
+      "transliterationEn": "Yaj'al",
+      "transliterationBn": "য়াজ'আল্ (জীম ক্বলক্বলাহ)",
+      "tajweedTag": "qalqalah",
+      "vowelCategory": "qalqalah",
+      "hintBn": "জীম সাকিনে ক্বলক্বলাহ এবং শেষে লাম সাকিন সাধারণ উচ্চারণ",
+      "displayOrder": 18
+    }
+  ]
+}

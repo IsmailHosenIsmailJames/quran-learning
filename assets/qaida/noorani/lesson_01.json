@@ -1,0 +1,653 @@
+{
+  "lessonId": "noorani_l01",
+  "trackId": "noorani",
+  "order": 1,
+  "titleEn": "Individual Letters (Huroof Mufradat)",
+  "titleBn": "হরফে মুফরাদাত (একক হরফ)",
+  "subtitleBn": "আরবি ২৯টি হরফের সঠিক মাখরাজ ও রূপ চেনার প্রথম পাঠ",
+  "subtitleEn": "The 29 individual Arabic letters and their articulation points",
+  "ruleSummaryBn": "প্রতিটি হরফ তার নির্দিষ্ট মাখরাজ থেকে স্পষ্ট উচ্চারণে পাঠ করুন। টান বা গুন্নাহ ছাড়া প্রতিটি অক্ষরের স্বকীয় ধ্বনি অনুধাবন করুন।",
+  "ruleSummaryEn": "Pronounce each letter precisely from its specific point of articulation without unwanted stretching or nasalization.",
+  "lessonType": "alphabet_grid",
+  "gridColumns": 4,
+  "items": [
+    {
+      "itemId": "noorani_l01_i01",
+      "arabicIndopak": "ا",
+      "arabicUthmani": "ا",
+      "transliterationEn": "Alif",
+      "transliterationBn": "আলিফ",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "jauf",
+        "titleBn": "মুখের খালি জায়গা (জাওফ)",
+        "titleEn": "Empty Space of Mouth (Al-Jawf)",
+        "guideBn": "মুখ ও গলার ভেতরের খালি জায়গা থেকে কোনো বাধা ছাড়াই স্বাভাবিক বাতাসে উচ্চারিত হয়।",
+        "guideEn": "Originates smoothly from the open oral cavity without contact obstruction."
+      },
+      "forms": {
+        "isolated": "ا",
+        "initial": "ا",
+        "medial": "ـا",
+        "final": "ـا"
+      },
+      "displayOrder": 1
+    },
+    {
+      "itemId": "noorani_l01_i02",
+      "arabicIndopak": "ب",
+      "arabicUthmani": "ب",
+      "transliterationEn": "Baa",
+      "transliterationBn": "বা",
+      "tajweedTag": "qalqalah",
+      "makhraj": {
+        "zoneKey": "shafatan",
+        "titleBn": "দুই ঠোঁট (আশ-শাফাতান)",
+        "titleEn": "Both Lips (Ash-Shafatan)",
+        "guideBn": "দুই ঠোঁটের ভেজা অংশ পরস্পর মিলিয়ে শক্তভাবে উচ্চারিত হয়।",
+        "guideEn": "Produced by closing the wet inner portions of both lips firmly together."
+      },
+      "forms": {
+        "isolated": "ب",
+        "initial": "بـ",
+        "medial": "ـبـ",
+        "final": "ـب"
+      },
+      "displayOrder": 2
+    },
+    {
+      "itemId": "noorani_l01_i03",
+      "arabicIndopak": "ت",
+      "arabicUthmani": "ت",
+      "transliterationEn": "Taa",
+      "transliterationBn": "তা",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "lisan_tip",
+        "titleBn": "জিহ্বার আগা (তারফুল লিসান)",
+        "titleEn": "Tip of the Tongue (Taraf al-Lisan)",
+        "guideBn": "জিহ্বার আগা সামনের ওপরের দুই দাঁতের গোড়ার সাথে লাগিয়ে উচ্চারিত হয়।",
+        "guideEn": "Tip of the tongue touches the roots/gumline of the top two front teeth."
+      },
+      "forms": {
+        "isolated": "ت",
+        "initial": "تـ",
+        "medial": "ـتـ",
+        "final": "ـت"
+      },
+      "displayOrder": 3
+    },
+    {
+      "itemId": "noorani_l01_i04",
+      "arabicIndopak": "ث",
+      "arabicUthmani": "ث",
+      "transliterationEn": "Thaa",
+      "transliterationBn": "ছা",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "lisan_tip",
+        "titleBn": "জিহ্বার আগা (তারফুল লিসান)",
+        "titleEn": "Tip of the Tongue (Taraf al-Lisan)",
+        "guideBn": "জিহ্বার আগা সামনের ওপরের দুই দাঁতের আগার সাথে নরমভাবে লাগিয়ে উচ্চারিত হয় (নরম হরফ)।",
+        "guideEn": "Tip of the tongue gently meets the edges of the upper two incisors (softly)."
+      },
+      "forms": {
+        "isolated": "ث",
+        "initial": "ثـ",
+        "medial": "ـثـ",
+        "final": "ـث"
+      },
+      "displayOrder": 4
+    },
+    {
+      "itemId": "noorani_l01_i05",
+      "arabicIndopak": "ج",
+      "arabicUthmani": "ج",
+      "transliterationEn": "Jeem",
+      "transliterationBn": "জীম",
+      "tajweedTag": "qalqalah",
+      "makhraj": {
+        "zoneKey": "lisan_mid",
+        "titleBn": "জিহ্বার মধ্যভাগ (ওয়াসাতুল লিসান)",
+        "titleEn": "Middle of the Tongue (Wasat al-Lisan)",
+        "guideBn": "জিহ্বার মধ্যভাগ ওপরের শক্ত তালুর সাথে লাগিয়ে দৃঢ়ভাবে উচ্চারিত হয়।",
+        "guideEn": "Middle of the tongue contacts the upper hard palate firmly."
+      },
+      "forms": {
+        "isolated": "ج",
+        "initial": "جـ",
+        "medial": "ـجـ",
+        "final": "ـج"
+      },
+      "displayOrder": 5
+    },
+    {
+      "itemId": "noorani_l01_i06",
+      "arabicIndopak": "ح",
+      "arabicUthmani": "ح",
+      "transliterationEn": "Haa",
+      "transliterationBn": "হা",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "halq_mid",
+        "titleBn": "কণ্ঠনালীর মধ্যভাগ (ওয়াসাতুল হলক)",
+        "titleEn": "Middle Throat (Wasat al-Halq)",
+        "guideBn": "হলক বা কণ্ঠনালীর মাঝামাঝি স্থান থেকে পরিষ্কার ও বাতাসযুক্তভাবে উচ্চারিত হয়।",
+        "guideEn": "Pronounced cleanly from the center of the throat with an open whisper."
+      },
+      "forms": {
+        "isolated": "ح",
+        "initial": "حـ",
+        "medial": "ـحـ",
+        "final": "ـح"
+      },
+      "displayOrder": 6
+    },
+    {
+      "itemId": "noorani_l01_i07",
+      "arabicIndopak": "خ",
+      "arabicUthmani": "خ",
+      "transliterationEn": "Khaa",
+      "transliterationBn": "খা",
+      "tajweedTag": "istila",
+      "makhraj": {
+        "zoneKey": "halq_top",
+        "titleBn": "কণ্ঠনালীর শুরু (আদনাল হলক)",
+        "titleEn": "Upper Throat (Adna al-Halq)",
+        "guideBn": "কণ্ঠনালীর ওপরের অংশ (মুখের নিকটবর্তী) থেকে ভারী/মোটা করে উচ্চারিত হয়।",
+        "guideEn": "Produced from the top of the throat closest to the mouth with deep elevation."
+      },
+      "forms": {
+        "isolated": "خ",
+        "initial": "خـ",
+        "medial": "ـخـ",
+        "final": "ـخ"
+      },
+      "displayOrder": 7
+    },
+    {
+      "itemId": "noorani_l01_i08",
+      "arabicIndopak": "د",
+      "arabicUthmani": "د",
+      "transliterationEn": "Daal",
+      "transliterationBn": "দাল",
+      "tajweedTag": "qalqalah",
+      "makhraj": {
+        "zoneKey": "lisan_tip",
+        "titleBn": "জিহ্বার আগা (তারফুল লিসান)",
+        "titleEn": "Tip of the Tongue (Taraf al-Lisan)",
+        "guideBn": "জিহ্বার আগা সামনের ওপরের দুই দাঁতের গোড়ার সাথে লাগিয়ে উচ্চারিত হয়।",
+        "guideEn": "Tip of the tongue strikes the gum line behind the upper front two incisors."
+      },
+      "forms": {
+        "isolated": "د",
+        "initial": "د",
+        "medial": "ـد",
+        "final": "ـد"
+      },
+      "displayOrder": 8
+    },
+    {
+      "itemId": "noorani_l01_i09",
+      "arabicIndopak": "ذ",
+      "arabicUthmani": "ذ",
+      "transliterationEn": "Zhaal",
+      "transliterationBn": "যাল",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "lisan_tip",
+        "titleBn": "জিহ্বার আগা (তারফুল লিসান)",
+        "titleEn": "Tip of the Tongue (Taraf al-Lisan)",
+        "guideBn": "জিহ্বার আগা সামনের ওপরের দুই দাঁতের আগার সাথে স্পর্শ করিয়ে নরমভাবে উচ্চারিত হয়।",
+        "guideEn": "Tip of the tongue touches the edges of the upper two front teeth softly."
+      },
+      "forms": {
+        "isolated": "ذ",
+        "initial": "ذ",
+        "medial": "ـذ",
+        "final": "ـذ"
+      },
+      "displayOrder": 9
+    },
+    {
+      "itemId": "noorani_l01_i10",
+      "arabicIndopak": "ر",
+      "arabicUthmani": "ر",
+      "transliterationEn": "Raa",
+      "transliterationBn": "র",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "lisan_tip",
+        "titleBn": "জিহ্বার আগার পিঠ",
+        "titleEn": "Back of the Tongue Tip",
+        "guideBn": "জিহ্বার আগার উল্টো পিঠ ওপরের তালুর সাথে আলতোভাবে ঠেকিয়ে উচ্চারিত হয়।",
+        "guideEn": "Tip of the tongue with a slight curvature touches the upper alveolar ridge."
+      },
+      "forms": {
+        "isolated": "ر",
+        "initial": "ر",
+        "medial": "ـر",
+        "final": "ـر"
+      },
+      "displayOrder": 10
+    },
+    {
+      "itemId": "noorani_l01_i11",
+      "arabicIndopak": "ز",
+      "arabicUthmani": "ز",
+      "transliterationEn": "Zaa",
+      "transliterationBn": "যা",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "lisan_tip",
+        "titleBn": "জিহ্বার আগা ও নিচের দাঁত",
+        "titleEn": "Tip of Tongue & Lower Teeth",
+        "guideBn": "জিহ্বার আগা নিচের দুই দাঁতের ভেতরের পেটের সাথে মিলিয়ে মৃদু শিস সহ উচ্চারিত হয়।",
+        "guideEn": "Tip of the tongue points closely to the inner walls of the bottom front teeth."
+      },
+      "forms": {
+        "isolated": "ز",
+        "initial": "ز",
+        "medial": "ـز",
+        "final": "ـز"
+      },
+      "displayOrder": 11
+    },
+    {
+      "itemId": "noorani_l01_i12",
+      "arabicIndopak": "س",
+      "arabicUthmani": "س",
+      "transliterationEn": "Seen",
+      "transliterationBn": "সীন",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "lisan_tip",
+        "titleBn": "জিহ্বার আগা ও নিচের দাঁত",
+        "titleEn": "Tip of Tongue & Lower Teeth",
+        "guideBn": "জিহ্বার আগা নিচের দুই দাঁতের ভেতরের সাথে মিলিয়ে স্পষ্ট শিস ধ্বনি সহকারে উচ্চারিত হয়।",
+        "guideEn": "Tongue tip placed near the bottom incisors producing a clear whistle."
+      },
+      "forms": {
+        "isolated": "س",
+        "initial": "سـ",
+        "medial": "ـسـ",
+        "final": "ـس"
+      },
+      "displayOrder": 12
+    },
+    {
+      "itemId": "noorani_l01_i13",
+      "arabicIndopak": "ش",
+      "arabicUthmani": "ش",
+      "transliterationEn": "Sheen",
+      "transliterationBn": "শীন",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "lisan_mid",
+        "titleBn": "জিহ্বার মধ্যভাগ (ওয়াসাতুল লিসান)",
+        "titleEn": "Middle of Tongue (Wasat al-Lisan)",
+        "guideBn": "জিহ্বার মধ্যভাগ ওপরের তালুর কাছাকাছি তুলে বাতাস ছড়িয়ে দিয়ে উচ্চারিত হয়।",
+        "guideEn": "Middle of tongue approaches the upper palate allowing air to spread softly."
+      },
+      "forms": {
+        "isolated": "ش",
+        "initial": "شـ",
+        "medial": "ـشـ",
+        "final": "ـش"
+      },
+      "displayOrder": 13
+    },
+    {
+      "itemId": "noorani_l01_i14",
+      "arabicIndopak": "ص",
+      "arabicUthmani": "ص",
+      "transliterationEn": "Saad",
+      "transliterationBn": "সোয়াদ",
+      "tajweedTag": "istila",
+      "makhraj": {
+        "zoneKey": "lisan_tip",
+        "titleBn": "জিহ্বার আগা ও নিচের দাঁত (মোটা)",
+        "titleEn": "Tip of Tongue & Lower Teeth (Elevated)",
+        "guideBn": "জিহ্বার আগা নিচের দুই দাঁতের পেটে লাগিয়ে জিহ্বার পেছনের অংশ উঁচিয়ে ভারী করে উচ্চারিত হয়।",
+        "guideEn": "Pronounced like 'Seen' but elevated heavily from the back of the tongue."
+      },
+      "forms": {
+        "isolated": "ص",
+        "initial": "صـ",
+        "medial": "ـصـ",
+        "final": "ـص"
+      },
+      "displayOrder": 14
+    },
+    {
+      "itemId": "noorani_l01_i15",
+      "arabicIndopak": "ض",
+      "arabicUthmani": "ض",
+      "transliterationEn": "Daad",
+      "transliterationBn": "দোয়াদ",
+      "tajweedTag": "istila",
+      "makhraj": {
+        "zoneKey": "lisan_side",
+        "titleBn": "জিহ্বার কিনারা ও মাড়ির দাঁত",
+        "titleEn": "Side Edge of the Tongue & Molars",
+        "guideBn": "জিহ্বার যেকোনো এক পাশ বা উভয় পাশ ওপরের মাড়ির দাঁতের গোড়ার সাথে চেপে ধরে উচ্চারিত হয়।",
+        "guideEn": "The side edge of the tongue presses against the upper molars with elongation."
+      },
+      "forms": {
+        "isolated": "ض",
+        "initial": "ضـ",
+        "medial": "ـضـ",
+        "final": "ـض"
+      },
+      "displayOrder": 15
+    },
+    {
+      "itemId": "noorani_l01_i16",
+      "arabicIndopak": "ط",
+      "arabicUthmani": "ط",
+      "transliterationEn": "Taa (Heavy)",
+      "transliterationBn": "তোয়া",
+      "tajweedTag": "qalqalah",
+      "makhraj": {
+        "zoneKey": "lisan_tip",
+        "titleBn": "জিহ্বার আগা ও ওপরের দাঁতের গোড়া",
+        "titleEn": "Tongue Tip & Roots of Upper Teeth",
+        "guideBn": "জিহ্বার আগা ওপরের দুই দাঁতের গোড়ায় লাগিয়ে জিহ্বার পেছনের অংশ উঁচু করে ভারী উচ্চারণে হয়।",
+        "guideEn": "Tongue tip touches upper incisor roots, elevated fully to produce a thick tone."
+      },
+      "forms": {
+        "isolated": "ط",
+        "initial": "طـ",
+        "medial": "ـطـ",
+        "final": "ـط"
+      },
+      "displayOrder": 16
+    },
+    {
+      "itemId": "noorani_l01_i17",
+      "arabicIndopak": "ظ",
+      "arabicUthmani": "ظ",
+      "transliterationEn": "Zhaa (Heavy)",
+      "transliterationBn": "যোয়া",
+      "tajweedTag": "istila",
+      "makhraj": {
+        "zoneKey": "lisan_tip",
+        "titleBn": "জিহ্বার আগা ও ওপরের দাঁতের আগা (মোটা)",
+        "titleEn": "Tongue Tip & Edges of Upper Teeth",
+        "guideBn": "জিহ্বার আগা ওপরের দুই দাঁতের আগার সাথে মিলিয়ে জিহ্বার গোড়া উঁচু করে নরম কিন্তু ভারী করে উচ্চারিত হয়।",
+        "guideEn": "Tip of the tongue meets the tips of upper front teeth with thick elevation."
+      },
+      "forms": {
+        "isolated": "ظ",
+        "initial": "ظـ",
+        "medial": "ـظـ",
+        "final": "ـظ"
+      },
+      "displayOrder": 17
+    },
+    {
+      "itemId": "noorani_l01_i18",
+      "arabicIndopak": "ع",
+      "arabicUthmani": "ع",
+      "transliterationEn": "Ain",
+      "transliterationBn": "আইন",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "halq_mid",
+        "titleBn": "কণ্ঠনালীর মধ্যভাগ (ওয়াসাতুল হলক)",
+        "titleEn": "Middle of the Throat (Wasat al-Halq)",
+        "guideBn": "কণ্ঠনালীর মধ্যস্থল কিছুটা সংকুচিত করে গভীর ও স্পষ্ট স্বরধ্বনি সহকারে উচ্চারিত হয়।",
+        "guideEn": "Produced by gently constricting the epiglottis in the middle throat."
+      },
+      "forms": {
+        "isolated": "ع",
+        "initial": "عـ",
+        "medial": "ـعـ",
+        "final": "ـع"
+      },
+      "displayOrder": 18
+    },
+    {
+      "itemId": "noorani_l01_i19",
+      "arabicIndopak": "غ",
+      "arabicUthmani": "غ",
+      "transliterationEn": "Ghain",
+      "transliterationBn": "গাইন",
+      "tajweedTag": "istila",
+      "makhraj": {
+        "zoneKey": "halq_top",
+        "titleBn": "কণ্ঠনালীর শুরু (আদনাল হলক)",
+        "titleEn": "Upper Throat (Adna al-Halq)",
+        "guideBn": "কণ্ঠনালীর ওপরের অংশ থেকে স্বরতন্ত্রীর কম্পন সহকারে ভারী ও গলায় নাড়াচাড়া দিয়ে উচ্চারিত হয়।",
+        "guideEn": "Top of the throat near the uvula, pronounced with a smooth thick gargle."
+      },
+      "forms": {
+        "isolated": "غ",
+        "initial": "غـ",
+        "medial": "ـغـ",
+        "final": "ـغ"
+      },
+      "displayOrder": 19
+    },
+    {
+      "itemId": "noorani_l01_i20",
+      "arabicIndopak": "ف",
+      "arabicUthmani": "ف",
+      "transliterationEn": "Faa",
+      "transliterationBn": "ফা",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "shafatan",
+        "titleBn": "নিচের ঠোঁট ও ওপরের দাঁত",
+        "titleEn": "Lower Lip & Upper Teeth",
+        "guideBn": "নিচের ঠোঁটের ভেতরের পেট ওপরের সামনের দুই দাঁতের ধারালো আগার সাথে লাগিয়ে উচ্চারিত হয়।",
+        "guideEn": "The wet belly of the bottom lip touches the edges of the top front incisors."
+      },
+      "forms": {
+        "isolated": "ف",
+        "initial": "فـ",
+        "medial": "ـفـ",
+        "final": "ـف"
+      },
+      "displayOrder": 20
+    },
+    {
+      "itemId": "noorani_l01_i21",
+      "arabicIndopak": "ق",
+      "arabicUthmani": "ق",
+      "transliterationEn": "Qaaf",
+      "transliterationBn": "ক্বাফ",
+      "tajweedTag": "qalqalah",
+      "makhraj": {
+        "zoneKey": "lisan_back",
+        "titleBn": "জিহ্বার গোড়া ও নরম তালু",
+        "titleEn": "Deep Root of Tongue & Soft Palate",
+        "guideBn": "জিহ্বার পেছনের গোড়া ওপরের নরম তালুর সাথে দৃঢ়ভাবে লাগিয়ে ভারী করে উচ্চারিত হয়।",
+        "guideEn": "Backmost part of the tongue strikes the soft palate with elevated impact."
+      },
+      "forms": {
+        "isolated": "ق",
+        "initial": "قـ",
+        "medial": "ـقـ",
+        "final": "ـق"
+      },
+      "displayOrder": 21
+    },
+    {
+      "itemId": "noorani_l01_i22",
+      "arabicIndopak": "ك",
+      "arabicUthmani": "ك",
+      "transliterationEn": "Kaaf",
+      "transliterationBn": "কাফ",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "lisan_back",
+        "titleBn": "জিহ্বার গোড়া ও শক্ত তালু",
+        "titleEn": "Root of Tongue & Hard Palate",
+        "guideBn": "ক্বাফ-এর স্থান থেকে জিহ্বার গোড়া সামান্য একটু এগিয়ে শক্ত তালুর সাথে লাগিয়ে হালকা উচ্চারণে হয়।",
+        "guideEn": "Root of the tongue contacts the palate just forward of Qaaf with a light puff."
+      },
+      "forms": {
+        "isolated": "ك",
+        "initial": "كـ",
+        "medial": "ـكـ",
+        "final": "ـك"
+      },
+      "displayOrder": 22
+    },
+    {
+      "itemId": "noorani_l01_i23",
+      "arabicIndopak": "ل",
+      "arabicUthmani": "ل",
+      "transliterationEn": "Laam",
+      "transliterationBn": "লাম",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "lisan_side",
+        "titleBn": "জিহ্বার আগার কিনারা ও ওপরের তালু",
+        "titleEn": "Front Edge of Tongue & Gums",
+        "guideBn": "জিহ্বার আগার দুই পাশের কিনারা ওপরের সামনের দাঁতের মাড়ির সাথে লাগিয়ে উচ্চারিত হয়।",
+        "guideEn": "Front edges of the tongue contact the upper gums spanning across incisors."
+      },
+      "forms": {
+        "isolated": "ل",
+        "initial": "لـ",
+        "medial": "ـلـ",
+        "final": "ـل"
+      },
+      "displayOrder": 23
+    },
+    {
+      "itemId": "noorani_l01_i24",
+      "arabicIndopak": "م",
+      "arabicUthmani": "م",
+      "transliterationEn": "Meem",
+      "transliterationBn": "মীম",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "shafatan",
+        "titleBn": "দুই ঠোঁটের শুকনো অংশ",
+        "titleEn": "Dry Portions of Both Lips",
+        "guideBn": "দুই ঠোঁটের বাইরের শুকনো অংশ আলতোভাবে পরস্পর মিলিয়ে উচ্চারিত হয়।",
+        "guideEn": "Produced by closing the outer dry boundaries of both lips together."
+      },
+      "forms": {
+        "isolated": "م",
+        "initial": "مـ",
+        "medial": "ـمـ",
+        "final": "ـم"
+      },
+      "displayOrder": 24
+    },
+    {
+      "itemId": "noorani_l01_i25",
+      "arabicIndopak": "ن",
+      "arabicUthmani": "ن",
+      "transliterationEn": "Noon",
+      "transliterationBn": "নূন",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "lisan_tip",
+        "titleBn": "জিহ্বার আগা ও ওপরের দাঁতের মাড়ি",
+        "titleEn": "Tongue Tip & Upper Gums",
+        "guideBn": "জিহ্বার আগা ওপরের সামনের দাঁতগুলোর মাড়ির সাথে লাগিয়ে উচ্চারিত হয় (সাথে সামান্য নাসিক্য সুর)।",
+        "guideEn": "Tip of the tongue rests against the upper gums accompanied by gentle resonance."
+      },
+      "forms": {
+        "isolated": "ن",
+        "initial": "نـ",
+        "medial": "ـنـ",
+        "final": "ـن"
+      },
+      "displayOrder": 25
+    },
+    {
+      "itemId": "noorani_l01_i26",
+      "arabicIndopak": "و",
+      "arabicUthmani": "و",
+      "transliterationEn": "Waaw",
+      "transliterationBn": "ওয়াও",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "shafatan",
+        "titleBn": "দুই ঠোঁট গোল করে",
+        "titleEn": "Both Lips Rounded",
+        "guideBn": "দুই ঠোঁট সামনের দিকে গোল করে সামান্য খোলা রেখে বাতাসে উচ্চারিত হয়।",
+        "guideEn": "Formed by rounding both lips forward into a circle with an open center."
+      },
+      "forms": {
+        "isolated": "و",
+        "initial": "و",
+        "medial": "ـو",
+        "final": "ـو"
+      },
+      "displayOrder": 26
+    },
+    {
+      "itemId": "noorani_l01_i27",
+      "arabicIndopak": "ه",
+      "arabicUthmani": "ه",
+      "transliterationEn": "Haa (Chest)",
+      "transliterationBn": "গোল হা",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "halq_bottom",
+        "titleBn": "কণ্ঠনালীর শেষভাগ (আক্বসাল হলক)",
+        "titleEn": "Deepest Throat (Aqsa al-Halq)",
+        "guideBn": "বুকের নিকটবর্তী কণ্ঠনালীর গভীরতম গোড়া থেকে অনায়াসে নরম বাতাসে উচ্চারিত হয়।",
+        "guideEn": "Originates from the base of the throat nearest the chest without resistance."
+      },
+      "forms": {
+        "isolated": "ه",
+        "initial": "هـ",
+        "medial": "ـهـ",
+        "final": "ـه"
+      },
+      "displayOrder": 27
+    },
+    {
+      "itemId": "noorani_l01_i28",
+      "arabicIndopak": "ء",
+      "arabicUthmani": "ء",
+      "transliterationEn": "Hamzah",
+      "transliterationBn": "হামযাহ",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "halq_bottom",
+        "titleBn": "কণ্ঠনালীর শেষভাগ (আক্বসাল হলক)",
+        "titleEn": "Deepest Throat (Aqsa al-Halq)",
+        "guideBn": "কণ্ঠনালীর একদম গভীর তলদেশ থেকে স্পষ্ট ও ঝটকাসহ উচ্চারিত হয়।",
+        "guideEn": "Glottal stop produced from the deepest throat with an energetic catch."
+      },
+      "forms": {
+        "isolated": "ء",
+        "initial": "ء",
+        "medial": "ـءـ",
+        "final": "ـء"
+      },
+      "displayOrder": 28
+    },
+    {
+      "itemId": "noorani_l01_i29",
+      "arabicIndopak": "ي",
+      "arabicUthmani": "ي",
+      "transliterationEn": "Yaa",
+      "transliterationBn": "ইয়া",
+      "tajweedTag": "none",
+      "makhraj": {
+        "zoneKey": "lisan_mid",
+        "titleBn": "জিহ্বার মধ্যভাগ ও ওপরের তালু",
+        "titleEn": "Middle of Tongue & Palate",
+        "guideBn": "জিহ্বার মধ্যভাগ ওপরের শক্ত তালুর দিকে তুলে মৃদু ঘর্ষণে উচ্চারিত হয়।",
+        "guideEn": "Middle of the tongue rises towards the roof of the mouth releasing smoothly."
+      },
+      "forms": {
+        "isolated": "ي",
+        "initial": "يـ",
+        "medial": "ـيـ",
+        "final": "ـي"
+      },
+      "displayOrder": 29
+    }
+  ]
+}

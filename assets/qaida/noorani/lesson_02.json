@@ -1,0 +1,463 @@
+{
+  "lessonId": "noorani_l02",
+  "trackId": "noorani",
+  "order": 2,
+  "titleEn": "Harakat (Short Vowels: Fathah, Kasrah, Dammah)",
+  "titleBn": "হরকত (যবর, যের, পেশ)",
+  "subtitleBn": "এক যবর, এক যের, এক পেশ তাড়াতাড়ি পড়ার নিয়ম",
+  "subtitleEn": "Single Fathah, Kasrah, and Dammah: short vowels with crisp, unextended pronunciation",
+  "ruleSummaryBn": "এক যবর, এক যের, এক পেশকে হরকত বলে। হরকতের উচ্চারণ তাড়াতাড়ি করিতে হয়, কখনো টানা যাবে না। আলিফে হরকত হলে হামযাহ হয়।",
+  "ruleSummaryEn": "A single Fathah (a), Kasrah (i), or Dammah (u) is called Harakat. Pronounce them briskly without stretching. Any Alif bearing a Harakat is pronounced as Hamzah.",
+  "lessonType": "vowel_drill",
+  "gridColumns": 2,
+  "items": [
+    {
+      "itemId": "noorani_l02_i01",
+      "arabicIndopak": "أَ إِ أُ",
+      "arabicUthmani": "أَ إِ أُ",
+      "transliterationEn": "Hamzah (A - I - U)",
+      "transliterationBn": "হামযাহ (আ - ই - উ)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "أَ",
+        "إِ",
+        "أُ"
+      ],
+      "hintBn": "আলিফে হরকত হলে হামযাহ হয়। তাড়াতাড়ি পড়ুন: আ - ই - উ",
+      "displayOrder": 1
+    },
+    {
+      "itemId": "noorani_l02_i02",
+      "arabicIndopak": "بَ بِ بُ",
+      "arabicUthmani": "بَ بِ بُ",
+      "transliterationEn": "Baa (Ba - Bi - Bu)",
+      "transliterationBn": "বা (বা - বি - বু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "بَ",
+        "بِ",
+        "بُ"
+      ],
+      "hintBn": "দুই ঠোঁট থেকে উচ্চারণ। তাড়াতাড়ি পড়ুন: বা - বি - বু",
+      "displayOrder": 2
+    },
+    {
+      "itemId": "noorani_l02_i03",
+      "arabicIndopak": "تَ تِ تُ",
+      "arabicUthmani": "تَ تِ تُ",
+      "transliterationEn": "Taa (Ta - Ti - Tu)",
+      "transliterationBn": "তা (তা - তি - তু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "تَ",
+        "تِ",
+        "تُ"
+      ],
+      "hintBn": "জিহ্বার আগা উপরের দাঁতের গোড়া। তা - তি - তু",
+      "displayOrder": 3
+    },
+    {
+      "itemId": "noorani_l02_i04",
+      "arabicIndopak": "ثَ ثِ ثُ",
+      "arabicUthmani": "ثَ ثِ ثُ",
+      "transliterationEn": "Thaa (Tha - Thi - Thu)",
+      "transliterationBn": "ছা (ছা - ছি - ছু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "ثَ",
+        "ثِ",
+        "ثُ"
+      ],
+      "hintBn": "জিহ্বার আগা সামনের দাঁতের আগা। নরম সুরে: ছা - ছি - ছু",
+      "displayOrder": 4
+    },
+    {
+      "itemId": "noorani_l02_i05",
+      "arabicIndopak": "جَ جِ جُ",
+      "arabicUthmani": "جَ جِ جُ",
+      "transliterationEn": "Jeem (Ja - Ji - Ju)",
+      "transliterationBn": "জীম (জা - জি - জু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "جَ",
+        "جِ",
+        "جُ"
+      ],
+      "hintBn": "জিহ্বার মধ্যভাগ উপরের তালুর সাথে। জা - জি - জু",
+      "displayOrder": 5
+    },
+    {
+      "itemId": "noorani_l02_i06",
+      "arabicIndopak": "حَ حِ حُ",
+      "arabicUthmani": "حَ حِ حُ",
+      "transliterationEn": "Haa (Ha - Hi - Hu)",
+      "transliterationBn": "হা (হা - হি - হু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "حَ",
+        "حِ",
+        "حُ"
+      ],
+      "hintBn": "হলকের মধ্যভাগ থেকে বাতাস সহ পরিষ্কার হা। হা - হি - হু",
+      "displayOrder": 6
+    },
+    {
+      "itemId": "noorani_l02_i07",
+      "arabicIndopak": "خَ خِ خُ",
+      "arabicUthmani": "خَ خِ خُ",
+      "transliterationEn": "Khaa (Kha - Khi - Khu)",
+      "transliterationBn": "খা (খা - খি - খু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "خَ",
+        "خِ",
+        "خُ"
+      ],
+      "hintBn": "হলকের শুরু থেকে মোটা হরফ। খা - খি - খু",
+      "displayOrder": 7
+    },
+    {
+      "itemId": "noorani_l02_i08",
+      "arabicIndopak": "دَ دِ دُ",
+      "arabicUthmani": "دَ دِ دُ",
+      "transliterationEn": "Daal (Da - Di - Du)",
+      "transliterationBn": "দা (দা - দি - দু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "دَ",
+        "دِ",
+        "دُ"
+      ],
+      "hintBn": "জিহ্বার আগা উপরের দাঁতের গোড়া। দা - দি - দু",
+      "displayOrder": 8
+    },
+    {
+      "itemId": "noorani_l02_i09",
+      "arabicIndopak": "ذَ ذِ ذُ",
+      "arabicUthmani": "ذَ ذِ ذُ",
+      "transliterationEn": "Dhaal (Dha - Dhi - Dhu)",
+      "transliterationBn": "যা (যা - যি - যু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "ذَ",
+        "ذِ",
+        "ذُ"
+      ],
+      "hintBn": "জিহ্বার আগা সামনের দাঁতের আগা। নরম করে: যা - যি - যু",
+      "displayOrder": 9
+    },
+    {
+      "itemId": "noorani_l02_i10",
+      "arabicIndopak": "رَ رِ رُ",
+      "arabicUthmani": "رَ رِ رُ",
+      "transliterationEn": "Raa (Ra - Ri - Ru)",
+      "transliterationBn": "রা (রা - রি - রু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "رَ",
+        "رِ",
+        "رُ"
+      ],
+      "hintBn": "যবর ও পেশে পুর (মোটা), যের-এ বারিক (চিকন)। রা - রি - রু",
+      "displayOrder": 10
+    },
+    {
+      "itemId": "noorani_l02_i11",
+      "arabicIndopak": "زَ زِ زُ",
+      "arabicUthmani": "زَ زِ زُ",
+      "transliterationEn": "Zaa (Za - Zi - Zu)",
+      "transliterationBn": "যা (যা - যি - যু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "زَ",
+        "زِ",
+        "زُ"
+      ],
+      "hintBn": "তীক্ষ্ণ শিস ধ্বনি সহ। যা - যি - যু",
+      "displayOrder": 11
+    },
+    {
+      "itemId": "noorani_l02_i12",
+      "arabicIndopak": "سَ سِ سُ",
+      "arabicUthmani": "سَ سِ سُ",
+      "transliterationEn": "Seen (Sa - Si - Su)",
+      "transliterationBn": "সীন (সা - সি - সু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "سَ",
+        "سِ",
+        "سُ"
+      ],
+      "hintBn": "বাতাস সহ শিস ধ্বনি। সা - সি - সু",
+      "displayOrder": 12
+    },
+    {
+      "itemId": "noorani_l02_i13",
+      "arabicIndopak": "شَ شِ شُ",
+      "arabicUthmani": "شَ شِ شُ",
+      "transliterationEn": "Sheen (Sha - Shi - Shu)",
+      "transliterationBn": "শীন (শা - শি - শু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "شَ",
+        "شِ",
+        "شُ"
+      ],
+      "hintBn": "মুখে বাতাস ছড়িয়ে দিয়ে। শা - শি - শু",
+      "displayOrder": 13
+    },
+    {
+      "itemId": "noorani_l02_i14",
+      "arabicIndopak": "صَ صِ صُ",
+      "arabicUthmani": "صَ صِ صُ",
+      "transliterationEn": "Saad (Sa - Si - Su)",
+      "transliterationBn": "স্বাদ (স্বা - স্বি - স্বু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "صَ",
+        "صِ",
+        "صُ"
+      ],
+      "hintBn": "মোটা ও ভারী হরফ। স্বা - স্বি - স্বু",
+      "displayOrder": 14
+    },
+    {
+      "itemId": "noorani_l02_i15",
+      "arabicIndopak": "ضَ ضِ ضُ",
+      "arabicUthmani": "ضَ ضِ ضُ",
+      "transliterationEn": "Daad (Da - Di - Du)",
+      "transliterationBn": "দ্বাদ (দ্বা - দ্বি - দ্বু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "ضَ",
+        "ضِ",
+        "ضُ"
+      ],
+      "hintBn": "জিহ্বার গোড়ার কিনারা মাড়ির দাঁত। দ্বা - দ্বি - দ্বু",
+      "displayOrder": 15
+    },
+    {
+      "itemId": "noorani_l02_i16",
+      "arabicIndopak": "طَ طِ طُ",
+      "arabicUthmani": "طَ طِ طُ",
+      "transliterationEn": "Twaa (Ta - Ti - Tu)",
+      "transliterationBn": "ত্ওয়া (ত্ওয়া - ত্ওয়ি - ত্ওউ)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "طَ",
+        "طِ",
+        "طُ"
+      ],
+      "hintBn": "সর্বাধিক ভারী ও কড়া হরফ। ত্ওয়া - ত্ওয়ি - ত্ওউ",
+      "displayOrder": 16
+    },
+    {
+      "itemId": "noorani_l02_i17",
+      "arabicIndopak": "ظَ ظِ ظُ",
+      "arabicUthmani": "ظَ ظِ ظُ",
+      "transliterationEn": "Zwaa (Za - Zi - Zu)",
+      "transliterationBn": "যোয়া (যোয়া - যোয়ি - যোয়ু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "ظَ",
+        "ظِ",
+        "ظُ"
+      ],
+      "hintBn": "জিহ্বার আগা দাঁতের আগার সাথে মোটা করে। যোয়া - যোয়ি - যোয়ু",
+      "displayOrder": 17
+    },
+    {
+      "itemId": "noorani_l02_i18",
+      "arabicIndopak": "عَ عِ عُ",
+      "arabicUthmani": "عَ عِ عُ",
+      "transliterationEn": "Ayn (A - I - U)",
+      "transliterationBn": "আইন (আ - ই - উ)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "عَ",
+        "عِ",
+        "عُ"
+      ],
+      "hintBn": "হলকের মধ্যখান থেকে চেপে ধরে উচ্চারণ। আ - ই - উ",
+      "displayOrder": 18
+    },
+    {
+      "itemId": "noorani_l02_i19",
+      "arabicIndopak": "غَ غِ غُ",
+      "arabicUthmani": "غَ غِ غُ",
+      "transliterationEn": "Ghayn (Gha - Ghi - Ghu)",
+      "transliterationBn": "গাইন (গা - গি - গু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "غَ",
+        "غِ",
+        "غُ"
+      ],
+      "hintBn": "হলকের শুরু থেকে মোটা হরফ। গা - গি - গু",
+      "displayOrder": 19
+    },
+    {
+      "itemId": "noorani_l02_i20",
+      "arabicIndopak": "فَ فِ فُ",
+      "arabicUthmani": "فَ فِ فُ",
+      "transliterationEn": "Faa (Fa - Fi - Fu)",
+      "transliterationBn": "ফা (ফা - ফি - ফু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "فَ",
+        "فِ",
+        "فُ"
+      ],
+      "hintBn": "সামনের উপরের দাঁত নীচের ঠোঁটের পেটে। ফা - ফি - ফু",
+      "displayOrder": 20
+    },
+    {
+      "itemId": "noorani_l02_i21",
+      "arabicIndopak": "قَ قِ قُ",
+      "arabicUthmani": "قَ قِ قُ",
+      "transliterationEn": "Qaaf (Qa - Qi - Qu)",
+      "transliterationBn": "ক্বাফ (ক্বা - ক্বি - ক্বু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "قَ",
+        "قِ",
+        "قُ"
+      ],
+      "hintBn": "জিহ্বার গোড়া উপরের নরম তালু, মোটা হরফ। ক্বা - ক্বি - ক্বু",
+      "displayOrder": 21
+    },
+    {
+      "itemId": "noorani_l02_i22",
+      "arabicIndopak": "كَ كِ كُ",
+      "arabicUthmani": "كَ كِ كُ",
+      "transliterationEn": "Kaaf (Ka - Ki - Ku)",
+      "transliterationBn": "কাফ (কা - কি - কু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "كَ",
+        "كِ",
+        "كُ"
+      ],
+      "hintBn": "জিহ্বার গোড়া শক্ত তালু, পাতলা হরফ। কা - কি - কু",
+      "displayOrder": 22
+    },
+    {
+      "itemId": "noorani_l02_i23",
+      "arabicIndopak": "لَ لِ لُ",
+      "arabicUthmani": "لَ لِ لُ",
+      "transliterationEn": "Laam (La - Li - Lu)",
+      "transliterationBn": "লাম (লা - লি - লু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "لَ",
+        "لِ",
+        "لُ"
+      ],
+      "hintBn": "জিহ্বার আগার কিনারা উপরের মাড়ি। লা - লি - লু",
+      "displayOrder": 23
+    },
+    {
+      "itemId": "noorani_l02_i24",
+      "arabicIndopak": "مَ مِ مُ",
+      "arabicUthmani": "مَ مِ مُ",
+      "transliterationEn": "Meem (Ma - Mi - Mu)",
+      "transliterationBn": "মীম (মা - মি - মু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "مَ",
+        "مِ",
+        "مُ"
+      ],
+      "hintBn": "দুই ঠোঁটের শুষ্ক অংশ মিলিয়ে। মা - মি - মু",
+      "displayOrder": 24
+    },
+    {
+      "itemId": "noorani_l02_i25",
+      "arabicIndopak": "نَ نِ نُ",
+      "arabicUthmani": "نَ نِ نُ",
+      "transliterationEn": "Noon (Na - Ni - Nu)",
+      "transliterationBn": "নূন (না - নি - নু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "نَ",
+        "نِ",
+        "نُ"
+      ],
+      "hintBn": "জিহ্বার আগা উপরের মাড়ির সাথে। না - নি - নু",
+      "displayOrder": 25
+    },
+    {
+      "itemId": "noorani_l02_i26",
+      "arabicIndopak": "وَ وِ وُ",
+      "arabicUthmani": "وَ وِ وُ",
+      "transliterationEn": "Waaw (Wa - Wi - Wu)",
+      "transliterationBn": "ওয়াও (ওয়া - উই - উ)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "وَ",
+        "وِ",
+        "وُ"
+      ],
+      "hintBn": "দুই ঠোঁট গোল করে। ওয়া - উই - উ",
+      "displayOrder": 26
+    },
+    {
+      "itemId": "noorani_l02_i27",
+      "arabicIndopak": "هَ هِ هُ",
+      "arabicUthmani": "هَ هِ هُ",
+      "transliterationEn": "Haa (Ha - Hi - Hu)",
+      "transliterationBn": "হা (হা - হি - হু)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "هَ",
+        "هِ",
+        "هُ"
+      ],
+      "hintBn": "বুকের দিক থেকে আসা গভীর হা। হা - হি - হু",
+      "displayOrder": 27
+    },
+    {
+      "itemId": "noorani_l02_i28",
+      "arabicIndopak": "يَ يِ يُ",
+      "arabicUthmani": "يَ يِ يُ",
+      "transliterationEn": "Yaa (Ya - Yi - Yu)",
+      "transliterationBn": "ইয়া (ইয়া - ই - ইউ)",
+      "tajweedTag": "none",
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "يَ",
+        "يِ",
+        "يُ"
+      ],
+      "hintBn": "জিহ্বার মধ্যখান উপরের তালুর সাথে। ইয়া - ই - ইউ",
+      "displayOrder": 28
+    }
+  ]
+}

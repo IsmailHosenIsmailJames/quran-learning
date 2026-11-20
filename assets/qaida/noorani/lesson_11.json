@@ -1,0 +1,125 @@
+{
+  "lessonId": "noorani_l11",
+  "trackId": "noorani",
+  "order": 11,
+  "titleEn": "Rules of Letter Raa (Pur & Bareeq)",
+  "titleBn": "‘র’ হরফ পুর ও বারিক করার নিয়ম",
+  "subtitleBn": "কখন ‘র’ মোটা (পুর) এবং কখন চিকন (বারিক) পড়তে হয়",
+  "subtitleEn": "Tafkheem (Thickening) and Tarqeeq (Thinning) of the Letter Raa",
+  "ruleSummaryBn": "‘র’ পুর (মোটা) করার নিয়ম: ১. র-এ যবর বা পেশ থাকলে, ২. র সাকিনের ডানে যবর/পেশ থাকলে, ৩. র সাকিনের পূর্বে আরজী যের থাকলে বা পরে মোটা হরফ থাকলে। ‘র’ বারিক (চিকন) করার নিয়ম: ১. র-এ যের থাকলে, ২. র সাকিনের পূর্বে আসল যের থাকলে, ৩. ইয়া সাকিনের পর র-এ ওয়াকফ করলে।",
+  "ruleSummaryEn": "Raa is pronounced heavy (Tafkheem) when it carries Fathah/Dammah, or has Sukoon preceded by Fathah/Dammah or temporary Kasrah. Raa is pronounced light (Tarqeeq) when carrying Kasrah, or having Sukoon preceded by original Kasrah or Ya-as-Sakinah.",
+  "lessonType": "raa_rules",
+  "gridColumns": 2,
+  "items": [
+    {
+      "itemId": "noorani_l11_i01",
+      "arabicIndopak": "رَبَّنَا",
+      "arabicUthmani": "رَبَّنَا",
+      "transliterationEn": "Rabbanaa",
+      "transliterationBn": "রব্বানা (র পুর - যবর)",
+      "tajweedTag": "raa_pur",
+      "vowelCategory": "pur",
+      "hintBn": "র-এ যবর এসেছে, তাই মুখ গোল করে গম্ভীর ও মোটা (পুর) আওয়াজে পড়ুন।",
+      "displayOrder": 1
+    },
+    {
+      "itemId": "noorani_l11_i02",
+      "arabicIndopak": "رُزِقْنَا",
+      "arabicUthmani": "رُزِقْنَا",
+      "transliterationEn": "Ruziqnaa",
+      "transliterationBn": "রুযিক্বনা (র পুর - পেশ)",
+      "tajweedTag": "raa_pur",
+      "vowelCategory": "pur",
+      "hintBn": "র-এ পেশ এসেছে, তাই মুখ গোল করে পুর আওয়াজে পড়ুন।",
+      "displayOrder": 2
+    },
+    {
+      "itemId": "noorani_l11_i03",
+      "arabicIndopak": "قُرْاٰنٌ",
+      "arabicUthmani": "قُرْءَانٌ",
+      "transliterationEn": "Qur'aan",
+      "transliterationBn": "ক্বুরআ-ন্ (র সাকিনের ডানে পেশ)",
+      "tajweedTag": "raa_pur",
+      "vowelCategory": "pur",
+      "hintBn": "র সাকিন এবং তার ডানদিকের হরফে পেশ থাকায় র পুর (মোটা) হবে।",
+      "displayOrder": 3
+    },
+    {
+      "itemId": "noorani_l11_i04",
+      "arabicIndopak": "مَرْيَمَ",
+      "arabicUthmani": "مَرْيَمَ",
+      "transliterationEn": "Maryam",
+      "transliterationBn": "মারইয়াম (র সাকিনের ডানে যবর)",
+      "tajweedTag": "raa_pur",
+      "vowelCategory": "pur",
+      "hintBn": "র সাকিন এবং তার ডানদিকের হরফে যবর থাকায় র পুর হবে।",
+      "displayOrder": 4
+    },
+    {
+      "itemId": "noorani_l11_i05",
+      "arabicIndopak": "اِرْجِعِيْ",
+      "arabicUthmani": "ٱرْجِعِى",
+      "transliterationEn": "Irji'ee",
+      "transliterationBn": "ইরজি'ঈ (আরজী যের - পুর)",
+      "tajweedTag": "raa_pur",
+      "vowelCategory": "pur",
+      "hintBn": "র সাকিনের পূর্বে হামযায়ে ওয়াসলির আরজী (অস্থায়ী) যের থাকায় র পুর (মোটা) হবে।",
+      "displayOrder": 5
+    },
+    {
+      "itemId": "noorani_l11_i06",
+      "arabicIndopak": "قِرْطَاسٍ",
+      "arabicUthmani": "قِرْطَاسٍ",
+      "transliterationEn": "Qirtaas",
+      "transliterationBn": "ক্বিরত্বো-স্ (মোটা হরফের পূর্বে - পুর)",
+      "tajweedTag": "raa_pur",
+      "vowelCategory": "pur",
+      "hintBn": "র সাকিনের ডানে যের থাকা সত্ত্বেও পরে মোটা হরফ ত্বোয়া (ط) আসায় র পুর হবে।",
+      "displayOrder": 6
+    },
+    {
+      "itemId": "noorani_l11_i07",
+      "arabicIndopak": "رِزْقًا",
+      "arabicUthmani": "رِزْقًا",
+      "transliterationEn": "Rizqaa",
+      "transliterationBn": "রিযক্বা (র বারিক - যের)",
+      "tajweedTag": "raa_bareeq",
+      "vowelCategory": "bareeq",
+      "hintBn": "র-এ যের এসেছে, তাই মুখ সমান্তরাল রেখে চিকন ও মোলায়েম (বারিক) করে পড়ুন।",
+      "displayOrder": 7
+    },
+    {
+      "itemId": "noorani_l11_i08",
+      "arabicIndopak": "فِرْعَوْنَ",
+      "arabicUthmani": "فِرْعَوْنَ",
+      "transliterationEn": "Fir'awn",
+      "transliterationBn": "ফির'আওন (র সাকিনের ডানে আসল যের)",
+      "tajweedTag": "raa_bareeq",
+      "vowelCategory": "bareeq",
+      "hintBn": "র সাকিনের ডানে আসল যের আসায় র বারিক (চিকন) হবে।",
+      "displayOrder": 8
+    },
+    {
+      "itemId": "noorani_l11_i09",
+      "arabicIndopak": "خَبِيْرٌ",
+      "arabicUthmani": "خَبِيرٌ",
+      "transliterationEn": "Khabeer (Waqf)",
+      "transliterationBn": "খবী-র্ (ওয়াকফে র বারিক)",
+      "tajweedTag": "raa_bareeq",
+      "vowelCategory": "bareeq",
+      "hintBn": "ইয়া সাকিনের পর ‘র’ হরফে ওয়াকফ করলে ‘র’ বারিক (চিকন) হবে।",
+      "displayOrder": 9
+    },
+    {
+      "itemId": "noorani_l11_i10",
+      "arabicIndopak": "قَدِيْرٌ",
+      "arabicUthmani": "قَدِيرٌ",
+      "transliterationEn": "Qadeer (Waqf)",
+      "transliterationBn": "ক্বদী-র্ (ওয়াকফে র বারিক)",
+      "tajweedTag": "raa_bareeq",
+      "vowelCategory": "bareeq",
+      "hintBn": "ইয়া মাদের পর ‘র’ হরফে ওয়াকফে বারিক আওয়াজে থামুন।",
+      "displayOrder": 10
+    }
+  ]
+}
