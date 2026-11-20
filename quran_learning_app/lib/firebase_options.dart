@@ -44,7 +44,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAvNykaA8z6YaQ3wVS1kOLpnOMZI91d8vk',
-    appId: '1:562324718404:android:cc17455127c7825269cd11',
+    appId: '1:562324718404:android:4acecf63f1036ef869cd11',
     messagingSenderId: '562324718404',
     projectId: 'alquranwithaudio',
     databaseURL: 'https://alquranwithaudio-default-rtdb.asia-southeast1.firebasedatabase.app',

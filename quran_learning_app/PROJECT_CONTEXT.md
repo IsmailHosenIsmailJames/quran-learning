@@ -143,9 +143,14 @@ The project operates as a monorepo with the backend hosted on **Cloudflare Worke
 - **Client Audio Uploader:** `CloudflareR2AudioUploader` (`lib/src/features/qaida/data/datasources/storage/cloudflare_r2_audio_uploader.dart`)
 - **Manifest Synchronization:** `QaidaManifestRemoteDataSource` directly fetches from the Cloudflare edge manifest endpoint with automatic Hive CE offline caching and Firebase fallback.
 
-- **Firebase Legacy/Auth Services:**
-  - `alquranwithaudio` for Firebase Auth.
-  - Active configuration in `android/app/google-services.json` and `lib/firebase_options.dart`.
+- **Dual App Separation & Play Store Publishing:**
+  - This app is completely decoupled and published independently from the main Quran app (`al_quran_v3`).
+  - **Android Application ID:** `com.ismail_hosen_james.quran_learning` (al_quran_v3 uses `com.ismail_hosen_james.al_bayan_quran`). Both apps can be installed side-by-side on any Android device without collision.
+  - **iOS Bundle Identifier:** `com.ismailhosenjames.quranLearning`
+  - **Firebase Project:** `alquranwithaudio`
+    - Android App ID: `1:562324718404:android:4acecf63f1036ef869cd11`
+    - iOS App ID: `1:562324718404:ios:00646df62d79d1b569cd11`
+    - Active config in `android/app/google-services.json`, `firebase.json`, and `lib/firebase_options.dart`.
 
 ---
 

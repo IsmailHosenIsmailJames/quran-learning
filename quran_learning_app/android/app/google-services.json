@@ -57,6 +57,42 @@
           ]
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:562324718404:android:4acecf63f1036ef869cd11",
+        "android_client_info": {
+          "package_name": "com.ismail_hosen_james.quran_learning"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "562324718404-qcit8fhnjk81cvgj1b6k8sbargh5ohdm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAvNykaA8z6YaQ3wVS1kOLpnOMZI91d8vk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "562324718404-qcit8fhnjk81cvgj1b6k8sbargh5ohdm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "562324718404-4s2sokj9dls2qtc2t5ph95vrdgic6obr.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.ismail-hosen-james.al-bayan-quran"
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"

@@ -16,7 +16,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.ismail_hosen_james.al_bayan_quran"
+        applicationId = "com.ismail_hosen_james.quran_learning"
         minSdk = 24
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
