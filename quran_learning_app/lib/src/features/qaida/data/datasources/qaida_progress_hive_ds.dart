@@ -134,4 +134,32 @@ class QaidaProgressHiveDataSource {
     await _ensureBoxesOpen();
     await _settingsBox.put("playback_speed", speed);
   }
+
+  // ─── Qari / Teacher Auth Persistence ──────────────────────────────────
+
+  static const String activeQariEmailKey = "active_qari_email";
+  static const String defaultQariEmail = "md.ismailhosenismailjames@gmail.com";
+
+  String getActiveQariEmailSync() {
+    if (!Hive.isBoxOpen(settingsBoxName)) return defaultQariEmail;
+    return _settingsBox.get(activeQariEmailKey, defaultValue: defaultQariEmail)
+            as String? ??
+        defaultQariEmail;
+  }
+
+  Future<String> getActiveQariEmail() async {
+    await _ensureBoxesOpen();
+    return _settingsBox.get(activeQariEmailKey, defaultValue: defaultQariEmail)
+            as String? ??
+        defaultQariEmail;
+  }
+
+  Future<void> setActiveQariEmail(String? email) async {
+    await _ensureBoxesOpen();
+    if (email == null || email.trim().isEmpty) {
+      await _settingsBox.delete(activeQariEmailKey);
+    } else {
+      await _settingsBox.put(activeQariEmailKey, email.trim());
+    }
+  }
 }

@@ -3,9 +3,9 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.d
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_track.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_home_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_home_state.dart";
-import "package:quran_learning/src/features/qaida/domain/usecases/check_qaida_admin_usecase.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/qaida_admin_dashboard_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/qaida_lesson_screen.dart";
+import "package:quran_learning/src/features/qaida/presentation/widgets/qari_auth_sheet.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -39,27 +39,26 @@ class _QaidaHomeScreenView extends StatelessWidget {
         ),
         centerTitle: true,
         actions: [
-          FutureBuilder<bool>(
-            future: getIt<CheckQaidaAdminUseCase>()(),
-            builder: (context, snapshot) {
-              if (snapshot.data == true) {
-                return IconButton(
-                  icon: const Icon(FluentIcons.mic_sparkle_24_filled, color: Colors.amber),
-                  tooltip: "অ্যাডমিন অডিও স্টুডিও",
-                  onPressed: () {
-                    final state = context.read<QaidaHomeCubit>().state;
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) => QaidaAdminDashboardScreen(
-                          tracks: state.tracks,
-                          allLessons: state.lessons,
-                        ),
-                      ),
-                    );
-                  },
-                );
-              }
-              return const SizedBox.shrink();
+          IconButton(
+            icon: const Icon(FluentIcons.mic_sparkle_24_filled, color: Colors.amber),
+            tooltip: "ক্বারী অডিও স্টুডিও",
+            onPressed: () {
+              final state = context.read<QaidaHomeCubit>().state;
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => QaidaAdminDashboardScreen(
+                    tracks: state.tracks,
+                    allLessons: state.lessons,
+                  ),
+                ),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(FluentIcons.person_accounts_24_regular),
+            tooltip: "ক্বারী ও শিক্ষক প্রোফাইল (Login)",
+            onPressed: () {
+              QariAuthSheet.show(context);
             },
           ),
           IconButton(

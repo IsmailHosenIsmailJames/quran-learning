@@ -3,10 +3,14 @@ import "package:dio/dio.dart";
 import "package:flutter/foundation.dart";
 import "package:injectable/injectable.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/storage/qaida_audio_uploader.dart";
+import "package:quran_learning/src/features/qaida/domain/adapters/qaida_host_bridge.dart";
 
 @LazySingleton(as: IQaidaAudioUploader)
 class CloudflareR2AudioUploader implements IQaidaAudioUploader {
   final Dio _dio = Dio();
+  final QaidaHostBridge _hostBridge;
+
+  CloudflareR2AudioUploader(this._hostBridge);
 
   static const String defaultApiUrl =
       "https://quran-learning-backend.albayan-quran.workers.dev";
@@ -39,7 +43,8 @@ class CloudflareR2AudioUploader implements IQaidaAudioUploader {
           "x-lesson-id": lessonId,
           "x-item-id": itemId,
           "x-reciter-id": "default",
-          "x-uploaded-by": "md.ismailhosenismailjames@gmail.com",
+          "x-uploaded-by":
+              _hostBridge.currentUserEmail ?? "md.ismailhosenismailjames@gmail.com",
           "x-duration-ms": "1200",
         },
       ),

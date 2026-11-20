@@ -16,4 +16,7 @@ abstract class QaidaHostBridge {
 
   /// Retrieves the current Firebase Auth ID token for verified requests.
   Future<String?> getFirebaseIdToken([bool forceRefresh = false]);
+
+  /// Updates or switches the active Qari / Teacher email identity.
+  Future<void> setActiveQariEmail(String? email);
 }

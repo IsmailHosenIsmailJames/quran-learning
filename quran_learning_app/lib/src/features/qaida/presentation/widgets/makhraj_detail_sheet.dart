@@ -341,7 +341,7 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
 
               // Edit Custom Vocabulary & Makhraj Button (if lesson context provided)
               if (widget.lesson != null) ...[
-                OutlinedButton.icon(
+                FilledButton.tonalIcon(
                   onPressed: () {
                     Navigator.of(context).pop();
                     AddLessonItemSheet.show(
@@ -351,16 +351,21 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                       existingItem: widget.item,
                     );
                   },
-                  icon: const Icon(FluentIcons.edit_20_regular, size: 18),
+                  icon: const Icon(FluentIcons.mic_sparkle_20_filled,
+                      color: Colors.teal, size: 20),
                   label: Text(
                     widget.item.isCustom
-                        ? "এই শব্দ ও মাখরাজ সম্পাদনা করুন"
-                        : "এই শব্দের মাখরাজ বা তথ্য পরিবর্তন করুন",
+                        ? "এই শব্দ, মাখরাজ ও ওস্তাদের অডিও সম্পাদনা"
+                        : "এই শব্দের মাখরাজ পরিবর্তন বা নতুন অডিও রেকর্ড করুন",
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                    ),
                   ),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 11),
+                  style: FilledButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 13),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                   ),
                 ),

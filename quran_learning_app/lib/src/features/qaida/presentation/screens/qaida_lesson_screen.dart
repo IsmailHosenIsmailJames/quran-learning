@@ -5,6 +5,7 @@ import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesso
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_state.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/qaida_quiz_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/add_lesson_item_sheet.dart";
+import "package:quran_learning/src/features/qaida/presentation/widgets/qari_auth_sheet.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/advanced_madd_lesson_view.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/alphabet_grid_view.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/compound_deconstruction_view.dart";
@@ -119,6 +120,12 @@ class _QaidaLessonScreenView extends StatelessWidget {
                   tooltip: adminState.isStudioMode
                       ? "স্টুডিও মোড বন্ধ করুন"
                       : "স্টুডিও মোড চালু করুন",
+                ),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  icon: const Icon(FluentIcons.person_accounts_24_regular),
+                  tooltip: "ক্বারী প্রোফাইল ও লগইন",
+                  onPressed: () => QariAuthSheet.show(context),
                 ),
               ],
 

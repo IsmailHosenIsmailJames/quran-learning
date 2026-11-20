@@ -84,10 +84,11 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i760.QaidaManifestRemoteDataSource());
     gh.lazySingleton<_i215.QaidaProgressHiveDataSource>(
         () => _i215.QaidaProgressHiveDataSource());
+    gh.lazySingleton<_i803.QaidaHostBridge>(() =>
+        _i855.StandaloneQaidaHostBridge(
+            gh<_i215.QaidaProgressHiveDataSource>()));
     gh.lazySingleton<_i820.IQaidaAudioUploader>(
-        () => _i888.CloudflareR2AudioUploader());
-    gh.lazySingleton<_i803.QaidaHostBridge>(
-        () => _i855.StandaloneQaidaHostBridge());
+        () => _i888.CloudflareR2AudioUploader(gh<_i803.QaidaHostBridge>()));
     gh.lazySingleton<_i301.QaidaAudioEngine>(() => _i301.QaidaAudioEngine(
           gh<_i803.QaidaHostBridge>(),
           gh<_i539.QaidaAudioCacheDataSource>(),
