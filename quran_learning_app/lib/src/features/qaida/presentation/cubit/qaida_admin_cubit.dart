@@ -3,6 +3,7 @@ import "dart:io";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
 import "package:quran_learning/src/features/qaida/domain/repositories/i_qaida_admin_repository.dart";
+import "package:quran_learning/src/features/qaida/domain/repositories/i_qaida_repository.dart";
 import "package:quran_learning/src/features/qaida/domain/usecases/check_qaida_admin_usecase.dart";
 import "package:quran_learning/src/features/qaida/domain/usecases/upload_qaida_item_audio_usecase.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_state.dart";
@@ -19,6 +20,7 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
   final CheckQaidaAdminUseCase _checkAdminUseCase;
   final UploadQaidaItemAudioUseCase _uploadAudioUseCase;
   final IQaidaAdminRepository _adminRepository;
+  final IQaidaRepository _qaidaRepository;
 
   final AudioPlayer _previewPlayer = AudioPlayer();
   final AudioRecorder _audioRecorder = AudioRecorder();
@@ -30,6 +32,7 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
     this._checkAdminUseCase,
     this._uploadAudioUseCase,
     this._adminRepository,
+    this._qaidaRepository,
   ) : super(const QaidaAdminState()) {
     _initAdminListener();
     _initPreviewListener();
@@ -219,8 +222,9 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
     required String trackId,
     required String lessonId,
     required String itemId,
+    File? overrideFile,
   }) async {
-    final file = state.selectedAudioFile;
+    final file = overrideFile ?? state.selectedAudioFile;
     if (file == null) {
       emit(state.copyWith(errorMessage: "প্রথমে একটি অডিও ফাইল নির্বাচন করুন"));
       return null;
@@ -276,12 +280,19 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
   Future<void> loadCoverageStats(List<QaidaLesson> lessons) async {
     try {
       final stats = await _adminRepository.getAudioCoverageStats(lessons);
+      final allCustomItems = await _qaidaRepository.getAllCustomLessonItems("noorani");
+      final Map<String, int> customCounts = {};
+      for (final entry in allCustomItems.entries) {
+        customCounts[entry.key] = entry.value.length;
+      }
+
       if (!isClosed) {
         emit(
           state.copyWith(
             coverageTotal: stats.total,
             coverageUploaded: stats.uploaded,
             lessonCoverageMap: stats.lessonUploadedCounts,
+            lessonCustomItemCounts: customCounts,
           ),
         );
       }

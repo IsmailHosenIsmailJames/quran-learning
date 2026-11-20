@@ -9,6 +9,7 @@ import "package:quran_learning/src/features/qaida/domain/usecases/save_lesson_pr
 import "package:quran_learning/src/features/qaida/domain/usecases/watch_audio_manifest_usecase.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_state.dart";
 import "package:dio/dio.dart";
+import "package:flutter/foundation.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:injectable/injectable.dart";
 
@@ -62,18 +63,41 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
   Future<void> initLesson(QaidaLesson lesson) async {
     emit(state.copyWith(lesson: lesson, isLoading: true));
 
+    // Fetch any custom items already registered for this lesson
+    QaidaLesson effectiveLesson = lesson;
+    try {
+      final customItems = await _repository.getCustomLessonItems(
+        trackId: lesson.trackId,
+        lessonId: lesson.lessonId,
+      );
+      if (customItems.isNotEmpty) {
+        final Map<String, QaidaItem> itemMap = {};
+        for (final item in lesson.items) {
+          itemMap[item.itemId] = item;
+        }
+        for (final item in customItems) {
+          itemMap[item.itemId] = item;
+        }
+        final mergedItems = itemMap.values.toList()
+          ..sort((a, b) => a.displayOrder.compareTo(b.displayOrder));
+        effectiveLesson = lesson.copyWith(items: mergedItems);
+      }
+    } catch (e) {
+      debugPrint("Initial custom items load error: $e");
+    }
+
     final script = await _repository.getPreferredScript();
     final speed = await _repository.getSavedPlaybackSpeed();
-    final progress = await _saveLessonProgressUseCase.getProgress(lesson.lessonId);
+    final progress = await _saveLessonProgressUseCase.getProgress(effectiveLesson.lessonId);
 
     // Initial one-time manifest load
-    final manifest = await _watchAudioManifestUseCase.getOnce(lesson.lessonId);
-    final isFullyCached = await _checkDownloadStatus(lesson, manifest);
+    final manifest = await _watchAudioManifestUseCase.getOnce(effectiveLesson.lessonId);
+    final isFullyCached = await _checkDownloadStatus(effectiveLesson, manifest);
 
     emit(
       state.copyWith(
         isLoading: false,
-        lesson: lesson,
+        lesson: effectiveLesson,
         scriptType: script,
         playbackSpeed: speed,
         progress: progress,
@@ -87,9 +111,9 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
 
     // Subscribe to live manifest changes
     _manifestSub?.cancel();
-    _manifestSub = _watchAudioManifestUseCase(lesson.lessonId).listen((newManifest) async {
+    _manifestSub = _watchAudioManifestUseCase(effectiveLesson.lessonId).listen((newManifest) async {
       if (!isClosed) {
-        final isDownloaded = await _checkDownloadStatus(lesson, newManifest);
+        final isDownloaded = await _checkDownloadStatus(effectiveLesson, newManifest);
         emit(
           state.copyWith(
             manifest: newManifest,
@@ -98,6 +122,92 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
         );
       }
     });
+  }
+
+  Future<void> addOrUpdateCustomItem(QaidaItem item) async {
+    if (state.lesson == null) return;
+    try {
+      final savedItem = await _repository.saveCustomLessonItem(
+        trackId: state.lesson!.trackId,
+        lessonId: state.lesson!.lessonId,
+        item: item,
+      );
+
+      final currentItems = List<QaidaItem>.from(state.lesson!.items);
+      final index = currentItems.indexWhere((i) => i.itemId == savedItem.itemId);
+      if (index >= 0) {
+        currentItems[index] = savedItem;
+      } else {
+        currentItems.add(savedItem);
+      }
+      currentItems.sort((a, b) => a.displayOrder.compareTo(b.displayOrder));
+
+      final updatedLesson = state.lesson!.copyWith(items: currentItems);
+      final isDownloaded = await _checkDownloadStatus(updatedLesson, state.manifest);
+
+      emit(
+        state.copyWith(
+          lesson: updatedLesson,
+          isFullyDownloaded: isDownloaded,
+        ),
+      );
+    } catch (e) {
+      debugPrint("Error in addOrUpdateCustomItem: $e");
+      rethrow;
+    }
+  }
+
+  Future<void> removeCustomItem(String itemId) async {
+    if (state.lesson == null) return;
+    try {
+      await _repository.deleteCustomLessonItem(
+        trackId: state.lesson!.trackId,
+        lessonId: state.lesson!.lessonId,
+        itemId: itemId,
+      );
+
+      final currentItems = List<QaidaItem>.from(state.lesson!.items);
+      currentItems.removeWhere((i) => i.itemId == itemId);
+
+      final updatedLesson = state.lesson!.copyWith(items: currentItems);
+      final isDownloaded = await _checkDownloadStatus(updatedLesson, state.manifest);
+
+      emit(
+        state.copyWith(
+          lesson: updatedLesson,
+          isFullyDownloaded: isDownloaded,
+        ),
+      );
+    } catch (e) {
+      debugPrint("Error in removeCustomItem: $e");
+      rethrow;
+    }
+  }
+
+  Future<void> reloadLessonItems() async {
+    if (state.lesson == null) return;
+    try {
+      final customItems = await _repository.getCustomLessonItems(
+        trackId: state.lesson!.trackId,
+        lessonId: state.lesson!.lessonId,
+      );
+
+      if (customItems.isNotEmpty) {
+        final Map<String, QaidaItem> itemMap = {};
+        for (final item in state.lesson!.items) {
+          itemMap[item.itemId] = item;
+        }
+        for (final item in customItems) {
+          itemMap[item.itemId] = item;
+        }
+        final mergedItems = itemMap.values.toList()
+          ..sort((a, b) => a.displayOrder.compareTo(b.displayOrder));
+
+        emit(state.copyWith(lesson: state.lesson!.copyWith(items: mergedItems)));
+      }
+    } catch (e) {
+      debugPrint("Error reloading lesson items: $e");
+    }
   }
 
   Future<bool> _checkDownloadStatus(

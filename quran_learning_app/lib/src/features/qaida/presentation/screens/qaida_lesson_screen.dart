@@ -4,6 +4,7 @@ import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_state.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/qaida_quiz_screen.dart";
+import "package:quran_learning/src/features/qaida/presentation/widgets/add_lesson_item_sheet.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/advanced_madd_lesson_view.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/alphabet_grid_view.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/compound_deconstruction_view.dart";
@@ -89,8 +90,23 @@ class _QaidaLessonScreenView extends StatelessWidget {
               ],
             ),
             actions: [
-              // Admin Studio Mode Toggle
-              if (adminState.isAdmin)
+              // Admin Studio Mode & Add Vocabulary Toggles
+              if (adminState.isAdmin) ...[
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () {
+                    AddLessonItemSheet.show(
+                      context: context,
+                      trackId: lesson.trackId,
+                      lesson: state.lesson ?? lesson,
+                    );
+                  },
+                  icon: const Icon(
+                    FluentIcons.add_circle_24_regular,
+                    color: Colors.amber,
+                  ),
+                  tooltip: "নতুন শব্দ ও মাখরাজ যোগ করুন",
+                ),
                 IconButton(
                   visualDensity: VisualDensity.compact,
                   onPressed: adminCubit.toggleStudioMode,
@@ -104,6 +120,7 @@ class _QaidaLessonScreenView extends StatelessWidget {
                       ? "স্টুডিও মোড বন্ধ করুন"
                       : "স্টুডিও মোড চালু করুন",
                 ),
+              ],
 
               // Script Toggle (Indopak / Uthmani)
               Padding(
@@ -187,6 +204,21 @@ class _QaidaLessonScreenView extends StatelessWidget {
               );
             },
           ),
+          floatingActionButton: adminState.isStudioMode
+              ? FloatingActionButton.extended(
+                  onPressed: () {
+                    AddLessonItemSheet.show(
+                      context: context,
+                      trackId: lesson.trackId,
+                      lesson: state.lesson ?? lesson,
+                    );
+                  },
+                  icon: const Icon(FluentIcons.add_circle_24_filled),
+                  label: const Text("শব্দ ও মাখরাজ যোগ"),
+                  backgroundColor: Colors.amber.shade700,
+                  foregroundColor: Colors.white,
+                )
+              : null,
           body: Column(
             children: [
               // Admin Studio Mode Control Banner
@@ -203,16 +235,35 @@ class _QaidaLessonScreenView extends StatelessWidget {
                       ),
                       const Gap(8),
                       const Text(
-                        "অডিও স্টুডিও মোড সক্রিয়",
+                        "স্টুডিও মোড সক্রিয়",
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 13,
                         ),
                       ),
                       const Spacer(),
+                      FilledButton.tonalIcon(
+                        onPressed: () {
+                          AddLessonItemSheet.show(
+                            context: context,
+                            trackId: lesson.trackId,
+                            lesson: state.lesson ?? lesson,
+                          );
+                        },
+                        icon: const Icon(FluentIcons.add_circle_20_regular, size: 16),
+                        label: const Text(
+                          "শব্দ যোগ করুন",
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
+                        ),
+                        style: FilledButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        ),
+                      ),
+                      const Gap(6),
                       FilterChip(
                         label: const Text(
-                          "মিসিং অডিও ফিল্টার",
+                          "মিসিং অডিও",
                           style: TextStyle(fontSize: 11),
                         ),
                         selected: adminState.showMissingOnly,

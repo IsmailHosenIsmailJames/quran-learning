@@ -4,6 +4,7 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_track.da
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_state.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/qaida_lesson_screen.dart";
+import "package:quran_learning/src/features/qaida/presentation/widgets/add_lesson_item_sheet.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -121,6 +122,8 @@ class _QaidaAdminDashboardView extends StatelessWidget {
                 final int totalItems = lesson.items.length;
                 final int uploadedCount =
                     state.lessonCoverageMap[lesson.lessonId] ?? 0;
+                final int customCount =
+                    state.lessonCustomItemCounts[lesson.lessonId] ?? 0;
                 final bool isComplete =
                     totalItems > 0 && uploadedCount >= totalItems;
 
@@ -151,29 +154,77 @@ class _QaidaAdminDashboardView extends StatelessWidget {
                       lesson.titleBn,
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    subtitle: Text(
-                      "$uploadedCount / $totalItems টি অডিও আপলোড সম্পন্ন",
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: isComplete ? Colors.green : theme.hintColor,
-                      ),
-                    ),
-                    trailing: FilledButton.tonal(
-                      onPressed: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                QaidaLessonScreen(lesson: lesson),
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "$uploadedCount / $totalItems টি অডিও আপলোড সম্পন্ন",
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: isComplete ? Colors.green : theme.hintColor,
                           ),
-                        );
-                      },
-                      style: FilledButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
                         ),
-                      ),
-                      child: const Text("স্টুডিও খুলুন"),
+                        if (customCount > 0)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 2),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  FluentIcons.sparkle_16_filled,
+                                  size: 13,
+                                  color: Colors.amber,
+                                ),
+                                const Gap(4),
+                                Text(
+                                  "$customCount টি অতিরিক্ত শব্দ ও মাখরাজ যুক্ত",
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.amber,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          icon: const Icon(FluentIcons.add_circle_20_regular),
+                          tooltip: "নতুন শব্দ ও মাখরাজ যোগ",
+                          color: Colors.amber.shade800,
+                          onPressed: () {
+                            AddLessonItemSheet.show(
+                              context: context,
+                              trackId: lesson.trackId,
+                              lesson: lesson,
+                              onItemSaved: () {
+                                context.read<QaidaAdminCubit>().loadCoverageStats(allLessons);
+                              },
+                            );
+                          },
+                        ),
+                        const Gap(4),
+                        FilledButton.tonal(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    QaidaLessonScreen(lesson: lesson),
+                              ),
+                            );
+                          },
+                          style: FilledButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          child: const Text("স্টুডিও"),
+                        ),
+                      ],
                     ),
                   ),
                 );

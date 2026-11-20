@@ -170,6 +170,32 @@ class QaidaItemTile extends StatelessWidget {
                 ),
               ),
 
+            // Custom Item Badge Indicator
+            if (item.isCustom)
+              Positioned(
+                bottom: 4,
+                left: 4,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+                  decoration: BoxDecoration(
+                    color: Colors.amber.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(4),
+                    border: Border.all(
+                      color: Colors.amber.withValues(alpha: 0.4),
+                      width: 0.8,
+                    ),
+                  ),
+                  child: const Text(
+                    "কাস্টম",
+                    style: TextStyle(
+                      fontSize: 8,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.amber,
+                    ),
+                  ),
+                ),
+              ),
+
             // Card Content: Arabic Glyphs & Transliteration
             Padding(
               padding: const EdgeInsets.fromLTRB(6, 6, 6, 8),

@@ -41,6 +41,7 @@ _QaidaItem _$QaidaItemFromJson(Map<String, dynamic> json) => _QaidaItem(
       vowelCategory: json['vowelCategory'] as String?,
       hintBn: json['hintBn'] as String?,
       displayOrder: (json['displayOrder'] as num).toInt(),
+      isCustom: json['isCustom'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$QaidaItemToJson(_QaidaItem instance) =>
@@ -57,4 +58,5 @@ Map<String, dynamic> _$QaidaItemToJson(_QaidaItem instance) =>
       'vowelCategory': instance.vowelCategory,
       'hintBn': instance.hintBn,
       'displayOrder': instance.displayOrder,
+      'isCustom': instance.isCustom,
     };

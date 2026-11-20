@@ -1,9 +1,12 @@
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_audio_cache_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_curriculum_local_ds.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_curriculum_remote_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_manifest_remote_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
 import "package:quran_learning/src/features/qaida/data/services/qaida_audio_engine.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/makhraj_preset.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson_progress.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_track.dart";
@@ -15,6 +18,7 @@ import "package:injectable/injectable.dart";
 @LazySingleton(as: IQaidaRepository)
 class QaidaRepositoryImpl implements IQaidaRepository {
   final QaidaCurriculumLocalDataSource _curriculumLocalDs;
+  final QaidaCurriculumRemoteDataSource _curriculumRemoteDs;
   final QaidaProgressHiveDataSource _progressHiveDs;
   final QaidaManifestRemoteDataSource _manifestRemoteDs;
   final QaidaAudioCacheDataSource _audioCacheDs;
@@ -22,6 +26,7 @@ class QaidaRepositoryImpl implements IQaidaRepository {
 
   QaidaRepositoryImpl(
     this._curriculumLocalDs,
+    this._curriculumRemoteDs,
     this._progressHiveDs,
     this._manifestRemoteDs,
     this._audioCacheDs,
@@ -35,11 +40,81 @@ class QaidaRepositoryImpl implements IQaidaRepository {
   Future<QaidaLesson> getLessonDetail({
     required String trackId,
     required String lessonFileName,
-  }) =>
-      _curriculumLocalDs.getLessonDetail(
+  }) async {
+    final baseLesson = await _curriculumLocalDs.getLessonDetail(
+      trackId: trackId,
+      lessonFileName: lessonFileName,
+    );
+
+    // Fetch custom items added by Qari / Reciter (from remote or local Hive cache)
+    try {
+      final customItems = await _curriculumRemoteDs.getCustomLessonItems(
         trackId: trackId,
-        lessonFileName: lessonFileName,
+        lessonId: baseLesson.lessonId,
       );
+
+      if (customItems.isNotEmpty) {
+        // Merge base items with custom items, deduplicated by itemId
+        final Map<String, QaidaItem> itemMap = {};
+        for (final item in baseLesson.items) {
+          itemMap[item.itemId] = item;
+        }
+        for (final item in customItems) {
+          itemMap[item.itemId] = item;
+        }
+        final mergedItems = itemMap.values.toList()
+          ..sort((a, b) => a.displayOrder.compareTo(b.displayOrder));
+
+        return baseLesson.copyWith(items: mergedItems);
+      }
+    } catch (e) {
+      debugPrint("Warning merging custom items for lesson ${baseLesson.lessonId}: $e");
+    }
+
+    return baseLesson;
+  }
+
+  @override
+  Future<List<QaidaItem>> getCustomLessonItems({
+    required String trackId,
+    required String lessonId,
+  }) =>
+      _curriculumRemoteDs.getCustomLessonItems(
+        trackId: trackId,
+        lessonId: lessonId,
+      );
+
+  @override
+  Future<QaidaItem> saveCustomLessonItem({
+    required String trackId,
+    required String lessonId,
+    required QaidaItem item,
+  }) =>
+      _curriculumRemoteDs.saveCustomLessonItem(
+        trackId: trackId,
+        lessonId: lessonId,
+        item: item,
+      );
+
+  @override
+  Future<bool> deleteCustomLessonItem({
+    required String trackId,
+    required String lessonId,
+    required String itemId,
+  }) =>
+      _curriculumRemoteDs.deleteCustomLessonItem(
+        trackId: trackId,
+        lessonId: lessonId,
+        itemId: itemId,
+      );
+
+  @override
+  Future<List<MakhrajPreset>> getMakhrajPresets() =>
+      _curriculumRemoteDs.getMakhrajPresets();
+
+  @override
+  Future<Map<String, List<QaidaItem>>> getAllCustomLessonItems(String trackId) =>
+      _curriculumRemoteDs.getAllCustomLessonItems(trackId);
 
   @override
   Future<QaidaLessonProgress?> getLessonProgress(String lessonId) =>

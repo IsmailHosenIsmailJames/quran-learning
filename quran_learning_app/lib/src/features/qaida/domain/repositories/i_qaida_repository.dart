@@ -1,4 +1,6 @@
+import "package:quran_learning/src/features/qaida/domain/entities/makhraj_preset.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson_progress.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_track.dart";
@@ -13,6 +15,32 @@ abstract class IQaidaRepository {
     required String trackId,
     required String lessonFileName,
   });
+
+  /// Fetches custom vocabulary/items added for a specific lesson
+  Future<List<QaidaItem>> getCustomLessonItems({
+    required String trackId,
+    required String lessonId,
+  });
+
+  /// Saves or updates a custom vocabulary/letter item with Makhraj
+  Future<QaidaItem> saveCustomLessonItem({
+    required String trackId,
+    required String lessonId,
+    required QaidaItem item,
+  });
+
+  /// Deletes a custom vocabulary/letter item
+  Future<bool> deleteCustomLessonItem({
+    required String trackId,
+    required String lessonId,
+    required String itemId,
+  });
+
+  /// Fetches the authentic 17 Makhraj presets
+  Future<List<MakhrajPreset>> getMakhrajPresets();
+
+  /// Fetches all custom items across all lessons for a track
+  Future<Map<String, List<QaidaItem>>> getAllCustomLessonItems(String trackId);
 
   /// Retrieves progress for a specific lesson.
   Future<QaidaLessonProgress?> getLessonProgress(String lessonId);

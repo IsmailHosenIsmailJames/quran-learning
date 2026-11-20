@@ -411,6 +411,7 @@ mixin _$QaidaItem {
   String? get vowelCategory;
   String? get hintBn;
   int get displayOrder;
+  bool get isCustom;
 
   /// Create a copy of QaidaItem
   /// with the given fields replaced by the non-null parameter values.
@@ -451,7 +452,9 @@ mixin _$QaidaItem {
             (identical(other.hintBn, _this.hintBn) ||
                 other.hintBn == _this.hintBn) &&
             (identical(other.displayOrder, _this.displayOrder) ||
-                other.displayOrder == _this.displayOrder));
+                other.displayOrder == _this.displayOrder) &&
+            (identical(other.isCustom, _this.isCustom) ||
+                other.isCustom == _this.isCustom));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -471,13 +474,14 @@ mixin _$QaidaItem {
         const DeepCollectionEquality().hash(_this.breakdownComponents),
         _this.vowelCategory,
         _this.hintBn,
-        _this.displayOrder);
+        _this.displayOrder,
+        _this.isCustom);
   }
 
   @override
   String toString() {
     final _this = this as QaidaItem;
-    return 'QaidaItem(itemId: ${_this.itemId}, arabicIndopak: ${_this.arabicIndopak}, arabicUthmani: ${_this.arabicUthmani}, transliterationEn: ${_this.transliterationEn}, transliterationBn: ${_this.transliterationBn}, tajweedTag: ${_this.tajweedTag}, makhraj: ${_this.makhraj}, forms: ${_this.forms}, breakdownComponents: ${_this.breakdownComponents}, vowelCategory: ${_this.vowelCategory}, hintBn: ${_this.hintBn}, displayOrder: ${_this.displayOrder})';
+    return 'QaidaItem(itemId: ${_this.itemId}, arabicIndopak: ${_this.arabicIndopak}, arabicUthmani: ${_this.arabicUthmani}, transliterationEn: ${_this.transliterationEn}, transliterationBn: ${_this.transliterationBn}, tajweedTag: ${_this.tajweedTag}, makhraj: ${_this.makhraj}, forms: ${_this.forms}, breakdownComponents: ${_this.breakdownComponents}, vowelCategory: ${_this.vowelCategory}, hintBn: ${_this.hintBn}, displayOrder: ${_this.displayOrder}, isCustom: ${_this.isCustom})';
   }
 }
 
@@ -498,7 +502,8 @@ abstract mixin class $QaidaItemCopyWith<$Res> {
       List<String>? breakdownComponents,
       String? vowelCategory,
       String? hintBn,
-      int displayOrder});
+      int displayOrder,
+      bool isCustom});
 
   $MakhrajInfoCopyWith<$Res>? get makhraj;
   $QaidaItemFormsCopyWith<$Res>? get forms;
@@ -528,6 +533,7 @@ class _$QaidaItemCopyWithImpl<$Res> implements $QaidaItemCopyWith<$Res> {
     Object? vowelCategory = freezed,
     Object? hintBn = freezed,
     Object? displayOrder = null,
+    Object? isCustom = null,
   }) {
     return _then(QaidaItem(
       itemId: null == itemId
@@ -578,6 +584,10 @@ class _$QaidaItemCopyWithImpl<$Res> implements $QaidaItemCopyWith<$Res> {
           ? _self.displayOrder
           : displayOrder // ignore: cast_nullable_to_non_nullable
               as int,
+      isCustom: null == isCustom
+          ? _self.isCustom
+          : isCustom // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 
@@ -715,7 +725,8 @@ extension QaidaItemPatterns on QaidaItem {
             List<String>? breakdownComponents,
             String? vowelCategory,
             String? hintBn,
-            int displayOrder)?
+            int displayOrder,
+            bool isCustom)?
         $default, {
     required TResult orElse(),
   }) {
@@ -734,7 +745,8 @@ extension QaidaItemPatterns on QaidaItem {
             _that.breakdownComponents,
             _that.vowelCategory,
             _that.hintBn,
-            _that.displayOrder);
+            _that.displayOrder,
+            _that.isCustom);
       case _:
         return orElse();
     }
@@ -767,7 +779,8 @@ extension QaidaItemPatterns on QaidaItem {
             List<String>? breakdownComponents,
             String? vowelCategory,
             String? hintBn,
-            int displayOrder)
+            int displayOrder,
+            bool isCustom)
         $default,
   ) {
     final _that = this;
@@ -785,7 +798,8 @@ extension QaidaItemPatterns on QaidaItem {
             _that.breakdownComponents,
             _that.vowelCategory,
             _that.hintBn,
-            _that.displayOrder);
+            _that.displayOrder,
+            _that.isCustom);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -817,7 +831,8 @@ extension QaidaItemPatterns on QaidaItem {
             List<String>? breakdownComponents,
             String? vowelCategory,
             String? hintBn,
-            int displayOrder)?
+            int displayOrder,
+            bool isCustom)?
         $default,
   ) {
     final _that = this;
@@ -835,7 +850,8 @@ extension QaidaItemPatterns on QaidaItem {
             _that.breakdownComponents,
             _that.vowelCategory,
             _that.hintBn,
-            _that.displayOrder);
+            _that.displayOrder,
+            _that.isCustom);
       case _:
         return null;
     }
@@ -858,7 +874,8 @@ class _QaidaItem implements QaidaItem {
       List<String>? breakdownComponents,
       this.vowelCategory,
       this.hintBn,
-      required this.displayOrder})
+      required this.displayOrder,
+      this.isCustom = false})
       : _breakdownComponents = breakdownComponents;
   factory _QaidaItem.fromJson(Map<String, dynamic> json) =>
       _$QaidaItemFromJson(json);
@@ -897,6 +914,9 @@ class _QaidaItem implements QaidaItem {
   final String? hintBn;
   @override
   final int displayOrder;
+  @override
+  @JsonKey()
+  final bool isCustom;
 
   /// Create a copy of QaidaItem
   /// with the given fields replaced by the non-null parameter values.
@@ -937,7 +957,9 @@ class _QaidaItem implements QaidaItem {
                 other.vowelCategory == vowelCategory) &&
             (identical(other.hintBn, hintBn) || other.hintBn == hintBn) &&
             (identical(other.displayOrder, displayOrder) ||
-                other.displayOrder == displayOrder));
+                other.displayOrder == displayOrder) &&
+            (identical(other.isCustom, isCustom) ||
+                other.isCustom == isCustom));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -956,12 +978,13 @@ class _QaidaItem implements QaidaItem {
         const DeepCollectionEquality().hash(_breakdownComponents),
         vowelCategory,
         hintBn,
-        displayOrder);
+        displayOrder,
+        isCustom);
   }
 
   @override
   String toString() {
-    return 'QaidaItem(itemId: $itemId, arabicIndopak: $arabicIndopak, arabicUthmani: $arabicUthmani, transliterationEn: $transliterationEn, transliterationBn: $transliterationBn, tajweedTag: $tajweedTag, makhraj: $makhraj, forms: $forms, breakdownComponents: $breakdownComponents, vowelCategory: $vowelCategory, hintBn: $hintBn, displayOrder: $displayOrder)';
+    return 'QaidaItem(itemId: $itemId, arabicIndopak: $arabicIndopak, arabicUthmani: $arabicUthmani, transliterationEn: $transliterationEn, transliterationBn: $transliterationBn, tajweedTag: $tajweedTag, makhraj: $makhraj, forms: $forms, breakdownComponents: $breakdownComponents, vowelCategory: $vowelCategory, hintBn: $hintBn, displayOrder: $displayOrder, isCustom: $isCustom)';
   }
 }
 
@@ -985,7 +1008,8 @@ abstract mixin class _$QaidaItemCopyWith<$Res>
       List<String>? breakdownComponents,
       String? vowelCategory,
       String? hintBn,
-      int displayOrder});
+      int displayOrder,
+      bool isCustom});
 
   @override
   $MakhrajInfoCopyWith<$Res>? get makhraj;
@@ -1017,6 +1041,7 @@ class __$QaidaItemCopyWithImpl<$Res> implements _$QaidaItemCopyWith<$Res> {
     Object? vowelCategory = freezed,
     Object? hintBn = freezed,
     Object? displayOrder = null,
+    Object? isCustom = null,
   }) {
     return _then(_QaidaItem(
       itemId: null == itemId
@@ -1067,6 +1092,10 @@ class __$QaidaItemCopyWithImpl<$Res> implements _$QaidaItemCopyWith<$Res> {
           ? _self.displayOrder
           : displayOrder // ignore: cast_nullable_to_non_nullable
               as int,
+      isCustom: null == isCustom
+          ? _self.isCustom
+          : isCustom // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 

@@ -1,4 +1,6 @@
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
+import "package:quran_learning/src/features/qaida/presentation/widgets/add_lesson_item_sheet.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
 import "package:fluttertoast/fluttertoast.dart";
@@ -11,12 +13,16 @@ class MakhrajDetailSheet extends StatefulWidget {
   final QaidaItem item;
   final String scriptType;
   final VoidCallback onPlayAudio;
+  final QaidaLesson? lesson;
+  final String? trackId;
 
   const MakhrajDetailSheet({
     super.key,
     required this.item,
     required this.scriptType,
     required this.onPlayAudio,
+    this.lesson,
+    this.trackId,
   });
 
   static Future<void> show({
@@ -24,6 +30,8 @@ class MakhrajDetailSheet extends StatefulWidget {
     required QaidaItem item,
     required String scriptType,
     required VoidCallback onPlayAudio,
+    QaidaLesson? lesson,
+    String? trackId,
   }) {
     return showModalBottomSheet(
       context: context,
@@ -33,6 +41,8 @@ class MakhrajDetailSheet extends StatefulWidget {
         item: item,
         scriptType: scriptType,
         onPlayAudio: onPlayAudio,
+        lesson: lesson,
+        trackId: trackId,
       ),
     );
   }
@@ -304,7 +314,57 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                     ],
                   ),
                 ),
-                const Gap(20),
+                const Gap(16),
+              ] else ...[
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.amber.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: Colors.amber.withValues(alpha: 0.3)),
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(FluentIcons.info_24_regular, color: Colors.amber),
+                      Gap(12),
+                      Expanded(
+                        child: Text(
+                          "এই শব্দের সাথে এখনো মাখরাজের তথ্য যোগ করা হয়নি।",
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Gap(16),
+              ],
+
+              // Edit Custom Vocabulary & Makhraj Button (if lesson context provided)
+              if (widget.lesson != null) ...[
+                OutlinedButton.icon(
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                    AddLessonItemSheet.show(
+                      context: context,
+                      trackId: widget.trackId ?? widget.lesson!.trackId,
+                      lesson: widget.lesson!,
+                      existingItem: widget.item,
+                    );
+                  },
+                  icon: const Icon(FluentIcons.edit_20_regular, size: 18),
+                  label: Text(
+                    widget.item.isCustom
+                        ? "এই শব্দ ও মাখরাজ সম্পাদনা করুন"
+                        : "এই শব্দের মাখরাজ বা তথ্য পরিবর্তন করুন",
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 11),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                ),
+                const Gap(16),
               ],
 
               // Self-Record & Compare Section (নিজের কণ্ঠ রেকর্ড ও তুলনা)

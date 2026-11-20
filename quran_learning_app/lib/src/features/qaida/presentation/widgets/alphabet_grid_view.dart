@@ -169,6 +169,8 @@ class _AlphabetGridLessonViewState extends State<AlphabetGridLessonView> {
                       item: item,
                       scriptType: widget.state.scriptType,
                       onPlayAudio: () => widget.cubit.playItem(item),
+                      lesson: widget.lesson,
+                      trackId: widget.lesson.trackId,
                     );
                   },
                   onAdminUploadTap: () {

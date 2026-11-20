@@ -19,6 +19,7 @@ abstract class QaidaAdminState with _$QaidaAdminState {
     @Default(0) int coverageTotal,
     @Default(0) int coverageUploaded,
     @Default({}) Map<String, int> lessonCoverageMap,
+    @Default({}) Map<String, int> lessonCustomItemCounts,
     String? errorMessage,
     String? successMessage,
   }) = _QaidaAdminState;

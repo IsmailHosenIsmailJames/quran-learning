@@ -28,6 +28,7 @@ mixin _$QaidaAdminState {
   int get coverageTotal;
   int get coverageUploaded;
   Map<String, int> get lessonCoverageMap;
+  Map<String, int> get lessonCustomItemCounts;
   String? get errorMessage;
   String? get successMessage;
 
@@ -71,6 +72,8 @@ mixin _$QaidaAdminState {
                 other.coverageUploaded == _this.coverageUploaded) &&
             const DeepCollectionEquality()
                 .equals(other.lessonCoverageMap, _this.lessonCoverageMap) &&
+            const DeepCollectionEquality().equals(
+                other.lessonCustomItemCounts, _this.lessonCustomItemCounts) &&
             (identical(other.errorMessage, _this.errorMessage) ||
                 other.errorMessage == _this.errorMessage) &&
             (identical(other.successMessage, _this.successMessage) ||
@@ -95,6 +98,7 @@ mixin _$QaidaAdminState {
         _this.coverageTotal,
         _this.coverageUploaded,
         const DeepCollectionEquality().hash(_this.lessonCoverageMap),
+        const DeepCollectionEquality().hash(_this.lessonCustomItemCounts),
         _this.errorMessage,
         _this.successMessage);
   }
@@ -102,7 +106,7 @@ mixin _$QaidaAdminState {
   @override
   String toString() {
     final _this = this as QaidaAdminState;
-    return 'QaidaAdminState(isAdmin: ${_this.isAdmin}, isStudioMode: ${_this.isStudioMode}, showMissingOnly: ${_this.showMissingOnly}, isUploading: ${_this.isUploading}, uploadProgress: ${_this.uploadProgress}, uploadingItemId: ${_this.uploadingItemId}, selectedAudioFile: ${_this.selectedAudioFile}, isPreviewPlaying: ${_this.isPreviewPlaying}, isRecording: ${_this.isRecording}, recordingDuration: ${_this.recordingDuration}, coverageTotal: ${_this.coverageTotal}, coverageUploaded: ${_this.coverageUploaded}, lessonCoverageMap: ${_this.lessonCoverageMap}, errorMessage: ${_this.errorMessage}, successMessage: ${_this.successMessage})';
+    return 'QaidaAdminState(isAdmin: ${_this.isAdmin}, isStudioMode: ${_this.isStudioMode}, showMissingOnly: ${_this.showMissingOnly}, isUploading: ${_this.isUploading}, uploadProgress: ${_this.uploadProgress}, uploadingItemId: ${_this.uploadingItemId}, selectedAudioFile: ${_this.selectedAudioFile}, isPreviewPlaying: ${_this.isPreviewPlaying}, isRecording: ${_this.isRecording}, recordingDuration: ${_this.recordingDuration}, coverageTotal: ${_this.coverageTotal}, coverageUploaded: ${_this.coverageUploaded}, lessonCoverageMap: ${_this.lessonCoverageMap}, lessonCustomItemCounts: ${_this.lessonCustomItemCounts}, errorMessage: ${_this.errorMessage}, successMessage: ${_this.successMessage})';
   }
 }
 
@@ -126,6 +130,7 @@ abstract mixin class $QaidaAdminStateCopyWith<$Res> {
       int coverageTotal,
       int coverageUploaded,
       Map<String, int> lessonCoverageMap,
+      Map<String, int> lessonCustomItemCounts,
       String? errorMessage,
       String? successMessage});
 }
@@ -156,6 +161,7 @@ class _$QaidaAdminStateCopyWithImpl<$Res>
     Object? coverageTotal = null,
     Object? coverageUploaded = null,
     Object? lessonCoverageMap = null,
+    Object? lessonCustomItemCounts = null,
     Object? errorMessage = freezed,
     Object? successMessage = freezed,
   }) {
@@ -211,6 +217,10 @@ class _$QaidaAdminStateCopyWithImpl<$Res>
       lessonCoverageMap: null == lessonCoverageMap
           ? _self.lessonCoverageMap
           : lessonCoverageMap // ignore: cast_nullable_to_non_nullable
+              as Map<String, int>,
+      lessonCustomItemCounts: null == lessonCustomItemCounts
+          ? _self.lessonCustomItemCounts
+          : lessonCustomItemCounts // ignore: cast_nullable_to_non_nullable
               as Map<String, int>,
       errorMessage: freezed == errorMessage
           ? _self.errorMessage
@@ -331,6 +341,7 @@ extension QaidaAdminStatePatterns on QaidaAdminState {
             int coverageTotal,
             int coverageUploaded,
             Map<String, int> lessonCoverageMap,
+            Map<String, int> lessonCustomItemCounts,
             String? errorMessage,
             String? successMessage)?
         $default, {
@@ -353,6 +364,7 @@ extension QaidaAdminStatePatterns on QaidaAdminState {
             _that.coverageTotal,
             _that.coverageUploaded,
             _that.lessonCoverageMap,
+            _that.lessonCustomItemCounts,
             _that.errorMessage,
             _that.successMessage);
       case _:
@@ -389,6 +401,7 @@ extension QaidaAdminStatePatterns on QaidaAdminState {
             int coverageTotal,
             int coverageUploaded,
             Map<String, int> lessonCoverageMap,
+            Map<String, int> lessonCustomItemCounts,
             String? errorMessage,
             String? successMessage)
         $default,
@@ -410,6 +423,7 @@ extension QaidaAdminStatePatterns on QaidaAdminState {
             _that.coverageTotal,
             _that.coverageUploaded,
             _that.lessonCoverageMap,
+            _that.lessonCustomItemCounts,
             _that.errorMessage,
             _that.successMessage);
       case _:
@@ -445,6 +459,7 @@ extension QaidaAdminStatePatterns on QaidaAdminState {
             int coverageTotal,
             int coverageUploaded,
             Map<String, int> lessonCoverageMap,
+            Map<String, int> lessonCustomItemCounts,
             String? errorMessage,
             String? successMessage)?
         $default,
@@ -466,6 +481,7 @@ extension QaidaAdminStatePatterns on QaidaAdminState {
             _that.coverageTotal,
             _that.coverageUploaded,
             _that.lessonCoverageMap,
+            _that.lessonCustomItemCounts,
             _that.errorMessage,
             _that.successMessage);
       case _:
@@ -491,9 +507,11 @@ class _QaidaAdminState implements QaidaAdminState {
       this.coverageTotal = 0,
       this.coverageUploaded = 0,
       Map<String, int> lessonCoverageMap = const {},
+      Map<String, int> lessonCustomItemCounts = const {},
       this.errorMessage,
       this.successMessage})
-      : _lessonCoverageMap = lessonCoverageMap;
+      : _lessonCoverageMap = lessonCoverageMap,
+        _lessonCustomItemCounts = lessonCustomItemCounts;
 
   @override
   @JsonKey()
@@ -539,6 +557,16 @@ class _QaidaAdminState implements QaidaAdminState {
     return EqualUnmodifiableMapView(_lessonCoverageMap);
   }
 
+  final Map<String, int> _lessonCustomItemCounts;
+  @override
+  @JsonKey()
+  Map<String, int> get lessonCustomItemCounts {
+    if (_lessonCustomItemCounts is EqualUnmodifiableMapView)
+      return _lessonCustomItemCounts;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_lessonCustomItemCounts);
+  }
+
   @override
   final String? errorMessage;
   @override
@@ -582,6 +610,8 @@ class _QaidaAdminState implements QaidaAdminState {
                 other.coverageUploaded == coverageUploaded) &&
             const DeepCollectionEquality()
                 .equals(other.lessonCoverageMap, _lessonCoverageMap) &&
+            const DeepCollectionEquality().equals(
+                other.lessonCustomItemCounts, _lessonCustomItemCounts) &&
             (identical(other.errorMessage, errorMessage) ||
                 other.errorMessage == errorMessage) &&
             (identical(other.successMessage, successMessage) ||
@@ -605,13 +635,14 @@ class _QaidaAdminState implements QaidaAdminState {
         coverageTotal,
         coverageUploaded,
         const DeepCollectionEquality().hash(_lessonCoverageMap),
+        const DeepCollectionEquality().hash(_lessonCustomItemCounts),
         errorMessage,
         successMessage);
   }
 
   @override
   String toString() {
-    return 'QaidaAdminState(isAdmin: $isAdmin, isStudioMode: $isStudioMode, showMissingOnly: $showMissingOnly, isUploading: $isUploading, uploadProgress: $uploadProgress, uploadingItemId: $uploadingItemId, selectedAudioFile: $selectedAudioFile, isPreviewPlaying: $isPreviewPlaying, isRecording: $isRecording, recordingDuration: $recordingDuration, coverageTotal: $coverageTotal, coverageUploaded: $coverageUploaded, lessonCoverageMap: $lessonCoverageMap, errorMessage: $errorMessage, successMessage: $successMessage)';
+    return 'QaidaAdminState(isAdmin: $isAdmin, isStudioMode: $isStudioMode, showMissingOnly: $showMissingOnly, isUploading: $isUploading, uploadProgress: $uploadProgress, uploadingItemId: $uploadingItemId, selectedAudioFile: $selectedAudioFile, isPreviewPlaying: $isPreviewPlaying, isRecording: $isRecording, recordingDuration: $recordingDuration, coverageTotal: $coverageTotal, coverageUploaded: $coverageUploaded, lessonCoverageMap: $lessonCoverageMap, lessonCustomItemCounts: $lessonCustomItemCounts, errorMessage: $errorMessage, successMessage: $successMessage)';
   }
 }
 
@@ -637,6 +668,7 @@ abstract mixin class _$QaidaAdminStateCopyWith<$Res>
       int coverageTotal,
       int coverageUploaded,
       Map<String, int> lessonCoverageMap,
+      Map<String, int> lessonCustomItemCounts,
       String? errorMessage,
       String? successMessage});
 }
@@ -667,6 +699,7 @@ class __$QaidaAdminStateCopyWithImpl<$Res>
     Object? coverageTotal = null,
     Object? coverageUploaded = null,
     Object? lessonCoverageMap = null,
+    Object? lessonCustomItemCounts = null,
     Object? errorMessage = freezed,
     Object? successMessage = freezed,
   }) {
@@ -722,6 +755,10 @@ class __$QaidaAdminStateCopyWithImpl<$Res>
       lessonCoverageMap: null == lessonCoverageMap
           ? _self._lessonCoverageMap
           : lessonCoverageMap // ignore: cast_nullable_to_non_nullable
+              as Map<String, int>,
+      lessonCustomItemCounts: null == lessonCustomItemCounts
+          ? _self._lessonCustomItemCounts
+          : lessonCustomItemCounts // ignore: cast_nullable_to_non_nullable
               as Map<String, int>,
       errorMessage: freezed == errorMessage
           ? _self.errorMessage

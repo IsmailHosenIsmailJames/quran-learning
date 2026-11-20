@@ -34,6 +34,7 @@ abstract class QaidaItem with _$QaidaItem {
     String? vowelCategory,
     String? hintBn,
     required int displayOrder,
+    @Default(false) bool isCustom,
   }) = _QaidaItem;
 
   factory QaidaItem.fromJson(Map<String, dynamic> json) =>

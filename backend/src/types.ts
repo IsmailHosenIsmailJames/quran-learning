@@ -41,3 +41,44 @@ export interface AdminUser {
   isActive: boolean;
   createdAt: number;
 }
+
+export interface CustomLessonItem {
+  id: string;
+  trackId: string;
+  lessonId: string;
+  itemId: string;
+  arabicIndopak: string;
+  arabicUthmani: string;
+  transliterationBn: string;
+  transliterationEn?: string;
+  tajweedTag: string;
+  makhrajZoneKey?: string;
+  makhrajTitleBn?: string;
+  makhrajTitleEn?: string;
+  makhrajGuideBn?: string;
+  makhrajGuideEn?: string;
+  hintBn?: string;
+  displayOrder: number;
+  createdBy?: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface CreateCustomLessonItemInput {
+  trackId: string;
+  lessonId: string;
+  itemId?: string;
+  arabicIndopak: string;
+  arabicUthmani?: string;
+  transliterationBn: string;
+  transliterationEn?: string;
+  tajweedTag?: string;
+  makhrajZoneKey?: string;
+  makhrajTitleBn?: string;
+  makhrajTitleEn?: string;
+  makhrajGuideBn?: string;
+  makhrajGuideEn?: string;
+  hintBn?: string;
+  displayOrder?: number;
+  createdBy?: string;
+}

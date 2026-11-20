@@ -6,6 +6,7 @@ import { manifestRouter } from './routes/manifest';
 import { audioRouter } from './routes/audio';
 import { recitersRouter } from './routes/reciters';
 import { adminRouter } from './routes/admin';
+import { curriculumRouter } from './routes/curriculum';
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -28,6 +29,7 @@ app.use(
       'x-uploaded-by',
       'x-duration-ms',
       'x-requester-email',
+      'x-user-email',
     ],
     exposeHeaders: ['Content-Range', 'Accept-Ranges', 'ETag', 'Content-Length'],
     maxAge: 86400,
@@ -55,6 +57,7 @@ app.route('/api/v1/manifest', manifestRouter);
 app.route('/api/v1/audio', audioRouter);
 app.route('/api/v1/reciters', recitersRouter);
 app.route('/api/v1/admin', adminRouter);
+app.route('/api/v1/curriculum', curriculumRouter);
 
 // 404 Handler
 app.notFound((c) => {
