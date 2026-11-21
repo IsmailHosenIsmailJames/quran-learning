@@ -1,0 +1,360 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
+import app from '../dist/index.js';
+import { hashPasscode } from '../dist/auth.test.mjs';
+
+function createD1Shim(sqlite) {
+  return {
+    prepare(sql) {
+      let bound = [];
+      const stmt = {
+        bind(...args) {
+          bound = args.map((v) => (v === undefined ? null : v));
+          return stmt;
+        },
+        async run() {
+          const info = sqlite.prepare(sql).run(...bound);
+          return {
+            success: true,
+            meta: {
+              changes: Number(info.changes ?? 0),
+              last_row_id: Number(info.lastInsertRowid ?? 0),
+            },
+          };
+        },
+        async first(col) {
+          const row = sqlite.prepare(sql).get(...bound);
+          if (!row) return null;
+          return col ? row[col] : { ...row };
+        },
+        async all() {
+          const rows = sqlite.prepare(sql).all(...bound);
+          return {
+            success: true,
+            results: rows.map((r) => ({ ...r })),
+          };
+        },
+      };
+      return stmt;
+    },
+  };
+}
+
+function createR2Shim() {
+  const store = new Map();
+  return {
+    store,
+    async put(key, value, opts = {}) {
+      let buf;
+      if (value instanceof ArrayBuffer) {
+        buf = new Uint8Array(value);
+      } else if (ArrayBuffer.isView(value)) {
+        buf = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+      } else {
+        buf = new TextEncoder().encode(String(value));
+      }
+      store.set(key, {
+        body: buf,
+        size: buf.byteLength,
+        httpEtag: `"etag-${key}-${buf.byteLength}"`,
+        httpMetadata: opts.httpMetadata || {},
+        customMetadata: opts.customMetadata || {},
+      });
+      return { key, size: buf.byteLength };
+    },
+    async head(key) {
+      const obj = store.get(key);
+      if (!obj) return null;
+      return {
+        size: obj.size,
+        httpEtag: obj.httpEtag,
+        writeHttpMetadata(h) {
+          if (obj.httpMetadata.contentType) h.set('content-type', obj.httpMetadata.contentType);
+        },
+      };
+    },
+    async get(key, opts = {}) {
+      const obj = store.get(key);
+      if (!obj) return null;
+      const rangeHeader = opts.range?.get?.('range');
+      if (rangeHeader && rangeHeader.startsWith('bytes=')) {
+        const [startStr, endStr] = rangeHeader.replace('bytes=', '').split('-');
+        const start = parseInt(startStr, 10) || 0;
+        const end = endStr ? parseInt(endStr, 10) : obj.size - 1;
+        const slice = obj.body.slice(start, end + 1);
+        return {
+          body: slice,
+          size: obj.size,
+          httpEtag: obj.httpEtag,
+          range: { offset: start, length: slice.byteLength },
+          writeHttpMetadata(h) {
+            if (obj.httpMetadata.contentType) h.set('content-type', obj.httpMetadata.contentType);
+          },
+        };
+      }
+      return {
+        body: obj.body,
+        size: obj.size,
+        httpEtag: obj.httpEtag,
+        writeHttpMetadata(h) {
+          if (obj.httpMetadata.contentType) h.set('content-type', obj.httpMetadata.contentType);
+        },
+      };
+    },
+    async delete(key) {
+      store.delete(key);
+    },
+  };
+}
+
+async function setupTestEnv() {
+  const sqlite = new DatabaseSync(':memory:');
+  const DB = createD1Shim(sqlite);
+  const AUDIO_BUCKET = createR2Shim();
+  const env = {
+    DB,
+    AUDIO_BUCKET,
+    CDN_BASE_URL: 'https://pub-test.r2.dev',
+    ENVIRONMENT: 'test',
+    FIREBASE_PROJECT_ID: 'alquranwithaudio',
+  };
+
+  // Bootstrap schema through DbRepository via initTables SQL equivalent:
+  // Login can't run before admins table exists, so seed schema via a bootstrap admin or direct SQL:
+  sqlite.exec(`
+    CREATE TABLE IF NOT EXISTS tracks (track_id TEXT PRIMARY KEY, title_bn TEXT NOT NULL, title_en TEXT NOT NULL, description_bn TEXT, description_en TEXT, level TEXT DEFAULT 'beginner', icon_key TEXT, order_index INTEGER DEFAULT 10, is_active INTEGER DEFAULT 1, is_bundled INTEGER DEFAULT 0, created_by TEXT, created_at INTEGER, updated_at INTEGER);
+    CREATE TABLE IF NOT EXISTS lessons (id TEXT PRIMARY KEY, track_id TEXT NOT NULL, lesson_id TEXT NOT NULL, order_index INTEGER NOT NULL, title_bn TEXT NOT NULL, title_en TEXT NOT NULL, subtitle_bn TEXT, subtitle_en TEXT, rule_summary_bn TEXT, rule_summary_en TEXT, detailed_guide_bn TEXT, scholar_notes_bn TEXT, lesson_type TEXT DEFAULT 'alphabet_grid', grid_columns INTEGER DEFAULT 4, intro_audio_url TEXT, intro_audio_key TEXT, status TEXT DEFAULT 'published', is_custom INTEGER DEFAULT 1, created_by TEXT, reviewed_by TEXT, created_at INTEGER, updated_at INTEGER);
+    CREATE TABLE IF NOT EXISTS lesson_custom_items (id TEXT PRIMARY KEY, track_id TEXT NOT NULL, lesson_id TEXT NOT NULL, item_id TEXT NOT NULL, arabic_indopak TEXT NOT NULL, arabic_uthmani TEXT NOT NULL, transliteration_bn TEXT NOT NULL, transliteration_en TEXT, tajweed_tag TEXT DEFAULT 'none', vowel_category TEXT, breakdown_components_json TEXT, forms_json TEXT, tajweed_explanation_bn TEXT, makhraj_zone_key TEXT, makhraj_title_bn TEXT, makhraj_title_en TEXT, makhraj_guide_bn TEXT, makhraj_guide_en TEXT, hint_bn TEXT, display_order INTEGER DEFAULT 999, status TEXT DEFAULT 'published', is_deleted INTEGER DEFAULT 0, created_by TEXT, created_at INTEGER, updated_at INTEGER);
+    CREATE TABLE IF NOT EXISTS audio_entries (id TEXT PRIMARY KEY, track_id TEXT NOT NULL, lesson_id TEXT NOT NULL, item_id TEXT NOT NULL, reciter_id TEXT NOT NULL DEFAULT 'default', storage_key TEXT NOT NULL, url TEXT NOT NULL, version INTEGER DEFAULT 1, duration_ms INTEGER DEFAULT 0, file_bytes INTEGER DEFAULT 0, content_type TEXT DEFAULT 'audio/mp4', status TEXT DEFAULT 'published', uploaded_by TEXT, reviewed_by TEXT, review_notes TEXT, waveform_json TEXT, created_at INTEGER, updated_at INTEGER);
+    CREATE TABLE IF NOT EXISTS reciters (id TEXT PRIMARY KEY, name TEXT NOT NULL, name_en TEXT, title TEXT, style TEXT DEFAULT 'teacher', qiraat TEXT DEFAULT 'Hafs an Asim', bio TEXT, qualification TEXT, avatar_url TEXT, is_active INTEGER DEFAULT 1, is_default INTEGER DEFAULT 0, created_at INTEGER);
+    CREATE TABLE IF NOT EXISTS admins (id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, name TEXT, role TEXT DEFAULT 'qari', passcode_hash TEXT, qualification TEXT, linked_reciter_id TEXT DEFAULT 'default', is_active INTEGER DEFAULT 1, created_at INTEGER, updated_at INTEGER);
+    CREATE TABLE IF NOT EXISTS tajweed_rules (id TEXT PRIMARY KEY, category TEXT NOT NULL, title_bn TEXT NOT NULL, title_en TEXT NOT NULL, arabic_letters TEXT, summary_bn TEXT NOT NULL, summary_en TEXT, detailed_guide_bn TEXT, examples_json TEXT, related_lesson_id TEXT, color_hex TEXT, order_index INTEGER DEFAULT 100, audio_url TEXT, updated_by TEXT, updated_at INTEGER);
+    CREATE TABLE IF NOT EXISTS auth_sessions (token_hash TEXT PRIMARY KEY, admin_id TEXT NOT NULL, email TEXT NOT NULL, role TEXT NOT NULL, expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS scholar_applications (id TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT NOT NULL, qualification TEXT, phone TEXT, bio TEXT, requested_role TEXT DEFAULT 'qari', status TEXT DEFAULT 'pending', reviewed_by TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS learner_progress (learner_id TEXT PRIMARY KEY, progress_json TEXT NOT NULL, streak_days INTEGER DEFAULT 0, total_xp INTEGER DEFAULT 0, last_practice_date TEXT, updated_at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS audit_logs (id TEXT PRIMARY KEY, actor_email TEXT NOT NULL, actor_role TEXT NOT NULL, action TEXT NOT NULL, target_type TEXT NOT NULL, target_id TEXT NOT NULL, details_json TEXT, created_at INTEGER NOT NULL);
+  `);
+
+  const adminPassHash = await hashPasscode('AdminTest123');
+  const qariPassHash = await hashPasscode('QariTest123');
+  const now = Date.now();
+  sqlite.prepare(`INSERT INTO reciters (id, name, style, is_active, is_default, created_at) VALUES ('default', 'Default Qari', 'teacher', 1, 1, ?)`).run(now);
+  sqlite.prepare(`INSERT INTO admins (id, email, name, role, passcode_hash, linked_reciter_id, is_active, created_at) VALUES ('admin_1', 'admin@example.com', 'Master Admin', 'admin', ?, 'default', 1, ?)`).run(adminPassHash, now);
+  sqlite.prepare(`INSERT INTO admins (id, email, name, role, passcode_hash, linked_reciter_id, is_active, created_at) VALUES ('qari_1', 'qari@example.com', 'Ustad Qari', 'qari', ?, 'default', 1, ?)`).run(qariPassHash, now);
+
+  return { env, sqlite, AUDIO_BUCKET };
+}
+
+function req(env, path, init = {}) {
+  return app.fetch(new Request(`https://worker.test${path}`, init), env);
+}
+
+test('Healthcheck, /studio HTML, Makhraj #16 fix, and Tajweed rules endpoints work', async () => {
+  const { env } = await setupTestEnv();
+
+  const health = await req(env, '/health');
+  assert.equal(health.status, 200);
+  assert.equal(await health.text(), 'OK');
+
+  const studio = await req(env, '/studio');
+  assert.equal(studio.status, 200);
+  const html = await studio.text();
+  assert.match(html, /Al-Bayan/);
+
+  const makhrajRes = await req(env, '/api/v1/curriculum/makhraj-presets');
+  assert.equal(makhrajRes.status, 200);
+  const makhrajJson = await makhrajRes.json();
+  assert.equal(makhrajJson.count, 17);
+  const m16 = makhrajJson.presets.find((p) => p.id === 16);
+  assert.equal(m16.letters, 'ب, م, و');
+
+  const tajweedRes = await req(env, '/api/v1/curriculum/tajweed-rules');
+  assert.equal(tajweedRes.status, 200);
+  const tajweedJson = await tajweedRes.json();
+  assert.ok(tajweedJson.count >= 12);
+});
+
+test('Auth login, invalid passcode rejection, and strict RBAC enforcement', async () => {
+  const { env } = await setupTestEnv();
+
+  // Unauthenticated curriculum write must fail with 401
+  const unauthPost = await req(env, '/api/v1/curriculum/noorani/noorani_l01/items', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ arabicIndopak: 'ق', transliterationBn: 'ক্বফ' }),
+  });
+  assert.equal(unauthPost.status, 401);
+
+  // Wrong passcode fails with 401
+  const badLogin = await req(env, '/api/v1/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'admin@example.com', passcode: 'wrong' }),
+  });
+  assert.equal(badLogin.status, 401);
+
+  // Valid Qari login
+  const qariLogin = await req(env, '/api/v1/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'qari@example.com', passcode: 'QariTest123' }),
+  });
+  assert.equal(qariLogin.status, 200);
+  const { token: qariToken } = await qariLogin.json();
+  assert.ok(qariToken);
+
+  // Qari CANNOT access Admin-only /api/v1/admin/users
+  const qariUsersRes = await req(env, '/api/v1/admin/users', {
+    headers: { Authorization: `Bearer ${qariToken}` },
+  });
+  assert.equal(qariUsersRes.status, 403);
+
+  // Admin login CAN access /api/v1/admin/users
+  const adminLogin = await req(env, '/api/v1/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'admin@example.com', passcode: 'AdminTest123' }),
+  });
+  assert.equal(adminLogin.status, 200);
+  const { token: adminToken } = await adminLogin.json();
+  const adminUsersRes = await req(env, '/api/v1/admin/users', {
+    headers: { Authorization: `Bearer ${adminToken}` },
+  });
+  assert.equal(adminUsersRes.status, 200);
+  const usersBody = await adminUsersRes.json();
+  assert.equal(usersBody.users.length, 2);
+});
+
+test('Audio upload versioning, Byte-Range stream, summary endpoint, QA review, and delete', async () => {
+  const { env, AUDIO_BUCKET } = await setupTestEnv();
+
+  const loginRes = await req(env, '/api/v1/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'admin@example.com', passcode: 'AdminTest123' }),
+  });
+  const { token } = await loginRes.json();
+
+  // Upload v1 (published)
+  const payload1 = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);
+  const up1 = await req(env, '/api/v1/audio/upload', {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'audio/mp4',
+      'x-track-id': 'noorani',
+      'x-lesson-id': 'noorani_l01',
+      'x-item-id': 'noorani_l01_i01',
+      'x-duration-ms': '1350',
+    },
+    body: payload1,
+  });
+  assert.equal(up1.status, 201);
+  const up1Json = await up1.json();
+  assert.equal(up1Json.entry.version, 1);
+  assert.match(up1Json.entry.storageKey, /_v1\.m4a$/);
+
+  // Byte-Range 206 stream
+  const streamRes = await req(env, `/api/v1/audio/stream/${up1Json.entry.storageKey}`, {
+    headers: { Range: 'bytes=0-3' },
+  });
+  assert.equal(streamRes.status, 206);
+  assert.equal(streamRes.headers.get('content-range'), 'bytes 0-3/8');
+
+  // Upload v2 for review (pending_review) -> old R2 v1 should be cleaned
+  const payload2 = new Uint8Array([9, 10, 11, 12]);
+  const up2 = await req(env, '/api/v1/audio/upload', {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'audio/mp4',
+      'x-track-id': 'noorani',
+      'x-lesson-id': 'noorani_l01',
+      'x-item-id': 'noorani_l01_i02',
+      'x-duration-ms': '900',
+      'x-submit-review': 'true',
+    },
+    body: payload2,
+  });
+  assert.equal(up2.status, 201);
+
+  // Track summary returns 1 published + 1 pending
+  const sumRes = await req(env, '/api/v1/manifest/noorani/summary');
+  assert.equal(sumRes.status, 200);
+  const sumJson = await sumRes.json();
+  assert.equal(sumJson.lessons.noorani_l01.publishedCount, 1);
+  assert.equal(sumJson.lessons.noorani_l01.pendingCount, 1);
+
+  // Approve pending audio via QA route
+  const qaRes = await req(env, '/api/v1/audio/noorani/noorani_l01/noorani_l01_i02/status', {
+    method: 'PATCH',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ status: 'published', reviewNotes: 'MashaAllah crystal clear' }),
+  });
+  assert.equal(qaRes.status, 200);
+  const qaJson = await qaRes.json();
+  assert.equal(qaJson.entry.status, 'published');
+
+  // Delete entry removes both D1 & R2
+  const delKey = up1Json.entry.storageKey;
+  assert.ok(AUDIO_BUCKET.store.has(delKey));
+  const delRes = await req(env, '/api/v1/audio/noorani/noorani_l01/noorani_l01_i01', {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  assert.equal(delRes.status, 200);
+  assert.ok(!AUDIO_BUCKET.store.has(delKey));
+});
+
+test('Track, Lesson, Bulk Items CMS and Learner Progress sync work end-to-end', async () => {
+  const { env } = await setupTestEnv();
+  const loginRes = await req(env, '/api/v1/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'admin@example.com', passcode: 'AdminTest123' }),
+  });
+  const { token } = await loginRes.json();
+
+  // Create track
+  const trackRes = await req(env, '/api/v1/curriculum/tracks', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ trackId: 'ampara', titleBn: 'আমপারা মশক', titleEn: 'Ampara Practice' }),
+  });
+  assert.equal(trackRes.status, 201);
+
+  // Create lesson with initial items
+  const lessonRes = await req(env, '/api/v1/curriculum/ampara/lessons', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      lessonId: 'ampara_l01',
+      titleBn: 'সূরা আন-নাবা মশক',
+      lessonType: 'surah_recitation',
+      items: [
+        { arabicIndopak: 'عَمَّ يَتَسَاءَلُونَ', transliterationBn: 'আম্মা ইয়াতাসা-আলূন', tajweedTag: 'wajib_ghunnah' },
+      ],
+    }),
+  });
+  assert.equal(lessonRes.status, 201);
+  const lessonJson = await lessonRes.json();
+  assert.equal(lessonJson.items.length, 1);
+
+  // Learner progress sync
+  const putProg = await req(env, '/api/v1/progress/student_test_01', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ streakDays: 5, totalXp: 180, progress: { noorani_l01: { stars: 3 } } }),
+  });
+  assert.equal(putProg.status, 200);
+
+  const getProg = await req(env, '/api/v1/progress/student_test_01');
+  assert.equal(getProg.status, 200);
+  const progJson = await getProg.json();
+  assert.equal(progJson.streakDays, 5);
+  assert.equal(progJson.totalXp, 180);
+});

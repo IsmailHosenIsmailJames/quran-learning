@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/index.ts --bundle --charset=utf8 --format=esm --outfile=dist/index.js && esbuild src/index.ts --bundle --minify --charset=utf8 --format=esm --outfile=dist/index.min.js",
+    "test": "esbuild src/index.ts --bundle --charset=utf8 --format=esm --outfile=dist/index.js && esbuild src/middleware/auth.ts --bundle --charset=utf8 --format=esm --outfile=dist/auth.test.mjs && node --test tests/*.test.mjs"
   },
   "dependencies": {
     "hono": "^4.6.14"

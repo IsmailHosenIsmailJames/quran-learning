@@ -1,19 +1,56 @@
 import { Hono } from 'hono';
-import { Env } from '../types';
 import { DbRepository } from '../db/queries';
+import { requireRole } from '../middleware/auth';
+import { AppVariables, Env } from '../types';
 
-export const audioRouter = new Hono<{ Bindings: Env }>();
+export const audioRouter = new Hono<{ Bindings: Env; Variables: AppVariables }>();
+
+const ALLOWED_EXTENSIONS: Record<string, string> = {
+  'audio/mp4': 'm4a',
+  'audio/m4a': 'm4a',
+  'audio/x-m4a': 'm4a',
+  'audio/aac': 'aac',
+  'audio/mpeg': 'mp3',
+  'audio/mp3': 'mp3',
+  'audio/wav': 'wav',
+  'audio/x-wav': 'wav',
+  'audio/ogg': 'ogg',
+  'audio/webm': 'webm',
+};
+
+function resolveExtension(contentType: string): string | null {
+  const base = contentType.split(';')[0].trim().toLowerCase();
+  return ALLOWED_EXTENSIONS[base] || null;
+}
+
+// GET /api/v1/audio/pending (Scholar / Admin QA review queue)
+audioRouter.get('/pending', requireRole('admin', 'scholar', 'reviewer'), async (c) => {
+  const db = new DbRepository(c.env.DB);
+  const items = await db.listPendingAudio();
+  return c.json({
+    success: true,
+    count: items.length,
+    items,
+  });
+});
 
 // PUT /api/v1/audio/upload
-// Direct streaming upload to R2 and auto-registration into D1
-audioRouter.put('/upload', async (c) => {
-  const trackId = c.req.header('x-track-id') || c.req.query('trackId');
-  const lessonId = c.req.header('x-lesson-id') || c.req.query('lessonId');
-  const itemId = c.req.header('x-item-id') || c.req.query('itemId');
-  const reciterId = c.req.header('x-reciter-id') || c.req.query('reciterId') || 'default';
-  const uploadedBy = c.req.header('x-uploaded-by') || c.req.query('uploadedBy') || 'anonymous_qari';
-  const durationMsStr = c.req.header('x-duration-ms') || c.req.query('durationMs') || '0';
-  const durationMs = parseInt(durationMsStr, 10) || 0;
+audioRouter.put('/upload', requireRole('admin', 'scholar', 'qari'), async (c) => {
+  const authUser = c.get('authUser')!;
+  const trackId = (c.req.header('x-track-id') || c.req.query('trackId') || '').trim();
+  const lessonId = (c.req.header('x-lesson-id') || c.req.query('lessonId') || '').trim();
+  const itemId = (c.req.header('x-item-id') || c.req.query('itemId') || '').trim();
+  const reciterId = (
+    c.req.header('x-reciter-id') ||
+    c.req.query('reciterId') ||
+    authUser.linkedReciterId ||
+    'default'
+  ).trim();
+  const durationMs = parseInt(
+    c.req.header('x-duration-ms') || c.req.query('durationMs') || '0',
+    10
+  ) || 0;
+  const submitForReview = (c.req.header('x-submit-review') || '').toLowerCase() === 'true';
 
   if (!trackId || !lessonId || !itemId) {
     return c.json(
@@ -25,92 +62,260 @@ audioRouter.put('/upload', async (c) => {
     );
   }
 
+  const rawContentType = (
+    c.req.header('x-content-type') ||
+    c.req.header('content-type') ||
+    'audio/mp4'
+  ).trim();
+  const ext = resolveExtension(rawContentType);
+  if (!ext) {
+    return c.json(
+      {
+        success: false,
+        error: `Unsupported audio content-type: "${rawContentType}". Allowed: m4a, mp3, wav, ogg, aac, webm.`,
+      },
+      415
+    );
+  }
+
+  const isLongClip = itemId === '__lesson_intro__' || lessonId.includes('l13') || lessonId.includes('l05');
+  const maxBytes = (isLongClip ? 10 : 5) * 1024 * 1024;
+  const declaredLen = parseInt(c.req.header('content-length') || '0', 10);
+  if (declaredLen > maxBytes) {
+    return c.json(
+      {
+        success: false,
+        error: `Audio file exceeds maximum size limit (${isLongClip ? '10MB' : '5MB'}).`,
+      },
+      413
+    );
+  }
+
+  const arrayBuffer = await c.req.arrayBuffer();
+  if (!arrayBuffer || arrayBuffer.byteLength === 0) {
+    return c.json({ success: false, error: 'No audio body payload provided.' }, 400);
+  }
+  if (arrayBuffer.byteLength > maxBytes) {
+    return c.json(
+      {
+        success: false,
+        error: `Audio file exceeds maximum size limit (${isLongClip ? '10MB' : '5MB'}).`,
+      },
+      413
+    );
+  }
+
   const db = new DbRepository(c.env.DB);
+  const existingReciter = await db.getReciterById(reciterId);
+  const effectiveReciterId = existingReciter ? reciterId : 'default';
 
-  // Verify admin / qari authorization
-  const isAuthorized = await db.isAdmin(uploadedBy);
-  if (!isAuthorized) {
-    return c.json(
-      {
-        success: false,
-        error: `User "${uploadedBy}" is not authorized as a Qari or Admin.`,
-      },
-      403
-    );
-  }
+  const existing = await db.getAudioEntry(trackId, lessonId, itemId, effectiveReciterId);
+  const nextVersion = (existing?.version ?? 0) + 1;
+  const storageKey = `tracks/${trackId}/lessons/${lessonId}/${itemId}_${effectiveReciterId}_v${nextVersion}.${ext}`;
 
-  const contentType = c.req.header('content-type') || 'audio/mp4';
-  const ext = contentType.includes('mpeg') ? 'mp3' : 'm4a';
-  const storageKey = `tracks/${trackId}/lessons/${lessonId}/${itemId}_${reciterId}.${ext}`;
-
-  if (!c.req.raw.body) {
-    return c.json(
-      {
-        success: false,
-        error: 'No audio body payload provided.',
-      },
-      400
-    );
-  }
-
-  // Stream directly into Cloudflare R2 bucket
-  const r2Object = await c.env.AUDIO_BUCKET.put(storageKey, c.req.raw.body, {
+  const cleanContentType = rawContentType.split(';')[0].trim();
+  const r2Object = await c.env.AUDIO_BUCKET.put(storageKey, arrayBuffer, {
     httpMetadata: {
-      contentType,
+      contentType: cleanContentType,
       cacheControl: 'public, max-age=31536000, immutable',
     },
     customMetadata: {
       trackId,
       lessonId,
       itemId,
-      reciterId,
-      uploadedBy,
+      reciterId: effectiveReciterId,
+      uploadedBy: authUser.email,
+      version: String(nextVersion),
     },
   });
 
-  const fileBytes = r2Object?.size || 0;
+  // Remove old versioned R2 object if one existed
+  if (
+    existing?.storageKey &&
+    existing.storageKey !== storageKey &&
+    /_v\d+\./.test(existing.storageKey)
+  ) {
+    try {
+      await c.env.AUDIO_BUCKET.delete(existing.storageKey);
+    } catch (e) {
+      console.warn('Old R2 version cleanup warning:', e);
+    }
+  }
+
+  const fileBytes = r2Object?.size || arrayBuffer.byteLength;
   const cdnBase = c.env.CDN_BASE_URL.replace(/\/+$/, '');
   const publicUrl = `${cdnBase}/${storageKey}`;
+  const status = submitForReview ? 'pending_review' : 'published';
 
-  // Upsert record into D1 database
   const entry = await db.upsertAudioEntry({
     trackId,
     lessonId,
     itemId,
-    reciterId,
+    reciterId: effectiveReciterId,
     storageKey,
     url: publicUrl,
+    version: nextVersion,
     durationMs,
     fileBytes,
-    status: 'published',
-    uploadedBy,
+    contentType: cleanContentType,
+    status,
+    uploadedBy: authUser.email,
+  });
+
+  if (itemId === '__lesson_intro__' && status === 'published') {
+    await db.updateLessonIntroAudio(trackId, lessonId, publicUrl, storageKey);
+  }
+
+  await db.logAudit({
+    actorEmail: authUser.email,
+    actorRole: authUser.role,
+    action: 'upload_audio',
+    targetType: 'audio_entry',
+    targetId: entry.id,
+    details: { version: nextVersion, status, fileBytes },
   });
 
   return c.json(
     {
       success: true,
-      message: 'Audio recorded and published successfully.',
+      message:
+        status === 'pending_review'
+          ? 'Audio uploaded and queued for Scholar review.'
+          : 'Audio recorded and published successfully.',
       entry,
     },
     201
   );
 });
 
-// GET /api/v1/audio/stream/*
-// Edge streaming proxy with full HTTP 206 Range support for just_audio
-audioRouter.get('/stream/:key{.+}', async (c) => {
+// PATCH /api/v1/audio/:trackId/:lessonId/:itemId/status (Scholar/Admin QA approve/reject)
+audioRouter.patch(
+  '/:trackId/:lessonId/:itemId/status',
+  requireRole('admin', 'scholar', 'reviewer'),
+  async (c) => {
+    const authUser = c.get('authUser')!;
+    const { trackId, lessonId, itemId } = c.req.param();
+
+    let body: {
+      reciterId?: string;
+      status?: 'published' | 'rejected' | 'archived';
+      reviewNotes?: string;
+    };
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
+    }
+
+    const status = body.status;
+    if (!status || !['published', 'rejected', 'archived'].includes(status)) {
+      return c.json(
+        { success: false, error: 'Status must be published, rejected, or archived.' },
+        400
+      );
+    }
+
+    const reciterId = (body.reciterId || 'default').trim();
+    const db = new DbRepository(c.env.DB);
+    const updated = await db.updateAudioStatus(
+      trackId,
+      lessonId,
+      itemId,
+      reciterId,
+      status,
+      authUser.email,
+      body.reviewNotes
+    );
+
+    if (!updated) {
+      return c.json({ success: false, error: 'Audio entry not found.' }, 404);
+    }
+
+    if (itemId === '__lesson_intro__' && status === 'published') {
+      await db.updateLessonIntroAudio(trackId, lessonId, updated.url, updated.storageKey);
+    }
+
+    await db.logAudit({
+      actorEmail: authUser.email,
+      actorRole: authUser.role,
+      action: `audio_${status}`,
+      targetType: 'audio_entry',
+      targetId: updated.id,
+      details: { reviewNotes: body.reviewNotes },
+    });
+
+    return c.json({
+      success: true,
+      message: `Audio status updated to ${status}.`,
+      entry: updated,
+    });
+  }
+);
+
+// DELETE /api/v1/audio/:trackId/:lessonId/:itemId
+audioRouter.delete('/:trackId/:lessonId/:itemId', requireRole('admin', 'scholar', 'qari'), async (c) => {
+  const authUser = c.get('authUser')!;
+  const { trackId, lessonId, itemId } = c.req.param();
+  const reciterId = (c.req.query('reciterId') || 'default').trim();
+
+  const db = new DbRepository(c.env.DB);
+  const existing = await db.getAudioEntry(trackId, lessonId, itemId, reciterId);
+  if (!existing) {
+    return c.json({ success: false, error: 'Audio entry not found.' }, 404);
+  }
+
+  if (
+    authUser.role === 'qari' &&
+    existing.uploadedBy?.toLowerCase() !== authUser.email.toLowerCase()
+  ) {
+    return c.json(
+      { success: false, error: 'Qaris can only delete their own recordings.' },
+      403
+    );
+  }
+
+  try {
+    await c.env.AUDIO_BUCKET.delete(existing.storageKey);
+  } catch (e) {
+    console.warn('R2 delete warning:', e);
+  }
+
+  await db.deleteAudioEntry(trackId, lessonId, itemId, reciterId);
+  await db.logAudit({
+    actorEmail: authUser.email,
+    actorRole: authUser.role,
+    action: 'delete_audio',
+    targetType: 'audio_entry',
+    targetId: existing.id,
+  });
+
+  return c.json({ success: true, message: 'Audio deleted successfully.' });
+});
+
+async function handleStream(
+  c: any,
+  headOnly: boolean
+): Promise<Response> {
   const key = c.req.param('key');
   const rangeHeader = c.req.header('range');
 
-  let r2Object: R2ObjectBody | R2Object | null = null;
-
-  if (rangeHeader) {
-    r2Object = await c.env.AUDIO_BUCKET.get(key, {
-      range: c.req.raw.headers,
-    });
-  } else {
-    r2Object = await c.env.AUDIO_BUCKET.get(key);
+  if (headOnly) {
+    const headObj = await c.env.AUDIO_BUCKET.head(key);
+    if (!headObj) {
+      return c.text('Audio object not found', 404);
+    }
+    const headers = new Headers();
+    headObj.writeHttpMetadata(headers);
+    headers.set('etag', headObj.httpEtag);
+    headers.set('accept-ranges', 'bytes');
+    headers.set('content-length', headObj.size.toString());
+    headers.set('cache-control', 'public, max-age=31536000, immutable');
+    return new Response(null, { status: 200, headers });
   }
+
+  const r2Object = rangeHeader
+    ? await c.env.AUDIO_BUCKET.get(key, { range: c.req.raw.headers })
+    : await c.env.AUDIO_BUCKET.get(key);
 
   if (!r2Object) {
     return c.text('Audio object not found', 404);
@@ -138,4 +343,8 @@ audioRouter.get('/stream/:key{.+}', async (c) => {
     status: 200,
     headers,
   });
-});
+}
+
+// HEAD & GET /api/v1/audio/stream/*
+audioRouter.on('HEAD', '/stream/:key{.+}', (c) => handleStream(c, true));
+audioRouter.get('/stream/:key{.+}', (c) => handleStream(c, false));

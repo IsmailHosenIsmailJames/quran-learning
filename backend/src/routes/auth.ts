@@ -1,0 +1,223 @@
+import { Hono } from 'hono';
+import { DbRepository } from '../db/queries';
+import {
+  generateSessionToken,
+  hashPasscode,
+  requireRole,
+  sha256Hex,
+  verifyFirebaseIdToken,
+  verifyPasscode,
+} from '../middleware/auth';
+import { AppVariables, Env } from '../types';
+
+export const authRouter = new Hono<{ Bindings: Env; Variables: AppVariables }>();
+
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
+// POST /api/v1/auth/login
+authRouter.post('/login', async (c) => {
+  let body: { email?: string; passcode?: string };
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
+  }
+
+  const email = (body.email || '').trim().toLowerCase();
+  const passcode = body.passcode || '';
+  if (!email || !passcode) {
+    return c.json({ success: false, error: 'Email and passcode are required.' }, 400);
+  }
+
+  const db = new DbRepository(c.env.DB);
+  const found = await db.getAdminUserWithHash(email);
+  if (!found || !found.user.isActive) {
+    return c.json({ success: false, error: 'Invalid email or inactive account.' }, 401);
+  }
+
+  if (!found.passcodeHash) {
+    return c.json(
+      {
+        success: false,
+        error: 'Passcode sign-in is not configured for this account. Please sign in with Firebase or contact an Admin.',
+      },
+      401
+    );
+  }
+
+  const valid = await verifyPasscode(passcode, found.passcodeHash);
+  if (!valid) {
+    return c.json({ success: false, error: 'Incorrect passcode.' }, 401);
+  }
+
+  const token = generateSessionToken();
+  const tokenHash = await sha256Hex(token);
+  const expiresAt = await db.createSession(tokenHash, found.user, THIRTY_DAYS_MS);
+  const reciter = found.user.linkedReciterId
+    ? await db.getReciterById(found.user.linkedReciterId)
+    : null;
+
+  return c.json({
+    success: true,
+    token,
+    expiresAt,
+    user: found.user,
+    reciter,
+  });
+});
+
+// POST /api/v1/auth/firebase
+authRouter.post('/firebase', async (c) => {
+  let body: { idToken?: string };
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
+  }
+
+  const idToken = (body.idToken || '').trim();
+  if (!idToken) {
+    return c.json({ success: false, error: 'Firebase idToken is required.' }, 400);
+  }
+
+  const projectId = c.env.FIREBASE_PROJECT_ID || 'alquranwithaudio';
+  const verified = await verifyFirebaseIdToken(idToken, projectId);
+  if (!verified) {
+    return c.json({ success: false, error: 'Invalid or expired Firebase ID token.' }, 401);
+  }
+
+  const db = new DbRepository(c.env.DB);
+  const user = await db.getAdminUser(verified.email);
+  if (!user || !user.isActive) {
+    return c.json(
+      {
+        success: false,
+        error: `Account "${verified.email}" is not registered as an authorized Qari or Scholar.`,
+      },
+      403
+    );
+  }
+
+  const token = generateSessionToken();
+  const tokenHash = await sha256Hex(token);
+  const expiresAt = await db.createSession(tokenHash, user, THIRTY_DAYS_MS);
+  const reciter = user.linkedReciterId ? await db.getReciterById(user.linkedReciterId) : null;
+
+  return c.json({
+    success: true,
+    token,
+    expiresAt,
+    user,
+    reciter,
+  });
+});
+
+// GET /api/v1/auth/me
+authRouter.get('/me', requireRole('admin', 'scholar', 'qari', 'reviewer'), async (c) => {
+  const user = c.get('authUser')!;
+  const db = new DbRepository(c.env.DB);
+  const reciter = user.linkedReciterId ? await db.getReciterById(user.linkedReciterId) : null;
+  return c.json({
+    success: true,
+    user,
+    reciter,
+  });
+});
+
+// POST /api/v1/auth/logout
+authRouter.post('/logout', requireRole('admin', 'scholar', 'qari', 'reviewer'), async (c) => {
+  const authHeader = c.req.header('authorization') || '';
+  const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+  if (token) {
+    const db = new DbRepository(c.env.DB);
+    await db.deleteSession(await sha256Hex(token));
+  }
+  return c.json({ success: true, message: 'Signed out successfully.' });
+});
+
+// POST /api/v1/auth/change-passcode
+authRouter.post('/change-passcode', requireRole('admin', 'scholar', 'qari', 'reviewer'), async (c) => {
+  const user = c.get('authUser')!;
+  let body: { currentPasscode?: string; newPasscode?: string };
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
+  }
+
+  const newPasscode = (body.newPasscode || '').trim();
+  if (newPasscode.length < 6) {
+    return c.json({ success: false, error: 'New passcode must be at least 6 characters.' }, 400);
+  }
+
+  const db = new DbRepository(c.env.DB);
+  const found = await db.getAdminUserWithHash(user.email);
+  if (found?.passcodeHash) {
+    const currentValid = await verifyPasscode(body.currentPasscode || '', found.passcodeHash);
+    if (!currentValid) {
+      return c.json({ success: false, error: 'Current passcode is incorrect.' }, 401);
+    }
+  }
+
+  const newHash = await hashPasscode(newPasscode);
+  await db.updatePasscodeHash(user.email, newHash);
+  await db.logAudit({
+    actorEmail: user.email,
+    actorRole: user.role,
+    action: 'change_passcode',
+    targetType: 'admin_user',
+    targetId: user.email,
+  });
+
+  return c.json({ success: true, message: 'Passcode updated successfully.' });
+});
+
+// POST /api/v1/auth/register-request
+authRouter.post('/register-request', async (c) => {
+  let body: {
+    email?: string;
+    name?: string;
+    qualification?: string;
+    phone?: string;
+    bio?: string;
+    requestedRole?: 'qari' | 'scholar';
+  };
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
+  }
+
+  const email = (body.email || '').trim().toLowerCase();
+  const name = (body.name || '').trim();
+  if (!email || !email.includes('@') || !name) {
+    return c.json({ success: false, error: 'Valid email and full name are required.' }, 400);
+  }
+
+  const db = new DbRepository(c.env.DB);
+  const existing = await db.getAdminUser(email);
+  if (existing && existing.isActive) {
+    return c.json(
+      { success: false, error: 'This email is already registered as active staff.' },
+      409
+    );
+  }
+
+  const application = await db.createScholarApplication({
+    email,
+    name,
+    qualification: body.qualification?.trim(),
+    phone: body.phone?.trim(),
+    bio: body.bio?.trim(),
+    requestedRole: body.requestedRole === 'scholar' ? 'scholar' : 'qari',
+  });
+
+  return c.json(
+    {
+      success: true,
+      message: 'Application submitted! An administrator will review and activate your studio access.',
+      application,
+    },
+    201
+  );
+});

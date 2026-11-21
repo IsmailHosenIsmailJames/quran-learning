@@ -2,10 +2,18 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "quran-learning-backend",
   "main": "src/index.ts",
-  "compatibility_date": "2024-11-20",
+  "compatibility_date": "2026-11-20",
   "compatibility_flags": [
     "nodejs_compat"
   ],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    }
+  },
   "r2_buckets": [
     {
       "binding": "AUDIO_BUCKET",
@@ -21,6 +29,7 @@
   ],
   "vars": {
     "CDN_BASE_URL": "https://pub-c7e31c0be2124376a054e24302b00a4b.r2.dev",
-    "ENVIRONMENT": "production"
+    "ENVIRONMENT": "production",
+    "FIREBASE_PROJECT_ID": "alquranwithaudio"
   }
 }

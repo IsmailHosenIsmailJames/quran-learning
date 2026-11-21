@@ -181,7 +181,7 @@ export const AUTHENTIC_17_MAKHRAJ_PRESETS: MakhrajPreset[] = [
     numberBn: "১৬",
     zoneKey: "shafatan",
     zoneNameBn: "শাফাতান (দুই ঠোঁট)",
-    letters: "ب, م, ও",
+    letters: "ب, م, و",
     titleBn: "মাখরাজ ১৬: দুই ঠোঁট",
     titleEn: "Makhraj 16: Both lips",
     guideBn: "দুই ঠোঁট হইতে বা (ب - ভেজা অংশ মিলিয়ে), মীম (م - শুকনা অংশ মিলিয়ে), ওয়াও (و - ঠোঁট গোল করিয়া) উচ্চারিত হয়।",
