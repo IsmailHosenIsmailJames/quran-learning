@@ -1,4 +1,5 @@
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
+import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
 import "package:flutter_animate/flutter_animate.dart";
@@ -56,10 +57,8 @@ class QaidaItemTile extends StatelessWidget {
     final isDark = theme.brightness == Brightness.dark;
     final primaryColor = theme.colorScheme.primary;
 
-    final String arabicText =
-        scriptType == "indopak" ? item.arabicIndopak : item.arabicUthmani;
-    final String fontFamily =
-        scriptType == "indopak" ? "IndopakNastaleeq" : "QPC_Hafs";
+    final String arabicText = qaidaArabicText(item, scriptType);
+    final String fontFamily = qaidaArabicFontFamily(scriptType);
 
     // Card background styling
     final cardBg = isActive

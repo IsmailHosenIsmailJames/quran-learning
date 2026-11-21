@@ -5,7 +5,7 @@
     "titleEn": "Noorani Qaida",
     "descriptionBn": "সহজ ও বিজ্ঞানসম্মত পদ্ধতিতে কোরআন মাজীদ তিলাওয়াত শেখার বিশ্বস্ত পাঠ্যক্রম।",
     "descriptionEn": "The most widely recognized structured curriculum to master Quran reading.",
-    "totalLessons": 13,
+    "totalLessons": 14,
     "lessonFileNames": [
       "lesson_01.json",
       "lesson_02.json",
@@ -19,7 +19,8 @@
       "lesson_10.json",
       "lesson_11.json",
       "lesson_12.json",
-      "lesson_13.json"
+      "lesson_13.json",
+      "lesson_14.json"
     ]
   },
   {
@@ -28,9 +29,26 @@
     "titleEn": "Nadiatul Qaida",
     "descriptionBn": "সহজ নিয়মে বানান ও উচ্চারণ শেখার জনপ্রিয় কায়দা।",
     "descriptionEn": "A popular, accessible method for learning Arabic letters and pronunciation.",
-    "totalLessons": 25,
+    "totalLessons": 18,
     "lessonFileNames": [
-      "lesson_01.json"
+      "lesson_01.json",
+      "lesson_02.json",
+      "lesson_03.json",
+      "lesson_04.json",
+      "lesson_05.json",
+      "lesson_06.json",
+      "lesson_07.json",
+      "lesson_08.json",
+      "lesson_09.json",
+      "lesson_10.json",
+      "lesson_11.json",
+      "lesson_12.json",
+      "lesson_13.json",
+      "lesson_14.json",
+      "lesson_15.json",
+      "lesson_16.json",
+      "lesson_17.json",
+      "lesson_18.json"
     ]
   }
 ]

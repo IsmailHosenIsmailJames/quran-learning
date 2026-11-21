@@ -3,13 +3,14 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.d
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_state.dart";
+import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/admin_audio_upload_sheet.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
 import "package:fluttertoast/fluttertoast.dart";
 import "package:gap/gap.dart";
 
-class SimilarSoundsLessonView extends StatelessWidget {
+class SimilarSoundsLessonView extends StatefulWidget {
   final QaidaLesson lesson;
   final QaidaLessonState state;
   final QaidaLessonCubit cubit;
@@ -28,13 +29,42 @@ class SimilarSoundsLessonView extends StatelessWidget {
   });
 
   @override
+  State<SimilarSoundsLessonView> createState() =>
+      _SimilarSoundsLessonViewState();
+}
+
+class _SimilarSoundsLessonViewState extends State<SimilarSoundsLessonView> {
+  String _selectedCategory = "all";
+
+  static const Map<String, String> _categoryLabels = {
+    "sound_contrast": "উচ্চারণের পার্থক্য",
+    "makhraj_drill": "মাখরাজ মশক",
+  };
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final primaryColor = theme.colorScheme.primary;
 
-    var items = lesson.items;
-    if (isStudioMode && showMissingOnly) {
-      items = items
-          .where((i) => !state.manifest.containsKey(i.itemId))
+    var baseItems = widget.lesson.items;
+    if (widget.isStudioMode && widget.showMissingOnly) {
+      baseItems = baseItems
+          .where((i) => !widget.state.manifest.containsKey(i.itemId))
+          .toList();
+    }
+
+    final categories = <String>[];
+    for (final item in baseItems) {
+      final cat = item.vowelCategory;
+      if (cat != null && cat.isNotEmpty && !categories.contains(cat)) {
+        categories.add(cat);
+      }
+    }
+
+    var items = baseItems;
+    if (_selectedCategory != "all") {
+      items = baseItems
+          .where((i) => i.vowelCategory == _selectedCategory)
           .toList();
     }
 
@@ -74,64 +104,102 @@ class SimilarSoundsLessonView extends StatelessWidget {
           ),
         ),
 
+        if (categories.length > 1)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Row(
+              children: [
+                FilterChip(
+                  label: Text("সকল (${baseItems.length})"),
+                  selected: _selectedCategory == "all",
+                  onSelected: (_) => setState(() => _selectedCategory = "all"),
+                  selectedColor: primaryColor.withValues(alpha: 0.2),
+                ),
+                ...categories.map((cat) {
+                  return Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: FilterChip(
+                      label: Text(_categoryLabels[cat] ?? cat),
+                      selected: _selectedCategory == cat,
+                      onSelected: (_) =>
+                          setState(() => _selectedCategory = cat),
+                      selectedColor: primaryColor.withValues(alpha: 0.2),
+                    ),
+                  );
+                }),
+              ],
+            ),
+          ),
+
         // List of Similar Letters Comparison Cards
         Expanded(
-          child: ListView.builder(
-            padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
-            itemCount: items.length,
-            itemBuilder: (context, index) {
-              final item = items[index];
-              final bool isActive =
-                  state.activePlayingItemId == item.itemId;
-              final bool isCompleted = state.progress?.completedItemIds
-                      .contains(item.itemId) ??
-                  false;
-              final bool hasAudio =
-                  state.manifest[item.itemId]?.url != null;
+          child: items.isEmpty
+              ? Center(
+                  child: Text(
+                    widget.showMissingOnly
+                        ? "এই ফিল্টারে কোনো অডিও মিসিং নেই!"
+                        : "কোনো আইটেম পাওয়া যায়নি",
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                )
+              : ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
+                  itemCount: items.length,
+                  itemBuilder: (context, index) {
+                    final item = items[index];
+                    final bool isActive =
+                        widget.state.activePlayingItemId == item.itemId;
+                    final bool isCompleted = widget
+                            .state.progress?.completedItemIds
+                            .contains(item.itemId) ??
+                        false;
+                    final bool hasAudio =
+                        widget.state.manifest[item.itemId]?.url != null;
 
-              void openAdminSheet() {
-                AdminAudioUploadSheet.show(
-                  context: context,
-                  adminCubit: adminCubit,
-                  trackId: lesson.trackId,
-                  lessonId: lesson.lessonId,
-                  allItems: lesson.items,
-                  initialIndex: lesson.items.indexOf(item),
-                  manifest: state.manifest,
-                  onUploadSuccess: () {
-                    Fluttertoast.showToast(
-                      msg: "অডিও সফলভাবে সেভ করা হয়েছে!",
-                      gravity: ToastGravity.BOTTOM,
+                    void openAdminSheet() {
+                      AdminAudioUploadSheet.show(
+                        context: context,
+                        adminCubit: widget.adminCubit,
+                        trackId: widget.lesson.trackId,
+                        lessonId: widget.lesson.lessonId,
+                        allItems: widget.lesson.items,
+                        initialIndex: widget.lesson.items.indexOf(item),
+                        manifest: widget.state.manifest,
+                        onUploadSuccess: () {
+                          Fluttertoast.showToast(
+                            msg: "অডিও সফলভাবে সেভ করা হয়েছে!",
+                            gravity: ToastGravity.BOTTOM,
+                          );
+                        },
+                      );
+                    }
+
+                    return _SimilarLettersCard(
+                      item: item,
+                      scriptType: widget.state.scriptType,
+                      showTransliteration: widget.state.showTransliteration,
+                      isActive: isActive,
+                      isCompleted: isCompleted,
+                      hasAudio: hasAudio,
+                      isAdminMode: widget.isStudioMode,
+                      onTap: () {
+                        if (widget.isStudioMode) {
+                          openAdminSheet();
+                          return;
+                        }
+                        if (!hasAudio) {
+                          Fluttertoast.showToast(
+                            msg: "তুলনামূলক অডিও শীঘ্রই যুক্ত হচ্ছে",
+                            gravity: ToastGravity.BOTTOM,
+                          );
+                        }
+                        widget.cubit.playItem(item);
+                      },
+                      onAdminUploadTap: openAdminSheet,
                     );
                   },
-                );
-              }
-
-              return _SimilarLettersCard(
-                item: item,
-                scriptType: state.scriptType,
-                showTransliteration: state.showTransliteration,
-                isActive: isActive,
-                isCompleted: isCompleted,
-                hasAudio: hasAudio,
-                isAdminMode: isStudioMode,
-                onTap: () {
-                  if (isStudioMode) {
-                    openAdminSheet();
-                    return;
-                  }
-                  if (!hasAudio) {
-                    Fluttertoast.showToast(
-                      msg: "তুলনামূলক অডিও শীঘ্রই যুক্ত হচ্ছে",
-                      gravity: ToastGravity.BOTTOM,
-                    );
-                  }
-                  cubit.playItem(item);
-                },
-                onAdminUploadTap: openAdminSheet,
-              );
-            },
-          ),
+                ),
         ),
       ],
     );
@@ -166,6 +234,7 @@ class _SimilarLettersCard extends StatelessWidget {
     final theme = Theme.of(context);
     final primaryColor = theme.colorScheme.primary;
     final isDark = theme.brightness == Brightness.dark;
+    final arabicFont = qaidaArabicFontFamily(scriptType);
 
     final cardBg = isActive
         ? primaryColor.withValues(alpha: isDark ? 0.25 : 0.15)
@@ -209,10 +278,8 @@ class _SimilarLettersCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Header row with Arabic letters side-by-side
               Row(
                 children: [
-                  // Play button / indicator
                   Container(
                     width: 36,
                     height: 36,
@@ -231,19 +298,18 @@ class _SimilarLettersCard extends StatelessWidget {
                     ),
                   ),
                   const Gap(12),
-
-                  // Title and Transliteration
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          item.transliterationBn,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
+                        if (showTransliteration)
+                          Text(
+                            item.transliterationBn,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                            ),
                           ),
-                        ),
                         if (showTransliteration)
                           Text(
                             item.transliterationEn,
@@ -255,8 +321,6 @@ class _SimilarLettersCard extends StatelessWidget {
                       ],
                     ),
                   ),
-
-                  // Studio Mode Button
                   if (isAdminMode)
                     IconButton(
                       visualDensity: VisualDensity.compact,
@@ -272,70 +336,74 @@ class _SimilarLettersCard extends StatelessWidget {
                     ),
                 ],
               ),
-
               const Gap(10),
-
-              // Arabic Letters Row in large font
               Directionality(
                 textDirection: TextDirection.rtl,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: components.map((letter) {
-                    final isHeavy = [
-                      "ص",
-                      "ض",
-                      "ط",
-                      "ظ",
-                      "غ",
-                      "خ",
-                      "ق",
-                    ].contains(letter.trim());
-                    return Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 18,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: isHeavy
-                            ? Colors.deepOrange.withValues(alpha: 0.1)
-                            : primaryColor.withValues(alpha: 0.08),
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: isHeavy
-                              ? Colors.deepOrange.withValues(alpha: 0.3)
-                              : primaryColor.withValues(alpha: 0.2),
-                        ),
-                      ),
-                      child: Column(
-                        children: [
-                          Text(
-                            letter,
-                            style: TextStyle(
-                              fontFamily: "IndopakNastaleeq",
-                              fontSize: 34,
-                              fontWeight: FontWeight.bold,
-                              color: isHeavy
-                                  ? Colors.deepOrange.shade800
-                                  : primaryColor,
+                child: components.isNotEmpty
+                    ? Wrap(
+                        alignment: WrapAlignment.spaceEvenly,
+                        spacing: 10,
+                        runSpacing: 8,
+                        children: components.map((letter) {
+                          final isHeavy = isHeavyArabicLetter(letter);
+                          return Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 6,
                             ),
-                          ),
-                          if (isHeavy)
-                            Text(
-                              "মোটা হরফ",
-                              style: TextStyle(
-                                fontSize: 9.5,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.deepOrange.shade800,
+                            decoration: BoxDecoration(
+                              color: isHeavy
+                                  ? Colors.deepOrange.withValues(alpha: 0.1)
+                                  : primaryColor.withValues(alpha: 0.08),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: isHeavy
+                                    ? Colors.deepOrange.withValues(alpha: 0.3)
+                                    : primaryColor.withValues(alpha: 0.2),
                               ),
                             ),
-                        ],
+                            child: Column(
+                              children: [
+                                Text(
+                                  letter,
+                                  style: TextStyle(
+                                    fontFamily: arabicFont,
+                                    fontSize: 32,
+                                    fontWeight: FontWeight.bold,
+                                    color: isHeavy
+                                        ? Colors.deepOrange.shade800
+                                        : primaryColor,
+                                  ),
+                                ),
+                                if (isHeavy)
+                                  Text(
+                                    "মোটা হরফ",
+                                    style: TextStyle(
+                                      fontSize: 9.5,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.deepOrange.shade800,
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          );
+                        }).toList(),
+                      )
+                    : Center(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            qaidaArabicText(item, scriptType),
+                            style: TextStyle(
+                              fontFamily: arabicFont,
+                              fontSize: 32,
+                              fontWeight: FontWeight.bold,
+                              color: primaryColor,
+                            ),
+                          ),
+                        ),
                       ),
-                    );
-                  }).toList(),
-                ),
               ),
-
-              // Pronunciation Guidance Hint
               if (item.hintBn != null) ...[
                 const Gap(10),
                 Container(
@@ -352,7 +420,8 @@ class _SimilarLettersCard extends StatelessWidget {
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontSize: 11.5,
                       height: 1.35,
-                      color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.85),
+                      color: theme.textTheme.bodyMedium?.color
+                          ?.withValues(alpha: 0.85),
                       fontWeight: FontWeight.w500,
                     ),
                   ),

@@ -3,11 +3,11 @@
   "trackId": "noorani",
   "order": 4,
   "titleEn": "Compound Letters (Murakkabat)",
-  "titleBn": "মুরাক্কাবাত (যুক্ত হরফ)",
-  "subtitleBn": "হরফের মাথা ও নুকতা দেখে যুক্ত হরফ চেনার নিয়ম",
-  "subtitleEn": "Recognizing connected letters by their heads, bodies, and dots",
-  "ruleSummaryBn": "যুক্ত হরফ চেনার প্রধান উপায় হলো হরফের মাথা ও নুকতা খেয়াল করা। ডান দিক থেকে প্রতিটি হরফ পৃথকভাবে স্পষ্ট উচ্চারণে পাঠ করুন।",
-  "ruleSummaryEn": "Focus on the heads, stems, and dots of connected letters. Read each component letter clearly from right to left.",
+  "titleBn": "মুরাক্কাব (যুক্তাক্ষর ও হরফের মাথা)",
+  "subtitleBn": "আলিফ, ওয়াও ও ইয়ার সাথে যুক্ত হরফ এবং ১৩+৯ হরফের নকশা অনুযায়ী যুক্তাক্ষর",
+  "subtitleEn": "Recognizing connected Arabic letters by their heads, shapes, and dots",
+  "ruleSummaryBn": "ডানের হরফকে বামের হরফের সাথে মিলিয়ে লেখাকে মুরাক্কাব বলে। আরবি ২৯ হরফের মধ্যে ২২টি হরফ পরের হরফের সাথে যুক্ত হয় (১৩টি ও ৯টি হরফের নকশায়) এবং ৭টি হরফ (ا د ذ ر ز و ء) পরের হরফের সাথে যুক্ত হয় না।",
+  "ruleSummaryEn": "22 Arabic letters join with the following letter (in 13-shape and 9-shape families), while 7 letters (ا د ذ ر ز و ء) never connect forward.",
   "lessonType": "compound_deconstruction",
   "gridColumns": 3,
   "items": [
@@ -18,12 +18,13 @@
       "transliterationEn": "Laam-Alif",
       "transliterationBn": "লাম-আলিফ",
       "tajweedTag": "none",
+      "displayOrder": 1,
+      "vowelCategory": "alif_join",
       "breakdownComponents": [
         "ل",
         "ا"
       ],
-      "hintBn": "লাম ও আলিফের সংযোগ",
-      "displayOrder": 1
+      "hintBn": "লামের মাথার সাথে আলিফ"
     },
     {
       "itemId": "noorani_l04_i02",
@@ -32,324 +33,743 @@
       "transliterationEn": "Baa-Alif",
       "transliterationBn": "বা-আলিফ",
       "tajweedTag": "none",
+      "displayOrder": 2,
+      "vowelCategory": "alif_join",
       "breakdownComponents": [
         "ب",
         "ا"
       ],
-      "hintBn": "বা-এর মাথার সাথে আলিফ",
-      "displayOrder": 2
+      "hintBn": "নিচে ১ নুকতা বা + আলিফ"
     },
     {
       "itemId": "noorani_l04_i03",
+      "arabicIndopak": "نا",
+      "arabicUthmani": "نا",
+      "transliterationEn": "Noon-Alif",
+      "transliterationBn": "নূন-আলিফ",
+      "tajweedTag": "none",
+      "displayOrder": 3,
+      "vowelCategory": "alif_join",
+      "breakdownComponents": [
+        "ن",
+        "ا"
+      ],
+      "hintBn": "উপরে ১ নুকতা নূন + আলিফ"
+    },
+    {
+      "itemId": "noorani_l04_i04",
+      "arabicIndopak": "يا",
+      "arabicUthmani": "يا",
+      "transliterationEn": "Yaa-Alif",
+      "transliterationBn": "ইয়া-আলিফ",
+      "tajweedTag": "none",
+      "displayOrder": 4,
+      "vowelCategory": "alif_join",
+      "breakdownComponents": [
+        "ي",
+        "ا"
+      ],
+      "hintBn": "নিচে ২ নুকতা ইয়া + আলিফ"
+    },
+    {
+      "itemId": "noorani_l04_i05",
       "arabicIndopak": "تا",
       "arabicUthmani": "تا",
       "transliterationEn": "Taa-Alif",
       "transliterationBn": "তা-আলিফ",
       "tajweedTag": "none",
+      "displayOrder": 5,
+      "vowelCategory": "alif_join",
       "breakdownComponents": [
         "ت",
         "ا"
       ],
-      "hintBn": "উপরে দুই নুকতা হলো তা",
-      "displayOrder": 3
+      "hintBn": "উপরে ২ নুকতা তা + আলিফ"
     },
     {
-      "itemId": "noorani_l04_i04",
+      "itemId": "noorani_l04_i06",
       "arabicIndopak": "ثا",
       "arabicUthmani": "ثا",
       "transliterationEn": "Thaa-Alif",
       "transliterationBn": "ছা-আলিফ",
       "tajweedTag": "none",
+      "displayOrder": 6,
+      "vowelCategory": "alif_join",
       "breakdownComponents": [
         "ث",
         "ا"
       ],
-      "hintBn": "উপরে তিন নুকতা হলো ছা",
-      "displayOrder": 4
+      "hintBn": "উপরে ৩ নুকতা ছা + আলিফ"
     },
     {
-      "itemId": "noorani_l04_i05",
+      "itemId": "noorani_l04_i07",
       "arabicIndopak": "جا",
       "arabicUthmani": "جا",
       "transliterationEn": "Jeem-Alif",
       "transliterationBn": "জীম-আলিফ",
       "tajweedTag": "none",
+      "displayOrder": 7,
+      "vowelCategory": "alif_join",
       "breakdownComponents": [
         "ج",
         "ا"
       ],
-      "hintBn": "নীচে এক নুকতা জীম",
-      "displayOrder": 5
+      "hintBn": "নিচে ১ নুকতা জীমের মাথা + আলিফ"
     },
     {
-      "itemId": "noorani_l04_i06",
+      "itemId": "noorani_l04_i08",
       "arabicIndopak": "حا",
       "arabicUthmani": "حا",
       "transliterationEn": "Haa-Alif",
       "transliterationBn": "হা-আলিফ",
       "tajweedTag": "none",
+      "displayOrder": 8,
+      "vowelCategory": "alif_join",
       "breakdownComponents": [
         "ح",
         "ا"
       ],
-      "hintBn": "নুকতাহীন মাথা হলো হা",
-      "displayOrder": 6
+      "hintBn": "নুকতাহীন হা-এর মাথা + আলিফ"
     },
     {
-      "itemId": "noorani_l04_i07",
+      "itemId": "noorani_l04_i09",
       "arabicIndopak": "خا",
       "arabicUthmani": "خا",
       "transliterationEn": "Khaa-Alif",
       "transliterationBn": "খা-আলিফ",
       "tajweedTag": "istila",
+      "displayOrder": 9,
+      "vowelCategory": "alif_join",
       "breakdownComponents": [
         "خ",
         "ا"
       ],
-      "hintBn": "উপরে এক নুকতা মোটা খা",
-      "displayOrder": 7
-    },
-    {
-      "itemId": "noorani_l04_i08",
-      "arabicIndopak": "بل",
-      "arabicUthmani": "بل",
-      "transliterationEn": "Baa-Laam",
-      "transliterationBn": "বা-লাম",
-      "tajweedTag": "none",
-      "breakdownComponents": [
-        "ب",
-        "ل"
-      ],
-      "hintBn": "প্রথমে বা, শেষে লাম",
-      "displayOrder": 8
-    },
-    {
-      "itemId": "noorani_l04_i09",
-      "arabicIndopak": "تل",
-      "arabicUthmani": "تل",
-      "transliterationEn": "Taa-Laam",
-      "transliterationBn": "তা-লাম",
-      "tajweedTag": "none",
-      "breakdownComponents": [
-        "ت",
-        "ل"
-      ],
-      "hintBn": "প্রথমে তা, শেষে লাম",
-      "displayOrder": 9
+      "hintBn": "উপরে ১ নুকতা মোটা খা-এর মাথা + আলিফ"
     },
     {
       "itemId": "noorani_l04_i10",
-      "arabicIndopak": "كل",
-      "arabicUthmani": "كل",
-      "transliterationEn": "Kaaf-Laam",
-      "transliterationBn": "কাফ-লাম",
+      "arabicIndopak": "سا",
+      "arabicUthmani": "سا",
+      "transliterationEn": "Seen-Alif",
+      "transliterationBn": "সীন-আলিফ",
       "tajweedTag": "none",
+      "displayOrder": 10,
+      "vowelCategory": "alif_join",
       "breakdownComponents": [
-        "ك",
-        "ل"
+        "س",
+        "ا"
       ],
-      "hintBn": "কাফের বাঁকা রূপের সাথে লাম",
-      "displayOrder": 10
+      "hintBn": "সীন-এর ৩ দাঁতের মাথা + আলিফ"
     },
     {
       "itemId": "noorani_l04_i11",
-      "arabicIndopak": "كب",
-      "arabicUthmani": "كب",
-      "transliterationEn": "Kaaf-Baa",
-      "transliterationBn": "কাফ-বা",
-      "tajweedTag": "none",
+      "arabicIndopak": "صا",
+      "arabicUthmani": "صا",
+      "transliterationEn": "Saad-Alif",
+      "transliterationBn": "ছোয়াদ-আলিফ",
+      "tajweedTag": "istila",
+      "displayOrder": 11,
+      "vowelCategory": "alif_join",
       "breakdownComponents": [
-        "ك",
-        "ب"
+        "ص",
+        "ا"
       ],
-      "hintBn": "কাফ এবং বা",
-      "displayOrder": 11
+      "hintBn": "ছোয়াদের গোল মাথা + আলিফ"
     },
     {
       "itemId": "noorani_l04_i12",
-      "arabicIndopak": "کت",
-      "arabicUthmani": "كت",
-      "transliterationEn": "Kaaf-Taa",
-      "transliterationBn": "কাফ-তা",
-      "tajweedTag": "none",
+      "arabicIndopak": "طا",
+      "arabicUthmani": "طا",
+      "transliterationEn": "Twaa-Alif",
+      "transliterationBn": "ত্বোয়া-আলিফ",
+      "tajweedTag": "istila",
+      "displayOrder": 12,
+      "vowelCategory": "alif_join",
       "breakdownComponents": [
-        "ك",
-        "ت"
+        "ط",
+        "ا"
       ],
-      "hintBn": "কাফ এবং তা",
-      "displayOrder": 12
+      "hintBn": "ত্বোয়ার মাথা + আলিফ"
     },
     {
       "itemId": "noorani_l04_i13",
-      "arabicIndopak": "بت",
-      "arabicUthmani": "بت",
-      "transliterationEn": "Baa-Taa",
-      "transliterationBn": "বা-তা",
+      "arabicIndopak": "عا",
+      "arabicUthmani": "عا",
+      "transliterationEn": "Ayn-Alif",
+      "transliterationBn": "আইন-আলিফ",
       "tajweedTag": "none",
+      "displayOrder": 13,
+      "vowelCategory": "alif_join",
       "breakdownComponents": [
-        "ب",
-        "ت"
+        "ع",
+        "ا"
       ],
-      "hintBn": "নীচে এক নুকতা বা, উপরে দুই নুকতা তা",
-      "displayOrder": 13
+      "hintBn": "আইনের বাঁকা মাথা + আলিফ"
     },
     {
       "itemId": "noorani_l04_i14",
-      "arabicIndopak": "ثب",
-      "arabicUthmani": "ثب",
-      "transliterationEn": "Thaa-Baa",
-      "transliterationBn": "ছা-বা",
+      "arabicIndopak": "كا",
+      "arabicUthmani": "كا",
+      "transliterationEn": "Kaaf-Alif",
+      "transliterationBn": "কাফ-আলিফ",
       "tajweedTag": "none",
+      "displayOrder": 14,
+      "vowelCategory": "alif_join",
       "breakdownComponents": [
-        "ث",
-        "ب"
+        "ك",
+        "ا"
       ],
-      "hintBn": "উপরে তিন নুকতা ছা, নীচে এক নুকতা বা",
-      "displayOrder": 14
+      "hintBn": "কাফের বাঁকা মাথা + আলিফ"
     },
     {
       "itemId": "noorani_l04_i15",
-      "arabicIndopak": "نت",
-      "arabicUthmani": "نت",
-      "transliterationEn": "Noon-Taa",
-      "transliterationBn": "নূন-তা",
+      "arabicIndopak": "بو",
+      "arabicUthmani": "بو",
+      "transliterationEn": "Baa-Waaw",
+      "transliterationBn": "বা-ওয়াও",
       "tajweedTag": "none",
+      "displayOrder": 15,
+      "vowelCategory": "waw_yaa_join",
       "breakdownComponents": [
-        "ن",
-        "ت"
+        "ب",
+        "و"
       ],
-      "hintBn": "উপরে এক নুকতা নূন, দুই নুকতা তা",
-      "displayOrder": 15
+      "hintBn": "এক দাঁতের নিচে ১ নুকতা বা + ওয়াও"
     },
     {
       "itemId": "noorani_l04_i16",
-      "arabicIndopak": "تن",
-      "arabicUthmani": "تن",
-      "transliterationEn": "Taa-Noon",
-      "transliterationBn": "তা-নূন",
+      "arabicIndopak": "جو",
+      "arabicUthmani": "جو",
+      "transliterationEn": "Jeem-Waaw",
+      "transliterationBn": "জীম-ওয়াও",
       "tajweedTag": "none",
+      "displayOrder": 16,
+      "vowelCategory": "waw_yaa_join",
       "breakdownComponents": [
-        "ت",
-        "ن"
+        "ج",
+        "و"
       ],
-      "hintBn": "প্রথমে তা, শেষে গোল নূন",
-      "displayOrder": 16
+      "hintBn": "জীমের মাথা + ওয়াও"
     },
     {
       "itemId": "noorani_l04_i17",
+      "arabicIndopak": "سو",
+      "arabicUthmani": "سو",
+      "transliterationEn": "Seen-Waaw",
+      "transliterationBn": "সীন-ওয়াও",
+      "tajweedTag": "none",
+      "displayOrder": 17,
+      "vowelCategory": "waw_yaa_join",
+      "breakdownComponents": [
+        "س",
+        "و"
+      ],
+      "hintBn": "সীনের ৩ দাঁত + ওয়াও"
+    },
+    {
+      "itemId": "noorani_l04_i18",
+      "arabicIndopak": "صو",
+      "arabicUthmani": "صو",
+      "transliterationEn": "Saad-Waaw",
+      "transliterationBn": "ছোয়াদ-ওয়াও",
+      "tajweedTag": "istila",
+      "displayOrder": 18,
+      "vowelCategory": "waw_yaa_join",
+      "breakdownComponents": [
+        "ص",
+        "و"
+      ],
+      "hintBn": "ছোয়াদের মাথা + ওয়াও"
+    },
+    {
+      "itemId": "noorani_l04_i19",
+      "arabicIndopak": "فو",
+      "arabicUthmani": "فو",
+      "transliterationEn": "Faa-Waaw",
+      "transliterationBn": "ফা-ওয়াও",
+      "tajweedTag": "none",
+      "displayOrder": 19,
+      "vowelCategory": "waw_yaa_join",
+      "breakdownComponents": [
+        "ف",
+        "و"
+      ],
+      "hintBn": "উপরে ১ নুকতা ফা + ওয়াও"
+    },
+    {
+      "itemId": "noorani_l04_i20",
+      "arabicIndopak": "قو",
+      "arabicUthmani": "قو",
+      "transliterationEn": "Qaaf-Waaw",
+      "transliterationBn": "ক্বাফ-ওয়াও",
+      "tajweedTag": "istila",
+      "displayOrder": 20,
+      "vowelCategory": "waw_yaa_join",
+      "breakdownComponents": [
+        "ق",
+        "و"
+      ],
+      "hintBn": "উপরে ২ নুকতা ক্বাফ + ওয়াও"
+    },
+    {
+      "itemId": "noorani_l04_i21",
       "arabicIndopak": "بي",
       "arabicUthmani": "بي",
       "transliterationEn": "Baa-Yaa",
       "transliterationBn": "বা-ইয়া",
       "tajweedTag": "none",
+      "displayOrder": 21,
+      "vowelCategory": "waw_yaa_join",
       "breakdownComponents": [
         "ب",
         "ي"
       ],
-      "hintBn": "বা-এর সাথে খাঁটি ইয়া",
-      "displayOrder": 17
-    },
-    {
-      "itemId": "noorani_l04_i18",
-      "arabicIndopak": "يب",
-      "arabicUthmani": "يب",
-      "transliterationEn": "Yaa-Baa",
-      "transliterationBn": "ইয়া-বা",
-      "tajweedTag": "none",
-      "breakdownComponents": [
-        "ي",
-        "ب"
-      ],
-      "hintBn": "নীচে দুই নুকতা ইয়া, এক নুকতা বা",
-      "displayOrder": 18
-    },
-    {
-      "itemId": "noorani_l04_i19",
-      "arabicIndopak": "نتا",
-      "arabicUthmani": "نتا",
-      "transliterationEn": "Noon-Taa-Alif",
-      "transliterationBn": "নূন-তা-আলিফ",
-      "tajweedTag": "none",
-      "breakdownComponents": [
-        "ن",
-        "ت",
-        "ا"
-      ],
-      "hintBn": "তিন হরফ: নূন + তা + আলিফ",
-      "displayOrder": 19
-    },
-    {
-      "itemId": "noorani_l04_i20",
-      "arabicIndopak": "يثب",
-      "arabicUthmani": "يثب",
-      "transliterationEn": "Yaa-Thaa-Baa",
-      "transliterationBn": "ইয়া-ছা-বা",
-      "tajweedTag": "none",
-      "breakdownComponents": [
-        "ي",
-        "ث",
-        "ب"
-      ],
-      "hintBn": "তিন হরফ: ইয়া + ছা + বা",
-      "displayOrder": 20
-    },
-    {
-      "itemId": "noorani_l04_i21",
-      "arabicIndopak": "بلى",
-      "arabicUthmani": "بلى",
-      "transliterationEn": "Baa-Laam-Yaa",
-      "transliterationBn": "বা-লাম-ইয়া",
-      "tajweedTag": "none",
-      "breakdownComponents": [
-        "ب",
-        "ل",
-        "ى"
-      ],
-      "hintBn": "তিন হরফ: বা + লাম + ইয়া",
-      "displayOrder": 21
+      "hintBn": "বা + খাঁটি ইয়া"
     },
     {
       "itemId": "noorani_l04_i22",
-      "arabicIndopak": "نحت",
-      "arabicUthmani": "نحت",
-      "transliterationEn": "Noon-Haa-Taa",
-      "transliterationBn": "নূন-হা-তা",
+      "arabicIndopak": "حي",
+      "arabicUthmani": "حي",
+      "transliterationEn": "Haa-Yaa",
+      "transliterationBn": "হা-ইয়া",
       "tajweedTag": "none",
+      "displayOrder": 22,
+      "vowelCategory": "waw_yaa_join",
       "breakdownComponents": [
-        "ن",
         "ح",
-        "ت"
+        "ي"
       ],
-      "hintBn": "তিন হরফ: নূন + হা + তা",
-      "displayOrder": 22
+      "hintBn": "নুকতাহীন হা + ইয়া"
     },
     {
       "itemId": "noorani_l04_i23",
-      "arabicIndopak": "سم",
-      "arabicUthmani": "سم",
-      "transliterationEn": "Seen-Meem",
-      "transliterationBn": "সীন-মীম",
+      "arabicIndopak": "سي",
+      "arabicUthmani": "سي",
+      "transliterationEn": "Seen-Yaa",
+      "transliterationBn": "সীন-ইয়া",
       "tajweedTag": "none",
+      "displayOrder": 23,
+      "vowelCategory": "waw_yaa_join",
       "breakdownComponents": [
         "س",
-        "م"
+        "ي"
       ],
-      "hintBn": "সীন-এর দাঁত ও মীম",
-      "displayOrder": 23
+      "hintBn": "সীন + ইয়া"
     },
     {
       "itemId": "noorani_l04_i24",
-      "arabicIndopak": "حم",
-      "arabicUthmani": "حم",
-      "transliterationEn": "Haa-Meem",
-      "transliterationBn": "হা-মীম",
+      "arabicIndopak": "عي",
+      "arabicUthmani": "عي",
+      "transliterationEn": "Ayn-Yaa",
+      "transliterationBn": "আইন-ইয়া",
       "tajweedTag": "none",
+      "displayOrder": 24,
+      "vowelCategory": "waw_yaa_join",
+      "breakdownComponents": [
+        "ع",
+        "ي"
+      ],
+      "hintBn": "আইনের মাথা + ইয়া"
+    },
+    {
+      "itemId": "noorani_l04_i25",
+      "arabicIndopak": "كي",
+      "arabicUthmani": "كي",
+      "transliterationEn": "Kaaf-Yaa",
+      "transliterationBn": "কাফ-ইয়া",
+      "tajweedTag": "none",
+      "displayOrder": 25,
+      "vowelCategory": "waw_yaa_join",
+      "breakdownComponents": [
+        "ك",
+        "ي"
+      ],
+      "hintBn": "কাফের মাথা + ইয়া"
+    },
+    {
+      "itemId": "noorani_l04_i26",
+      "arabicIndopak": "هي",
+      "arabicUthmani": "هي",
+      "transliterationEn": "Haa-Yaa (Round)",
+      "transliterationBn": "গোল হা-ইয়া",
+      "tajweedTag": "none",
+      "displayOrder": 26,
+      "vowelCategory": "waw_yaa_join",
+      "breakdownComponents": [
+        "ه",
+        "ي"
+      ],
+      "hintBn": "গোল হা-এর মাথা + ইয়া"
+    },
+    {
+      "itemId": "noorani_l04_i27",
+      "arabicIndopak": "بنن",
+      "arabicUthmani": "بنن",
+      "transliterationEn": "Baa-Noon-Noon",
+      "transliterationBn": "বা-নূন-নূন",
+      "tajweedTag": "none",
+      "displayOrder": 27,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ب",
+        "ن",
+        "ن"
+      ],
+      "hintBn": "নিচে ১ নুকতা বা, উপরে ১ নুকতা নূন, শেষে গোল নূন"
+    },
+    {
+      "itemId": "noorani_l04_i28",
+      "arabicIndopak": "تين",
+      "arabicUthmani": "تين",
+      "transliterationEn": "Taa-Yaa-Noon",
+      "transliterationBn": "তা-ইয়া-নূন",
+      "tajweedTag": "none",
+      "displayOrder": 28,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ت",
+        "ي",
+        "ن"
+      ],
+      "hintBn": "উপরে ২ নুকতা তা, নিচে ২ নুকতা ইয়া, শেষে নূন"
+    },
+    {
+      "itemId": "noorani_l04_i29",
+      "arabicIndopak": "يتن",
+      "arabicUthmani": "يتن",
+      "transliterationEn": "Yaa-Taa-Noon",
+      "transliterationBn": "ইয়া-তা-নূন",
+      "tajweedTag": "none",
+      "displayOrder": 29,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ي",
+        "ت",
+        "ن"
+      ],
+      "hintBn": "নিচে ২ নুকতা ইয়া, উপরে ২ নুকতা তা, শেষে নূন"
+    },
+    {
+      "itemId": "noorani_l04_i30",
+      "arabicIndopak": "ثثن",
+      "arabicUthmani": "ثثن",
+      "transliterationEn": "Thaa-Thaa-Noon",
+      "transliterationBn": "ছা-ছা-নূন",
+      "tajweedTag": "none",
+      "displayOrder": 30,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ث",
+        "ث",
+        "ن"
+      ],
+      "hintBn": "উপরে ৩ নুকতা ছা, ছা, শেষে নূন"
+    },
+    {
+      "itemId": "noorani_l04_i31",
+      "arabicIndopak": "حجج",
+      "arabicUthmani": "حجج",
+      "transliterationEn": "Haa-Jeem-Jeem",
+      "transliterationBn": "হা-জীম-জীম",
+      "tajweedTag": "none",
+      "displayOrder": 31,
+      "vowelCategory": "three_letter",
       "breakdownComponents": [
         "ح",
+        "ج",
+        "ج"
+      ],
+      "hintBn": "নুকতাহীন হা + নিচে ১ নুকতা জীম + জীম"
+    },
+    {
+      "itemId": "noorani_l04_i32",
+      "arabicIndopak": "تحت",
+      "arabicUthmani": "تحت",
+      "transliterationEn": "Taa-Haa-Taa",
+      "transliterationBn": "তা-হা-তা",
+      "tajweedTag": "none",
+      "displayOrder": 32,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ت",
+        "ح",
+        "ت"
+      ],
+      "hintBn": "তা + নুকতাহীন হা + তা"
+    },
+    {
+      "itemId": "noorani_l04_i33",
+      "arabicIndopak": "يجد",
+      "arabicUthmani": "يجد",
+      "transliterationEn": "Yaa-Jeem-Daal",
+      "transliterationBn": "ইয়া-জীম-দাল",
+      "tajweedTag": "none",
+      "displayOrder": 33,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ي",
+        "ج",
+        "د"
+      ],
+      "hintBn": "ইয়া + জীম + দাল"
+    },
+    {
+      "itemId": "noorani_l04_i34",
+      "arabicIndopak": "بحث",
+      "arabicUthmani": "بحث",
+      "transliterationEn": "Baa-Haa-Thaa",
+      "transliterationBn": "বা-হা-ছা",
+      "tajweedTag": "none",
+      "displayOrder": 34,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ب",
+        "ح",
+        "ث"
+      ],
+      "hintBn": "বা + হা + ছা"
+    },
+    {
+      "itemId": "noorani_l04_i35",
+      "arabicIndopak": "يهب",
+      "arabicUthmani": "يهب",
+      "transliterationEn": "Yaa-Haa-Baa",
+      "transliterationBn": "ইয়া-হা-বা",
+      "tajweedTag": "none",
+      "displayOrder": 35,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ي",
+        "ح",
+        "ب"
+      ],
+      "hintBn": "ইয়া + হা + বা"
+    },
+    {
+      "itemId": "noorani_l04_i36",
+      "arabicIndopak": "بهم",
+      "arabicUthmani": "بهم",
+      "transliterationEn": "Baa-Haa-Meem",
+      "transliterationBn": "বা-হা-মীম",
+      "tajweedTag": "none",
+      "displayOrder": 36,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ب",
+        "ه",
         "م"
       ],
-      "hintBn": "হা এবং মীম",
-      "displayOrder": 24
+      "hintBn": "বা + মধ্যের হা + মীম"
+    },
+    {
+      "itemId": "noorani_l04_i37",
+      "arabicIndopak": "لطيف",
+      "arabicUthmani": "لطيف",
+      "transliterationEn": "Laam-Twaa-Yaa-Faa",
+      "transliterationBn": "লাম-ত্বোয়া-ইয়া-ফা",
+      "tajweedTag": "none",
+      "displayOrder": 37,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ل",
+        "ط",
+        "ي",
+        "ف"
+      ],
+      "hintBn": "লাম + ত্বোয়া + ইয়া + ফা"
+    },
+    {
+      "itemId": "noorani_l04_i38",
+      "arabicIndopak": "قلم",
+      "arabicUthmani": "قلم",
+      "transliterationEn": "Qaaf-Laam-Meem",
+      "transliterationBn": "ক্বাফ-লাম-মীম",
+      "tajweedTag": "none",
+      "displayOrder": 38,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ق",
+        "ل",
+        "م"
+      ],
+      "hintBn": "ক্বাফ + লাম + মীম"
+    },
+    {
+      "itemId": "noorani_l04_i39",
+      "arabicIndopak": "نفس",
+      "arabicUthmani": "نفس",
+      "transliterationEn": "Noon-Faa-Seen",
+      "transliterationBn": "নূন-ফা-সীন",
+      "tajweedTag": "none",
+      "displayOrder": 39,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ن",
+        "ف",
+        "س"
+      ],
+      "hintBn": "নূন + ফা + সীন"
+    },
+    {
+      "itemId": "noorani_l04_i40",
+      "arabicIndopak": "كسب",
+      "arabicUthmani": "كسب",
+      "transliterationEn": "Kaaf-Seen-Baa",
+      "transliterationBn": "কাফ-সীন-বা",
+      "tajweedTag": "none",
+      "displayOrder": 40,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ك",
+        "س",
+        "ب"
+      ],
+      "hintBn": "কাফ + সীন + বা"
+    },
+    {
+      "itemId": "noorani_l04_i41",
+      "arabicIndopak": "لعلك",
+      "arabicUthmani": "لعلك",
+      "transliterationEn": "Laam-Ayn-Laam-Kaaf",
+      "transliterationBn": "লাম-আইন-লাম-কাফ",
+      "tajweedTag": "none",
+      "displayOrder": 41,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "ل",
+        "ع",
+        "ل",
+        "ك"
+      ],
+      "hintBn": "লাম + মধ্যের আইন + লাম + শেষের কাফ"
+    },
+    {
+      "itemId": "noorani_l04_i42",
+      "arabicIndopak": "جعلن",
+      "arabicUthmani": "جعلن",
+      "transliterationEn": "Jeem-Ayn-Laam-Noon",
+      "transliterationBn": "জীম-আইন-লাম-নূন",
+      "tajweedTag": "none",
+      "displayOrder": 42,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "ج",
+        "ع",
+        "ل",
+        "ن"
+      ],
+      "hintBn": "জীম + মধ্যের আইন + লাম + নূন"
+    },
+    {
+      "itemId": "noorani_l04_i43",
+      "arabicIndopak": "نعمت",
+      "arabicUthmani": "نعمت",
+      "transliterationEn": "Noon-Ayn-Meem-Taa",
+      "transliterationBn": "নূন-আইন-মীম-তা",
+      "tajweedTag": "none",
+      "displayOrder": 43,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "ن",
+        "ع",
+        "م",
+        "ت"
+      ],
+      "hintBn": "নূন + আইন + মীম + তা"
+    },
+    {
+      "itemId": "noorani_l04_i44",
+      "arabicIndopak": "ممتحن",
+      "arabicUthmani": "ممتحن",
+      "transliterationEn": "Meem-Meem-Taa-Haa-Noon",
+      "transliterationBn": "মীম-মীম-তা-হা-নূন",
+      "tajweedTag": "none",
+      "displayOrder": 44,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "م",
+        "م",
+        "ت",
+        "ح",
+        "ن"
+      ],
+      "hintBn": "মীম + মীম + তা + হা + নূন"
+    },
+    {
+      "itemId": "noorani_l04_i45",
+      "arabicIndopak": "ينقلب",
+      "arabicUthmani": "ينقلب",
+      "transliterationEn": "Yaa-Noon-Qaaf-Laam-Baa",
+      "transliterationBn": "ইয়া-নূন-ক্বাফ-লাম-বা",
+      "tajweedTag": "none",
+      "displayOrder": 45,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "ي",
+        "ن",
+        "ق",
+        "ل",
+        "ب"
+      ],
+      "hintBn": "ইয়া + নূন + ক্বাফ + লাম + বা"
+    },
+    {
+      "itemId": "noorani_l04_i46",
+      "arabicIndopak": "مصطفى",
+      "arabicUthmani": "مصطفى",
+      "transliterationEn": "Meem-Saad-Twaa-Faa-Yaa",
+      "transliterationBn": "মীম-ছোয়াদ-ত্বোয়া-ফা-ইয়া",
+      "tajweedTag": "none",
+      "displayOrder": 46,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "م",
+        "ص",
+        "ط",
+        "ف",
+        "ى"
+      ],
+      "hintBn": "মীম + ছোয়াদ + ত্বোয়া + ফা + ইয়া"
+    },
+    {
+      "itemId": "noorani_l04_i47",
+      "arabicIndopak": "يستغفر",
+      "arabicUthmani": "يستغفر",
+      "transliterationEn": "Yaa-Seen-Taa-Ghayn-Faa-Raa",
+      "transliterationBn": "ইয়া-সীন-তা-গাইন-ফা-র",
+      "tajweedTag": "none",
+      "displayOrder": 47,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "ي",
+        "س",
+        "ت",
+        "غ",
+        "ف",
+        "ر"
+      ],
+      "hintBn": "৬টি যুক্ত হরফ মাথা ও নুকতা দেখে চিনুন"
+    },
+    {
+      "itemId": "noorani_l04_i48",
+      "arabicIndopak": "لنسئلنهم",
+      "arabicUthmani": "لنسئلنهم",
+      "transliterationEn": "Laam-Noon-Seen-Hamzah-Laam-Noon-Haa-Meem",
+      "transliterationBn": "লাম-নূন-সীন-হামযাহ-লাম-নূন-হা-মীম",
+      "tajweedTag": "none",
+      "displayOrder": 48,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "ل",
+        "ن",
+        "س",
+        "ئ",
+        "ل",
+        "ن",
+        "ه",
+        "م"
+      ],
+      "hintBn": "৮ হরফের যুক্তাক্ষর — ডান থেকে প্রতিটি হরফ পৃথক করে পড়ুন"
     }
   ]
 }

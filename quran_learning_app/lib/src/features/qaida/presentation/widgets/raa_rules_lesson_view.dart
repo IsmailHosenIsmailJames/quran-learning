@@ -3,6 +3,7 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.d
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_state.dart";
+import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/admin_audio_upload_sheet.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
@@ -38,19 +39,41 @@ class _RaaRulesLessonViewState extends State<RaaRulesLessonView> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final primaryColor = theme.colorScheme.primary;
-    final isIndopak = widget.state.scriptType == "indopak";
+    final arabicFont = qaidaArabicFontFamily(widget.state.scriptType);
 
-    var items = widget.lesson.items;
+    var baseItems = widget.lesson.items;
     if (widget.isStudioMode && widget.showMissingOnly) {
-      items = items
+      baseItems = baseItems
           .where((i) => widget.state.manifest[i.itemId]?.url == null)
           .toList();
     }
 
+    final bool hasPur = baseItems.any((i) => i.vowelCategory == "pur");
+    final bool hasBareeq = baseItems.any((i) => i.vowelCategory == "bareeq");
+    final bool hasImalah = baseItems.any((i) => i.vowelCategory == "imalah");
+    final bool hasLamAllah = baseItems.any(
+      (i) =>
+          i.vowelCategory == "lam_allah" ||
+          i.vowelCategory == "lam_allah_pur" ||
+          i.vowelCategory == "lam_allah_bareeq",
+    );
+
+    var items = baseItems;
     if (_selectedCategory == "pur") {
-      items = items.where((i) => i.vowelCategory == "pur").toList();
+      items = baseItems.where((i) => i.vowelCategory == "pur").toList();
     } else if (_selectedCategory == "bareeq") {
-      items = items.where((i) => i.vowelCategory == "bareeq").toList();
+      items = baseItems.where((i) => i.vowelCategory == "bareeq").toList();
+    } else if (_selectedCategory == "imalah") {
+      items = baseItems.where((i) => i.vowelCategory == "imalah").toList();
+    } else if (_selectedCategory == "lam_allah") {
+      items = baseItems
+          .where(
+            (i) =>
+                i.vowelCategory == "lam_allah" ||
+                i.vowelCategory == "lam_allah_pur" ||
+                i.vowelCategory == "lam_allah_bareeq",
+          )
+          .toList();
     }
 
     final width = MediaQuery.of(context).size.width;
@@ -58,51 +81,82 @@ class _RaaRulesLessonViewState extends State<RaaRulesLessonView> {
 
     return Column(
       children: [
-        // Pur vs Bareeq Filter Chips
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
               FilterChip(
-                label: const Text("সকল ‘র’"),
+                label: Text("সকল নিয়ম (${baseItems.length})"),
                 selected: _selectedCategory == "all",
                 onSelected: (_) => setState(() => _selectedCategory = "all"),
               ),
-              const Gap(8),
-              FilterChip(
-                avatar: const Icon(
-                  Icons.circle,
-                  size: 14,
-                  color: Colors.deepOrange,
+              if (hasPur) ...[
+                const Gap(8),
+                FilterChip(
+                  avatar: const Icon(
+                    Icons.circle,
+                    size: 14,
+                    color: Colors.deepOrange,
+                  ),
+                  label: const Text("‘র’ পুর (মোটা - তাফখীম)"),
+                  selected: _selectedCategory == "pur",
+                  onSelected: (_) => setState(() => _selectedCategory = "pur"),
                 ),
-                label: const Text("‘র’ পুর (মোটা - তাফখীম)"),
-                selected: _selectedCategory == "pur",
-                onSelected: (_) => setState(() => _selectedCategory = "pur"),
-              ),
-              const Gap(8),
-              FilterChip(
-                avatar: const Icon(
-                  Icons.circle,
-                  size: 14,
-                  color: Colors.blue,
+              ],
+              if (hasBareeq) ...[
+                const Gap(8),
+                FilterChip(
+                  avatar: const Icon(
+                    Icons.circle,
+                    size: 14,
+                    color: Colors.blue,
+                  ),
+                  label: const Text("‘র’ বারিক (চিকন - তারক্বীক্ব)"),
+                  selected: _selectedCategory == "bareeq",
+                  onSelected: (_) =>
+                      setState(() => _selectedCategory = "bareeq"),
                 ),
-                label: const Text("‘র’ বারিক (চিকন - তারক্বীক্ব)"),
-                selected: _selectedCategory == "bareeq",
-                onSelected: (_) => setState(() => _selectedCategory = "bareeq"),
-              ),
+              ],
+              if (hasImalah) ...[
+                const Gap(8),
+                FilterChip(
+                  avatar: const Icon(
+                    Icons.circle,
+                    size: 14,
+                    color: Colors.purple,
+                  ),
+                  label: const Text("ইমালাহ (مَجْرٰهَا)"),
+                  selected: _selectedCategory == "imalah",
+                  onSelected: (_) =>
+                      setState(() => _selectedCategory = "imalah"),
+                ),
+              ],
+              if (hasLamAllah) ...[
+                const Gap(8),
+                FilterChip(
+                  avatar: const Icon(
+                    Icons.circle,
+                    size: 14,
+                    color: Colors.teal,
+                  ),
+                  label: const Text("আল্লাহ শব্দের লাম"),
+                  selected: _selectedCategory == "lam_allah",
+                  onSelected: (_) =>
+                      setState(() => _selectedCategory = "lam_allah"),
+                ),
+              ],
             ],
           ),
         ),
 
-        // Grid of Raa Items
         Expanded(
           child: items.isEmpty
               ? Center(
                   child: Text(
                     widget.showMissingOnly
                         ? "এই ফিল্টারে কোনো অডিও মিসিং নেই!"
-                        : "কোনো আইটেম পাওয়া যায়নি",
+                        : "কোনো আইটেম পাওয়া যায়নি",
                     style: theme.textTheme.bodyMedium,
                   ),
                 )
@@ -115,22 +169,44 @@ class _RaaRulesLessonViewState extends State<RaaRulesLessonView> {
                     crossAxisCount: columns,
                     mainAxisSpacing: 10,
                     crossAxisSpacing: 10,
-                    childAspectRatio: columns == 1 ? 2.5 : 1.3,
+                    childAspectRatio: columns == 1 ? 2.4 : 1.3,
                   ),
                   itemCount: items.length,
                   itemBuilder: (context, index) {
                     final item = items[index];
-                    final isPlaying = widget.state.activePlayingItemId == item.itemId &&
-                        widget.state.isPlaying;
+                    final isPlaying =
+                        widget.state.activePlayingItemId == item.itemId &&
+                            widget.state.isPlaying;
                     final hasAudio =
                         widget.state.manifest[item.itemId]?.url != null;
                     final isAudioMissing = !hasAudio;
 
                     final isPur = item.vowelCategory == "pur";
-                    final ruleColor = isPur ? Colors.deepOrange : Colors.blue;
-                    final ruleTitle = isPur
-                        ? "‘র’ পুর (মুখ গোল ও মোটা) 🟠"
-                        : "‘র’ বারিক (চিকন ও নরম) 🔵";
+                    final isImalah = item.vowelCategory == "imalah";
+                    final isLamAllah = item.vowelCategory == "lam_allah" ||
+                        item.vowelCategory == "lam_allah_pur" ||
+                        item.vowelCategory == "lam_allah_bareeq";
+
+                    final Color ruleColor;
+                    final String ruleTitle;
+                    if (isImalah) {
+                      ruleColor = Colors.purple;
+                      ruleTitle = "ইমালাহ (যবর-যেরের মাঝে উচ্চারণ)";
+                    } else if (isLamAllah) {
+                      final isLamPur = item.tajweedTag == "lam_allah_pur" ||
+                          item.vowelCategory == "lam_allah_pur";
+                      ruleColor =
+                          isLamPur ? Colors.deepOrange : Colors.teal;
+                      ruleTitle = isLamPur
+                          ? "আল্লাহর লাম (পুর/মোটা)"
+                          : "আল্লাহর লাম (বারিক/চিকন)";
+                    } else if (isPur) {
+                      ruleColor = Colors.deepOrange;
+                      ruleTitle = "‘র’ পুর (মুখ গোল ও মোটা)";
+                    } else {
+                      ruleColor = Colors.blue;
+                      ruleTitle = "‘র’ বারিক (চিকন ও নরম)";
+                    }
 
                     return Card(
                       elevation: isPlaying ? 3 : 0.5,
@@ -168,7 +244,6 @@ class _RaaRulesLessonViewState extends State<RaaRulesLessonView> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  // Top Rule Pill
                                   Container(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 8,
@@ -190,42 +265,43 @@ class _RaaRulesLessonViewState extends State<RaaRulesLessonView> {
                                       ),
                                     ),
                                   ),
-
-                                  // Center Arabic
-                                  Center(
-                                    child: Text(
-                                      isIndopak
-                                          ? item.arabicIndopak
-                                          : item.arabicUthmani,
-                                      textDirection: TextDirection.rtl,
-                                      style: TextStyle(
-                                        fontFamily: isIndopak
-                                            ? "Noorehuda"
-                                            : "UthmanicHafs",
-                                        fontSize: 28,
-                                        fontWeight: FontWeight.bold,
-                                        color: isPlaying
-                                            ? primaryColor
-                                            : ruleColor,
+                                  Expanded(
+                                    child: Center(
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          qaidaArabicText(
+                                            item,
+                                            widget.state.scriptType,
+                                          ),
+                                          textDirection: TextDirection.rtl,
+                                          style: TextStyle(
+                                            fontFamily: arabicFont,
+                                            fontSize: 28,
+                                            fontWeight: FontWeight.bold,
+                                            color: isPlaying
+                                                ? primaryColor
+                                                : ruleColor,
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ),
-
-                                  // Pronunciation and Condition Hint
                                   Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Text(
-                                        item.transliterationBn,
-                                        style: TextStyle(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.bold,
-                                          color: primaryColor,
+                                      if (widget.state.showTransliteration)
+                                        Text(
+                                          item.transliterationBn,
+                                          style: TextStyle(
+                                            fontSize: 12.5,
+                                            fontWeight: FontWeight.bold,
+                                            color: primaryColor,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                         ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
                                       if (item.hintBn != null) ...[
                                         const Gap(2),
                                         Text(
@@ -246,8 +322,6 @@ class _RaaRulesLessonViewState extends State<RaaRulesLessonView> {
                                 ],
                               ),
                             ),
-
-                            // Studio Recording Icon
                             if (widget.isStudioMode)
                               Positioned(
                                 top: 6,
@@ -261,7 +335,8 @@ class _RaaRulesLessonViewState extends State<RaaRulesLessonView> {
                                     decoration: BoxDecoration(
                                       color: isAudioMissing
                                           ? Colors.red.withValues(alpha: 0.15)
-                                          : Colors.green.withValues(alpha: 0.15),
+                                          : Colors.green
+                                              .withValues(alpha: 0.15),
                                       shape: BoxShape.circle,
                                     ),
                                     child: Icon(

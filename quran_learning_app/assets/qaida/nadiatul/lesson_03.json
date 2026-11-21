@@ -1,0 +1,465 @@
+{
+  "lessonId": "nadiatul_l03",
+  "trackId": "nadiatul",
+  "order": 3,
+  "titleEn": "Fasl 3: Two-Letter Compound Forms",
+  "titleBn": "ফসল ৩: দুই হরফের মুরাক্কাব (যুক্ত রূপ)",
+  "subtitleBn": "৩নং পৃষ্ঠার নিচের ছকে থাকা ৩০টি দুই-হরফের যুক্তাক্ষরের পূর্ণ অনুশীলন",
+  "subtitleEn": "All 30 two-letter compound combinations from page 3 of Nadiatul Qaida",
+  "ruleSummaryBn": "ফসল ৩ অনুযায়ী পাশাপাশি দুটি হরফ কীভাবে মিলে যায় তা দেখে ডান থেকে বামে প্রতিটি হরফের নাম স্পষ্ট করে পড়ুন। (ভাঙ্গন চালু রেখে পৃথক হরফ মিলিয়ে দেখুন)।",
+  "ruleSummaryEn": "Read both connected letters clearly from right to left across all 30 printed pairs on page 3.",
+  "lessonType": "compound_deconstruction",
+  "gridColumns": 3,
+  "items": [
+    {
+      "itemId": "nadiatul_l03_i01",
+      "arabicIndopak": "با",
+      "arabicUthmani": "با",
+      "transliterationEn": "Baa-Alif",
+      "transliterationBn": "বা-আলিফ",
+      "tajweedTag": "none",
+      "displayOrder": 1,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ب",
+        "ا"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ب + ا"
+    },
+    {
+      "itemId": "nadiatul_l03_i02",
+      "arabicIndopak": "حب",
+      "arabicUthmani": "حب",
+      "transliterationEn": "Haa-Baa",
+      "transliterationBn": "হা-বা",
+      "tajweedTag": "none",
+      "displayOrder": 2,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ح",
+        "ب"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ح + ب"
+    },
+    {
+      "itemId": "nadiatul_l03_i03",
+      "arabicIndopak": "جج",
+      "arabicUthmani": "جج",
+      "transliterationEn": "Jeem-Jeem",
+      "transliterationBn": "জীম-জীম",
+      "tajweedTag": "none",
+      "displayOrder": 3,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ج",
+        "ج"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ج + ج"
+    },
+    {
+      "itemId": "nadiatul_l03_i04",
+      "arabicIndopak": "جد",
+      "arabicUthmani": "جد",
+      "transliterationEn": "Jeem-Daal",
+      "transliterationBn": "জীম-দাল",
+      "tajweedTag": "none",
+      "displayOrder": 4,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ج",
+        "د"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ج + د"
+    },
+    {
+      "itemId": "nadiatul_l03_i05",
+      "arabicIndopak": "مع",
+      "arabicUthmani": "مع",
+      "transliterationEn": "Meem-Ayn",
+      "transliterationBn": "মীম-আইন",
+      "tajweedTag": "none",
+      "displayOrder": 5,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "م",
+        "ع"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: م + ع"
+    },
+    {
+      "itemId": "nadiatul_l03_i06",
+      "arabicIndopak": "عص",
+      "arabicUthmani": "عص",
+      "transliterationEn": "Ayn-Saad",
+      "transliterationBn": "আইন-ছোয়াদ",
+      "tajweedTag": "none",
+      "displayOrder": 6,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ع",
+        "ص"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ع + ص"
+    },
+    {
+      "itemId": "nadiatul_l03_i07",
+      "arabicIndopak": "ظل",
+      "arabicUthmani": "ظل",
+      "transliterationEn": "Zwaa-Laam",
+      "transliterationBn": "যোয়া-লাম",
+      "tajweedTag": "none",
+      "displayOrder": 7,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ظ",
+        "ل"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ظ + ل"
+    },
+    {
+      "itemId": "nadiatul_l03_i08",
+      "arabicIndopak": "لك",
+      "arabicUthmani": "لك",
+      "transliterationEn": "Laam-Kaaf",
+      "transliterationBn": "লাম-কাফ",
+      "tajweedTag": "none",
+      "displayOrder": 8,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ل",
+        "ك"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ل + ك"
+    },
+    {
+      "itemId": "nadiatul_l03_i09",
+      "arabicIndopak": "هو",
+      "arabicUthmani": "هو",
+      "transliterationEn": "Haa-Waaw",
+      "transliterationBn": "হা-ওয়াও",
+      "tajweedTag": "none",
+      "displayOrder": 9,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ه",
+        "و"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ه + و"
+    },
+    {
+      "itemId": "nadiatul_l03_i10",
+      "arabicIndopak": "له",
+      "arabicUthmani": "له",
+      "transliterationEn": "Laam-Haa",
+      "transliterationBn": "লাম-হা",
+      "tajweedTag": "none",
+      "displayOrder": 10,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ل",
+        "ه"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ل + ه"
+    },
+    {
+      "itemId": "nadiatul_l03_i11",
+      "arabicIndopak": "حم",
+      "arabicUthmani": "حم",
+      "transliterationEn": "Haa-Meem",
+      "transliterationBn": "হা-মীম",
+      "tajweedTag": "none",
+      "displayOrder": 11,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ح",
+        "م"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ح + م"
+    },
+    {
+      "itemId": "nadiatul_l03_i12",
+      "arabicIndopak": "من",
+      "arabicUthmani": "من",
+      "transliterationEn": "Meem-Noon",
+      "transliterationBn": "মীম-নূন",
+      "tajweedTag": "none",
+      "displayOrder": 12,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "م",
+        "ن"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: م + ن"
+    },
+    {
+      "itemId": "nadiatul_l03_i13",
+      "arabicIndopak": "لا",
+      "arabicUthmani": "لا",
+      "transliterationEn": "Laam-Alif",
+      "transliterationBn": "লাম-আলিফ",
+      "tajweedTag": "none",
+      "displayOrder": 13,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ل",
+        "ا"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ل + ا"
+    },
+    {
+      "itemId": "nadiatul_l03_i14",
+      "arabicIndopak": "لم",
+      "arabicUthmani": "لم",
+      "transliterationEn": "Laam-Meem",
+      "transliterationBn": "লাম-মীম",
+      "tajweedTag": "none",
+      "displayOrder": 14,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ل",
+        "م"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ل + م"
+    },
+    {
+      "itemId": "nadiatul_l03_i15",
+      "arabicIndopak": "حى",
+      "arabicUthmani": "حى",
+      "transliterationEn": "Haa-Yaa",
+      "transliterationBn": "হা-ইয়া",
+      "tajweedTag": "none",
+      "displayOrder": 15,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ح",
+        "ى"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ح + ى"
+    },
+    {
+      "itemId": "nadiatul_l03_i16",
+      "arabicIndopak": "يس",
+      "arabicUthmani": "يس",
+      "transliterationEn": "Yaa-Seen",
+      "transliterationBn": "ইয়া-সীন",
+      "tajweedTag": "none",
+      "displayOrder": 16,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ي",
+        "س"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ي + س"
+    },
+    {
+      "itemId": "nadiatul_l03_i17",
+      "arabicIndopak": "كب",
+      "arabicUthmani": "كب",
+      "transliterationEn": "Kaaf-Baa",
+      "transliterationBn": "কাফ-বা",
+      "tajweedTag": "none",
+      "displayOrder": 17,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ك",
+        "ب"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ك + ب"
+    },
+    {
+      "itemId": "nadiatul_l03_i18",
+      "arabicIndopak": "قو",
+      "arabicUthmani": "قو",
+      "transliterationEn": "Qaaf-Waaw",
+      "transliterationBn": "ক্বাফ-ওয়াও",
+      "tajweedTag": "none",
+      "displayOrder": 18,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ق",
+        "و"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ق + و"
+    },
+    {
+      "itemId": "nadiatul_l03_i19",
+      "arabicIndopak": "هم",
+      "arabicUthmani": "هم",
+      "transliterationEn": "Haa-Meem (Round)",
+      "transliterationBn": "হা-মীম",
+      "tajweedTag": "none",
+      "displayOrder": 19,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ه",
+        "م"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ه + م"
+    },
+    {
+      "itemId": "nadiatul_l03_i20",
+      "arabicIndopak": "به",
+      "arabicUthmani": "به",
+      "transliterationEn": "Baa-Haa",
+      "transliterationBn": "বা-হা",
+      "tajweedTag": "none",
+      "displayOrder": 20,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ب",
+        "ه"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ب + ه"
+    },
+    {
+      "itemId": "nadiatul_l03_i21",
+      "arabicIndopak": "يه",
+      "arabicUthmani": "يه",
+      "transliterationEn": "Yaa-Haa",
+      "transliterationBn": "ইয়া-হা",
+      "tajweedTag": "none",
+      "displayOrder": 21,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ي",
+        "ه"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ي + ه"
+    },
+    {
+      "itemId": "nadiatul_l03_i22",
+      "arabicIndopak": "ته",
+      "arabicUthmani": "ته",
+      "transliterationEn": "Taa-Haa",
+      "transliterationBn": "তা-হা",
+      "tajweedTag": "none",
+      "displayOrder": 22,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ت",
+        "ه"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ت + ه"
+    },
+    {
+      "itemId": "nadiatul_l03_i23",
+      "arabicIndopak": "جر",
+      "arabicUthmani": "جر",
+      "transliterationEn": "Jeem-Raa",
+      "transliterationBn": "জীম-র",
+      "tajweedTag": "none",
+      "displayOrder": 23,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ج",
+        "ر"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ج + ر"
+    },
+    {
+      "itemId": "nadiatul_l03_i24",
+      "arabicIndopak": "خذ",
+      "arabicUthmani": "خذ",
+      "transliterationEn": "Khaa-Dhaal",
+      "transliterationBn": "খা-যাল",
+      "tajweedTag": "none",
+      "displayOrder": 24,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "خ",
+        "ذ"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: خ + ذ"
+    },
+    {
+      "itemId": "nadiatul_l03_i25",
+      "arabicIndopak": "صع",
+      "arabicUthmani": "صع",
+      "transliterationEn": "Saad-Ayn",
+      "transliterationBn": "ছোয়াদ-আইন",
+      "tajweedTag": "none",
+      "displayOrder": 25,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ص",
+        "ع"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ص + ع"
+    },
+    {
+      "itemId": "nadiatul_l03_i26",
+      "arabicIndopak": "ضغ",
+      "arabicUthmani": "ضغ",
+      "transliterationEn": "Daad-Ghayn",
+      "transliterationBn": "দ্বোয়াদ-গাইন",
+      "tajweedTag": "none",
+      "displayOrder": 26,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ض",
+        "غ"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ض + غ"
+    },
+    {
+      "itemId": "nadiatul_l03_i27",
+      "arabicIndopak": "فج",
+      "arabicUthmani": "فج",
+      "transliterationEn": "Faa-Jeem",
+      "transliterationBn": "ফা-জীম",
+      "tajweedTag": "none",
+      "displayOrder": 27,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ف",
+        "ج"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ف + ج"
+    },
+    {
+      "itemId": "nadiatul_l03_i28",
+      "arabicIndopak": "يف",
+      "arabicUthmani": "يف",
+      "transliterationEn": "Yaa-Faa",
+      "transliterationBn": "ইয়া-ফা",
+      "tajweedTag": "none",
+      "displayOrder": 28,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ي",
+        "ف"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ي + ف"
+    },
+    {
+      "itemId": "nadiatul_l03_i29",
+      "arabicIndopak": "لؤ",
+      "arabicUthmani": "لؤ",
+      "transliterationEn": "Laam-Hamzah",
+      "transliterationBn": "লাম-হামযাহ",
+      "tajweedTag": "none",
+      "displayOrder": 29,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ل",
+        "ؤ"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ل + ؤ"
+    },
+    {
+      "itemId": "nadiatul_l03_i30",
+      "arabicIndopak": "جئ",
+      "arabicUthmani": "جئ",
+      "transliterationEn": "Jeem-Hamzah",
+      "transliterationBn": "জীম-হামযাহ",
+      "tajweedTag": "none",
+      "displayOrder": 30,
+      "vowelCategory": "two_letter",
+      "breakdownComponents": [
+        "ج",
+        "ئ"
+      ],
+      "hintBn": "ডান থেকে বামে দুটি হরফ পৃথক করে পড়ুন: ج + ئ"
+    }
+  ]
+}

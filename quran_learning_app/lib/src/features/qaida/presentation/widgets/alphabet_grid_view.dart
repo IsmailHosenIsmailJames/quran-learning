@@ -2,6 +2,7 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.d
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_state.dart";
+import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/admin_audio_upload_sheet.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/makhraj_detail_sheet.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/qaida_item_tile.dart";
@@ -34,21 +35,15 @@ class AlphabetGridLessonView extends StatefulWidget {
 class _AlphabetGridLessonViewState extends State<AlphabetGridLessonView> {
   String _activeFilter = "all"; // 'all', 'heavy', 'qalqalah'
 
-  static const Set<String> _heavyLetters = {
-    "خ",
-    "ص",
-    "ض",
-    "ط",
-    "ظ",
-    "غ",
-    "ق",
-  };
-  static const Set<String> _qalqalahLetters = {"ق", "ط", "ب", "ج", "د"};
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final primaryColor = theme.colorScheme.primary;
+
+    final bool hasHeavy = widget.lesson.items
+        .any((i) => isHeavyArabicLetter(i.arabicIndopak));
+    final bool hasQalqalah = widget.lesson.items
+        .any((i) => isQalqalahArabicLetter(i.arabicIndopak));
 
     // Filter items based on Studio Missing Filter + Pedagogical Filter
     var items = widget.lesson.items;
@@ -59,13 +54,13 @@ class _AlphabetGridLessonViewState extends State<AlphabetGridLessonView> {
           .toList();
     }
 
-    if (_activeFilter == "heavy") {
+    if (_activeFilter == "heavy" && hasHeavy) {
       items = items
-          .where((i) => _heavyLetters.contains(i.arabicIndopak.trim()))
+          .where((i) => isHeavyArabicLetter(i.arabicIndopak))
           .toList();
-    } else if (_activeFilter == "qalqalah") {
+    } else if (_activeFilter == "qalqalah" && hasQalqalah) {
       items = items
-          .where((i) => _qalqalahLetters.contains(i.arabicIndopak.trim()))
+          .where((i) => isQalqalahArabicLetter(i.arabicIndopak))
           .toList();
     }
 
@@ -77,36 +72,43 @@ class _AlphabetGridLessonViewState extends State<AlphabetGridLessonView> {
     return Column(
       children: [
         // Pedagogical Filter Bar (সকল হরফ / মোটা হরফ / ক্বলক্বলাহ)
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                FilterChip(
-                  label: Text("সকল হরফ (${widget.lesson.items.length})"),
-                  selected: _activeFilter == "all",
-                  onSelected: (_) => setState(() => _activeFilter = "all"),
-                  selectedColor: primaryColor.withValues(alpha: 0.2),
-                ),
-                const Gap(8),
-                FilterChip(
-                  label: const Text("মোটা হরফ ৭টি (خُصَّ ضَغْطٍ قِظْ)"),
-                  selected: _activeFilter == "heavy",
-                  onSelected: (_) => setState(() => _activeFilter = "heavy"),
-                  selectedColor: Colors.deepOrange.withValues(alpha: 0.2),
-                ),
-                const Gap(8),
-                FilterChip(
-                  label: const Text("ক্বলক্বলাহ ৫টি (قُطْبُ جَدٍّ)"),
-                  selected: _activeFilter == "qalqalah",
-                  onSelected: (_) => setState(() => _activeFilter = "qalqalah"),
-                  selectedColor: Colors.teal.withValues(alpha: 0.2),
-                ),
-              ],
+        if (hasHeavy || hasQalqalah)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  FilterChip(
+                    label: Text("সকল হরফ (${widget.lesson.items.length})"),
+                    selected: _activeFilter == "all",
+                    onSelected: (_) => setState(() => _activeFilter = "all"),
+                    selectedColor: primaryColor.withValues(alpha: 0.2),
+                  ),
+                  if (hasHeavy) ...[
+                    const Gap(8),
+                    FilterChip(
+                      label: const Text("মোটা হরফ ৭টি (خُصَّ ضَغْطٍ قِظْ)"),
+                      selected: _activeFilter == "heavy",
+                      onSelected: (_) =>
+                          setState(() => _activeFilter = "heavy"),
+                      selectedColor: Colors.deepOrange.withValues(alpha: 0.2),
+                    ),
+                  ],
+                  if (hasQalqalah) ...[
+                    const Gap(8),
+                    FilterChip(
+                      label: const Text("ক্বলক্বলাহ ৫টি (قُطْبُ جَدٍّ)"),
+                      selected: _activeFilter == "qalqalah",
+                      onSelected: (_) =>
+                          setState(() => _activeFilter = "qalqalah"),
+                      selectedColor: Colors.teal.withValues(alpha: 0.2),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
-        ),
 
         // Hint bar for long-press Makhraj
         Padding(

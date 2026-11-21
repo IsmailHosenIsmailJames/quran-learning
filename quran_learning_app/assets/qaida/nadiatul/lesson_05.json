@@ -1,0 +1,495 @@
+{
+  "lessonId": "nadiatul_l05",
+  "trackId": "nadiatul",
+  "order": 5,
+  "titleEn": "Fasl 4: Harakat (Fathah, Kasrah & Dammah)",
+  "titleBn": "ফসল ৪: হরকত — যবর, যের ও পেশ (৩০টি হরফ)",
+  "subtitleBn": "৫-৬নং পৃষ্ঠার রীতি অনুযায়ী যবর, যের ও পেশের দ্রুত উচ্চারণ মশক",
+  "subtitleEn": "All 30 letters with Zabar, Zer, and Pesh from pages 5-6 of Nadiatul Qaida",
+  "ruleSummaryBn": "এক যবর, এক যের, এক পেশকে হরকত বলে। নাদিয়াতুল কায়দার ৫ম পৃষ্ঠায় যবর ও যের এবং ৬ষ্ঠ পৃষ্ঠার উপরে পেশের ৩০টি হরফ দেওয়া হয়েছে। প্রতিটি হরকত দ্রুত ও স্পষ্ট পড়ুন।",
+  "ruleSummaryEn": "Practice single Zabar, Zer, and Pesh briskly without elongation across all 30 entries from pages 5-6.",
+  "lessonType": "vowel_drill",
+  "gridColumns": 2,
+  "items": [
+    {
+      "itemId": "nadiatul_l05_i01",
+      "arabicIndopak": "أَ إِ أُ",
+      "arabicUthmani": "أَ إِ أُ",
+      "transliterationEn": "Hamzah (A - I - U)",
+      "transliterationBn": "আলিফ হামযাহ (আ - ই - উ)",
+      "tajweedTag": "none",
+      "displayOrder": 1,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "أَ",
+        "إِ",
+        "أُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i02",
+      "arabicIndopak": "بَ بِ بُ",
+      "arabicUthmani": "بَ بِ بُ",
+      "transliterationEn": "Baa (Ba - Bi - Bu)",
+      "transliterationBn": "বা (বা - বি - বু)",
+      "tajweedTag": "none",
+      "displayOrder": 2,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "بَ",
+        "بِ",
+        "بُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i03",
+      "arabicIndopak": "تَ تِ تُ",
+      "arabicUthmani": "تَ تِ تُ",
+      "transliterationEn": "Taa (Ta - Ti - Tu)",
+      "transliterationBn": "তা (তা - তি - তু)",
+      "tajweedTag": "none",
+      "displayOrder": 3,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "تَ",
+        "تِ",
+        "تُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i04",
+      "arabicIndopak": "ثَ ثِ ثُ",
+      "arabicUthmani": "ثَ ثِ ثُ",
+      "transliterationEn": "Thaa (Tha - Thi - Thu)",
+      "transliterationBn": "ছা (ছা - ছি - ছু)",
+      "tajweedTag": "none",
+      "displayOrder": 4,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "ثَ",
+        "ثِ",
+        "ثُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i05",
+      "arabicIndopak": "جَ جِ جُ",
+      "arabicUthmani": "جَ جِ جُ",
+      "transliterationEn": "Jeem (Ja - Ji - Ju)",
+      "transliterationBn": "জীম (জা - জি - জু)",
+      "tajweedTag": "none",
+      "displayOrder": 5,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "جَ",
+        "جِ",
+        "جُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i06",
+      "arabicIndopak": "حَ حِ حُ",
+      "arabicUthmani": "حَ حِ حُ",
+      "transliterationEn": "Haa (Ha - Hi - Hu)",
+      "transliterationBn": "হা (হা - হি - হু)",
+      "tajweedTag": "none",
+      "displayOrder": 6,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "حَ",
+        "حِ",
+        "حُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i07",
+      "arabicIndopak": "خَ خِ خُ",
+      "arabicUthmani": "خَ خِ خُ",
+      "transliterationEn": "Khaa (Kha - Khi - Khu)",
+      "transliterationBn": "খা (খা - খি - খু)",
+      "tajweedTag": "none",
+      "displayOrder": 7,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "خَ",
+        "خِ",
+        "خُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i08",
+      "arabicIndopak": "دَ دِ دُ",
+      "arabicUthmani": "دَ دِ دُ",
+      "transliterationEn": "Daal (Da - Di - Du)",
+      "transliterationBn": "দাল (দা - দি - দু)",
+      "tajweedTag": "none",
+      "displayOrder": 8,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "دَ",
+        "دِ",
+        "دُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i09",
+      "arabicIndopak": "ذَ ذِ ذُ",
+      "arabicUthmani": "ذَ ذِ ذُ",
+      "transliterationEn": "Dhaal (Dha - Dhi - Dhu)",
+      "transliterationBn": "যাল (যা - যি - যু)",
+      "tajweedTag": "none",
+      "displayOrder": 9,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "ذَ",
+        "ذِ",
+        "ذُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i10",
+      "arabicIndopak": "رَ رِ رُ",
+      "arabicUthmani": "رَ رِ رُ",
+      "transliterationEn": "Raa (Ra - Ri - Ru)",
+      "transliterationBn": "র (রা - রি - রু)",
+      "tajweedTag": "none",
+      "displayOrder": 10,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "رَ",
+        "رِ",
+        "رُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i11",
+      "arabicIndopak": "زَ زِ زُ",
+      "arabicUthmani": "زَ زِ زُ",
+      "transliterationEn": "Zaa (Za - Zi - Zu)",
+      "transliterationBn": "যা (যা - যি - যু)",
+      "tajweedTag": "none",
+      "displayOrder": 11,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "زَ",
+        "زِ",
+        "زُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i12",
+      "arabicIndopak": "سَ سِ سُ",
+      "arabicUthmani": "سَ سِ سُ",
+      "transliterationEn": "Seen (Sa - Si - Su)",
+      "transliterationBn": "সীন (সা - সি - সু)",
+      "tajweedTag": "none",
+      "displayOrder": 12,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "سَ",
+        "سِ",
+        "سُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i13",
+      "arabicIndopak": "شَ شِ شُ",
+      "arabicUthmani": "شَ شِ شُ",
+      "transliterationEn": "Sheen (Sha - Shi - Shu)",
+      "transliterationBn": "শীন (শা - শি - শু)",
+      "tajweedTag": "none",
+      "displayOrder": 13,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "شَ",
+        "شِ",
+        "شُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i14",
+      "arabicIndopak": "صَ صِ صُ",
+      "arabicUthmani": "صَ صِ صُ",
+      "transliterationEn": "Saad (Sa - Si - Su)",
+      "transliterationBn": "ছোয়াদ (ছোয়া - ছোয়ি - ছোয়ু)",
+      "tajweedTag": "none",
+      "displayOrder": 14,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "صَ",
+        "صِ",
+        "صُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i15",
+      "arabicIndopak": "ضَ ضِ ضُ",
+      "arabicUthmani": "ضَ ضِ ضُ",
+      "transliterationEn": "Daad (Da - Di - Du)",
+      "transliterationBn": "দ্বোয়াদ (দ্বোয়া - দ্বোয়ি - দ্বোয়ু)",
+      "tajweedTag": "none",
+      "displayOrder": 15,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "ضَ",
+        "ضِ",
+        "ضُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i16",
+      "arabicIndopak": "طَ طِ طُ",
+      "arabicUthmani": "طَ طِ طُ",
+      "transliterationEn": "Twaa (Twa - Twi - Twu)",
+      "transliterationBn": "ত্বোয়া (ত্বা - ত্বি - ত্বু)",
+      "tajweedTag": "none",
+      "displayOrder": 16,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "طَ",
+        "طِ",
+        "طُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i17",
+      "arabicIndopak": "ظَ ظِ ظُ",
+      "arabicUthmani": "ظَ ظِ ظُ",
+      "transliterationEn": "Zwaa (Zwa - Zwi - Zwu)",
+      "transliterationBn": "যোয়া (যোয়া - যোয়ি - যোয়ু)",
+      "tajweedTag": "none",
+      "displayOrder": 17,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "ظَ",
+        "ظِ",
+        "ظُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i18",
+      "arabicIndopak": "عَ عِ عُ",
+      "arabicUthmani": "عَ عِ عُ",
+      "transliterationEn": "Ayn ('A - 'I - 'U)",
+      "transliterationBn": "আইন ('আ - 'ই - 'উ)",
+      "tajweedTag": "none",
+      "displayOrder": 18,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "عَ",
+        "عِ",
+        "عُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i19",
+      "arabicIndopak": "غَ غِ غُ",
+      "arabicUthmani": "غَ غِ غُ",
+      "transliterationEn": "Ghayn (Gha - Ghi - Ghu)",
+      "transliterationBn": "গাইন (গা - গি - গু)",
+      "tajweedTag": "none",
+      "displayOrder": 19,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "غَ",
+        "غِ",
+        "غُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i20",
+      "arabicIndopak": "فَ فِ فُ",
+      "arabicUthmani": "فَ فِ فُ",
+      "transliterationEn": "Faa (Fa - Fi - Fu)",
+      "transliterationBn": "ফা (ফা - ফি - ফু)",
+      "tajweedTag": "none",
+      "displayOrder": 20,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "فَ",
+        "فِ",
+        "فُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i21",
+      "arabicIndopak": "قَ قِ قُ",
+      "arabicUthmani": "قَ قِ قُ",
+      "transliterationEn": "Qaaf (Qa - Qi - Qu)",
+      "transliterationBn": "ক্বাফ (ক্বা - ক্বি - ক্বু)",
+      "tajweedTag": "none",
+      "displayOrder": 21,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "قَ",
+        "قِ",
+        "قُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i22",
+      "arabicIndopak": "كَ كِ كُ",
+      "arabicUthmani": "كَ كِ كُ",
+      "transliterationEn": "Kaaf (Ka - Ki - Ku)",
+      "transliterationBn": "কাফ (কা - কি - কু)",
+      "tajweedTag": "none",
+      "displayOrder": 22,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "كَ",
+        "كِ",
+        "كُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i23",
+      "arabicIndopak": "لَ لِ لُ",
+      "arabicUthmani": "لَ لِ لُ",
+      "transliterationEn": "Laam (La - Li - Lu)",
+      "transliterationBn": "লাম (লা - লি - লু)",
+      "tajweedTag": "none",
+      "displayOrder": 23,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "لَ",
+        "لِ",
+        "لُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i24",
+      "arabicIndopak": "مَ مِ مُ",
+      "arabicUthmani": "مَ مِ مُ",
+      "transliterationEn": "Meem (Ma - Mi - Mu)",
+      "transliterationBn": "মীম (মা - মি - মু)",
+      "tajweedTag": "none",
+      "displayOrder": 24,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "مَ",
+        "مِ",
+        "مُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i25",
+      "arabicIndopak": "نَ نِ نُ",
+      "arabicUthmani": "نَ نِ نُ",
+      "transliterationEn": "Noon (Na - Ni - Nu)",
+      "transliterationBn": "নূন (না - নি - নু)",
+      "tajweedTag": "none",
+      "displayOrder": 25,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "نَ",
+        "نِ",
+        "نُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i26",
+      "arabicIndopak": "وَ وِ وُ",
+      "arabicUthmani": "وَ وِ وُ",
+      "transliterationEn": "Waaw (Wa - Wi - Wu)",
+      "transliterationBn": "ওয়াও (ওয়া - উই - উ)",
+      "tajweedTag": "none",
+      "displayOrder": 26,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "وَ",
+        "وِ",
+        "وُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i27",
+      "arabicIndopak": "هَ هِ هُ",
+      "arabicUthmani": "هَ هِ هُ",
+      "transliterationEn": "Haa (Ha - Hi - Hu)",
+      "transliterationBn": "গোল হা (হা - হি - হু)",
+      "tajweedTag": "none",
+      "displayOrder": 27,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "هَ",
+        "هِ",
+        "هُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i28",
+      "arabicIndopak": "ءَ ءِ ءُ",
+      "arabicUthmani": "ءَ ءِ ءُ",
+      "transliterationEn": "Hamzah (A - I - U)",
+      "transliterationBn": "হামযাহ (আ - ই - উ)",
+      "tajweedTag": "none",
+      "displayOrder": 28,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "ءَ",
+        "ءِ",
+        "ءُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i29",
+      "arabicIndopak": "ىَ ىِ ىُ",
+      "arabicUthmani": "ىَ ىِ ىُ",
+      "transliterationEn": "Choto Yaa (Ya - Yi - Yu)",
+      "transliterationBn": "ছোট ইয়া (ইয়া - ই - ইউ)",
+      "tajweedTag": "none",
+      "displayOrder": 29,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "ىَ",
+        "ىِ",
+        "ىُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    },
+    {
+      "itemId": "nadiatul_l05_i30",
+      "arabicIndopak": "يَ يِ يُ",
+      "arabicUthmani": "يَ يِ يُ",
+      "transliterationEn": "Boro Yaa (Ya - Yi - Yu)",
+      "transliterationBn": "বড় ইয়া (ইয়া - ই - ইউ)",
+      "tajweedTag": "none",
+      "displayOrder": 30,
+      "vowelCategory": "trio",
+      "breakdownComponents": [
+        "يَ",
+        "يِ",
+        "يُ"
+      ],
+      "hintBn": "এক যবর, এক যের, এক পেশ — তাড়াতাড়ি উচ্চারণ করুন (কখনো টানবেন না)"
+    }
+  ]
+}

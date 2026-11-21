@@ -1,5 +1,6 @@
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
+import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/add_lesson_item_sheet.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
@@ -125,11 +126,8 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
     final isDark = theme.brightness == Brightness.dark;
     final primaryColor = theme.colorScheme.primary;
 
-    final arabicText = widget.scriptType == "indopak"
-        ? widget.item.arabicIndopak
-        : widget.item.arabicUthmani;
-    final fontFamily =
-        widget.scriptType == "indopak" ? "IndopakNastaleeq" : "QPC_Hafs";
+    final arabicText = qaidaArabicText(widget.item, widget.scriptType);
+    final fontFamily = qaidaArabicFontFamily(widget.scriptType);
 
     final makhraj = widget.item.makhraj;
     final forms = widget.item.forms;

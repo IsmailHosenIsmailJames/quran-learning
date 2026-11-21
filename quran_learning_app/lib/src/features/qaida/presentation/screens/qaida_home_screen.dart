@@ -397,7 +397,9 @@ class _QaidaHomeScreenView extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          "$totalCountটি হরফ/শব্দ",
+                          lesson.lessonType == "surah_recitation"
+                              ? "$totalCountটি আয়াত/দু'আ"
+                              : "$totalCountটি হরফ/শব্দ",
                           style: theme.textTheme.labelSmall?.copyWith(
                             color: theme.hintColor,
                             fontWeight: FontWeight.w600,

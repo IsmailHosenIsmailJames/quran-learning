@@ -2,12 +2,12 @@
   "lessonId": "noorani_l01",
   "trackId": "noorani",
   "order": 1,
-  "titleEn": "Individual Letters (Huroof Mufradat)",
-  "titleBn": "হরফে মুফরাদাত (একক হরফ)",
-  "subtitleBn": "আরবি ২৯টি হরফের সঠিক মাখরাজ ও রূপ চেনার প্রথম পাঠ",
-  "subtitleEn": "The 29 individual Arabic letters and their articulation points",
-  "ruleSummaryBn": "প্রতিটি হরফ তার নির্দিষ্ট মাখরাজ থেকে স্পষ্ট উচ্চারণে পাঠ করুন। টান বা গুন্নাহ ছাড়া প্রতিটি অক্ষরের স্বকীয় ধ্বনি অনুধাবন করুন।",
-  "ruleSummaryEn": "Pronounce each letter precisely from its specific point of articulation without unwanted stretching or nasalization.",
+  "titleEn": "Individual Letters & 17 Makharij",
+  "titleBn": "হরফে মুফরাদাত (একক হরফ ২৯টি ও ১৭ মাখরাজ)",
+  "subtitleBn": "আরবি ২৯টি হরফ, লেখার ৮টি দল, ৪ জোড়া নামের পার্থক্য, ৭টি মোটা হরফ ও ১৭ মাখরাজ",
+  "subtitleEn": "The 29 Arabic letters, 8 writing groups, 7 heavy letters, and 17 articulation points",
+  "ruleSummaryBn": "আরবি হরফ মোট ২৯টি। লেখার সুবিধার্থে ৮ ভাগে বিভক্ত। এর মধ্যে ৭টি মোটা হরফ (خ ص ض ط ظ غ ق) এবং ৫টি ক্বলক্বলাহ হরফ (ق ط ب ج د)। প্রতিটি হরফের ১৭টি মাখরাজের সঠিক স্থান থেকে স্পষ্ট উচ্চারণ অনুশীলন করুন (চেপে ধরে মাখরাজ দেখুন)।",
+  "ruleSummaryEn": "There are 29 Arabic letters organized into 8 writing groups, with 7 heavy letters (Isti'la), 5 Qalqalah letters, and 17 Makharij.",
   "lessonType": "alphabet_grid",
   "gridColumns": 4,
   "items": [
@@ -31,7 +31,8 @@
         "medial": "ـا",
         "final": "ـا"
       },
-      "displayOrder": 1
+      "displayOrder": 1,
+      "hintBn": "লেখার ১ নং দল (৪ হরফ: ا م ط ظ) • মুখের খালি জায়গা ও স্বাভাবিক বাতাসে আলিফ উচ্চারিত হয়।"
     },
     {
       "itemId": "noorani_l01_i02",
@@ -53,7 +54,8 @@
         "medial": "ـبـ",
         "final": "ـب"
       },
-      "displayOrder": 2
+      "displayOrder": 2,
+      "hintBn": "লেখার ২ নং দল (৫ হরফ: ب ت ث ف ك) • দুই ঠোঁটের ভিজা অংশ মিলিয়ে উচ্চারণ • জযমে ক্বলক্বলাহ হয়।"
     },
     {
       "itemId": "noorani_l01_i03",
@@ -75,7 +77,8 @@
         "medial": "ـتـ",
         "final": "ـت"
       },
-      "displayOrder": 3
+      "displayOrder": 3,
+      "hintBn": "লেখার ২ নং দল (৫ হরফ) • পাতলা ও নরম তা • নামের পার্থক্য: ت (তা) বনাম ط (ত্বোয়া)।"
     },
     {
       "itemId": "noorani_l01_i04",
@@ -97,7 +100,8 @@
         "medial": "ـثـ",
         "final": "ـث"
       },
-      "displayOrder": 4
+      "displayOrder": 4,
+      "hintBn": "লেখার ২ নং দল (৫ হরফ) • উপরে ৩ নুকতা • জিহ্বার আগা ও উপরের দুই দাঁতের আগা থেকে নরম উচ্চারণ।"
     },
     {
       "itemId": "noorani_l01_i05",
@@ -119,7 +123,8 @@
         "medial": "ـجـ",
         "final": "ـج"
       },
-      "displayOrder": 5
+      "displayOrder": 5,
+      "hintBn": "লেখার ৩ নং দল (৩ হরফ: ح خ ج) • পেটে ১ নুকতা • জযমে ক্বলক্বলাহ হয়।"
     },
     {
       "itemId": "noorani_l01_i06",
@@ -141,7 +146,8 @@
         "medial": "ـحـ",
         "final": "ـح"
       },
-      "displayOrder": 6
+      "displayOrder": 6,
+      "hintBn": "লেখার ৩ নং দল (৩ হরফ) • নুকতা ছাড়া পরিষ্কার হা • নামের পার্থক্য: ح (হা) বনাম ه (গোল হা)।"
     },
     {
       "itemId": "noorani_l01_i07",
@@ -163,7 +169,8 @@
         "medial": "ـخـ",
         "final": "ـخ"
       },
-      "displayOrder": 7
+      "displayOrder": 7,
+      "hintBn": "লেখার ৩ নং দল (৩ হরফ) • মোটা হরফ ৭টির একটি • হলকের শেষ (মুখের দিক) থেকে ভারী ও খসখসে উচ্চারণ।"
     },
     {
       "itemId": "noorani_l01_i08",
@@ -185,7 +192,8 @@
         "medial": "ـد",
         "final": "ـد"
       },
-      "displayOrder": 8
+      "displayOrder": 8,
+      "hintBn": "লেখার ৪ নং দল (৫ হরফ: ر ز و د ذ) • নুকতা ছাড়া দাল • জযমে ক্বলক্বলাহ হয়।"
     },
     {
       "itemId": "noorani_l01_i09",
@@ -207,7 +215,8 @@
         "medial": "ـذ",
         "final": "ـذ"
       },
-      "displayOrder": 9
+      "displayOrder": 9,
+      "hintBn": "লেখার ৪ নং দল (৫ হরফ) • উপরে ১ নুকতা • জিহ্বার আগা দাঁতের আগায় লাগিয়ে নরম যাল।"
     },
     {
       "itemId": "noorani_l01_i10",
@@ -229,7 +238,8 @@
         "medial": "ـر",
         "final": "ـر"
       },
-      "displayOrder": 10
+      "displayOrder": 10,
+      "hintBn": "লেখার ৪ নং দল (৫ হরফ) • যবর-পেশে পুর (মোটা), যের-এ বারিক (চিকন)।"
     },
     {
       "itemId": "noorani_l01_i11",
@@ -251,7 +261,8 @@
         "medial": "ـز",
         "final": "ـز"
       },
-      "displayOrder": 11
+      "displayOrder": 11,
+      "hintBn": "লেখার ৪ নং দল (৫ হরফ) • জিহ্বার আগা নিচের দাঁতের পেটে লাগিয়ে তীক্ষ্ণ শিস ধ্বনি।"
     },
     {
       "itemId": "noorani_l01_i12",
@@ -273,7 +284,8 @@
         "medial": "ـسـ",
         "final": "ـس"
       },
-      "displayOrder": 12
+      "displayOrder": 12,
+      "hintBn": "লেখার ৫ নং দল (৪ হরফ: س ش ص ض) • পাতলা শিস • নামের পার্থক্য: س (সীন) বনাম ش (শীন)।"
     },
     {
       "itemId": "noorani_l01_i13",
@@ -295,14 +307,15 @@
         "medial": "ـشـ",
         "final": "ـش"
       },
-      "displayOrder": 13
+      "displayOrder": 13,
+      "hintBn": "লেখার ৫ নং দল (৪ হরফ) • জিহ্বার মধ্যভাগ থেকে বাতাস ছড়িয়ে শীন • নামের পার্থক্য: س বনাম ش।"
     },
     {
       "itemId": "noorani_l01_i14",
       "arabicIndopak": "ص",
       "arabicUthmani": "ص",
       "transliterationEn": "Saad",
-      "transliterationBn": "সোয়াদ",
+      "transliterationBn": "ছোয়াদ",
       "tajweedTag": "istila",
       "makhraj": {
         "zoneKey": "lisan_tip",
@@ -317,14 +330,15 @@
         "medial": "ـصـ",
         "final": "ـص"
       },
-      "displayOrder": 14
+      "displayOrder": 14,
+      "hintBn": "লেখার ৫ নং দল (৪ হরফ) • মোটা হরফ ৭টির একটি • পুরু শিস ধ্বনিসহ ছোয়াদ।"
     },
     {
       "itemId": "noorani_l01_i15",
       "arabicIndopak": "ض",
       "arabicUthmani": "ض",
       "transliterationEn": "Daad",
-      "transliterationBn": "দোয়াদ",
+      "transliterationBn": "দ্বোয়াদ",
       "tajweedTag": "istila",
       "makhraj": {
         "zoneKey": "lisan_side",
@@ -339,14 +353,15 @@
         "medial": "ـضـ",
         "final": "ـض"
       },
-      "displayOrder": 15
+      "displayOrder": 15,
+      "hintBn": "লেখার ৫ নং দল (৪ হরফ) • মোটা হরফ ৭টির একটি • জিহ্বার গোড়ার কিনারা ও মাড়ির দাঁত।"
     },
     {
       "itemId": "noorani_l01_i16",
       "arabicIndopak": "ط",
       "arabicUthmani": "ط",
       "transliterationEn": "Taa (Heavy)",
-      "transliterationBn": "তোয়া",
+      "transliterationBn": "ত্বোয়া",
       "tajweedTag": "qalqalah",
       "makhraj": {
         "zoneKey": "lisan_tip",
@@ -361,7 +376,8 @@
         "medial": "ـطـ",
         "final": "ـط"
       },
-      "displayOrder": 16
+      "displayOrder": 16,
+      "hintBn": "লেখার ১ নং দল (৪ হরফ: ا م ط ظ) • মোটা হরফ ও ক্বলক্বলাহ • নামের পার্থক্য: ت (তা) বনাম ط (ত্বোয়া)।"
     },
     {
       "itemId": "noorani_l01_i17",
@@ -383,7 +399,8 @@
         "medial": "ـظـ",
         "final": "ـظ"
       },
-      "displayOrder": 17
+      "displayOrder": 17,
+      "hintBn": "লেখার ১ নং দল (৪ হরফ) • মোটা হরফ ৭টির একটি • জিহ্বার আগা ও দাঁতের আগায় ভারী যোয়া।"
     },
     {
       "itemId": "noorani_l01_i18",
@@ -405,7 +422,8 @@
         "medial": "ـعـ",
         "final": "ـع"
       },
-      "displayOrder": 18
+      "displayOrder": 18,
+      "hintBn": "লেখার ৭ নং দল (৩ হরফ: ء ع غ) • হলকের মধ্যভাগ চেপে গভীর আইন উচ্চারিত হয়।"
     },
     {
       "itemId": "noorani_l01_i19",
@@ -427,7 +445,8 @@
         "medial": "ـغـ",
         "final": "ـغ"
       },
-      "displayOrder": 19
+      "displayOrder": 19,
+      "hintBn": "লেখার ৭ নং দল (৩ হরফ) • মোটা হরফ ৭টির একটি • হলকের শেষ ভাগ (মুখের দিক) থেকে গাইন।"
     },
     {
       "itemId": "noorani_l01_i20",
@@ -449,7 +468,8 @@
         "medial": "ـفـ",
         "final": "ـف"
       },
-      "displayOrder": 20
+      "displayOrder": 20,
+      "hintBn": "লেখার ২ নং দল (৫ হরফ) • নিচের ঠোঁটের পেট ও উপরের দুই দাঁতের আগা থেকে ফা।"
     },
     {
       "itemId": "noorani_l01_i21",
@@ -471,7 +491,8 @@
         "medial": "ـقـ",
         "final": "ـق"
       },
-      "displayOrder": 21
+      "displayOrder": 21,
+      "hintBn": "লেখার ৬ নং দল (৩ হরফ: ن ق ل) • মোটা হরফ ও ক্বলক্বলাহ • নামের পার্থক্য: ك (কাফ) বনাম ق (ক্বাফ)।"
     },
     {
       "itemId": "noorani_l01_i22",
@@ -493,7 +514,8 @@
         "medial": "ـكـ",
         "final": "ـك"
       },
-      "displayOrder": 22
+      "displayOrder": 22,
+      "hintBn": "লেখার ২ নং দল (৫ হরফ) • পাতলা কাফ • নামের পার্থক্য: ك (কাফ) বনাম ق (ক্বাফ)।"
     },
     {
       "itemId": "noorani_l01_i23",
@@ -515,7 +537,8 @@
         "medial": "ـلـ",
         "final": "ـل"
       },
-      "displayOrder": 23
+      "displayOrder": 23,
+      "hintBn": "লেখার ৬ নং দল (৩ হরফ) • জিহ্বার আগার কিনারা সামনের উপরের দাঁতের মাড়িতে লাগিয়ে লাম।"
     },
     {
       "itemId": "noorani_l01_i24",
@@ -537,7 +560,8 @@
         "medial": "ـمـ",
         "final": "ـم"
       },
-      "displayOrder": 24
+      "displayOrder": 24,
+      "hintBn": "লেখার ১ নং দল (৪ হরফ) • দুই ঠোঁটের শুকনো অংশ মিলিয়ে মীম • তাশদীদে ওয়াজিব গুন্নাহ হয়।"
     },
     {
       "itemId": "noorani_l01_i25",
@@ -559,7 +583,8 @@
         "medial": "ـنـ",
         "final": "ـن"
       },
-      "displayOrder": 25
+      "displayOrder": 25,
+      "hintBn": "লেখার ৬ নং দল (৩ হরফ) • জিহ্বার আগা উপরের তালুতে লাগিয়ে নূন • তাশদীদে ওয়াজিব গুন্নাহ হয়।"
     },
     {
       "itemId": "noorani_l01_i26",
@@ -581,7 +606,8 @@
         "medial": "ـو",
         "final": "ـو"
       },
-      "displayOrder": 26
+      "displayOrder": 26,
+      "hintBn": "লেখার ৪ নং দল (৫ হরফ) • দুই ঠোঁট গোল করে ওয়াও উচ্চারিত হয়।"
     },
     {
       "itemId": "noorani_l01_i27",
@@ -603,7 +629,8 @@
         "medial": "ـهـ",
         "final": "ـه"
       },
-      "displayOrder": 27
+      "displayOrder": 27,
+      "hintBn": "লেখার ৮ নং দল (২ হরফ: ه ي) • হলকের শুরু (বুকের দিক) থেকে গোল হা • নামের পার্থক্য: ه বনাম ح।"
     },
     {
       "itemId": "noorani_l01_i28",
@@ -621,11 +648,12 @@
       },
       "forms": {
         "isolated": "ء",
-        "initial": "ء",
-        "medial": "ـءـ",
+        "initial": "أ",
+        "medial": "ـئـ",
         "final": "ـء"
       },
-      "displayOrder": 28
+      "displayOrder": 28,
+      "hintBn": "লেখার ৭ নং দল (৩ হরফ) • হলকের শুরু থেকে ঝটকাসহ হামযাহ (ء)। আলিফে হরকত বা জযম হলে হামযাহ হয়।"
     },
     {
       "itemId": "noorani_l01_i29",
@@ -647,7 +675,8 @@
         "medial": "ـيـ",
         "final": "ـي"
       },
-      "displayOrder": 29
+      "displayOrder": 29,
+      "hintBn": "লেখার ৮ নং দল (২ হরফ: ه ي) • জিহ্বার মধ্যভাগ উপরের তালুর সাথে লাগিয়ে ইয়া।"
     }
   ]
 }

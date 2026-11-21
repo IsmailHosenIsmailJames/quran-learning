@@ -246,11 +246,19 @@ class _QaidaQuizView extends StatelessWidget {
         child: Stack(
           children: [
             Center(
-              child: Text(
-                option.arabicIndopak,
-                style: const TextStyle(
-                  fontFamily: "IndopakNastaleeq",
-                  fontSize: 40,
+              child: Padding(
+                padding: const EdgeInsets.all(10.0),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    option.arabicIndopak,
+                    textDirection: TextDirection.rtl,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontFamily: "IndopakNastaleeq",
+                      fontSize: 40,
+                    ),
+                  ),
                 ),
               ),
             ),

@@ -3,11 +3,11 @@
   "trackId": "noorani",
   "order": 5,
   "titleEn": "Madd & Leen (Elongation & Soft Vowels)",
-  "titleBn": "মাদ ও লীন (টেনে পড়ার নিয়ম)",
-  "subtitleBn": "১ আলিফ মাদ, খাড়া হরকত ও নরম সুরে লীনের হরফ",
-  "subtitleEn": "1-Alif Madd, Vertical Vowels, and Soft Leen Letters",
-  "ruleSummaryBn": "মাদ অর্থ টেনে পড়া। মাদের হরফ ৩টি ও মাদের হরকত ৩টি হলে ১ আলিফ টেনে পড়তে হয়। লীনের হরফ ২টি নরম সুরে তাড়াতাড়ি পড়তে হয়, টানা যাবে না।",
-  "ruleSummaryEn": "Madd means elongation (1 Alif / 2 counts). The 3 Madd letters and 3 vertical vowels are stretched by 1 Alif. The 2 Leen letters are pronounced softly and quickly without stretching.",
+  "titleBn": "মাদ ও লীন (মাদের হরফ, খাড়া হরকত ও লীন)",
+  "subtitleBn": "১ আলিফ মাদের হরফ ৩টি, খাড়া হরকত ৩টি এবং লীনের হরফ ২টির নিয়ম",
+  "subtitleEn": "1-Alif Madd letters, 3 vertical harakat, 2 soft Leen letters, and Quranic word drills",
+  "ruleSummaryBn": "মাদ অর্থ টেনে পড়া। মাদের হরফ ৩টি (ا و ي) ও মাদের হরকত ৩টি (খাড়া যবর, খাড়া যের, উল্টা পেশ) হলে ১ আলিফ টেনে পড়তে হয়। লীনের হরফ ২টি (যবরের পর জযমওয়ালা و ও ي) নরম সুরে তাড়াতাড়ি পড়তে হয়, টানা যাবে না।",
+  "ruleSummaryEn": "Madd means stretching by 1 Alif (2 counts) on the 3 Madd letters and 3 vertical harakat. The 2 Leen letters are read softly and briskly without stretching.",
   "lessonType": "madd_leen_meter",
   "gridColumns": 3,
   "items": [
@@ -18,43 +18,43 @@
       "transliterationEn": "Baa (Alif Madd)",
       "transliterationBn": "বা (আলিফ মাদ)",
       "tajweedTag": "madd",
+      "displayOrder": 1,
       "vowelCategory": "madd_letter",
       "breakdownComponents": [
         "بَ",
         "ا"
       ],
-      "hintBn": "যবরের বামে খালি আলিফ: ১ আলিফ টেনে পড়ুন (বা-আ)",
-      "displayOrder": 1
+      "hintBn": "যবরের বামপাশে খালি আলিফ: ১ আলিফ টেনে পড়ুন"
     },
     {
       "itemId": "noorani_l05_i02",
-      "arabicIndopak": "بُوْ",
-      "arabicUthmani": "بُو",
-      "transliterationEn": "Boo (Waaw Madd)",
-      "transliterationBn": "বু (ওয়াও মাদ)",
+      "arabicIndopak": "نَا",
+      "arabicUthmani": "نَا",
+      "transliterationEn": "Naa (Alif Madd)",
+      "transliterationBn": "না (আলিফ মাদ)",
       "tajweedTag": "madd",
+      "displayOrder": 2,
       "vowelCategory": "madd_letter",
       "breakdownComponents": [
-        "بُ",
-        "وْ"
+        "نَ",
+        "ا"
       ],
-      "hintBn": "পেশের বামে জযমওয়ালা ওয়াও: ১ আলিফ টেনে পড়ুন (বু-উ)",
-      "displayOrder": 2
+      "hintBn": "যবরের বামপাশে খালি আলিফ: ১ আলিফ মাদ"
     },
     {
       "itemId": "noorani_l05_i03",
-      "arabicIndopak": "بِيْ",
-      "arabicUthmani": "بِي",
-      "transliterationEn": "Bee (Yaa Madd)",
-      "transliterationBn": "বি (ইয়া মাদ)",
+      "arabicIndopak": "يَا",
+      "arabicUthmani": "يَا",
+      "transliterationEn": "Yaa (Alif Madd)",
+      "transliterationBn": "ইয়া (আলিফ মাদ)",
       "tajweedTag": "madd",
+      "displayOrder": 3,
       "vowelCategory": "madd_letter",
       "breakdownComponents": [
-        "بِ",
-        "يْ"
+        "يَ",
+        "ا"
       ],
-      "hintBn": "যেরের বামে জযমওয়ালা ইয়া: ১ আলিফ টেনে পড়ুন (বি-ই)",
-      "displayOrder": 3
+      "hintBn": "যবরের বামপাশে খালি আলিফ: ১ আলিফ মাদ"
     },
     {
       "itemId": "noorani_l05_i04",
@@ -63,58 +63,58 @@
       "transliterationEn": "Taa (Alif Madd)",
       "transliterationBn": "তা (আলিফ মাদ)",
       "tajweedTag": "madd",
+      "displayOrder": 4,
       "vowelCategory": "madd_letter",
       "breakdownComponents": [
         "تَ",
         "ا"
       ],
-      "hintBn": "যবরের বামে খালি আলিফ: ১ আলিফ মাদ (তা-আ)",
-      "displayOrder": 4
+      "hintBn": "যবরের বামপাশে খালি আলিফ: ১ আলিফ মাদ"
     },
     {
       "itemId": "noorani_l05_i05",
-      "arabicIndopak": "تُوْ",
-      "arabicUthmani": "تُو",
-      "transliterationEn": "Too (Waaw Madd)",
-      "transliterationBn": "তু (ওয়াও মাদ)",
+      "arabicIndopak": "قَا",
+      "arabicUthmani": "قَا",
+      "transliterationEn": "Qaa (Alif Madd)",
+      "transliterationBn": "ক্বা (আলিফ মাদ)",
       "tajweedTag": "madd",
+      "displayOrder": 5,
       "vowelCategory": "madd_letter",
       "breakdownComponents": [
-        "تُ",
-        "وْ"
+        "قَ",
+        "ا"
       ],
-      "hintBn": "পেশের বামে জযমওয়ালা ওয়াও: ১ আলিফ মাদ (তু-উ)",
-      "displayOrder": 5
+      "hintBn": "মোটা হরফে যবর + আলিফ: মুখ ভরে ১ আলিফ টানুন"
     },
     {
       "itemId": "noorani_l05_i06",
-      "arabicIndopak": "تِيْ",
-      "arabicUthmani": "تِي",
-      "transliterationEn": "Tee (Yaa Madd)",
-      "transliterationBn": "তি (ইয়া মাদ)",
+      "arabicIndopak": "بُوْ",
+      "arabicUthmani": "بُو",
+      "transliterationEn": "Boo (Waaw Madd)",
+      "transliterationBn": "বু (ওয়াও মাদ)",
       "tajweedTag": "madd",
+      "displayOrder": 6,
       "vowelCategory": "madd_letter",
       "breakdownComponents": [
-        "تِ",
-        "يْ"
+        "بُ",
+        "وْ"
       ],
-      "hintBn": "যেরের বামে জযমওয়ালা ইয়া: ১ আলিফ মাদ (তি-ই)",
-      "displayOrder": 6
+      "hintBn": "পেশের বামপাশে জযমওয়ালা ওয়াও: ১ আলিফ মাদ"
     },
     {
       "itemId": "noorani_l05_i07",
-      "arabicIndopak": "ثَا",
-      "arabicUthmani": "ثَا",
-      "transliterationEn": "Thaa (Alif Madd)",
-      "transliterationBn": "ছা (আলিফ মাদ)",
+      "arabicIndopak": "نُوْ",
+      "arabicUthmani": "نُو",
+      "transliterationEn": "Noo (Waaw Madd)",
+      "transliterationBn": "নু (ওয়াও মাদ)",
       "tajweedTag": "madd",
+      "displayOrder": 7,
       "vowelCategory": "madd_letter",
       "breakdownComponents": [
-        "ثَ",
-        "ا"
+        "نُ",
+        "وْ"
       ],
-      "hintBn": "নরম সুরে ১ আলিফ টেনে পড়ুন: ছা-আ",
-      "displayOrder": 7
+      "hintBn": "পেশের বামপাশে জযমওয়ালা ওয়াও: ১ আলিফ মাদ"
     },
     {
       "itemId": "noorani_l05_i08",
@@ -123,133 +123,554 @@
       "transliterationEn": "Thoo (Waaw Madd)",
       "transliterationBn": "ছু (ওয়াও মাদ)",
       "tajweedTag": "madd",
+      "displayOrder": 8,
       "vowelCategory": "madd_letter",
       "breakdownComponents": [
         "ثُ",
         "وْ"
       ],
-      "hintBn": "নরম সুরে ১ আলিফ টেনে পড়ুন: ছু-উ",
-      "displayOrder": 8
+      "hintBn": "নরম ছ-এ পেশ + জযমওয়ালা ওয়াও: ১ আলিফ মাদ"
     },
     {
       "itemId": "noorani_l05_i09",
+      "arabicIndopak": "خُوْ",
+      "arabicUthmani": "خُو",
+      "transliterationEn": "Khoo (Waaw Madd)",
+      "transliterationBn": "খু (ওয়াও মাদ)",
+      "tajweedTag": "madd",
+      "displayOrder": 9,
+      "vowelCategory": "madd_letter",
+      "breakdownComponents": [
+        "خُ",
+        "وْ"
+      ],
+      "hintBn": "মোটা খা-এ পেশ + ওয়াও: ১ আলিফ মাদ"
+    },
+    {
+      "itemId": "noorani_l05_i10",
+      "arabicIndopak": "عُوْ",
+      "arabicUthmani": "عُو",
+      "transliterationEn": "'Oo (Waaw Madd)",
+      "transliterationBn": "'উ (ওয়াও মাদ)",
+      "tajweedTag": "madd",
+      "displayOrder": 10,
+      "vowelCategory": "madd_letter",
+      "breakdownComponents": [
+        "عُ",
+        "وْ"
+      ],
+      "hintBn": "আইনে পেশ + জযমওয়ালা ওয়াও: ১ আলিফ মাদ"
+    },
+    {
+      "itemId": "noorani_l05_i11",
+      "arabicIndopak": "بِيْ",
+      "arabicUthmani": "بِي",
+      "transliterationEn": "Bee (Yaa Madd)",
+      "transliterationBn": "বি (ইয়া মাদ)",
+      "tajweedTag": "madd",
+      "displayOrder": 11,
+      "vowelCategory": "madd_letter",
+      "breakdownComponents": [
+        "بِ",
+        "يْ"
+      ],
+      "hintBn": "যেরের বামপাশে জযমওয়ালা ইয়া: ১ আলিফ মাদ"
+    },
+    {
+      "itemId": "noorani_l05_i12",
+      "arabicIndopak": "نِيْ",
+      "arabicUthmani": "نِي",
+      "transliterationEn": "Nee (Yaa Madd)",
+      "transliterationBn": "নি (ইয়া মাদ)",
+      "tajweedTag": "madd",
+      "displayOrder": 12,
+      "vowelCategory": "madd_letter",
+      "breakdownComponents": [
+        "نِ",
+        "يْ"
+      ],
+      "hintBn": "যেরের বামপাশে জযমওয়ালা ইয়া: ১ আলিফ মাদ"
+    },
+    {
+      "itemId": "noorani_l05_i13",
       "arabicIndopak": "ثِيْ",
       "arabicUthmani": "ثِي",
       "transliterationEn": "Thee (Yaa Madd)",
       "transliterationBn": "ছি (ইয়া মাদ)",
       "tajweedTag": "madd",
+      "displayOrder": 13,
       "vowelCategory": "madd_letter",
       "breakdownComponents": [
         "ثِ",
         "يْ"
       ],
-      "hintBn": "নরম সুরে ১ আলিফ টেনে পড়ুন: ছি-ই",
-      "displayOrder": 9
+      "hintBn": "যেরের বামপাশে জযমওয়ালা ইয়া: ১ আলিফ মাদ"
     },
     {
-      "itemId": "noorani_l05_i10",
+      "itemId": "noorani_l05_i14",
+      "arabicIndopak": "صِيْ",
+      "arabicUthmani": "صِي",
+      "transliterationEn": "See (Yaa Madd)",
+      "transliterationBn": "ছ্বি (ইয়া মাদ)",
+      "tajweedTag": "madd",
+      "displayOrder": 14,
+      "vowelCategory": "madd_letter",
+      "breakdownComponents": [
+        "صِ",
+        "يْ"
+      ],
+      "hintBn": "মোটা ছোয়াদে যের + ইয়া: ১ আলিফ মাদ"
+    },
+    {
+      "itemId": "noorani_l05_i15",
+      "arabicIndopak": "أُوْ أِيْ",
+      "arabicUthmani": "أُو أِي",
+      "transliterationEn": "Oo / Ee (Hamzah Madd)",
+      "transliterationBn": "উ / ই (হামযাহ মাদ)",
+      "tajweedTag": "madd",
+      "displayOrder": 15,
+      "vowelCategory": "madd_letter",
+      "breakdownComponents": [
+        "أُو",
+        "أِي"
+      ],
+      "hintBn": "হামযাহয় পেশ + ওয়াও এবং যের + ইয়া: ১ আলিফ মাদ"
+    },
+    {
+      "itemId": "noorani_l05_i16",
       "arabicIndopak": "بٰ",
       "arabicUthmani": "بٰ",
       "transliterationEn": "Baa (Khara Zabar)",
       "transliterationBn": "বা (খাড়া যবর)",
       "tajweedTag": "madd",
+      "displayOrder": 16,
       "vowelCategory": "khara_harakat",
       "breakdownComponents": [
         "ب",
         "ٰ"
       ],
-      "hintBn": "খাড়া যবর ১ আলিফ মাদের সমান টেনে পড়তে হয়",
-      "displayOrder": 10
+      "hintBn": "খাড়া যবর ১ আলিফ মাদের সমান টেনে পড়তে হয়"
     },
     {
-      "itemId": "noorani_l05_i11",
+      "itemId": "noorani_l05_i17",
+      "arabicIndopak": "يٰ",
+      "arabicUthmani": "يٰ",
+      "transliterationEn": "Yaa (Khara Zabar)",
+      "transliterationBn": "ইয়া (খাড়া যবর)",
+      "tajweedTag": "madd",
+      "displayOrder": 17,
+      "vowelCategory": "khara_harakat",
+      "breakdownComponents": [
+        "ي",
+        "ٰ"
+      ],
+      "hintBn": "খাড়া যবর ১ আলিফ টেনে পড়ুন"
+    },
+    {
+      "itemId": "noorani_l05_i18",
+      "arabicIndopak": "رٰ",
+      "arabicUthmani": "رٰ",
+      "transliterationEn": "Raa (Khara Zabar)",
+      "transliterationBn": "রা (খাড়া যবর)",
+      "tajweedTag": "madd",
+      "displayOrder": 18,
+      "vowelCategory": "khara_harakat",
+      "breakdownComponents": [
+        "ر",
+        "ٰ"
+      ],
+      "hintBn": "খাড়া যবর ১ আলিফ মাদের সমান"
+    },
+    {
+      "itemId": "noorani_l05_i19",
       "arabicIndopak": "بٖ",
       "arabicUthmani": "بٖ",
       "transliterationEn": "Bee (Khara Zair)",
       "transliterationBn": "বি (খাড়া যের)",
       "tajweedTag": "madd",
+      "displayOrder": 19,
       "vowelCategory": "khara_harakat",
       "breakdownComponents": [
         "ب",
         "ٖ"
       ],
-      "hintBn": "খাড়া যের ১ আলিফ মাদের সমান টেনে পড়তে হয়",
-      "displayOrder": 11
+      "hintBn": "খাড়া যের ১ আলিফ মাদের সমান টেনে পড়তে হয়"
     },
     {
-      "itemId": "noorani_l05_i12",
+      "itemId": "noorani_l05_i20",
+      "arabicIndopak": "نٖ",
+      "arabicUthmani": "نٖ",
+      "transliterationEn": "Nee (Khara Zair)",
+      "transliterationBn": "নি (খাড়া যের)",
+      "tajweedTag": "madd",
+      "displayOrder": 20,
+      "vowelCategory": "khara_harakat",
+      "breakdownComponents": [
+        "ن",
+        "ٖ"
+      ],
+      "hintBn": "খাড়া যের ১ আলিফ টেনে পড়ুন"
+    },
+    {
+      "itemId": "noorani_l05_i21",
+      "arabicIndopak": "هٖ",
+      "arabicUthmani": "هٖ",
+      "transliterationEn": "Hee (Khara Zair)",
+      "transliterationBn": "হি (খাড়া যের)",
+      "tajweedTag": "madd",
+      "displayOrder": 21,
+      "vowelCategory": "khara_harakat",
+      "breakdownComponents": [
+        "ه",
+        "ٖ"
+      ],
+      "hintBn": "গোল হা-এ খাড়া যের: ১ আলিফ মাদ"
+    },
+    {
+      "itemId": "noorani_l05_i22",
       "arabicIndopak": "بٗ",
       "arabicUthmani": "بٗ",
       "transliterationEn": "Boo (Ulta Pesh)",
       "transliterationBn": "বু (উল্টা পেশ)",
       "tajweedTag": "madd",
+      "displayOrder": 22,
       "vowelCategory": "khara_harakat",
       "breakdownComponents": [
         "ب",
         "ٗ"
       ],
-      "hintBn": "উল্টা পেশ ১ আলিফ মাদের সমান টেনে পড়তে হয়",
-      "displayOrder": 12
+      "hintBn": "উল্টা পেশ ১ আলিফ মাদের সমান টেনে পড়তে হয়"
     },
     {
-      "itemId": "noorani_l05_i13",
-      "arabicIndopak": "بَوْ",
-      "arabicUthmani": "بَوْ",
-      "transliterationEn": "Baw (Waaw Leen)",
-      "transliterationBn": "বাও (ওয়াও লীন)",
-      "tajweedTag": "leen",
-      "vowelCategory": "leen_letter",
+      "itemId": "noorani_l05_i23",
+      "arabicIndopak": "هٗ",
+      "arabicUthmani": "هٗ",
+      "transliterationEn": "Hoo (Ulta Pesh)",
+      "transliterationBn": "হু (উল্টা পেশ)",
+      "tajweedTag": "madd",
+      "displayOrder": 23,
+      "vowelCategory": "khara_harakat",
       "breakdownComponents": [
-        "بَ",
-        "وْ"
+        "ه",
+        "ٗ"
       ],
-      "hintBn": "যবরের বামে জযমওয়ালা ওয়াও: নরম সুরে তাড়াতাড়ি (টানা নিষেধ)",
-      "displayOrder": 13
+      "hintBn": "উল্টা পেশ ১ আলিফ টেনে পড়ুন"
     },
     {
-      "itemId": "noorani_l05_i14",
-      "arabicIndopak": "بَيْ",
-      "arabicUthmani": "بَيْ",
-      "transliterationEn": "Bay (Yaa Leen)",
-      "transliterationBn": "বাই (ইয়া লীন)",
-      "tajweedTag": "leen",
-      "vowelCategory": "leen_letter",
+      "itemId": "noorani_l05_i24",
+      "arabicIndopak": "يٗ",
+      "arabicUthmani": "يٗ",
+      "transliterationEn": "Yoo (Ulta Pesh)",
+      "transliterationBn": "ইউ (উল্টা পেশ)",
+      "tajweedTag": "madd",
+      "displayOrder": 24,
+      "vowelCategory": "khara_harakat",
       "breakdownComponents": [
-        "بَ",
-        "يْ"
+        "ي",
+        "ٗ"
       ],
-      "hintBn": "যবরের বামে জযমওয়ালা ইয়া: নরম সুরে তাড়াতাড়ি (টানা নিষেধ)",
-      "displayOrder": 14
+      "hintBn": "উল্টা পেশ ১ আলিফ মাদের সমান"
     },
     {
-      "itemId": "noorani_l05_i15",
-      "arabicIndopak": "تَوْ",
-      "arabicUthmani": "تَوْ",
-      "transliterationEn": "Taw (Waaw Leen)",
-      "transliterationBn": "তাও (ওয়াও লীন)",
+      "itemId": "noorani_l05_i25",
+      "arabicIndopak": "بَوْ بَيْ",
+      "arabicUthmani": "بَوْ بَيْ",
+      "transliterationEn": "Baw / Bay (Leen)",
+      "transliterationBn": "বাও / বাই (লীন)",
       "tajweedTag": "leen",
+      "displayOrder": 25,
       "vowelCategory": "leen_letter",
       "breakdownComponents": [
-        "تَ",
-        "وْ"
+        "بَوْ",
+        "بَيْ"
       ],
-      "hintBn": "নরম সুরে তাড়াতাড়ি পড়ুন: তাও",
-      "displayOrder": 15
+      "hintBn": "যবরের বামপাশে জযমওয়ালা ওয়াও ও ইয়া লীনের হরফ: নরম সুরে তাড়াতাড়ি"
     },
     {
-      "itemId": "noorani_l05_i16",
-      "arabicIndopak": "تَيْ",
-      "arabicUthmani": "تَيْ",
-      "transliterationEn": "Tay (Yaa Leen)",
-      "transliterationBn": "তাই (ইয়া লীন)",
+      "itemId": "noorani_l05_i26",
+      "arabicIndopak": "تَوْ تَيْ",
+      "arabicUthmani": "تَوْ تَيْ",
+      "transliterationEn": "Taw / Tay (Leen)",
+      "transliterationBn": "তাও / তাই (লীন)",
       "tajweedTag": "leen",
+      "displayOrder": 26,
       "vowelCategory": "leen_letter",
       "breakdownComponents": [
-        "تَ",
-        "يْ"
+        "تَوْ",
+        "تَيْ"
       ],
-      "hintBn": "নরম সুরে তাড়াতাড়ি পড়ুন: তাই",
-      "displayOrder": 16
+      "hintBn": "নরম সুরে তাড়াতাড়ি পড়ুন (টানা নিষেধ)"
+    },
+    {
+      "itemId": "noorani_l05_i27",
+      "arabicIndopak": "ثَوْ ثَيْ",
+      "arabicUthmani": "ثَوْ ثَيْ",
+      "transliterationEn": "Thaw / Thay (Leen)",
+      "transliterationBn": "ছাও / ছাই (লীন)",
+      "tajweedTag": "leen",
+      "displayOrder": 27,
+      "vowelCategory": "leen_letter",
+      "breakdownComponents": [
+        "ثَوْ",
+        "ثَيْ"
+      ],
+      "hintBn": "নরম ছা + ওয়াও/ইয়া লীন: তাড়াতাড়ি পড়ুন"
+    },
+    {
+      "itemId": "noorani_l05_i28",
+      "arabicIndopak": "جَوْ جَيْ",
+      "arabicUthmani": "جَوْ جَيْ",
+      "transliterationEn": "Jaw / Jay (Leen)",
+      "transliterationBn": "জাও / জাই (লীন)",
+      "tajweedTag": "leen",
+      "displayOrder": 28,
+      "vowelCategory": "leen_letter",
+      "breakdownComponents": [
+        "جَوْ",
+        "جَيْ"
+      ],
+      "hintBn": "নরম সুরে তাড়াতাড়ি পড়ুন"
+    },
+    {
+      "itemId": "noorani_l05_i29",
+      "arabicIndopak": "حَوْ حَيْ",
+      "arabicUthmani": "حَوْ حَيْ",
+      "transliterationEn": "Haw / Hay (Leen)",
+      "transliterationBn": "হাও / হাই (লীন)",
+      "tajweedTag": "leen",
+      "displayOrder": 29,
+      "vowelCategory": "leen_letter",
+      "breakdownComponents": [
+        "حَوْ",
+        "حَيْ"
+      ],
+      "hintBn": "হলক থেকে হা + ওয়াও/ইয়া লীন"
+    },
+    {
+      "itemId": "noorani_l05_i30",
+      "arabicIndopak": "خَوْ خَيْ",
+      "arabicUthmani": "خَوْ خَيْ",
+      "transliterationEn": "Khaw / Khay (Leen)",
+      "transliterationBn": "খাও / খাই (লীন)",
+      "tajweedTag": "leen",
+      "displayOrder": 30,
+      "vowelCategory": "leen_letter",
+      "breakdownComponents": [
+        "خَوْ",
+        "خَيْ"
+      ],
+      "hintBn": "খা মোটা করে নরম সুরে তাড়াতাড়ি"
+    },
+    {
+      "itemId": "noorani_l05_i31",
+      "arabicIndopak": "رَوْ رَيْ",
+      "arabicUthmani": "رَوْ رَيْ",
+      "transliterationEn": "Raw / Ray (Leen)",
+      "transliterationBn": "রাও / রাই (লীন)",
+      "tajweedTag": "leen",
+      "displayOrder": 31,
+      "vowelCategory": "leen_letter",
+      "breakdownComponents": [
+        "رَوْ",
+        "رَيْ"
+      ],
+      "hintBn": "র পুর করে নরম সুরে তাড়াতাড়ি"
+    },
+    {
+      "itemId": "noorani_l05_i32",
+      "arabicIndopak": "أَوْ أَيْ",
+      "arabicUthmani": "أَوْ أَيْ",
+      "transliterationEn": "Aw / Ay (Leen)",
+      "transliterationBn": "আও / আই (লীন)",
+      "tajweedTag": "leen",
+      "displayOrder": 32,
+      "vowelCategory": "leen_letter",
+      "breakdownComponents": [
+        "أَوْ",
+        "أَيْ"
+      ],
+      "hintBn": "হামযাহয় যবরের পর ওয়াও/ইয়া লীন: তাড়াতাড়ি"
+    },
+    {
+      "itemId": "noorani_l05_i33",
+      "arabicIndopak": "مَا كَانَ",
+      "arabicUthmani": "مَا كَانَ",
+      "transliterationEn": "Maa Kaana",
+      "transliterationBn": "মা কা-না",
+      "tajweedTag": "madd",
+      "displayOrder": 33,
+      "vowelCategory": "word_practice",
+      "breakdownComponents": [
+        "مَا",
+        "كَا"
+      ],
+      "hintBn": "মীম ও কাফ উভয়েই আলিফ মাদ (১ আলিফ টান)"
+    },
+    {
+      "itemId": "noorani_l05_i34",
+      "arabicIndopak": "دِيْنِهٖ",
+      "arabicUthmani": "دِينِهِۦ",
+      "transliterationEn": "Deenihee",
+      "transliterationBn": "দী-নিহী",
+      "tajweedTag": "madd",
+      "displayOrder": 34,
+      "vowelCategory": "word_practice",
+      "breakdownComponents": [
+        "دِيْ",
+        "هٖ"
+      ],
+      "hintBn": "দাল-এ ইয়া মাদ এবং হা-এ খাড়া যের (উভয়ই ১ আলিফ)"
+    },
+    {
+      "itemId": "noorani_l05_i35",
+      "arabicIndopak": "وَاَبِيْهِ",
+      "arabicUthmani": "وَأَبِيهِ",
+      "transliterationEn": "Wa Abeehi",
+      "transliterationBn": "ওয়া আবী-হি",
+      "tajweedTag": "madd",
+      "displayOrder": 35,
+      "vowelCategory": "word_practice",
+      "breakdownComponents": [
+        "بِيْ"
+      ],
+      "hintBn": "বা-এ ইয়া মাদ ১ আলিফ; বাকি হরকত তাড়াতাড়ি"
+    },
+    {
+      "itemId": "noorani_l05_i36",
+      "arabicIndopak": "مَوَازِيْنُهٗ",
+      "arabicUthmani": "مَوَٰزِينُهُۥ",
+      "transliterationEn": "Mawaazeenuhoo",
+      "transliterationBn": "মাওয়া-যী-নুহূ",
+      "tajweedTag": "madd",
+      "displayOrder": 36,
+      "vowelCategory": "word_practice",
+      "breakdownComponents": [
+        "وَا",
+        "زِيْ",
+        "هٗ"
+      ],
+      "hintBn": "ওয়াও আলিফ মাদ, যা-এ ইয়া মাদ এবং হা-এ উল্টা পেশ (১ আলিফ)"
+    },
+    {
+      "itemId": "noorani_l05_i37",
+      "arabicIndopak": "فِيْهِمَا",
+      "arabicUthmani": "فِيهِمَا",
+      "transliterationEn": "Feehimaa",
+      "transliterationBn": "ফী-হিমা",
+      "tajweedTag": "madd",
+      "displayOrder": 37,
+      "vowelCategory": "word_practice",
+      "breakdownComponents": [
+        "فِيْ",
+        "مَا"
+      ],
+      "hintBn": "ফা-এ ইয়া মাদ ও মীম-এ আলিফ মাদ"
+    },
+    {
+      "itemId": "noorani_l05_i38",
+      "arabicIndopak": "قَالَ يٰقَوْمِ",
+      "arabicUthmani": "قَالَ يَٰقَوْمِ",
+      "transliterationEn": "Qaala Yaa Qawmi",
+      "transliterationBn": "ক্বা-লা ইয়া-ক্বওমি",
+      "tajweedTag": "madd",
+      "displayOrder": 38,
+      "vowelCategory": "word_practice",
+      "breakdownComponents": [
+        "قَا",
+        "يٰ",
+        "قَوْ"
+      ],
+      "hintBn": "ক্বা ও ইয়া ১ আলিফ মাদ, ক্বও লীনের হরফ তাড়াতাড়ি"
+    },
+    {
+      "itemId": "noorani_l05_i39",
+      "arabicIndopak": "بَيْنَهُمَا",
+      "arabicUthmani": "بَيْنَهُمَا",
+      "transliterationEn": "Baynahumaa",
+      "transliterationBn": "বাইনাহুমা",
+      "tajweedTag": "leen",
+      "displayOrder": 39,
+      "vowelCategory": "word_practice",
+      "breakdownComponents": [
+        "بَيْ",
+        "مَا"
+      ],
+      "hintBn": "বাই লীন তাড়াতাড়ি এবং মীম আলিফ ১ আলিফ মাদ"
+    },
+    {
+      "itemId": "noorani_l05_i40",
+      "arabicIndopak": "أَمَنُوْا مَعَهٗ",
+      "arabicUthmani": "ءَامَنُوا مَعَهُۥ",
+      "transliterationEn": "Aamanoo Ma'ahoo",
+      "transliterationBn": "আ-মানূ মা'আহূ",
+      "tajweedTag": "madd",
+      "displayOrder": 40,
+      "vowelCategory": "word_practice",
+      "breakdownComponents": [
+        "نُوْ",
+        "هٗ"
+      ],
+      "hintBn": "নূ ওয়াও মাদ ও হূ উল্টা পেশ ১ আলিফ মাদ (শেষ আলিফ পড়া যাবে না)"
+    },
+    {
+      "itemId": "noorani_l05_i41",
+      "arabicIndopak": "زَوْجَيْنِ",
+      "arabicUthmani": "زَوْجَيْنِ",
+      "transliterationEn": "Zawjayni",
+      "transliterationBn": "যাওজাইনি",
+      "tajweedTag": "leen",
+      "displayOrder": 41,
+      "vowelCategory": "word_practice",
+      "breakdownComponents": [
+        "زَوْ",
+        "جَيْ"
+      ],
+      "hintBn": "যাও ও জাই উভয়ই লীনের হরফ — নরম সুরে তাড়াতাড়ি"
+    },
+    {
+      "itemId": "noorani_l05_i42",
+      "arabicIndopak": "فَاَوْلٰى",
+      "arabicUthmani": "فَأَوْلَىٰ",
+      "transliterationEn": "Fa Awlaa",
+      "transliterationBn": "ফা আওলা",
+      "tajweedTag": "madd",
+      "displayOrder": 42,
+      "vowelCategory": "word_practice",
+      "breakdownComponents": [
+        "اَوْ",
+        "لٰ"
+      ],
+      "hintBn": "আও লীন তাড়াতাড়ি এবং লা খাড়া যবর ১ আলিফ"
+    },
+    {
+      "itemId": "noorani_l05_i43",
+      "arabicIndopak": "خَيْرٌ",
+      "arabicUthmani": "خَيْرٌ",
+      "transliterationEn": "Khayrun",
+      "transliterationBn": "খইরুন্",
+      "tajweedTag": "leen",
+      "displayOrder": 43,
+      "vowelCategory": "word_practice",
+      "breakdownComponents": [
+        "خَيْ"
+      ],
+      "hintBn": "খা মোটা করে ইয়া লীন নরম সুরে তাড়াতাড়ি"
+    },
+    {
+      "itemId": "noorani_l05_i44",
+      "arabicIndopak": "عَالِيَهَا سَافِلَهَا",
+      "arabicUthmani": "عَٰلِيَهَا سَافِلَهَا",
+      "transliterationEn": "'Aaliyahaa Saafilahaa",
+      "transliterationBn": "'আ-লিয়াহা সা-ফিলাহা",
+      "tajweedTag": "madd",
+      "displayOrder": 44,
+      "vowelCategory": "word_practice",
+      "breakdownComponents": [
+        "عَا",
+        "هَا",
+        "سَا"
+      ],
+      "hintBn": "১ আলিফ মাদ ও দ্রুত হরকতের সুন্দর সমন্বয়"
     }
   ]
 }

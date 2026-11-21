@@ -91,25 +91,49 @@ lib/
 
 ---
 
-## 📚 3. Authentic Noorani Qaida Curriculum Map (13 Lessons)
+## 📚 3. Authentic Noorani & Nadiatul Qaida Curriculum Maps
 
-All 13 lessons strictly follow the authentic 50-page Bangladeshi Noorani Qaida:
+### A. Noorani Qaida (14 Lessons — `Bangla-Noorani-Qaida-Latest.pdf`, pp. 5–54)
 
 | Lesson # | Lesson ID | Title (Bangla) | Pedagogical Focus | Custom Widget View |
 |:---:|:---:|:---|:---|:---|
-| **01** | `noorani_01` | হরফে মুফরাদাত (একক হরফ ২৯টি) | 29 standalone letters, Makhraj 1-17, 7 Heavy letters | `AlphabetGridView` |
-| **02** | `noorani_02` | হরফে মুরাক্কাবাত (যুক্ত হরফ) | Connected letter forms (শুরু, মধ্য, শেষ) & deconstruction | `CompoundDeconstructionView` |
-| **03** | `noorani_03` | হরকত ও তানভীন (যবর, যের, পেশ) | Short vowels, Tanween, quick pronunciation (টান ছাড়া) | `VowelDrillView` |
-| **04** | `noorani_04` | কাছাকাছি উচ্চারণের হরফ | Discriminating tricky pairs (ت/ط, ذ/ز/ظ, س/ص, ح/ه) | `SimilarSoundsLessonView` |
-| **05** | `noorani_05` | মদ্দের হরফ ও লীন | 1-Alif Madd letters (Alif, Waw, Yaa) & 2 Leen letters | `MaddLeenMeterLessonView` |
-| **06** | `noorani_06` | সুকূন (জযম) ও ক্বলক্বলাহ | Resting letters, 5 Qalqalah bouncing letters (ق ط ب ج د) | `QalqalahBounceView` |
-| **07** | `noorani_07` | তাশদীদের মশক ও গুন্নাহ | Double emphasis, Wajib Ghunnah on Noon & Meem Mushaddad | `TashdidLessonView` |
-| **08** | `noorani_08` | মাদ্দে মুত্তাছিল ও মুনফাছিল | 3-Alif & 4-Alif prolonged stretches | `AdvancedMaddLessonView` |
-| **09** | `noorani_09` | নূন সাকিন ও তানভীন | ইযহার (স্পষ্ট), ইদগাম (মিলিয়ে), ইক্বলাব (মীম রূপ), ইখফা (লুকিয়ে) | `NunSakinLessonView` |
-| **10** | `noorani_10` | মীম সাকিনের নিয়ম | ইদগামে শাফাবী, ইখফায়ে শাফাবী, ইযহারে শাফাবী | `MeemSakinLessonView` |
-| **11** | `noorani_11` | র (ر) হরফ পড়ার নিয়ম | র-এর পুর (মোটা) ও বারীক (চিকন) নিয়ম | `RaaRulesLessonView` |
-| **12** | `noorani_12` | ওয়াক্বফ ও রসমুল খত | বিরতি ও চিহ্নের নিয়ম (م, ط, ج, ز, ص, لا), গোল তা ও খাড়া যবর | `WaqfSimulatorView` |
-| **13** | `noorani_13` | সূরা ফাতিহা ও শেষ ৫টি সূরা | সূরা ফাতিহা, ফীল, কুরাইশ, ইখলাস, ফালাক্ব ও নাস সম্পূর্ণ মশক | `SurahRecitationView` |
+| **01** | `noorani_l01` | হরফে মুফরাদাত (একক হরফ ২৯টি ও ১৭ মাখরাজ) | 29 standalone letters, 17 Makharij, 7 Heavy letters | `AlphabetGridView` |
+| **02** | `noorani_l02` | হরকত (যবর, যের, পেশ) ও শব্দ মশক | Fathah, Kasrah, Dammah & vowel word drills | `VowelDrillView` |
+| **03** | `noorani_l03` | মাখরাজের অনুশীলন ও উচ্চারণের পার্থক্য | Articulation drills & similar-sounding letter pairs | `SimilarSoundsLessonView` |
+| **04** | `noorani_l04` | মুরাক্কাব (যুক্তাক্ষর ও হরফের মাথা) | Connected shapes, deconstruction & compound words | `CompoundDeconstructionView` |
+| **05** | `noorani_l05` | মাদ ও লীন (মাদের হরফ, খাড়া হরকত ও লীন) | 1-Alif Madd, Khara Harakat, Leen & Tanween intro | `MaddLeenMeterLessonView` |
+| **06** | `noorani_l06` | জযম (সুকূন) ও ক্বলক্বলাহ | Resting letters, 5 Qalqalah letters (ق ط ب ج د) | `QalqalahBounceView` |
+| **07** | `noorani_l07` | তাশদীদ, ওয়াজিব গুন্নাহ ও আল্লাহ শব্দ | Tashdid rhythm, Wajib Ghunnah & Lam of Allah | `TashdidLessonView` |
+| **08** | `noorani_l08` | মাদ্দের ১০ প্রকার ও হরুফে মুকাত্তাআত | All 10 Madd types & 14 Huruf al-Muqatta'at | `AdvancedMaddLessonView` |
+| **09** | `noorani_l09` | নূন সাকিন ও তানবীন (৪ প্রকার) | Izhar, Idgham (Ma'al & Bila Ghunnah), Iqlab, Ikhfa | `NunSakinLessonView` |
+| **10** | `noorani_l10` | মীম সাকিনের বিবরণ (৩ প্রকার) | Idgham-e-Shafawi, Ikhfa-e-Shafawi, Izhar-e-Shafawi | `MeemSakinLessonView` |
+| **11** | `noorani_l11` | ‘র’ (ر) পড়ার নিয়ম ও ইমালাহ | Raa Pur/Bareeq cases, Waqf on Raa & Imalah | `RaaRulesLessonView` |
+| **12** | `noorani_l12` | ওয়াকফ (থামার নিয়ম), সংকেত ও রসমুল খত | Waqf pauses, symbols (م ط ج ز ص لا), Sakta & Rasmul Khat | `WaqfSimulatorView` |
+| **13** | `noorani_l13` | সালাতের সম্পূর্ণ দু'আসমূহ (১১টি) | Complete Salah Adhkar & Duas (Sana to Dua-e-Qunoot) | `SurahRecitationView` |
+| **14** | `noorani_l14` | ১১টি সূরা (তাজবীদসহ সম্পূর্ণ তিলাওয়াত) | Al-Fatihah, Ayatul Kursi (key ayahs) & last 10 Surahs (56 ayahs) | `SurahRecitationView` |
+
+### B. Nadiatul Qaida (18 Lessons — `Nadiatul-quran-kayda.pdf`, pp. 1–24)
+
+| Lesson # | Lesson ID | Title (Bangla) | Custom Widget View |
+|:---:|:---:|:---|:---|
+| **01** | `nadiatul_l01` | ফসল ১: হরফে তাহাজ্জী (একক হরফ ৩০টি) | `AlphabetGridView` |
+| **02** | `nadiatul_l02` | ফসল ২: অর্ধ-হরফ ও হরফের মাথা পরিচয় | `CompoundDeconstructionView` |
+| **03** | `nadiatul_l03` | ফসল ৩: দুই হরফের মুরাক্কাব (যুক্ত রূপ) | `CompoundDeconstructionView` |
+| **04** | `nadiatul_l04` | তিন ও বহু হরফের মুরাক্কাব শব্দ | `CompoundDeconstructionView` |
+| **05** | `nadiatul_l05` | ফসল ৪: হরকত — যবর, যের ও পেশ (৩০টি হরফ) | `VowelDrillView` |
+| **06** | `nadiatul_l06` | হরকত দিয়ে শব্দ গঠনের মশক (৩০টি শব্দ) | `VowelDrillView` |
+| **07** | `nadiatul_l07` | তানবীন — দুই যবর, দুই যের ও দুই পেশ | `VowelDrillView` |
+| **08** | `nadiatul_l08` | ফসল ৫: হরকত ও তানবীন মিশ্রিত শব্দের মশক | `VowelDrillView` |
+| **09** | `nadiatul_l09` | জযম (সুকূন) ও ক্বলক্বলাহ মশক | `QalqalahBounceView` |
+| **10** | `nadiatul_l10` | মাদের হরফ, খাড়া হরকত ও লীনের হরফ | `MaddLeenMeterLessonView` |
+| **11** | `nadiatul_l11` | জযম, মাদ ও আলিফ-লাম (ক্বামারিয়্যাহ) মশক | `QalqalahBounceView` |
+| **12** | `nadiatul_l12` | তাশদীদ ও ওয়াজিব গুন্নাহ মশক | `TashdidLessonView` |
+| **13** | `nadiatul_l13` | তাশদীদযুক্ত কুরআনী শব্দ ও বাক্য মশক | `TashdidLessonView` |
+| **14** | `nadiatul_l14` | নূন সাকিন ও তানবীন — ইযহার, ইখফা, ইদগাম ও ইক্বলাব | `NunSakinLessonView` |
+| **15** | `nadiatul_l15` | ‘র’ এবং আল্লাহ শব্দের ‘লাম’ পুর-বারীক নিয়ম | `RaaRulesLessonView` |
+| **16** | `nadiatul_l16` | মাদ্দের বিস্তারিত নিয়ম ও হরুফে মুকাত্তাআত | `AdvancedMaddLessonView` |
+| **17** | `nadiatul_l17` | রসমুল খত ও বিশেষ কুরআনী উচ্চারণ (পৃষ্ঠা ২১) | `WaqfSimulatorView` |
+| **18** | `nadiatul_l18` | পূর্ণ কুরআন তিলাওয়াত, ওয়াকফ ও কুরআনী দু'আ মশক | `SurahRecitationView` |
 
 ---
 
@@ -174,11 +198,11 @@ The project operates as a monorepo with the backend hosted on **Cloudflare Worke
   ```bash
   flutter analyze
   ```
-- **Run Curriculum Integrity Unit Tests:**
+- **Run Curriculum Integrity & Unit Tests:**
   ```bash
   flutter test
   ```
-  *(Verifies all 13 lesson JSON files and tracks_index.json)*
+  *(Verifies all 14 Noorani + 18 Nadiatul lesson JSON files, `tracks_index.json`, font hygiene, and `qaida_script_helper.dart`)*
 - **Run Code Generation (if modifying Freezed/Injectable models):**
   ```bash
   dart run build_runner build --delete-conflicting-outputs

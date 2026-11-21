@@ -2,128 +2,412 @@
   "lessonId": "noorani_l03",
   "trackId": "noorani",
   "order": 3,
-  "titleEn": "Articulation & Similar Sounds Contrast",
-  "titleBn": "উচ্চারণ ও সদৃশ হরফের পার্থক্য",
-  "subtitleBn": "মাখরাজের নিয়মে উচ্চারণ এবং কাছাকাছি উচ্চারণের হরফের পার্থক্য",
-  "subtitleEn": "Pronunciation points and distinguishing similar-sounding Arabic letters",
-  "ruleSummaryBn": "নিকটবর্তী উচ্চারণের হরফগুলোর মাখরাজ সতর্কতার সাথে পার্থক্য করতে হয়। ভুল উচ্চারণে কুরআনের অর্থ বিকৃত হয়ে নামায নষ্ট হতে পারে।",
-  "ruleSummaryEn": "Carefully distinguish letters with similar sounds. Incorrect pronunciation can alter the Quranic meaning and invalidate Salah.",
+  "titleEn": "Articulation Drills & Similar Sounds Contrast",
+  "titleBn": "মাখরাজের অনুশীলন ও উচ্চারণের পার্থক্য",
+  "subtitleBn": "প্রতি হরফে ১২ উচ্চারণের মাখরাজ মশক এবং ১৪ জোড়া নিকটবর্তী হরফের পার্থক্য",
+  "subtitleEn": "12-pattern Makhraj drills and all 14 similar-sounding letter pairs",
+  "ruleSummaryBn": "নিকটবর্তী উচ্চারণের ১৪ জোড়া হরফের পার্থক্য ও ১৭ মাখরাজ অনুযায়ী প্রতিটি হরফের ১২টি অনুশীলন সতর্কতার সাথে পড়ুন। পাতলা ও মোটা হরফ মিশে গেলে কুরআনের অর্থ বিকৃত হতে পারে।",
+  "ruleSummaryEn": "Master the 14 contrasting sound pairs and 12-pattern Makhraj drills so light and heavy letters are never confused.",
   "lessonType": "similar_sounds_comparison",
   "gridColumns": 2,
   "items": [
     {
       "itemId": "noorani_l03_i01",
-      "arabicIndopak": "ث  س  ص",
-      "arabicUthmani": "ث  س  ص",
-      "transliterationEn": "Thaa vs Seen vs Saad",
-      "transliterationBn": "ছা  বনাম  সীন  বনাম  স্বাদ",
+      "arabicIndopak": "تَ طَ",
+      "arabicUthmani": "تَ طَ",
+      "transliterationEn": "Taa vs Twaa",
+      "transliterationBn": "তা (ت) বনাম ত্বোয়া (ط)",
       "tajweedTag": "heavy",
+      "displayOrder": 1,
+      "vowelCategory": "sound_contrast",
       "breakdownComponents": [
-        "ث",
-        "س",
-        "ص"
+        "تَ",
+        "طَ"
       ],
-      "hintBn": "ছা: নরম সুরে জিহ্বার আগা • সীন: বাতাস সহ শিস ধ্বনি • স্বাদ: মোটা ও ভারী",
-      "displayOrder": 1
+      "hintBn": "তা (ت): পাতলা আওয়াজে (তা-তি-তু) • ত্বোয়া (ط): মোটা আওয়াজে (ত্বা-ত্বি-ত্বু)"
     },
     {
       "itemId": "noorani_l03_i02",
-      "arabicIndopak": "ت  ط",
-      "arabicUthmani": "ت  ط",
-      "transliterationEn": "Taa vs Twaa",
-      "transliterationBn": "তা  বনাম  ত্ওয়া",
-      "tajweedTag": "heavy",
+      "arabicIndopak": "هَ حَ",
+      "arabicUthmani": "هَ حَ",
+      "transliterationEn": "Haa (Chest) vs Haa (Throat)",
+      "transliterationBn": "গোল হা (ه) বনাম হা (ح)",
+      "tajweedTag": "none",
+      "displayOrder": 2,
+      "vowelCategory": "sound_contrast",
       "breakdownComponents": [
-        "ت",
-        "ط"
+        "هَ",
+        "حَ"
       ],
-      "hintBn": "তা: সাধারণ পাতলা আওয়াজ • তওয়া: কড়া ও সবচেয়ে ভারী হরফ",
-      "displayOrder": 2
+      "hintBn": "হা (ه): হলকের শুরু থেকে সহজ আওয়াজে • হা (ح): হলকের মধ্যভাগ থেকে আওয়াজকে চাপ দিয়ে"
     },
     {
       "itemId": "noorani_l03_i03",
-      "arabicIndopak": "ذ  ز  ظ",
-      "arabicUthmani": "ذ  ز  ظ",
-      "transliterationEn": "Dhaal vs Zaa vs Zwaa",
-      "transliterationBn": "যা  বনাম  যা  বনাম  যোয়া",
-      "tajweedTag": "heavy",
+      "arabicIndopak": "ءَ عَ",
+      "arabicUthmani": "ءَ عَ",
+      "transliterationEn": "Hamzah vs Ayn",
+      "transliterationBn": "হামযাহ (ء) বনাম আইন (ع)",
+      "tajweedTag": "none",
+      "displayOrder": 3,
+      "vowelCategory": "sound_contrast",
       "breakdownComponents": [
-        "ذ",
-        "ز",
-        "ظ"
+        "ءَ",
+        "عَ"
       ],
-      "hintBn": "যাল: নরম সুরে দাঁতের আগা • যা: শিস দিয়ে শক্ত • যোয়া: দাঁতের আগা সহ মোটা",
-      "displayOrder": 3
+      "hintBn": "হামযাহ (ء): শক্ত ও পাতলা আওয়াজে • আইন (ع): হলকের মধ্যখান চেপে নরম ও গভীর আওয়াজে"
     },
     {
       "itemId": "noorani_l03_i04",
-      "arabicIndopak": "ح  هـ",
-      "arabicUthmani": "ح  هـ",
-      "transliterationEn": "Haa vs Haa (Throat vs Deep)",
-      "transliterationBn": "পরিচ্ছন্ন হা  বনাম  গভীর হা",
+      "arabicIndopak": "ذَ زَ",
+      "arabicUthmani": "ذَ زَ",
+      "transliterationEn": "Dhaal vs Zaa",
+      "transliterationBn": "যাল (ذ) বনাম যা (ز)",
       "tajweedTag": "none",
+      "displayOrder": 4,
+      "vowelCategory": "sound_contrast",
       "breakdownComponents": [
-        "ح",
-        "هـ"
+        "ذَ",
+        "زَ"
       ],
-      "hintBn": "হা (ح): হলকের মধ্যভাগ থেকে চেপে • হা (هـ): বুকের দিক থেকে বুক চেরা গভীর",
-      "displayOrder": 4
+      "hintBn": "যাল (ذ): দাঁতের আগা থেকে নরম ও পাতলা • যা (ز): ঝিরঝিরে ও নরম শিস ধ্বনিতে"
     },
     {
       "itemId": "noorani_l03_i05",
-      "arabicIndopak": "ع  ء",
-      "arabicUthmani": "ع  ء",
-      "transliterationEn": "Ayn vs Hamzah",
-      "transliterationBn": "আইন  বনাম  হামযাহ",
+      "arabicIndopak": "زَ جَ",
+      "arabicUthmani": "زَ جَ",
+      "transliterationEn": "Zaa vs Jeem",
+      "transliterationBn": "যা (ز) বনাম জীম (ج)",
       "tajweedTag": "none",
+      "displayOrder": 5,
+      "vowelCategory": "sound_contrast",
       "breakdownComponents": [
-        "ع",
-        "ء"
+        "زَ",
+        "جَ"
       ],
-      "hintBn": "আইন (ع): হলকের মধ্যখান চেপে স্বর • হামযাহ (ء): স্বাভাবিক কণ্ঠে বাধা ছাড়া",
-      "displayOrder": 5
+      "hintBn": "যা (ز): ঝিরঝির ও নরম আওয়াজে • জীম (ج): শক্ত ও কঠিন আওয়াজে"
     },
     {
       "itemId": "noorani_l03_i06",
-      "arabicIndopak": "ق  ك",
-      "arabicUthmani": "ق  ك",
-      "transliterationEn": "Qaaf vs Kaaf",
-      "transliterationBn": "ক্বাফ  বনাম  কাফ",
+      "arabicIndopak": "ذَ ظَ",
+      "arabicUthmani": "ذَ ظَ",
+      "transliterationEn": "Dhaal vs Zwaa",
+      "transliterationBn": "যাল (ذ) বনাম যোয়া (ظ)",
       "tajweedTag": "heavy",
+      "displayOrder": 6,
+      "vowelCategory": "sound_contrast",
       "breakdownComponents": [
-        "ق",
-        "ك"
+        "ذَ",
+        "ظَ"
       ],
-      "hintBn": "ক্বাফ (ق): জিহ্বার গোড়ার নরম তালু মোটা • কাফ (ك): শক্ত তালু পাতলা আওয়াজ",
-      "displayOrder": 6
+      "hintBn": "যাল (ذ): পাতলা আওয়াজে • যোয়া (ظ): জিহ্বার গোড়া উঁচিয়ে মোটা আওয়াজে"
     },
     {
       "itemId": "noorani_l03_i07",
-      "arabicIndopak": "ض  د",
-      "arabicUthmani": "ض  د",
-      "transliterationEn": "Daad vs Daal",
-      "transliterationBn": "দ্বাদ  বনাম  দাল",
+      "arabicIndopak": "دَ ضَ",
+      "arabicUthmani": "دَ ضَ",
+      "transliterationEn": "Daal vs Daad",
+      "transliterationBn": "দাল (د) বনাম দ্বোয়াদ (ض)",
       "tajweedTag": "heavy",
+      "displayOrder": 7,
+      "vowelCategory": "sound_contrast",
       "breakdownComponents": [
-        "ض",
-        "د"
+        "دَ",
+        "ضَ"
       ],
-      "hintBn": "দ্বাদ (ض): জিহ্বার গোড়ার পাশ মাড়ির দাঁত • দাল (د): জিহ্বার আগা সামনের দাঁত",
-      "displayOrder": 7
+      "hintBn": "দাল (د): শক্ত ও পাতলা আওয়াজে • দ্বোয়াদ (ض): মাখরাজে জমিয়ে মোটা আওয়াজে"
     },
     {
       "itemId": "noorani_l03_i08",
-      "arabicIndopak": "غ  خ",
-      "arabicUthmani": "غ  خ",
-      "transliterationEn": "Ghayn vs Khaa",
-      "transliterationBn": "গাইন  বনাম  খা",
-      "tajweedTag": "heavy",
+      "arabicIndopak": "ثَ سَ",
+      "arabicUthmani": "ثَ سَ",
+      "transliterationEn": "Thaa vs Seen",
+      "transliterationBn": "ছা (ث) বনাম সীন (س)",
+      "tajweedTag": "none",
+      "displayOrder": 8,
+      "vowelCategory": "sound_contrast",
       "breakdownComponents": [
-        "غ",
-        "خ"
+        "ثَ",
+        "سَ"
       ],
-      "hintBn": "গাইন (غ): হলকের শুরু থেকে মোটা ঘর্ষিত • খা (خ): হলকের শুরু থেকে খসখসে",
-      "displayOrder": 8
+      "hintBn": "ছা (ث): দাঁতের আগা থেকে নরম আওয়াজে • সীন (س): সিরসির ও পাতলা আওয়াজে"
+    },
+    {
+      "itemId": "noorani_l03_i09",
+      "arabicIndopak": "سَ صَ",
+      "arabicUthmani": "سَ صَ",
+      "transliterationEn": "Seen vs Saad",
+      "transliterationBn": "সীন (س) বনাম ছোয়াদ (ص)",
+      "tajweedTag": "heavy",
+      "displayOrder": 9,
+      "vowelCategory": "sound_contrast",
+      "breakdownComponents": [
+        "سَ",
+        "صَ"
+      ],
+      "hintBn": "সীন (س): সিরসির ও পাতলা আওয়াজে • ছোয়াদ (ص): সিরসির ও মোটা আওয়াজে"
+    },
+    {
+      "itemId": "noorani_l03_i10",
+      "arabicIndopak": "سَ شَ",
+      "arabicUthmani": "سَ شَ",
+      "transliterationEn": "Seen vs Sheen",
+      "transliterationBn": "সীন (س) বনাম শীন (ش)",
+      "tajweedTag": "none",
+      "displayOrder": 10,
+      "vowelCategory": "sound_contrast",
+      "breakdownComponents": [
+        "سَ",
+        "شَ"
+      ],
+      "hintBn": "সীন (س): সিরসির ও পাতলা শিস • শীন (ش): জিহ্বার মধ্যভাগ থেকে বাতাস ছড়িয়ে"
+    },
+    {
+      "itemId": "noorani_l03_i11",
+      "arabicIndopak": "ءَ يَ",
+      "arabicUthmani": "ءَ يَ",
+      "transliterationEn": "Hamzah vs Yaa",
+      "transliterationBn": "হামযাহ (ء) বনাম ইয়া (ي)",
+      "tajweedTag": "none",
+      "displayOrder": 11,
+      "vowelCategory": "sound_contrast",
+      "breakdownComponents": [
+        "ءَ",
+        "يَ"
+      ],
+      "hintBn": "হামযাহ (ء): হলকের শুরু থেকে ঝটকায় • ইয়া (ي): জিহ্বার মধ্যভাগ থেকে নরমভাবে"
+    },
+    {
+      "itemId": "noorani_l03_i12",
+      "arabicIndopak": "ءَ وَ",
+      "arabicUthmani": "ءَ وَ",
+      "transliterationEn": "Hamzah vs Waaw",
+      "transliterationBn": "হামযাহ (ء) বনাম ওয়াও (و)",
+      "tajweedTag": "none",
+      "displayOrder": 12,
+      "vowelCategory": "sound_contrast",
+      "breakdownComponents": [
+        "ءَ",
+        "وَ"
+      ],
+      "hintBn": "হামযাহ (ء): মুখ না গোল করে • ওয়াও (و): দুই ঠোঁট গোল করে পাতলা আওয়াজে"
+    },
+    {
+      "itemId": "noorani_l03_i13",
+      "arabicIndopak": "وَ بَ",
+      "arabicUthmani": "وَ بَ",
+      "transliterationEn": "Waaw vs Baa",
+      "transliterationBn": "ওয়াও (و) বনাম বা (ب)",
+      "tajweedTag": "none",
+      "displayOrder": 13,
+      "vowelCategory": "sound_contrast",
+      "breakdownComponents": [
+        "وَ",
+        "بَ"
+      ],
+      "hintBn": "ওয়াও (و): দুই ঠোঁট গোল করে ফাঁক রেখে • বা (ب): দুই ঠোঁটের ভিজা অংশ মিলিয়ে"
+    },
+    {
+      "itemId": "noorani_l03_i14",
+      "arabicIndopak": "كَ قَ",
+      "arabicUthmani": "كَ قَ",
+      "transliterationEn": "Kaaf vs Qaaf",
+      "transliterationBn": "কাফ (ك) বনাম ক্বাফ (ق)",
+      "tajweedTag": "heavy",
+      "displayOrder": 14,
+      "vowelCategory": "sound_contrast",
+      "breakdownComponents": [
+        "كَ",
+        "قَ"
+      ],
+      "hintBn": "কাফ (ك): শক্ত তালু থেকে পাতলা আওয়াজে • ক্বাফ (ق): নরম তালু থেকে মোটা আওয়াজে"
+    },
+    {
+      "itemId": "noorani_l03_i15",
+      "arabicIndopak": "ءَ اَءُ اِئَ اُئِ",
+      "arabicUthmani": "ءَ اَءُ اِئَ اُئِ",
+      "transliterationEn": "Makhraj 1: Hamzah & Haa",
+      "transliterationBn": "মাখরাজ ১: হামযাহ ও হা (হলকের শুরু)",
+      "tajweedTag": "none",
+      "displayOrder": 15,
+      "vowelCategory": "makhraj_drill",
+      "breakdownComponents": [
+        "ءَ",
+        "هَ"
+      ],
+      "hintBn": "হলকের শুরু (বুকের দিক) থেকে যবর, যের ও পেশে হামযাহ এবং গোল হা মশক"
+    },
+    {
+      "itemId": "noorani_l03_i16",
+      "arabicIndopak": "عَ عَعُ عِعَ عُعِ",
+      "arabicUthmani": "عَ عَعُ عِعَ عُعِ",
+      "transliterationEn": "Makhraj 2: Ayn & Haa",
+      "transliterationBn": "মাখরাজ ২: আইন ও হা (হলকের মধ্যখান)",
+      "tajweedTag": "none",
+      "displayOrder": 16,
+      "vowelCategory": "makhraj_drill",
+      "breakdownComponents": [
+        "عَ",
+        "حَ"
+      ],
+      "hintBn": "হলকের মধ্যভাগ থেকে আইন চেপে এবং হা পরিষ্কার বাতাসসহ মশক"
+    },
+    {
+      "itemId": "noorani_l03_i17",
+      "arabicIndopak": "غَ غَغُ غِغَ غُغِ",
+      "arabicUthmani": "غَ غَغُ غِغَ غُغِ",
+      "transliterationEn": "Makhraj 3: Ghayn & Khaa",
+      "transliterationBn": "মাখরাজ ৩: গাইন ও খা (হলকের শেষ)",
+      "tajweedTag": "heavy",
+      "displayOrder": 17,
+      "vowelCategory": "makhraj_drill",
+      "breakdownComponents": [
+        "غَ",
+        "خَ"
+      ],
+      "hintBn": "হলকের মুখের দিকের শেষ অংশ থেকে উভয় মোটা হরফের ১২টি উচ্চারণ"
+    },
+    {
+      "itemId": "noorani_l03_i18",
+      "arabicIndopak": "قَ قَقُ قِقَ قُقِ",
+      "arabicUthmani": "قَ قَقُ قِقَ قُقِ",
+      "transliterationEn": "Makhraj 4: Qaaf",
+      "transliterationBn": "মাখরাজ ৪: ক্বাফ (জিহ্বার গোড়া ও নরম তালু)",
+      "tajweedTag": "heavy",
+      "displayOrder": 18,
+      "vowelCategory": "makhraj_drill",
+      "breakdownComponents": [
+        "قَ",
+        "قِ",
+        "قُ"
+      ],
+      "hintBn": "জিহ্বার গোড়া নরম তালুতে লাগিয়ে মোটা আওয়াজে: ক্বা - ক্বি - ক্বু"
+    },
+    {
+      "itemId": "noorani_l03_i19",
+      "arabicIndopak": "كَ كَكُ كِكَ كُكِ",
+      "arabicUthmani": "كَ كَكُ كِكَ كُكِ",
+      "transliterationEn": "Makhraj 5: Kaaf",
+      "transliterationBn": "মাখরাজ ৫: কাফ (জিহ্বার গোড়া একটু আগে)",
+      "tajweedTag": "none",
+      "displayOrder": 19,
+      "vowelCategory": "makhraj_drill",
+      "breakdownComponents": [
+        "كَ",
+        "كِ",
+        "كُ"
+      ],
+      "hintBn": "ক্বাফ থেকে একটু এগিয়ে শক্ত তালুতে লাগিয়ে পাতলা আওয়াজে: কা - কি - কু"
+    },
+    {
+      "itemId": "noorani_l03_i20",
+      "arabicIndopak": "جَ شَ يَ",
+      "arabicUthmani": "جَ شَ يَ",
+      "transliterationEn": "Makhraj 6: Jeem, Sheen, Yaa",
+      "transliterationBn": "মাখরাজ ৬: জীম, শীন, ইয়া (জিহ্বার মধ্যখান)",
+      "tajweedTag": "none",
+      "displayOrder": 20,
+      "vowelCategory": "makhraj_drill",
+      "breakdownComponents": [
+        "جَ",
+        "شَ",
+        "يَ"
+      ],
+      "hintBn": "জিহ্বার মধ্যভাগ তার বরাবর উপরের তালুর সাথে লাগিয়ে স্পষ্ট উচ্চারণ"
+    },
+    {
+      "itemId": "noorani_l03_i21",
+      "arabicIndopak": "ضَ ضَضُ ضِضَ ضُضِ",
+      "arabicUthmani": "ضَ ضَضُ ضِضَ ضُضِ",
+      "transliterationEn": "Makhraj 7: Daad",
+      "transliterationBn": "মাখরাজ ৭: দ্বোয়াদ (জিহ্বার গোড়ার কিনারা)",
+      "tajweedTag": "heavy",
+      "displayOrder": 21,
+      "vowelCategory": "makhraj_drill",
+      "breakdownComponents": [
+        "ضَ",
+        "ضِ",
+        "ضُ"
+      ],
+      "hintBn": "জিহ্বার গোড়ার কিনারা উপরের মাড়ির দাঁতের গোড়ায় লাগিয়ে মোটা দ্বোয়াদ"
+    },
+    {
+      "itemId": "noorani_l03_i22",
+      "arabicIndopak": "لَ لَلُ لِلَ لُلِ",
+      "arabicUthmani": "لَ لَلُ لِلَ لُلِ",
+      "transliterationEn": "Makhraj 8: Laam",
+      "transliterationBn": "মাখরাজ ৮: লাম (জিহ্বার আগার কিনারা)",
+      "tajweedTag": "none",
+      "displayOrder": 22,
+      "vowelCategory": "makhraj_drill",
+      "breakdownComponents": [
+        "لَ",
+        "لِ",
+        "لُ"
+      ],
+      "hintBn": "জিহ্বার আগার কিনারা সামনের উপরের দাঁতের মাড়ির সাথে লাগিয়ে"
+    },
+    {
+      "itemId": "noorani_l03_i23",
+      "arabicIndopak": "نَ رَ",
+      "arabicUthmani": "نَ رَ",
+      "transliterationEn": "Makhraj 9-10: Noon & Raa",
+      "transliterationBn": "মাখরাজ ৯-১০: নূন ও র (জিহ্বার আগা ও পিঠ)",
+      "tajweedTag": "none",
+      "displayOrder": 23,
+      "vowelCategory": "makhraj_drill",
+      "breakdownComponents": [
+        "نَ",
+        "رَ"
+      ],
+      "hintBn": "জিহ্বার আগা তালুতে লাগিয়ে নূন, এবং জিহ্বার আগার পিঠ তালুতে লাগিয়ে র"
+    },
+    {
+      "itemId": "noorani_l03_i24",
+      "arabicIndopak": "طَ دَ تَ",
+      "arabicUthmani": "طَ دَ تَ",
+      "transliterationEn": "Makhraj 11: Twaa, Daal, Taa",
+      "transliterationBn": "মাখরাজ ১১: ত্বোয়া, দাল, তা",
+      "tajweedTag": "heavy",
+      "displayOrder": 24,
+      "vowelCategory": "makhraj_drill",
+      "breakdownComponents": [
+        "طَ",
+        "دَ",
+        "تَ"
+      ],
+      "hintBn": "জিহ্বার আগা সামনের উপরের দুই দাঁতের গোড়ায় লাগিয়ে উচ্চারণ (ত্বোয়া মোটা, দাল-তা পাতলা)"
+    },
+    {
+      "itemId": "noorani_l03_i25",
+      "arabicIndopak": "صَ سَ زَ",
+      "arabicUthmani": "صَ سَ زَ",
+      "transliterationEn": "Makhraj 12: Saad, Seen, Zaa",
+      "transliterationBn": "মাখরাজ ১২: ছোয়াদ, সীন, যা",
+      "tajweedTag": "heavy",
+      "displayOrder": 25,
+      "vowelCategory": "makhraj_drill",
+      "breakdownComponents": [
+        "صَ",
+        "سَ",
+        "زَ"
+      ],
+      "hintBn": "জিহ্বার আগা নিচের দুই দাঁতের পেট ও আগায় লাগিয়ে শিসসহ (ছোয়াদ মোটা)"
+    },
+    {
+      "itemId": "noorani_l03_i26",
+      "arabicIndopak": "ظَ ذَ ثَ",
+      "arabicUthmani": "ظَ ذَ ثَ",
+      "transliterationEn": "Makhraj 13: Zwaa, Dhaal, Thaa",
+      "transliterationBn": "মাখরাজ ১৩: যোয়া, যাল, ছা",
+      "tajweedTag": "heavy",
+      "displayOrder": 26,
+      "vowelCategory": "makhraj_drill",
+      "breakdownComponents": [
+        "ظَ",
+        "ذَ",
+        "ثَ"
+      ],
+      "hintBn": "জিহ্বার আগা উপরের দুই দাঁতের আগায় লাগিয়ে (যোয়া মোটা, যাল-ছা নরম ও পাতলা)"
     }
   ]
 }

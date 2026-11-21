@@ -1,0 +1,551 @@
+{
+  "lessonId": "nadiatul_l04",
+  "trackId": "nadiatul",
+  "order": 4,
+  "titleEn": "Three-Letter & Multi-Letter Compounds",
+  "titleBn": "তিন ও বহু হরফের মুরাক্কাব শব্দ",
+  "subtitleBn": "৪নং পৃষ্ঠার ৩ হরফ, ৪ হরফ ও দীর্ঘ যুক্তাক্ষর শব্দের মশক",
+  "subtitleEn": "Connected three-letter and multi-letter words from page 4 of Nadiatul Qaida",
+  "ruleSummaryBn": "৪নং পৃষ্ঠার নিয়ম অনুযায়ী তিন বা ততোধিক যুক্ত হরফের প্রতিটি অক্ষর নুকতা ও মাথার গঠন দেখে ডান থেকে বামে চিনে পড়ুন।",
+  "ruleSummaryEn": "Identify every letter in 3-to-8 letter connected forms from page 4.",
+  "lessonType": "compound_deconstruction",
+  "gridColumns": 3,
+  "items": [
+    {
+      "itemId": "nadiatul_l04_i01",
+      "arabicIndopak": "صلح",
+      "arabicUthmani": "صلح",
+      "transliterationEn": "Saad-Laam-Haa",
+      "transliterationBn": "ছোয়াদ-লাম-হা",
+      "tajweedTag": "none",
+      "displayOrder": 1,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ص",
+        "ل",
+        "ح"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ص + ل + ح)"
+    },
+    {
+      "itemId": "nadiatul_l04_i02",
+      "arabicIndopak": "بصل",
+      "arabicUthmani": "بصل",
+      "transliterationEn": "Baa-Saad-Laam",
+      "transliterationBn": "বা-ছোয়াদ-লাম",
+      "tajweedTag": "none",
+      "displayOrder": 2,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ب",
+        "ص",
+        "ل"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ب + ص + ل)"
+    },
+    {
+      "itemId": "nadiatul_l04_i03",
+      "arabicIndopak": "خلص",
+      "arabicUthmani": "خلص",
+      "transliterationEn": "Khaa-Laam-Saad",
+      "transliterationBn": "খা-লাম-ছোয়াদ",
+      "tajweedTag": "none",
+      "displayOrder": 3,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "خ",
+        "ل",
+        "ص"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (خ + ل + ص)"
+    },
+    {
+      "itemId": "nadiatul_l04_i04",
+      "arabicIndopak": "عنك",
+      "arabicUthmani": "عنك",
+      "transliterationEn": "Ayn-Noon-Kaaf",
+      "transliterationBn": "আইন-নূন-কাফ",
+      "tajweedTag": "none",
+      "displayOrder": 4,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ع",
+        "ن",
+        "ك"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ع + ن + ك)"
+    },
+    {
+      "itemId": "nadiatul_l04_i05",
+      "arabicIndopak": "لعن",
+      "arabicUthmani": "لعن",
+      "transliterationEn": "Laam-Ayn-Noon",
+      "transliterationBn": "লাম-আইন-নূন",
+      "tajweedTag": "none",
+      "displayOrder": 5,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ل",
+        "ع",
+        "ن"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ل + ع + ن)"
+    },
+    {
+      "itemId": "nadiatul_l04_i06",
+      "arabicIndopak": "شفع",
+      "arabicUthmani": "شفع",
+      "transliterationEn": "Sheen-Faa-Ayn",
+      "transliterationBn": "শীন-ফা-আইন",
+      "tajweedTag": "none",
+      "displayOrder": 6,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ش",
+        "ف",
+        "ع"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ش + ف + ع)"
+    },
+    {
+      "itemId": "nadiatul_l04_i07",
+      "arabicIndopak": "تجد",
+      "arabicUthmani": "تجد",
+      "transliterationEn": "Taa-Jeem-Daal",
+      "transliterationBn": "তা-জীম-দাল",
+      "tajweedTag": "none",
+      "displayOrder": 7,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ت",
+        "ج",
+        "د"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ت + ج + د)"
+    },
+    {
+      "itemId": "nadiatul_l04_i08",
+      "arabicIndopak": "فتح",
+      "arabicUthmani": "فتح",
+      "transliterationEn": "Faa-Taa-Haa",
+      "transliterationBn": "ফা-তা-হা",
+      "tajweedTag": "none",
+      "displayOrder": 8,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ف",
+        "ت",
+        "ح"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ف + ت + ح)"
+    },
+    {
+      "itemId": "nadiatul_l04_i09",
+      "arabicIndopak": "نعت",
+      "arabicUthmani": "نعت",
+      "transliterationEn": "Noon-Ayn-Taa",
+      "transliterationBn": "নূন-আইন-তা",
+      "tajweedTag": "none",
+      "displayOrder": 9,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ن",
+        "ع",
+        "ت"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ن + ع + ت)"
+    },
+    {
+      "itemId": "nadiatul_l04_i10",
+      "arabicIndopak": "يصل",
+      "arabicUthmani": "يصل",
+      "transliterationEn": "Yaa-Saad-Laam",
+      "transliterationBn": "ইয়া-ছোয়াদ-লাম",
+      "tajweedTag": "none",
+      "displayOrder": 10,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ي",
+        "ص",
+        "ل"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ي + ص + ل)"
+    },
+    {
+      "itemId": "nadiatul_l04_i11",
+      "arabicIndopak": "خبر",
+      "arabicUthmani": "خبر",
+      "transliterationEn": "Khaa-Baa-Raa",
+      "transliterationBn": "খা-বা-র",
+      "tajweedTag": "none",
+      "displayOrder": 11,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "خ",
+        "ب",
+        "ر"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (خ + ب + ر)"
+    },
+    {
+      "itemId": "nadiatul_l04_i12",
+      "arabicIndopak": "كسب",
+      "arabicUthmani": "كسب",
+      "transliterationEn": "Kaaf-Seen-Baa",
+      "transliterationBn": "কাফ-সীন-বা",
+      "tajweedTag": "none",
+      "displayOrder": 12,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ك",
+        "س",
+        "ب"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ك + س + ب)"
+    },
+    {
+      "itemId": "nadiatul_l04_i13",
+      "arabicIndopak": "علم",
+      "arabicUthmani": "علم",
+      "transliterationEn": "Ayn-Laam-Meem",
+      "transliterationBn": "আইন-লাম-মীম",
+      "tajweedTag": "none",
+      "displayOrder": 13,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ع",
+        "ل",
+        "م"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ع + ل + م)"
+    },
+    {
+      "itemId": "nadiatul_l04_i14",
+      "arabicIndopak": "بعد",
+      "arabicUthmani": "بعد",
+      "transliterationEn": "Baa-Ayn-Daal",
+      "transliterationBn": "বা-আইন-দাল",
+      "tajweedTag": "none",
+      "displayOrder": 14,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ب",
+        "ع",
+        "د"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ب + ع + د)"
+    },
+    {
+      "itemId": "nadiatul_l04_i15",
+      "arabicIndopak": "شجع",
+      "arabicUthmani": "شجع",
+      "transliterationEn": "Sheen-Jeem-Ayn",
+      "transliterationBn": "শীন-জীম-আইন",
+      "tajweedTag": "none",
+      "displayOrder": 15,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ش",
+        "ج",
+        "ع"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ش + ج + ع)"
+    },
+    {
+      "itemId": "nadiatul_l04_i16",
+      "arabicIndopak": "قلم",
+      "arabicUthmani": "قلم",
+      "transliterationEn": "Qaaf-Laam-Meem",
+      "transliterationBn": "ক্বাফ-লাম-মীম",
+      "tajweedTag": "none",
+      "displayOrder": 16,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ق",
+        "ل",
+        "م"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ق + ل + م)"
+    },
+    {
+      "itemId": "nadiatul_l04_i17",
+      "arabicIndopak": "عقل",
+      "arabicUthmani": "عقل",
+      "transliterationEn": "Ayn-Qaaf-Laam",
+      "transliterationBn": "আইন-ক্বাফ-লাম",
+      "tajweedTag": "none",
+      "displayOrder": 17,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ع",
+        "ق",
+        "ل"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ع + ق + ل)"
+    },
+    {
+      "itemId": "nadiatul_l04_i18",
+      "arabicIndopak": "علق",
+      "arabicUthmani": "علق",
+      "transliterationEn": "Ayn-Laam-Qaaf",
+      "transliterationBn": "আইন-লাম-ক্বাফ",
+      "tajweedTag": "none",
+      "displayOrder": 18,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ع",
+        "ل",
+        "ق"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ع + ل + ق)"
+    },
+    {
+      "itemId": "nadiatul_l04_i19",
+      "arabicIndopak": "هلك",
+      "arabicUthmani": "هلك",
+      "transliterationEn": "Haa-Laam-Kaaf",
+      "transliterationBn": "হা-লাম-কাফ",
+      "tajweedTag": "none",
+      "displayOrder": 19,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ه",
+        "ل",
+        "ك"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ه + ل + ك)"
+    },
+    {
+      "itemId": "nadiatul_l04_i20",
+      "arabicIndopak": "سهم",
+      "arabicUthmani": "سهم",
+      "transliterationEn": "Seen-Haa-Meem",
+      "transliterationBn": "সীন-হা-মীম",
+      "tajweedTag": "none",
+      "displayOrder": 20,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "س",
+        "ح",
+        "م"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (س + ح + م)"
+    },
+    {
+      "itemId": "nadiatul_l04_i21",
+      "arabicIndopak": "سفه",
+      "arabicUthmani": "سفه",
+      "transliterationEn": "Seen-Faa-Haa",
+      "transliterationBn": "সীন-ফা-হা",
+      "tajweedTag": "none",
+      "displayOrder": 21,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "س",
+        "ف",
+        "ه"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (س + ف + ه)"
+    },
+    {
+      "itemId": "nadiatul_l04_i22",
+      "arabicIndopak": "كنت",
+      "arabicUthmani": "كنت",
+      "transliterationEn": "Kaaf-Noon-Taa",
+      "transliterationBn": "কাফ-নূন-তা",
+      "tajweedTag": "none",
+      "displayOrder": 22,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ك",
+        "ن",
+        "ت"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ك + ن + ت)"
+    },
+    {
+      "itemId": "nadiatul_l04_i23",
+      "arabicIndopak": "سكن",
+      "arabicUthmani": "سكن",
+      "transliterationEn": "Seen-Kaaf-Noon",
+      "transliterationBn": "সীন-কাফ-নূন",
+      "tajweedTag": "none",
+      "displayOrder": 23,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "س",
+        "ك",
+        "ن"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (س + ك + ن)"
+    },
+    {
+      "itemId": "nadiatul_l04_i24",
+      "arabicIndopak": "ضحك",
+      "arabicUthmani": "ضحك",
+      "transliterationEn": "Daad-Haa-Kaaf",
+      "transliterationBn": "দ্বোয়াদ-হা-কাফ",
+      "tajweedTag": "none",
+      "displayOrder": 24,
+      "vowelCategory": "three_letter",
+      "breakdownComponents": [
+        "ض",
+        "ح",
+        "ك"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ض + ح + ك)"
+    },
+    {
+      "itemId": "nadiatul_l04_i25",
+      "arabicIndopak": "يتلو",
+      "arabicUthmani": "يتلو",
+      "transliterationEn": "Yaa-Taa-Laam-Waaw",
+      "transliterationBn": "ইয়া-তা-লাম-ওয়াও",
+      "tajweedTag": "none",
+      "displayOrder": 25,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "ي",
+        "ت",
+        "ل",
+        "و"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ي + ت + ل + و)"
+    },
+    {
+      "itemId": "nadiatul_l04_i26",
+      "arabicIndopak": "ينقلب",
+      "arabicUthmani": "ينقلب",
+      "transliterationEn": "Yaa-Noon-Qaaf-Laam-Baa",
+      "transliterationBn": "ইয়া-নূন-ক্বাফ-লাম-বা",
+      "tajweedTag": "none",
+      "displayOrder": 26,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "ي",
+        "ن",
+        "ق",
+        "ل",
+        "ب"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ي + ن + ق + ل + ب)"
+    },
+    {
+      "itemId": "nadiatul_l04_i27",
+      "arabicIndopak": "تضليل",
+      "arabicUthmani": "تضليل",
+      "transliterationEn": "Taa-Daad-Laam-Yaa-Laam",
+      "transliterationBn": "তা-দ্বোয়াদ-লাম-ইয়া-লাম",
+      "tajweedTag": "none",
+      "displayOrder": 27,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "ت",
+        "ض",
+        "ل",
+        "ي",
+        "ل"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ت + ض + ل + ي + ل)"
+    },
+    {
+      "itemId": "nadiatul_l04_i28",
+      "arabicIndopak": "يتكلم",
+      "arabicUthmani": "يتكلم",
+      "transliterationEn": "Yaa-Taa-Kaaf-Laam-Meem",
+      "transliterationBn": "ইয়া-তা-কাফ-লাম-মীম",
+      "tajweedTag": "none",
+      "displayOrder": 28,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "ي",
+        "ت",
+        "ك",
+        "ل",
+        "م"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ي + ت + ك + ل + م)"
+    },
+    {
+      "itemId": "nadiatul_l04_i29",
+      "arabicIndopak": "يستيقن",
+      "arabicUthmani": "يستيقن",
+      "transliterationEn": "Yaa-Seen-Taa-Yaa-Qaaf-Noon",
+      "transliterationBn": "ইয়া-সীন-তা-ইয়া-ক্বাফ-নূন",
+      "tajweedTag": "none",
+      "displayOrder": 29,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "ي",
+        "س",
+        "ت",
+        "ي",
+        "ق",
+        "ن"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ي + س + ت + ي + ق + ن)"
+    },
+    {
+      "itemId": "nadiatul_l04_i30",
+      "arabicIndopak": "للعلمين",
+      "arabicUthmani": "للعلمين",
+      "transliterationEn": "Laam-Laam-Ayn-Laam-Meem-Yaa-Noon",
+      "transliterationBn": "লাম-লাম-আইন-লাম-মীম-ইয়া-নূন",
+      "tajweedTag": "none",
+      "displayOrder": 30,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "ل",
+        "ل",
+        "ع",
+        "ل",
+        "م",
+        "ي",
+        "ن"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ل + ل + ع + ل + م + ي + ن)"
+    },
+    {
+      "itemId": "nadiatul_l04_i31",
+      "arabicIndopak": "لنسئلنهم",
+      "arabicUthmani": "لنسئلنهم",
+      "transliterationEn": "Laam-Noon-Seen-Hamzah-Laam-Noon-Haa-Meem",
+      "transliterationBn": "লাম-নূন-সীন-হামযাহ-লাম-নূন-হা-মীম",
+      "tajweedTag": "none",
+      "displayOrder": 31,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "ل",
+        "ن",
+        "س",
+        "ئ",
+        "ل",
+        "ن",
+        "ه",
+        "م"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (ل + ن + س + ئ + ل + ن + ه + م)"
+    },
+    {
+      "itemId": "nadiatul_l04_i32",
+      "arabicIndopak": "مستضعفين",
+      "arabicUthmani": "مستضعفين",
+      "transliterationEn": "Meem-Seen-Taa-Daad-Ayn-Faa-Yaa-Noon",
+      "transliterationBn": "মীম-সীন-তা-দ্বোয়াদ-আইন-ফা-ইয়া-নূন",
+      "tajweedTag": "none",
+      "displayOrder": 32,
+      "vowelCategory": "multi_letter",
+      "breakdownComponents": [
+        "م",
+        "س",
+        "ت",
+        "ض",
+        "ع",
+        "ف",
+        "ي",
+        "ن"
+      ],
+      "hintBn": "পৃষ্ঠা ৪: ডান থেকে বামে প্রতিটি হরফ স্পষ্টভাবে চিনে পড়ুন (م + س + ت + ض + ع + ف + ي + ن)"
+    }
+  ]
+}

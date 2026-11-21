@@ -3,6 +3,7 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.d
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_state.dart";
+import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/admin_audio_upload_sheet.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
@@ -36,16 +37,41 @@ class CompoundDeconstructionLessonView extends StatefulWidget {
 class _CompoundDeconstructionLessonViewState
     extends State<CompoundDeconstructionLessonView> {
   bool _isDeconstructMode = true;
+  String _selectedCategory = "all";
+
+  static const Map<String, String> _categoryLabels = {
+    "alif_join": "আলিফ যুক্ত",
+    "waw_yaa_join": "ওয়াও ও ইয়া যুক্ত",
+    "letter_heads": "হরফের মাথা",
+    "two_letter": "২ হরফ",
+    "three_letter": "৩ হরফ",
+    "multi_letter": "বহু হরফ",
+  };
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final primaryColor = theme.colorScheme.primary;
 
-    var items = widget.lesson.items;
+    var baseItems = widget.lesson.items;
     if (widget.isStudioMode && widget.showMissingOnly) {
-      items = items
+      baseItems = baseItems
           .where((i) => !widget.state.manifest.containsKey(i.itemId))
+          .toList();
+    }
+
+    final categories = <String>[];
+    for (final item in baseItems) {
+      final cat = item.vowelCategory;
+      if (cat != null && cat.isNotEmpty && !categories.contains(cat)) {
+        categories.add(cat);
+      }
+    }
+
+    var items = baseItems;
+    if (_selectedCategory != "all") {
+      items = baseItems
+          .where((i) => i.vowelCategory == _selectedCategory)
           .toList();
     }
 
@@ -56,7 +82,7 @@ class _CompoundDeconstructionLessonViewState
       children: [
         // Mode Switcher Banner (ভাঙ্গন মোড বনাম স্বাভাবিক মোড)
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
@@ -96,9 +122,11 @@ class _CompoundDeconstructionLessonViewState
                   ),
                 ),
                 FilterChip(
-                  label: Text(_isDeconstructMode ? "ভাঙ্গন চালু" : "ভাঙ্গন বন্ধ"),
+                  label:
+                      Text(_isDeconstructMode ? "ভাঙ্গন চালু" : "ভাঙ্গন বন্ধ"),
                   selected: _isDeconstructMode,
-                  onSelected: (val) => setState(() => _isDeconstructMode = val),
+                  onSelected: (val) =>
+                      setState(() => _isDeconstructMode = val),
                   selectedColor: primaryColor.withValues(alpha: 0.2),
                 ),
               ],
@@ -106,74 +134,112 @@ class _CompoundDeconstructionLessonViewState
           ),
         ),
 
-        // Grid of Compound Cards (RTL)
-        Expanded(
-          child: Directionality(
-            textDirection: TextDirection.rtl,
-            child: GridView.builder(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
-                childAspectRatio: _isDeconstructMode ? 0.95 : 1.1,
-              ),
-              itemCount: items.length,
-              itemBuilder: (context, index) {
-                final item = items[index];
-                final bool isActive =
-                    widget.state.activePlayingItemId == item.itemId;
-                final bool isCompleted = widget.state.progress?.completedItemIds
-                        .contains(item.itemId) ??
-                    false;
-                final bool hasAudio =
-                    widget.state.manifest[item.itemId]?.url != null;
-
-                void openAdminSheet() {
-                  AdminAudioUploadSheet.show(
-                    context: context,
-                    adminCubit: widget.adminCubit,
-                    trackId: widget.lesson.trackId,
-                    lessonId: widget.lesson.lessonId,
-                    allItems: widget.lesson.items,
-                    initialIndex: widget.lesson.items.indexOf(item),
-                    manifest: widget.state.manifest,
-                    onUploadSuccess: () {
-                      Fluttertoast.showToast(
-                        msg: "অডিও সফলভাবে সেভ করা হয়েছে!",
-                        gravity: ToastGravity.BOTTOM,
-                      );
-                    },
+        if (categories.length > 1)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Row(
+              children: [
+                FilterChip(
+                  label: Text("সকল (${baseItems.length})"),
+                  selected: _selectedCategory == "all",
+                  onSelected: (_) => setState(() => _selectedCategory = "all"),
+                  selectedColor: primaryColor.withValues(alpha: 0.2),
+                ),
+                ...categories.map((cat) {
+                  return Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: FilterChip(
+                      label: Text(_categoryLabels[cat] ?? cat),
+                      selected: _selectedCategory == cat,
+                      onSelected: (_) =>
+                          setState(() => _selectedCategory = cat),
+                      selectedColor: primaryColor.withValues(alpha: 0.2),
+                    ),
                   );
-                }
-
-                return _CompoundCard(
-                  item: item,
-                  isDeconstructMode: _isDeconstructMode,
-                  scriptType: widget.state.scriptType,
-                  showTransliteration: widget.state.showTransliteration,
-                  isActive: isActive,
-                  isCompleted: isCompleted,
-                  hasAudio: hasAudio,
-                  isAdminMode: widget.isStudioMode,
-                  onTap: () {
-                    if (widget.isStudioMode) {
-                      openAdminSheet();
-                      return;
-                    }
-                    if (!hasAudio) {
-                      Fluttertoast.showToast(
-                        msg: "অডিও শীঘ্রই যুক্ত হচ্ছে",
-                        gravity: ToastGravity.BOTTOM,
-                      );
-                    }
-                    widget.cubit.playItem(item);
-                  },
-                  onAdminUploadTap: openAdminSheet,
-                );
-              },
+                }),
+              ],
             ),
           ),
+
+        // Grid of Compound Cards (RTL)
+        Expanded(
+          child: items.isEmpty
+              ? Center(
+                  child: Text(
+                    widget.showMissingOnly
+                        ? "এই ফিল্টারে কোনো অডিও মিসিং নেই!"
+                        : "কোনো আইটেম পাওয়া যায়নি",
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                )
+              : Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: GridView.builder(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: columns,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10,
+                      childAspectRatio: _isDeconstructMode ? 0.88 : 1.08,
+                    ),
+                    itemCount: items.length,
+                    itemBuilder: (context, index) {
+                      final item = items[index];
+                      final bool isActive =
+                          widget.state.activePlayingItemId == item.itemId;
+                      final bool isCompleted = widget
+                              .state.progress?.completedItemIds
+                              .contains(item.itemId) ??
+                          false;
+                      final bool hasAudio =
+                          widget.state.manifest[item.itemId]?.url != null;
+
+                      void openAdminSheet() {
+                        AdminAudioUploadSheet.show(
+                          context: context,
+                          adminCubit: widget.adminCubit,
+                          trackId: widget.lesson.trackId,
+                          lessonId: widget.lesson.lessonId,
+                          allItems: widget.lesson.items,
+                          initialIndex: widget.lesson.items.indexOf(item),
+                          manifest: widget.state.manifest,
+                          onUploadSuccess: () {
+                            Fluttertoast.showToast(
+                              msg: "অডিও সফলভাবে সেভ করা হয়েছে!",
+                              gravity: ToastGravity.BOTTOM,
+                            );
+                          },
+                        );
+                      }
+
+                      return _CompoundCard(
+                        item: item,
+                        isDeconstructMode: _isDeconstructMode,
+                        scriptType: widget.state.scriptType,
+                        showTransliteration: widget.state.showTransliteration,
+                        isActive: isActive,
+                        isCompleted: isCompleted,
+                        hasAudio: hasAudio,
+                        isAdminMode: widget.isStudioMode,
+                        onTap: () {
+                          if (widget.isStudioMode) {
+                            openAdminSheet();
+                            return;
+                          }
+                          if (!hasAudio) {
+                            Fluttertoast.showToast(
+                              msg: "অডিও শীঘ্রই যুক্ত হচ্ছে",
+                              gravity: ToastGravity.BOTTOM,
+                            );
+                          }
+                          widget.cubit.playItem(item);
+                        },
+                        onAdminUploadTap: openAdminSheet,
+                      );
+                    },
+                  ),
+                ),
         ),
       ],
     );
@@ -210,9 +276,8 @@ class _CompoundCard extends StatelessWidget {
     final theme = Theme.of(context);
     final primaryColor = theme.colorScheme.primary;
     final isDark = theme.brightness == Brightness.dark;
-
-    final String arabicText =
-        scriptType == "indopak" ? item.arabicIndopak : item.arabicUthmani;
+    final arabicFont = qaidaArabicFontFamily(scriptType);
+    final arabicText = qaidaArabicText(item, scriptType);
 
     final cardBg = isActive
         ? primaryColor.withValues(alpha: isDark ? 0.25 : 0.15)
@@ -251,7 +316,6 @@ class _CompoundCard extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            // Studio Mode Mic Icon
             if (isAdminMode)
               Positioned(
                 top: 0,
@@ -271,37 +335,37 @@ class _CompoundCard extends StatelessWidget {
                   tooltip: hasAudio ? "অডিও এডিট" : "অডিও রেকর্ড",
                 ),
               ),
-
-            // Main Content
             Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // Compound Word in Calligraphy
-                  Text(
-                    arabicText,
-                    style: TextStyle(
-                      fontFamily: scriptType == "indopak"
-                          ? "IndopakNastaleeq"
-                          : "QPC_Hafs",
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      height: 1.25,
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        arabicText,
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(
+                          fontFamily: arabicFont,
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                          height: 1.25,
+                        ),
+                      ),
                     ),
                   ),
-
-                  // Deconstructed Letters Pills
                   if (isDeconstructMode &&
                       item.breakdownComponents != null &&
                       item.breakdownComponents!.isNotEmpty) ...[
                     const Gap(6),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 4,
+                      runSpacing: 4,
                       children: item.breakdownComponents!.map((c) {
                         return Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 2),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
+                            horizontal: 6,
                             vertical: 1.5,
                           ),
                           decoration: BoxDecoration(
@@ -314,9 +378,9 @@ class _CompoundCard extends StatelessWidget {
                           child: Text(
                             c,
                             style: TextStyle(
-                              fontFamily: "IndopakNastaleeq",
+                              fontFamily: arabicFont,
                               fontWeight: FontWeight.bold,
-                              fontSize: 16,
+                              fontSize: 15,
                               color: primaryColor,
                             ),
                           ),
@@ -324,8 +388,6 @@ class _CompoundCard extends StatelessWidget {
                       }).toList(),
                     ).animate().fadeIn(duration: 250.ms).slideY(begin: 0.1, end: 0),
                   ],
-
-                  // Transliteration
                   if (showTransliteration) ...[
                     const Gap(4),
                     Text(

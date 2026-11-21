@@ -1,0 +1,315 @@
+{
+  "lessonId": "nadiatul_l17",
+  "trackId": "nadiatul",
+  "order": 17,
+  "titleEn": "Rasmul Khat & Special Quranic Readings",
+  "titleBn": "রসমুল খত ও বিশেষ কুরআনী উচ্চারণ (পৃষ্ঠা ২১)",
+  "subtitleBn": "অতিরিক্ত খালি আলিফ-ওয়াও-ইয়া বাদ দেওয়া, ইমালাহ ও ছোয়াদ-সীনের বিশেষ নিয়ম",
+  "subtitleEn": "Silent letters, Anna pronoun rule, Imalah (Majreehaa), and small Seen over Saad (page 21)",
+  "ruleSummaryBn": "নাদিয়াতুল কায়দার ২১নং পৃষ্ঠায় কুরআন শরীফের বিশেষ রসমুল খত (বানান ও উচ্চারণের পার্থক্য) দেওয়া হয়েছে। ওয়াসল/ওয়াকফ টগল ব্যবহার করে লিখিত রূপ বনাম প্রকৃত উচ্চারণ দেখুন।",
+  "ruleSummaryEn": "Master all special Quranic orthography rules from page 21 using the Wasl/Waqf toggle to compare written vs. recited forms.",
+  "lessonType": "waqf_simulator",
+  "gridColumns": 2,
+  "items": [
+    {
+      "itemId": "nadiatul_l17_i01",
+      "arabicIndopak": "أَفَاْئِنْ مَّاتَ",
+      "arabicUthmani": "أَفَإِن مَّاتَ",
+      "transliterationEn": "Afa-im maata",
+      "transliterationBn": "আফা-ইম্ মা-তা",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 1,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "أَفَاْئِنْ مَّاتَ",
+        "أَفَئِنْ مَّاتَ"
+      ],
+      "hintBn": "হামযার পর গোল শূন্যযুক্ত খালি আলিফ উচ্চারণে বাদ পড়ে (আলিফ টানা যাবে না)"
+    },
+    {
+      "itemId": "nadiatul_l17_i02",
+      "arabicIndopak": "لَاْ اِلٰى اللّٰهِ",
+      "arabicUthmani": "لَآ إِلَى ٱللَّهِ",
+      "transliterationEn": "Laaa ilal-Laah",
+      "transliterationBn": "লা- ইলাল্ল-হি",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 2,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "لَاْ اِلٰى اللّٰهِ",
+        "لَإِلَى اللّٰهِ"
+      ],
+      "hintBn": "সূরা আলে-ইমরানে لَاِ إِلَى (বইয়ে لَاْ اِلٰى) — অতিরিক্ত আলিফ পড়া যাবে না, সরাসরি লাম-হামযাহ"
+    },
+    {
+      "itemId": "nadiatul_l17_i03",
+      "arabicIndopak": "اَنْ تَبُوْاْءَا",
+      "arabicUthmani": "أَن تَبُوٓءَا",
+      "transliterationEn": "An tabooo'aa",
+      "transliterationBn": "আং তাবূ-আ",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 3,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "اَنْ تَبُوْاْءَا",
+        "اَنْ تَبُوْٓءَا"
+      ],
+      "hintBn": "ওয়াও মাদের পর গোল চিহ্নযুক্ত অতিরিক্ত আলিফ পড়া যাবে না"
+    },
+    {
+      "itemId": "nadiatul_l17_i04",
+      "arabicIndopak": "مِنْ نَّبَاْئِى الْمُرْسَلِيْنَ",
+      "arabicUthmani": "مِن نَّبَإِى۟ ٱلْمُرْسَلِينَ",
+      "transliterationEn": "Min-naba-il-mursaleen",
+      "transliterationBn": "মিন্-নাবা-ইল্ মুর্সালীন",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 4,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "مِنْ نَّبَاْئِى الْمُرْسَلِيْنَ",
+        "مِنْ نَّبَئِ الْمُرْسَلِيْنَ"
+      ],
+      "hintBn": "বা যবরের পর অতিরিক্ত আলিফ ও শেষে অতিরিক্ত ইয়া পড়া যাবে না"
+    },
+    {
+      "itemId": "nadiatul_l17_i05",
+      "arabicIndopak": "لَاْ اَوْضَعُوْا",
+      "arabicUthmani": "لَأَوْضَعُوا",
+      "transliterationEn": "La-awda'oo",
+      "transliterationBn": "লা-আওদ্বা'ঊ",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 5,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "لَاْ اَوْضَعُوْا",
+        "لَأَوْضَعُوْا"
+      ],
+      "hintBn": "লাম যবরের পর অতিরিক্ত আলিফ বাদ দিয়ে সরাসরি লা-আও"
+    },
+    {
+      "itemId": "nadiatul_l17_i06",
+      "arabicIndopak": "اِنَّ ثَمُوْدَاْ",
+      "arabicUthmani": "إِنَّ ثَمُودَا۟",
+      "transliterationEn": "Inna Thamooda",
+      "transliterationBn": "ইন্না ছামূদা",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 6,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "اِنَّ ثَمُوْدَاْ",
+        "اِنَّ ثَمُوْدَ"
+      ],
+      "hintBn": "ছামূদা শব্দের শেষে আলিফে গোল চিহ্ন থাকায় টানা যাবে না (ছামূদা দ্রুত)"
+    },
+    {
+      "itemId": "nadiatul_l17_i07",
+      "arabicIndopak": "اُمَمٌ لِّتَتْلُوَاْ",
+      "arabicUthmani": "أُمَمٌ لِّتَتْلُوَا۟",
+      "transliterationEn": "Umamul-litatluwa",
+      "transliterationBn": "উমামুল্-লিতাত্লুওয়া",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 7,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "اُمَمٌ لِّتَتْلُوَاْ",
+        "اُمَمٌ لِّتَتْلُوَ"
+      ],
+      "hintBn": "শেষের খালি আলিফ বাদ দিয়ে ওয়াও যবর দ্রুত পড়ুন"
+    },
+    {
+      "itemId": "nadiatul_l17_i08",
+      "arabicIndopak": "لَنْ نَّدْعُوَاْ",
+      "arabicUthmani": "لَن نَّدْعُوَا۟",
+      "transliterationEn": "Lan-nad'uwa",
+      "transliterationBn": "লান্-নাদ্'উওয়া",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 8,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "لَنْ نَّدْعُوَاْ",
+        "لَنْ نَّدْعُوَ"
+      ],
+      "hintBn": "শেষের গোল শূন্যযুক্ত আলিফ পড়া যাবে না"
+    },
+    {
+      "itemId": "nadiatul_l17_i09",
+      "arabicIndopak": "لٰكِنَّاْ هُوَ اللّٰهُ",
+      "arabicUthmani": "لَّٰكِنَّا۠ هُوَ ٱللَّهُ",
+      "transliterationEn": "Laakinna Huwal-Laah",
+      "transliterationBn": "লা-কিন্না হুওয়াল্ল-হু",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 9,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "لٰكِنَّاْ هُوَ اللّٰهُ",
+        "لٰكِنَّ هُوَ اللّٰهُ"
+      ],
+      "hintBn": "সূরা কাহ্ফ ৩৮: মিলিয়ে পড়লে নূনে টান হবে না; ওয়াকফ করলে ১ আলিফ টান"
+    },
+    {
+      "itemId": "nadiatul_l17_i10",
+      "arabicIndopak": "أَفَاْئِنْ مِّتَّ",
+      "arabicUthmani": "أَفَإِن مِّتَّ",
+      "transliterationEn": "Afa-im mitta",
+      "transliterationBn": "আফা-ইম্ মিত্তা",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 10,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "أَفَاْئِنْ مِّتَّ",
+        "أَفَئِنْ مِّتَّ"
+      ],
+      "hintBn": "ফায়ের পরের খালি আলিফ বাদ ও নূন মীমে ইদগাম বা-গুন্নাহ"
+    },
+    {
+      "itemId": "nadiatul_l17_i11",
+      "arabicIndopak": "لَاْاَذْبَحَنَّهٗ",
+      "arabicUthmani": "لَأَذْبَحَنَّهُۥ",
+      "transliterationEn": "La-adhbahannahoo",
+      "transliterationBn": "লা-আয্বাহান্নাহূ",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 11,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "لَاْاَذْبَحَنَّهٗ",
+        "لَأَذْبَحَنَّهٗ"
+      ],
+      "hintBn": "লাম যবরের পর অতিরিক্ত আলিফ বাদ দিয়ে দ্রুত লা-আয্বা"
+    },
+    {
+      "itemId": "nadiatul_l17_i12",
+      "arabicIndopak": "لِيَرْبُوَاْ فِىْ",
+      "arabicUthmani": "لِيَرْبُوَا۟ فِي",
+      "transliterationEn": "Liyarbuwa fee",
+      "transliterationBn": "লিয়ার্বুওয়া ফী",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 12,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "لِيَرْبُوَاْ فِىْ",
+        "لِيَرْبُوَ فِىْ"
+      ],
+      "hintBn": "ওয়াও যবরের পর অতিরিক্ত আলিফ পড়া যাবে না"
+    },
+    {
+      "itemId": "nadiatul_l17_i13",
+      "arabicIndopak": "لَاْ اِلَى الْجَحِيْمِ",
+      "arabicUthmani": "لَإِلَى ٱلْجَحِيمِ",
+      "transliterationEn": "La-ilal-Jaheem",
+      "transliterationBn": "লা-ইলাল্ জাহীম্",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 13,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "لَاْ اِلَى الْجَحِيْمِ",
+        "لَإِلَى الْجَحِيْمِ"
+      ],
+      "hintBn": "সূরা ছফ্ফাত: লাম যবরের পর অতিরিক্ত আলিফ বাদ"
+    },
+    {
+      "itemId": "nadiatul_l17_i14",
+      "arabicIndopak": "سَلٰسِلَاْ",
+      "arabicUthmani": "سَلَٰسِلَا۟",
+      "transliterationEn": "Salaasila",
+      "transliterationBn": "সালা-সিলা",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 14,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "سَلٰسِلَاْ",
+        "سَلٰسِلَ"
+      ],
+      "hintBn": "সূরা দাহ্র ৪: মিলিয়ে পড়লে শেষে আলিফ বাদ; ওয়াকফে ১ আলিফ টান বা সাকিন"
+    },
+    {
+      "itemId": "nadiatul_l17_i15",
+      "arabicIndopak": "قَوَارِيْرَاْ",
+      "arabicUthmani": "قَوَارِيرَا۠",
+      "transliterationEn": "Qawaareera",
+      "transliterationBn": "ক্বাওয়া-রীরা",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 15,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "قَوَارِيْرَاْ",
+        "قَوَارِيْرَ"
+      ],
+      "hintBn": "প্রথম ক্বাওয়ারীরা: মিলিয়ে পড়লে শেষ আলিফ বাদ, ওয়াকফে ১ আলিফ টান"
+    },
+    {
+      "itemId": "nadiatul_l17_i16",
+      "arabicIndopak": "اَنَا عَابِدٌ مَّا",
+      "arabicUthmani": "أَنَا۠ عَابِدٌ مَّا",
+      "transliterationEn": "Ana 'aabidum-maa",
+      "transliterationBn": "আনা 'আ-বিদুম্মা",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 16,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "اَنَا عَابِدٌ مَّا",
+        "اَنَ عَابِدٌ مَّا"
+      ],
+      "hintBn": "কুরআনে যেখানেই اَنَا সর্বনাম আসবে, মিলিয়ে পড়লে নূনের পর আলিফ পড়া যায় না"
+    },
+    {
+      "itemId": "nadiatul_l17_i17",
+      "arabicIndopak": "اُولٰٓئِكَ",
+      "arabicUthmani": "أُو۟لَٰٓئِكَ",
+      "transliterationEn": "Ulaaa'ika",
+      "transliterationBn": "উলা-ইকা",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 17,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "اُولٰٓئِكَ",
+        "اُلٰٓئِكَ"
+      ],
+      "hintBn": "হামযাহর পর খালি ওয়াও পড়া যায় না, শুধু উলা-ইকা (৪ আলিফ মুত্তাসিল)"
+    },
+    {
+      "itemId": "nadiatul_l17_i18",
+      "arabicIndopak": "مَجْرٰهَا",
+      "arabicUthmani": "مَجْر۪ىٰهَا",
+      "transliterationEn": "Majreehaa",
+      "transliterationBn": "মাজ্রে-হা (ইমালাহ)",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 18,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "مَجْرٰهَا",
+        "مَجْر۪يهَا"
+      ],
+      "hintBn": "সমগ্র কুরআনে একমাত্র সূরা হুদ ৪১ আয়াতে ر ইমালাহ (যবর-যেরের মাঝে ঝুকিয়ে) পড়তে হয়"
+    },
+    {
+      "itemId": "nadiatul_l17_i19",
+      "arabicIndopak": "يَبْصُۜطُ / بَصْۜطَةً",
+      "arabicUthmani": "يَبْصُۜطُ / بَصْۜطَةً",
+      "transliterationEn": "Yabsutu / Bastatan",
+      "transliterationBn": "ইয়াব্সুত্বু / বাসত্বাতান্ (ছোট সীন)",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 19,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "يَبْصُۜطُ / بَصْۜطَةً",
+        "يَبْسُطُ / بَسْطَةً"
+      ],
+      "hintBn": "ছোয়াদের উপর ছোট সীন থাকায় ছোয়াদ বাদ দিয়ে পাতলা সীন (س) পড়তে হবে"
+    },
+    {
+      "itemId": "nadiatul_l17_i20",
+      "arabicIndopak": "هُمُ الْمُصَۜيْطِرُوْنَ / بِمُصَيْطِرٍ",
+      "arabicUthmani": "هُمُ ٱلْمُصَۜيْطِرُونَ / بِمُصَيْطِرٍ",
+      "transliterationEn": "Al-Musaytiroon / Bimusaytir",
+      "transliterationBn": "আল্-মুছইত্বিরূন / বিমুছইত্বির",
+      "tajweedTag": "rasmul_khat",
+      "displayOrder": 20,
+      "vowelCategory": "rasmul_khat",
+      "breakdownComponents": [
+        "هُمُ الْمُصَۜيْطِرُوْنَ / بِمُصَيْطِرٍ",
+        "الْمُسَيْطِرُوْنَ / بِمُصَيْطِرٍ"
+      ],
+      "hintBn": "الْمُصَيْطِرُوْنَ শব্দে সীন/ছোয়াদ উভয় জায়েয, তবে بِمُصَيْطِرٍ শব্দে ছোয়াদের নিচে সীন নেই তাই ছোয়াদই পড়তে হবে"
+    }
+  ]
+}

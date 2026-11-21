@@ -19,14 +19,17 @@ class QaidaQuizCubit extends Cubit<QaidaQuizState> {
   void startQuiz({
     required QaidaLesson lesson,
     required Map<String, QaidaAudioEntry> manifest,
-    QaidaQuizType type = QaidaQuizType.listening,
+    QaidaQuizType? type,
   }) {
-    final questions = _generateQuestions(lesson, manifest, type);
+    final hasAnyAudio = lesson.items.any((i) => manifest.containsKey(i.itemId));
+    final effectiveType =
+        type ?? (hasAnyAudio ? QaidaQuizType.listening : QaidaQuizType.visual);
+    final questions = _generateQuestions(lesson, manifest, effectiveType);
 
     emit(
       state.copyWith(
         lesson: lesson,
-        quizType: type,
+        quizType: effectiveType,
         currentIndex: 0,
         questions: questions,
         score: 0,
@@ -39,7 +42,7 @@ class QaidaQuizCubit extends Cubit<QaidaQuizState> {
     );
 
     // Play first question audio if listening quiz
-    if (type == QaidaQuizType.listening && questions.isNotEmpty) {
+    if (effectiveType == QaidaQuizType.listening && questions.isNotEmpty) {
       replayQuestionAudio();
     }
   }

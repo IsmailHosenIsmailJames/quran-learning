@@ -3,6 +3,7 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.d
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_state.dart";
+import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/admin_audio_upload_sheet.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
@@ -34,26 +35,41 @@ class MaddLeenMeterLessonView extends StatefulWidget {
 }
 
 class _MaddLeenMeterLessonViewState extends State<MaddLeenMeterLessonView> {
-  String _selectedCategory = "all"; // 'all', 'madd_letter', 'khara_harakat', 'leen_letter'
+  String _selectedCategory = "all";
+
+  static const Map<String, ({String label, Color color})> _categoryMeta = {
+    "madd_letter": (label: "মাদের হরফ ৩টি (১ আলিফ)", color: Colors.purple),
+    "khara_harakat": (label: "মাদের হরকত ৩টি (খাড়া)", color: Colors.indigo),
+    "leen_letter": (label: "লীনের হরফ ২টি (নরম)", color: Colors.teal),
+    "contrast": (label: "উচ্চারণের পার্থক্য", color: Colors.deepOrange),
+    "word_practice": (label: "পাঠ অনুশীলনী", color: Colors.amber),
+  };
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final primaryColor = theme.colorScheme.primary;
 
-    var items = widget.lesson.items;
+    var baseItems = widget.lesson.items;
     if (widget.isStudioMode && widget.showMissingOnly) {
-      items = items
+      baseItems = baseItems
           .where((i) => !widget.state.manifest.containsKey(i.itemId))
           .toList();
     }
 
-    if (_selectedCategory == "madd_letter") {
-      items = items.where((i) => i.vowelCategory == "madd_letter").toList();
-    } else if (_selectedCategory == "khara_harakat") {
-      items = items.where((i) => i.vowelCategory == "khara_harakat").toList();
-    } else if (_selectedCategory == "leen_letter") {
-      items = items.where((i) => i.vowelCategory == "leen_letter").toList();
+    final categories = <String>[];
+    for (final item in baseItems) {
+      final cat = item.vowelCategory;
+      if (cat != null && cat.isNotEmpty && !categories.contains(cat)) {
+        categories.add(cat);
+      }
+    }
+
+    var items = baseItems;
+    if (_selectedCategory != "all") {
+      items = baseItems
+          .where((i) => i.vowelCategory == _selectedCategory)
+          .toList();
     }
 
     final width = MediaQuery.of(context).size.width;
@@ -61,7 +77,6 @@ class _MaddLeenMeterLessonViewState extends State<MaddLeenMeterLessonView> {
 
     return Column(
       children: [
-        // Rule Explanation Banner
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
           child: Container(
@@ -81,7 +96,7 @@ class _MaddLeenMeterLessonViewState extends State<MaddLeenMeterLessonView> {
                 const Gap(8),
                 Expanded(
                   child: Text(
-                    "মাদের হরফে ১ আলিফ টেনে পড়ুন • লীনের হরফে নরম সুরে তাড়াতাড়ি পড়ুন",
+                    "মাদের হরফে ১ আলিফ টেনে পড়ুন • লীনের হরফে নরম সুরে তাড়াতাড়ি পড়ুন",
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontWeight: FontWeight.w600,
                       color: Colors.purple.shade900,
@@ -94,115 +109,115 @@ class _MaddLeenMeterLessonViewState extends State<MaddLeenMeterLessonView> {
           ),
         ),
 
-        // Filter Chips Bar
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                FilterChip(
-                  label: Text("সব (${widget.lesson.items.length})"),
-                  selected: _selectedCategory == "all",
-                  onSelected: (_) => setState(() => _selectedCategory = "all"),
-                  selectedColor: primaryColor.withValues(alpha: 0.2),
-                ),
-                const Gap(8),
-                FilterChip(
-                  label: const Text("মাদের হরফ ৩টি (১ আলিফ)"),
-                  selected: _selectedCategory == "madd_letter",
-                  onSelected: (_) =>
-                      setState(() => _selectedCategory = "madd_letter"),
-                  selectedColor: Colors.purple.withValues(alpha: 0.2),
-                ),
-                const Gap(8),
-                FilterChip(
-                  label: const Text("মাদের হরকত ৩টি (খাড়া)"),
-                  selected: _selectedCategory == "khara_harakat",
-                  onSelected: (_) =>
-                      setState(() => _selectedCategory = "khara_harakat"),
-                  selectedColor: Colors.indigo.withValues(alpha: 0.2),
-                ),
-                const Gap(8),
-                FilterChip(
-                  label: const Text("লীনের হরফ ২টি (নরম)"),
-                  selected: _selectedCategory == "leen_letter",
-                  onSelected: (_) =>
-                      setState(() => _selectedCategory = "leen_letter"),
-                  selectedColor: Colors.teal.withValues(alpha: 0.2),
-                ),
-              ],
+        if (categories.length > 1)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  FilterChip(
+                    label: Text("সব (${baseItems.length})"),
+                    selected: _selectedCategory == "all",
+                    onSelected: (_) =>
+                        setState(() => _selectedCategory = "all"),
+                    selectedColor: primaryColor.withValues(alpha: 0.2),
+                  ),
+                  ...categories.map((cat) {
+                    final meta = _categoryMeta[cat] ??
+                        (label: cat, color: primaryColor);
+                    return Padding(
+                      padding: const EdgeInsets.only(left: 8),
+                      child: FilterChip(
+                        label: Text(meta.label),
+                        selected: _selectedCategory == cat,
+                        onSelected: (_) =>
+                            setState(() => _selectedCategory = cat),
+                        selectedColor: meta.color.withValues(alpha: 0.2),
+                      ),
+                    );
+                  }),
+                ],
+              ),
             ),
           ),
-        ),
 
-        // Grid of Madd & Leen Cards (RTL)
         Expanded(
-          child: Directionality(
-            textDirection: TextDirection.rtl,
-            child: GridView.builder(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
-                childAspectRatio: 0.95,
-              ),
-              itemCount: items.length,
-              itemBuilder: (context, index) {
-                final item = items[index];
-                final bool isActive =
-                    widget.state.activePlayingItemId == item.itemId;
-                final bool isCompleted = widget.state.progress?.completedItemIds
-                        .contains(item.itemId) ??
-                    false;
-                final bool hasAudio =
-                    widget.state.manifest[item.itemId]?.url != null;
+          child: items.isEmpty
+              ? Center(
+                  child: Text(
+                    widget.showMissingOnly
+                        ? "এই ফিল্টারে কোনো অডিও মিসিং নেই!"
+                        : "কোনো আইটেম পাওয়া যায়নি",
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                )
+              : Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: GridView.builder(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: columns,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10,
+                      childAspectRatio: 0.92,
+                    ),
+                    itemCount: items.length,
+                    itemBuilder: (context, index) {
+                      final item = items[index];
+                      final bool isActive =
+                          widget.state.activePlayingItemId == item.itemId;
+                      final bool isCompleted = widget
+                              .state.progress?.completedItemIds
+                              .contains(item.itemId) ??
+                          false;
+                      final bool hasAudio =
+                          widget.state.manifest[item.itemId]?.url != null;
 
-                void openAdminSheet() {
-                  AdminAudioUploadSheet.show(
-                    context: context,
-                    adminCubit: widget.adminCubit,
-                    trackId: widget.lesson.trackId,
-                    lessonId: widget.lesson.lessonId,
-                    allItems: widget.lesson.items,
-                    initialIndex: widget.lesson.items.indexOf(item),
-                    manifest: widget.state.manifest,
-                    onUploadSuccess: () {
-                      Fluttertoast.showToast(
-                        msg: "অডিও সফলভাবে সেভ করা হয়েছে!",
-                        gravity: ToastGravity.BOTTOM,
+                      void openAdminSheet() {
+                        AdminAudioUploadSheet.show(
+                          context: context,
+                          adminCubit: widget.adminCubit,
+                          trackId: widget.lesson.trackId,
+                          lessonId: widget.lesson.lessonId,
+                          allItems: widget.lesson.items,
+                          initialIndex: widget.lesson.items.indexOf(item),
+                          manifest: widget.state.manifest,
+                          onUploadSuccess: () {
+                            Fluttertoast.showToast(
+                              msg: "অডিও সফলভাবে সেভ করা হয়েছে!",
+                              gravity: ToastGravity.BOTTOM,
+                            );
+                          },
+                        );
+                      }
+
+                      return _MaddLeenCard(
+                        item: item,
+                        scriptType: widget.state.scriptType,
+                        showTransliteration: widget.state.showTransliteration,
+                        isActive: isActive,
+                        isCompleted: isCompleted,
+                        hasAudio: hasAudio,
+                        isAdminMode: widget.isStudioMode,
+                        onTap: () {
+                          if (widget.isStudioMode) {
+                            openAdminSheet();
+                            return;
+                          }
+                          if (!hasAudio) {
+                            Fluttertoast.showToast(
+                              msg: item.hintBn ?? "অডিও শীঘ্রই যুক্ত হচ্ছে",
+                              gravity: ToastGravity.BOTTOM,
+                            );
+                          }
+                          widget.cubit.playItem(item);
+                        },
+                        onAdminUploadTap: openAdminSheet,
                       );
                     },
-                  );
-                }
-
-                return _MaddLeenCard(
-                  item: item,
-                  scriptType: widget.state.scriptType,
-                  showTransliteration: widget.state.showTransliteration,
-                  isActive: isActive,
-                  isCompleted: isCompleted,
-                  hasAudio: hasAudio,
-                  isAdminMode: widget.isStudioMode,
-                  onTap: () {
-                    if (widget.isStudioMode) {
-                      openAdminSheet();
-                      return;
-                    }
-                    if (!hasAudio) {
-                      Fluttertoast.showToast(
-                        msg: "অডিও শীঘ্রই যুক্ত হচ্ছে",
-                        gravity: ToastGravity.BOTTOM,
-                      );
-                    }
-                    widget.cubit.playItem(item);
-                  },
-                  onAdminUploadTap: openAdminSheet,
-                );
-              },
-            ),
-          ),
+                  ),
+                ),
         ),
       ],
     );
@@ -238,9 +253,11 @@ class _MaddLeenCard extends StatelessWidget {
     final primaryColor = theme.colorScheme.primary;
     final isDark = theme.brightness == Brightness.dark;
 
-    final isLeen = item.tajweedTag == "leen" || item.vowelCategory == "leen_letter";
+    final isLeen =
+        item.tajweedTag == "leen" || item.vowelCategory == "leen_letter";
     final cardBg = isActive
-        ? (isLeen ? Colors.teal : Colors.purple).withValues(alpha: isDark ? 0.25 : 0.15)
+        ? (isLeen ? Colors.teal : Colors.purple)
+            .withValues(alpha: isDark ? 0.25 : 0.15)
         : isCompleted
             ? (isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.03))
             : theme.cardColor;
@@ -267,7 +284,8 @@ class _MaddLeenCard extends StatelessWidget {
           boxShadow: isActive
               ? [
                   BoxShadow(
-                    color: (isLeen ? Colors.teal : Colors.purple).withValues(alpha: 0.25),
+                    color: (isLeen ? Colors.teal : Colors.purple)
+                        .withValues(alpha: 0.25),
                     blurRadius: 10,
                     offset: const Offset(0, 3),
                   ),
@@ -276,7 +294,6 @@ class _MaddLeenCard extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            // Studio Mic Icon
             if (isAdminMode)
               Positioned(
                 top: 0,
@@ -296,14 +313,13 @@ class _MaddLeenCard extends StatelessWidget {
                   tooltip: hasAudio ? "অডিও এডিট" : "অডিও রেকর্ড",
                 ),
               ),
-
-            // 1-Alif Madd Pulse Indicator (When active)
             if (isActive)
               Positioned(
                 top: 2,
                 right: 2,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
                     color: isLeen ? Colors.teal : Colors.purple,
                     borderRadius: BorderRadius.circular(6),
@@ -333,22 +349,26 @@ class _MaddLeenCard extends StatelessWidget {
                       duration: 400.ms,
                     ),
               ),
-
-            // Card Content
             Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    item.arabicIndopak,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: scriptType == "indopak"
-                          ? "IndopakNastaleeq"
-                          : "QPC_Hafs",
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      color: isLeen ? Colors.teal.shade800 : null,
+                  Expanded(
+                    child: Center(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          qaidaArabicText(item, scriptType),
+                          textAlign: TextAlign.center,
+                          textDirection: TextDirection.rtl,
+                          style: TextStyle(
+                            fontFamily: qaidaArabicFontFamily(scriptType),
+                            fontSize: 32,
+                            fontWeight: FontWeight.bold,
+                            color: isLeen ? Colors.teal.shade800 : null,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                   if (showTransliteration) ...[

@@ -1,0 +1,191 @@
+{
+  "lessonId": "nadiatul_l15",
+  "trackId": "nadiatul",
+  "order": 15,
+  "titleEn": "Rules of Raa & Lam of Allah (Pur & Bareeq)",
+  "titleBn": "‘র’ এবং আল্লাহ শব্দের ‘লাম’ পুর-বারীক নিয়ম",
+  "subtitleBn": "১৯নং পৃষ্ঠায় বর্ণিত ‘র’ পুর/বারীক এবং আল্লাহ শব্দের লাম মোটা ও পাতলা পড়ার নিয়ম",
+  "subtitleEn": "Heavy (Pur) and light (Bareeq) rules for Letter Raa and the word Allah from page 19",
+  "ruleSummaryBn": "১৯নং পৃষ্ঠার শেষাংশ ও মার্জিন অনুযায়ী: র-এ যবর/পেশ থাকলে বা ডানে যবর/পেশ থাকলে পুর (মোটা), যের বা আসল যের থাকলে বারীক (পাতলা)। আল্লাহ শব্দের পূর্বে যবর/পেশে লাম পুর এবং যের-এ লাম বারীক হয়।",
+  "ruleSummaryEn": "Apply Pur (thick) and Bareeq (thin) rules to Raa and the Lam of Allah using page 19's exact examples.",
+  "lessonType": "raa_rules",
+  "gridColumns": 2,
+  "items": [
+    {
+      "itemId": "nadiatul_l15_i01",
+      "arabicIndopak": "رَبِّ مُوْسٰى وَهَارُوْنَ",
+      "arabicUthmani": "رَبِّ مُوسَىٰ وَهَٰرُونَ",
+      "transliterationEn": "Rabbi Moosaa wa Haaroon",
+      "transliterationBn": "রব্বি মূসা ওয়া হারূন (র পুর)",
+      "tajweedTag": "raa_pur",
+      "displayOrder": 1,
+      "vowelCategory": "pur",
+      "hintBn": "পৃষ্ঠা ১৯: র-এ যবর ও পেশ থাকায় র পুর (মোটা) হবে"
+    },
+    {
+      "itemId": "nadiatul_l15_i02",
+      "arabicIndopak": "قَرْيَةٍ قُرْبَانًا",
+      "arabicUthmani": "قَرْيَةٍ قُرْبَانًا",
+      "transliterationEn": "Qaryatin Qurbaanan",
+      "transliterationBn": "ক্বার্ইয়াতিন্ ক্বুর্বা-নান্ (র পুর)",
+      "tajweedTag": "raa_pur",
+      "displayOrder": 2,
+      "vowelCategory": "pur",
+      "hintBn": "র সাকিনের ডানে যবর ও পেশ থাকায় উভয় র পুর (মোটা)"
+    },
+    {
+      "itemId": "nadiatul_l15_i03",
+      "arabicIndopak": "اَنِ اضْرِبْ بِّعَصَاكَ",
+      "arabicUthmani": "أَنِ ٱضْرِب بِّعَصَاكَ",
+      "transliterationEn": "Anidrib bi-'asaaka",
+      "transliterationBn": "আনিদ্ব্রিব্ বি'আছোয়া-কা",
+      "tajweedTag": "raa_bareeq",
+      "displayOrder": 3,
+      "vowelCategory": "bareeq",
+      "hintBn": "র-এ যের থাকায় র বারিক (পাতলা) ও বা-তে ইদগাম"
+    },
+    {
+      "itemId": "nadiatul_l15_i04",
+      "arabicIndopak": "الْحَجَرِ",
+      "arabicUthmani": "ٱلْحَجَرِ",
+      "transliterationEn": "Al-Hajari",
+      "transliterationBn": "আল্-হাজারি (যের - বারিক)",
+      "tajweedTag": "raa_bareeq",
+      "displayOrder": 4,
+      "vowelCategory": "bareeq",
+      "hintBn": "র-এ যের আসায় র বারিক (চিকন) হবে"
+    },
+    {
+      "itemId": "nadiatul_l15_i05",
+      "arabicIndopak": "رِزْقًا لَّكُمْ",
+      "arabicUthmani": "رِزْقًا لَّكُمْ",
+      "transliterationEn": "Rizqal-lakum",
+      "transliterationBn": "রিয্ক্বাল্লাকুম্ (র যের - বারিক)",
+      "tajweedTag": "raa_bareeq",
+      "displayOrder": 5,
+      "vowelCategory": "bareeq",
+      "hintBn": "পৃষ্ঠা ১৯ মার্জিন: র-এ যের থাকায় র বারিক ও তানবীনে ইদগাম বেলা-গুন্নাহ"
+    },
+    {
+      "itemId": "nadiatul_l15_i06",
+      "arabicIndopak": "مِرْيَةٍ",
+      "arabicUthmani": "مِرْيَةٍ",
+      "transliterationEn": "Miryatin",
+      "transliterationBn": "মির্ইয়াতিন্ (আসল যের - বারিক)",
+      "tajweedTag": "raa_bareeq",
+      "displayOrder": 6,
+      "vowelCategory": "bareeq",
+      "hintBn": "র সাকিনের ডানে আসল যের থাকায় র বারিক (পাতলা)"
+    },
+    {
+      "itemId": "nadiatul_l15_i07",
+      "arabicIndopak": "فِرْعَوْنَ ذِى الْاَوْتَادِ",
+      "arabicUthmani": "فِرْعَوْنَ ذِي ٱلْأَوْتَادِ",
+      "transliterationEn": "Fir'awna dhil-awtaad",
+      "transliterationBn": "ফির্'আওনা যিল্-আওতা-দ্",
+      "tajweedTag": "raa_bareeq",
+      "displayOrder": 7,
+      "vowelCategory": "bareeq",
+      "hintBn": "র সাকিনের ডানে আসল যের: র বারিক এবং দাল ক্বলক্বলাহ"
+    },
+    {
+      "itemId": "nadiatul_l15_i08",
+      "arabicIndopak": "فَمَا رَبِحَتْ تِّجَارَتُهُمْ",
+      "arabicUthmani": "فَمَا رَبِحَت تِّجَارَتُهُمْ",
+      "transliterationEn": "Famaa rabihat tijaaratuhum",
+      "transliterationBn": "ফামা রাবিহাত্ তিজা-রতূহুম্",
+      "tajweedTag": "raa_pur",
+      "displayOrder": 8,
+      "vowelCategory": "pur",
+      "hintBn": "র যবরে পুর, তা সাকিন তা তাশদীদে মিশে যাবে ও র পেশে পুর"
+    },
+    {
+      "itemId": "nadiatul_l15_i09",
+      "arabicIndopak": "رَبَّنَا",
+      "arabicUthmani": "رَبَّنَا",
+      "transliterationEn": "Rabbanaa",
+      "transliterationBn": "রব্বানা (র পুর)",
+      "tajweedTag": "raa_pur",
+      "displayOrder": 9,
+      "vowelCategory": "pur",
+      "hintBn": "র-এ যবর থাকায় মুখ গোল করে পুর (মোটা) উচ্চারণ"
+    },
+    {
+      "itemId": "nadiatul_l15_i10",
+      "arabicIndopak": "اَللّٰهُ",
+      "arabicUthmani": "ٱللَّهُ",
+      "transliterationEn": "Allaahu",
+      "transliterationBn": "আল্লা-হু (আল্লাহর লাম পুর)",
+      "tajweedTag": "lam_allah_pur",
+      "displayOrder": 10,
+      "vowelCategory": "lam_allah",
+      "hintBn": "আলিফে যবর থাকায় আল্লাহ শব্দের লাম পুর (মোটা) করে পড়ুন"
+    },
+    {
+      "itemId": "nadiatul_l15_i11",
+      "arabicIndopak": "رَسُوْلُ اللّٰهِ",
+      "arabicUthmani": "رَسُولُ ٱللَّهِ",
+      "transliterationEn": "Rasoolul-Laahi",
+      "transliterationBn": "রাসূলুল্ল-হি (আল্লাহর লাম পুর)",
+      "tajweedTag": "lam_allah_pur",
+      "displayOrder": 11,
+      "vowelCategory": "lam_allah",
+      "hintBn": "লামের পেশের পর আল্লাহ শব্দ আসায় লাম পুর (মোটা) হবে"
+    },
+    {
+      "itemId": "nadiatul_l15_i12",
+      "arabicIndopak": "اَلَا تَعْبُدُوْٓا اِلَّا اللّٰهَ",
+      "arabicUthmani": "أَلَّا تَعْبُدُوٓا۟ إِلَّا ٱللَّهَ",
+      "transliterationEn": "Allaa ta'budooo illal-Laah",
+      "transliterationBn": "আল্লা তা'বুদূ- ইল্লাল্ল-হা",
+      "tajweedTag": "lam_allah_pur",
+      "displayOrder": 12,
+      "vowelCategory": "lam_allah",
+      "hintBn": "লামে যবর থাকায় আল্লাহ শব্দের লাম পুর (মোটা) ও ৩ আলিফ মুনফাসিল"
+    },
+    {
+      "itemId": "nadiatul_l15_i13",
+      "arabicIndopak": "اَللّٰهُمَّ اغْفِرْ لِىْ وَارْحَمْنِىْ",
+      "arabicUthmani": "ٱللَّهُمَّ ٱغْفِرْ لِي وَٱرْحَمْنِي",
+      "transliterationEn": "Allaahummagh-fir lee warhamnee",
+      "transliterationBn": "আল্ল-হুম্মাগ্-ফির্ লী ওয়ার্হাম্নী",
+      "tajweedTag": "lam_allah_pur",
+      "displayOrder": 13,
+      "vowelCategory": "lam_allah",
+      "hintBn": "আল্লাহর লাম পুর, মীম তাশদীদে ওয়াজিব গুন্নাহ, প্রথম র বারিক ও দ্বিতীয় র পুর"
+    },
+    {
+      "itemId": "nadiatul_l15_i14",
+      "arabicIndopak": "لِلّٰهِ",
+      "arabicUthmani": "لِلَّهِ",
+      "transliterationEn": "Lillaahi",
+      "transliterationBn": "লিল্লা-হি (আল্লাহর লাম বারিক)",
+      "tajweedTag": "lam_allah_bareeq",
+      "displayOrder": 14,
+      "vowelCategory": "lam_allah",
+      "hintBn": "পৃষ্ঠা ১৯ মার্জিন: লামে যের থাকায় আল্লাহ শব্দের লাম বারিক (পাতলা) হবে"
+    },
+    {
+      "itemId": "nadiatul_l15_i15",
+      "arabicIndopak": "بِسْمِ اللّٰهِ",
+      "arabicUthmani": "بِسْمِ ٱللَّهِ",
+      "transliterationEn": "Bismil-Laahi",
+      "transliterationBn": "বিসমিল্লা-হি (আল্লাহর লাম বারিক)",
+      "tajweedTag": "lam_allah_bareeq",
+      "displayOrder": 15,
+      "vowelCategory": "lam_allah",
+      "hintBn": "মীমে যের থাকায় আল্লাহর লাম বারিক (পাতলা) করে পড়ুন"
+    },
+    {
+      "itemId": "nadiatul_l15_i16",
+      "arabicIndopak": "اَعُوْذُ بِاللّٰهِ",
+      "arabicUthmani": "أَعُوذُ بِٱللَّهِ",
+      "transliterationEn": "A'oodhu bil-Laahi",
+      "transliterationBn": "আ'ঊযু বিল্লা-হি (আল্লাহর লাম বারিক)",
+      "tajweedTag": "lam_allah_bareeq",
+      "displayOrder": 16,
+      "vowelCategory": "lam_allah",
+      "hintBn": "বা-এ যের থাকায় আল্লাহ শব্দের লাম বারিক হবে"
+    }
+  ]
+}

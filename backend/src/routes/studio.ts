@@ -321,8 +321,42 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
 <script>
 const API = '';
 const BUNDLED_TRACKS = [
-  {trackId:'noorani',titleBn:'নূরানী কায়দা',lessons:Array.from({length:13},(_,i)=>({lessonId:'noorani_l'+String(i+1).padStart(2,'0'),order:i+1,titleBn:'নূরানী পাঠ '+(i+1)}))},
-  {trackId:'nadiatul',titleBn:'নাদিয়াতুল কায়দা',lessons:Array.from({length:8},(_,i)=>({lessonId:'nadiatul_l'+String(i+1).padStart(2,'0'),order:i+1,titleBn:'নাদিয়াতুল পাঠ '+(i+1)}))},
+  {trackId:'noorani',titleBn:'নূরানী কায়দা',lessons:[
+    {lessonId:'noorani_l01',order:1,titleBn:'১. হরফে মুফরাদাত (একক হরফ ২৯টি ও ১৭ মাখরাজ)'},
+    {lessonId:'noorani_l02',order:2,titleBn:'২. হরকত (যবর, যের, পেশ) ও শব্দ মশক'},
+    {lessonId:'noorani_l03',order:3,titleBn:'৩. মাখরাজের অনুশীলন ও উচ্চারণের পার্থক্য'},
+    {lessonId:'noorani_l04',order:4,titleBn:'৪. মুরাক্কাব (যুক্তাক্ষর ও হরফের মাথা)'},
+    {lessonId:'noorani_l05',order:5,titleBn:'৫. মাদ ও লীন (মাদের হরফ, খাড়া হরকত ও লীন)'},
+    {lessonId:'noorani_l06',order:6,titleBn:'৬. জযম (সুকূন) ও ক্বলক্বলাহ'},
+    {lessonId:'noorani_l07',order:7,titleBn:'৭. তাশদীদ, ওয়াজিব গুন্নাহ ও আল্লাহ শব্দ'},
+    {lessonId:'noorani_l08',order:8,titleBn:'৮. মাদ্দের ১০ প্রকার ও হরুফে মুকাত্তাআত'},
+    {lessonId:'noorani_l09',order:9,titleBn:'৯. নূন সাকিন ও তানবীন (৪ প্রকার)'},
+    {lessonId:'noorani_l10',order:10,titleBn:'১০. মীম সাকিনের বিবরণ (৩ প্রকার)'},
+    {lessonId:'noorani_l11',order:11,titleBn:'১১. ‘র’ (ر) পড়ার নিয়ম ও ইমালাহ'},
+    {lessonId:'noorani_l12',order:12,titleBn:'১২. ওয়াকফ (থামার নিয়ম), সংকেত ও রসমুল খত'},
+    {lessonId:'noorani_l13',order:13,titleBn:'১৩. সালাতের সম্পূর্ণ দু\'আসমূহ (১১টি)'},
+    {lessonId:'noorani_l14',order:14,titleBn:'১৪. ১১টি সূরা (তাজবীদসহ সম্পূর্ণ তিলাওয়াত)'}
+  ]},
+  {trackId:'nadiatul',titleBn:'নাদিয়াতুল কায়দা',lessons:[
+    {lessonId:'nadiatul_l01',order:1,titleBn:'১. ফসল ১: হরফে তাহাজ্জী (একক হরফ ৩০টি)'},
+    {lessonId:'nadiatul_l02',order:2,titleBn:'২. ফসল ২: অর্ধ-হরফ ও হরফের মাথা পরিচয়'},
+    {lessonId:'nadiatul_l03',order:3,titleBn:'৩. ফসল ৩: দুই হরফের মুরাক্কাব (যুক্ত রূপ)'},
+    {lessonId:'nadiatul_l04',order:4,titleBn:'৪. তিন ও বহু হরফের মুরাক্কাব শব্দ'},
+    {lessonId:'nadiatul_l05',order:5,titleBn:'৫. ফসল ৪: হরকত — যবর, যের ও পেশ (৩০টি হরফ)'},
+    {lessonId:'nadiatul_l06',order:6,titleBn:'৬. হরকত দিয়ে শব্দ গঠনের মশক (৩০টি শব্দ)'},
+    {lessonId:'nadiatul_l07',order:7,titleBn:'৭. তানবীন — দুই যবর, দুই যের ও দুই পেশ'},
+    {lessonId:'nadiatul_l08',order:8,titleBn:'৮. ফসল ৫: হরকত ও তানবীন মিশ্রিত শব্দের মশক'},
+    {lessonId:'nadiatul_l09',order:9,titleBn:'৯. জযম (সুকূন) ও ক্বলক্বলাহ মশক'},
+    {lessonId:'nadiatul_l10',order:10,titleBn:'১০. মাদের হরফ, খাড়া হরকত ও লীনের হরফ'},
+    {lessonId:'nadiatul_l11',order:11,titleBn:'১১. জযম, মাদ ও আলিফ-লাম (ক্বামারিয়্যাহ) মশক'},
+    {lessonId:'nadiatul_l12',order:12,titleBn:'১২. তাশদীদ ও ওয়াজিব গুন্নাহ মশক'},
+    {lessonId:'nadiatul_l13',order:13,titleBn:'১৩. তাশদীদযুক্ত কুরআনী শব্দ ও বাক্য মশক'},
+    {lessonId:'nadiatul_l14',order:14,titleBn:'১৪. নূন সাকিন ও তানবীন — ইযহার, ইখফা, ইদগাম ও ইক্বলাব'},
+    {lessonId:'nadiatul_l15',order:15,titleBn:'১৫. ‘র’ এবং আল্লাহ শব্দের ‘লাম’ পুর-বারীক নিয়ম'},
+    {lessonId:'nadiatul_l16',order:16,titleBn:'১৬. মাদ্দের বিস্তারিত নিয়ম ও হরুফে মুকাত্তাআত'},
+    {lessonId:'nadiatul_l17',order:17,titleBn:'১৭. রসমুল খত ও বিশেষ কুরআনী উচ্চারণ (পৃষ্ঠা ২১)'},
+    {lessonId:'nadiatul_l18',order:18,titleBn:'১৮. পূর্ণ কুরআন তিলাওয়াত, ওয়াকফ ও কুরআনী দু\'আ মশক'}
+  ]},
   {trackId:'tajweed_pro',titleBn:'তাজবীদ ও তিলাওয়াত মাস্টারি',lessons:Array.from({length:5},(_,i)=>({lessonId:'tajweed_pro_l'+String(i+1).padStart(2,'0'),order:i+1,titleBn:'তাজবীদ পাঠ '+(i+1)}))}
 ];
 const DIACRITICS = ['َ','ِ','ُ','ً','ٍ','ٌ','ْ','ّ','ٰ','ٓ','ٱ'];

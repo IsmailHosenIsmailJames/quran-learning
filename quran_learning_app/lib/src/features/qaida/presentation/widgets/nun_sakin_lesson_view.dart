@@ -3,6 +3,7 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.d
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_state.dart";
+import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/admin_audio_upload_sheet.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
@@ -38,26 +39,45 @@ class _NunSakinLessonViewState extends State<NunSakinLessonView> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final primaryColor = theme.colorScheme.primary;
-    final isIndopak = widget.state.scriptType == "indopak";
+    final arabicFont = qaidaArabicFontFamily(widget.state.scriptType);
 
-    var items = widget.lesson.items;
+    var baseItems = widget.lesson.items;
     if (widget.isStudioMode && widget.showMissingOnly) {
-      items = items
+      baseItems = baseItems
           .where((i) => widget.state.manifest[i.itemId]?.url == null)
           .toList();
     }
 
-    if (_selectedCategory == "izhar") {
-      items = items
-          .where((i) =>
-              i.vowelCategory == "izhar" || i.tajweedTag == "izhar_mutlaq")
+    final bool hasTanween = baseItems.any((i) => i.vowelCategory == "tanween");
+    final bool hasIzhar = baseItems.any((i) => i.vowelCategory == "izhar");
+    final bool hasIzharMutlaq = baseItems.any(
+      (i) =>
+          i.vowelCategory == "izhar_mutlaq" ||
+          i.tajweedTag == "izhar_mutlaq",
+    );
+    final bool hasIdgham = baseItems.any((i) => i.vowelCategory == "idgham");
+    final bool hasIqlab = baseItems.any((i) => i.vowelCategory == "iqlab");
+    final bool hasIkhfa = baseItems.any((i) => i.vowelCategory == "ikhfa");
+
+    var items = baseItems;
+    if (_selectedCategory == "tanween") {
+      items = baseItems.where((i) => i.vowelCategory == "tanween").toList();
+    } else if (_selectedCategory == "izhar") {
+      items = baseItems.where((i) => i.vowelCategory == "izhar").toList();
+    } else if (_selectedCategory == "izhar_mutlaq") {
+      items = baseItems
+          .where(
+            (i) =>
+                i.vowelCategory == "izhar_mutlaq" ||
+                i.tajweedTag == "izhar_mutlaq",
+          )
           .toList();
     } else if (_selectedCategory == "idgham") {
-      items = items.where((i) => i.vowelCategory == "idgham").toList();
+      items = baseItems.where((i) => i.vowelCategory == "idgham").toList();
     } else if (_selectedCategory == "iqlab") {
-      items = items.where((i) => i.vowelCategory == "iqlab").toList();
+      items = baseItems.where((i) => i.vowelCategory == "iqlab").toList();
     } else if (_selectedCategory == "ikhfa") {
-      items = items.where((i) => i.vowelCategory == "ikhfa").toList();
+      items = baseItems.where((i) => i.vowelCategory == "ikhfa").toList();
     }
 
     final width = MediaQuery.of(context).size.width;
@@ -65,73 +85,111 @@ class _NunSakinLessonViewState extends State<NunSakinLessonView> {
 
     return Column(
       children: [
-        // 4 Core Tajweed Filters
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
               FilterChip(
-                label: const Text("সকল নিয়ম"),
+                label: Text("সকল নিয়ম (${baseItems.length})"),
                 selected: _selectedCategory == "all",
                 onSelected: (_) => setState(() => _selectedCategory = "all"),
               ),
-              const Gap(8),
-              FilterChip(
-                avatar: const Icon(
-                  Icons.check_circle_outline_rounded,
-                  size: 16,
-                  color: Colors.teal,
+              if (hasTanween) ...[
+                const Gap(8),
+                FilterChip(
+                  avatar: const Icon(
+                    Icons.looks_two_outlined,
+                    size: 16,
+                    color: Colors.blueGrey,
+                  ),
+                  label: const Text("তানবীন পরিচিতি"),
+                  selected: _selectedCategory == "tanween",
+                  onSelected: (_) =>
+                      setState(() => _selectedCategory = "tanween"),
                 ),
-                label: const Text("১. ইযহার (স্পষ্ট)"),
-                selected: _selectedCategory == "izhar",
-                onSelected: (_) => setState(() => _selectedCategory = "izhar"),
-              ),
-              const Gap(8),
-              FilterChip(
-                avatar: const Icon(
-                  Icons.merge_type_rounded,
-                  size: 16,
-                  color: Colors.amber,
+              ],
+              if (hasIzhar) ...[
+                const Gap(8),
+                FilterChip(
+                  avatar: const Icon(
+                    Icons.check_circle_outline_rounded,
+                    size: 16,
+                    color: Colors.teal,
+                  ),
+                  label: const Text("১. ইযহার (স্পষ্ট)"),
+                  selected: _selectedCategory == "izhar",
+                  onSelected: (_) =>
+                      setState(() => _selectedCategory = "izhar"),
                 ),
-                label: const Text("২. ইদগাম (মিলানো)"),
-                selected: _selectedCategory == "idgham",
-                onSelected: (_) => setState(() => _selectedCategory = "idgham"),
-              ),
-              const Gap(8),
-              FilterChip(
-                avatar: const Icon(
-                  Icons.change_circle_outlined,
-                  size: 16,
-                  color: Colors.blue,
+              ],
+              if (hasIdgham) ...[
+                const Gap(8),
+                FilterChip(
+                  avatar: const Icon(
+                    Icons.merge_type_rounded,
+                    size: 16,
+                    color: Colors.amber,
+                  ),
+                  label: const Text("২. ইদগাম (মিলানো)"),
+                  selected: _selectedCategory == "idgham",
+                  onSelected: (_) =>
+                      setState(() => _selectedCategory = "idgham"),
                 ),
-                label: const Text("৩. ইক্বলাব (মীম রূপান্তর)"),
-                selected: _selectedCategory == "iqlab",
-                onSelected: (_) => setState(() => _selectedCategory = "iqlab"),
-              ),
-              const Gap(8),
-              FilterChip(
-                avatar: const Icon(
-                  Icons.visibility_off_outlined,
-                  size: 16,
-                  color: Colors.purple,
+              ],
+              if (hasIzharMutlaq) ...[
+                const Gap(8),
+                FilterChip(
+                  avatar: const Icon(
+                    Icons.rule_rounded,
+                    size: 16,
+                    color: Colors.deepOrange,
+                  ),
+                  label: const Text("ইযহারে মুতলাক্ব"),
+                  selected: _selectedCategory == "izhar_mutlaq",
+                  onSelected: (_) =>
+                      setState(() => _selectedCategory = "izhar_mutlaq"),
                 ),
-                label: const Text("৪. ইখফা (গোপন গুন্নাহ)"),
-                selected: _selectedCategory == "ikhfa",
-                onSelected: (_) => setState(() => _selectedCategory = "ikhfa"),
-              ),
+              ],
+              if (hasIqlab) ...[
+                const Gap(8),
+                FilterChip(
+                  avatar: const Icon(
+                    Icons.change_circle_outlined,
+                    size: 16,
+                    color: Colors.blue,
+                  ),
+                  label: const Text("৩. ইক্বলাব (মীম রূপান্তর)"),
+                  selected: _selectedCategory == "iqlab",
+                  onSelected: (_) =>
+                      setState(() => _selectedCategory = "iqlab"),
+                ),
+              ],
+              if (hasIkhfa) ...[
+                const Gap(8),
+                FilterChip(
+                  avatar: const Icon(
+                    Icons.visibility_off_outlined,
+                    size: 16,
+                    color: Colors.purple,
+                  ),
+                  label: const Text("৪. ইখফা (গোপন গুন্নাহ)"),
+                  selected: _selectedCategory == "ikhfa",
+                  onSelected: (_) =>
+                      setState(() => _selectedCategory = "ikhfa"),
+                ),
+              ],
             ],
           ),
         ),
 
-        // Grid of Tajweed Items
         Expanded(
           child: items.isEmpty
               ? Center(
                   child: Text(
                     widget.showMissingOnly
                         ? "এই ফিল্টারে কোনো অডিও মিসিং নেই!"
-                        : "কোনো আইটেম পাওয়া যায়নি",
+                        : "কোনো আইটেম পাওয়া যায়নি",
                     style: theme.textTheme.bodyMedium,
                   ),
                 )
@@ -144,31 +202,41 @@ class _NunSakinLessonViewState extends State<NunSakinLessonView> {
                     crossAxisCount: columns,
                     mainAxisSpacing: 10,
                     crossAxisSpacing: 10,
-                    childAspectRatio: columns == 1 ? 2.5 : 1.3,
+                    childAspectRatio: columns == 1 ? 2.4 : 1.3,
                   ),
                   itemCount: items.length,
                   itemBuilder: (context, index) {
                     final item = items[index];
-                    final isPlaying = widget.state.activePlayingItemId == item.itemId &&
-                        widget.state.isPlaying;
+                    final isPlaying =
+                        widget.state.activePlayingItemId == item.itemId &&
+                            widget.state.isPlaying;
                     final hasAudio =
                         widget.state.manifest[item.itemId]?.url != null;
                     final isAudioMissing = !hasAudio;
 
                     Color ruleColor;
                     String ruleTitle;
-                    if (item.vowelCategory == "izhar") {
+                    if (item.vowelCategory == "tanween") {
+                      ruleColor = Colors.blueGrey;
+                      ruleTitle = "তানবীন (দুই হরকত)";
+                    } else if (item.vowelCategory == "izhar_mutlaq" ||
+                        item.tajweedTag == "izhar_mutlaq") {
+                      ruleColor = Colors.deepOrange;
+                      ruleTitle = "ইযহারে মুতলাক্ব (ব্যতিক্রম)";
+                    } else if (item.vowelCategory == "izhar") {
                       ruleColor = Colors.teal;
-                      ruleTitle = "ইযহার (স্পষ্ট) 🟢";
+                      ruleTitle = "ইযহার (স্পষ্ট)";
                     } else if (item.vowelCategory == "idgham") {
                       ruleColor = Colors.amber.shade800;
-                      ruleTitle = "ইদগাম (মিলানো) 🟡";
+                      ruleTitle = item.tajweedTag == "idgham_no_ghunnah"
+                          ? "ইদগাম বেলাগুন্নাহ"
+                          : "ইদগাম বাগুন্নাহ";
                     } else if (item.vowelCategory == "iqlab") {
                       ruleColor = Colors.indigo;
-                      ruleTitle = "ইক্বলাব (মীমে রূপান্তর) 🔵";
+                      ruleTitle = "ইক্বলাব (মীমে রূপান্তর)";
                     } else {
                       ruleColor = Colors.purple;
-                      ruleTitle = "ইখফা (গোপন গুন্নাহ) 🟣";
+                      ruleTitle = "ইখফা (গোপন গুন্নাহ)";
                     }
 
                     return Card(
@@ -207,7 +275,6 @@ class _NunSakinLessonViewState extends State<NunSakinLessonView> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  // Top Rule Pill
                                   Container(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 8,
@@ -229,42 +296,44 @@ class _NunSakinLessonViewState extends State<NunSakinLessonView> {
                                       ),
                                     ),
                                   ),
-
-                                  // Center Arabic
-                                  Center(
-                                    child: Text(
-                                      isIndopak
-                                          ? item.arabicIndopak
-                                          : item.arabicUthmani,
-                                      textDirection: TextDirection.rtl,
-                                      style: TextStyle(
-                                        fontFamily: isIndopak
-                                            ? "Noorehuda"
-                                            : "UthmanicHafs",
-                                        fontSize: 30,
-                                        fontWeight: FontWeight.bold,
-                                        color: isPlaying
-                                            ? primaryColor
-                                            : theme.textTheme.titleLarge?.color,
+                                  Expanded(
+                                    child: Center(
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          qaidaArabicText(
+                                            item,
+                                            widget.state.scriptType,
+                                          ),
+                                          textDirection: TextDirection.rtl,
+                                          style: TextStyle(
+                                            fontFamily: arabicFont,
+                                            fontSize: 30,
+                                            fontWeight: FontWeight.bold,
+                                            color: isPlaying
+                                                ? primaryColor
+                                                : theme
+                                                    .textTheme.titleLarge?.color,
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ),
-
-                                  // Pronunciation and Tajweed Hint
                                   Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Text(
-                                        item.transliterationBn,
-                                        style: TextStyle(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.bold,
-                                          color: primaryColor,
+                                      if (widget.state.showTransliteration)
+                                        Text(
+                                          item.transliterationBn,
+                                          style: TextStyle(
+                                            fontSize: 12.5,
+                                            fontWeight: FontWeight.bold,
+                                            color: primaryColor,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                         ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
                                       if (item.hintBn != null) ...[
                                         const Gap(2),
                                         Text(
@@ -285,8 +354,6 @@ class _NunSakinLessonViewState extends State<NunSakinLessonView> {
                                 ],
                               ),
                             ),
-
-                            // Studio Recording Icon
                             if (widget.isStudioMode)
                               Positioned(
                                 top: 6,
@@ -300,7 +367,8 @@ class _NunSakinLessonViewState extends State<NunSakinLessonView> {
                                     decoration: BoxDecoration(
                                       color: isAudioMissing
                                           ? Colors.red.withValues(alpha: 0.15)
-                                          : Colors.green.withValues(alpha: 0.15),
+                                          : Colors.green
+                                              .withValues(alpha: 0.15),
                                       shape: BoxShape.circle,
                                     ),
                                     child: Icon(

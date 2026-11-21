@@ -78,7 +78,7 @@ audioRouter.put('/upload', requireRole('admin', 'scholar', 'qari'), async (c) =>
     );
   }
 
-  const isLongClip = itemId === '__lesson_intro__' || lessonId.includes('l13') || lessonId.includes('l05');
+  const isLongClip = itemId === '__lesson_intro__' || lessonId.includes('l13') || lessonId.includes('l14') || lessonId.includes('l17') || lessonId.includes('l18') || lessonId.includes('l05');
   const maxBytes = (isLongClip ? 10 : 5) * 1024 * 1024;
   const declaredLen = parseInt(c.req.header('content-length') || '0', 10);
   if (declaredLen > maxBytes) {

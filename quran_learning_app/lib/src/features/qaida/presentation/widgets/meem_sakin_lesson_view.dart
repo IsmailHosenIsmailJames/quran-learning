@@ -3,6 +3,7 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.d
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_state.dart";
+import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/admin_audio_upload_sheet.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
@@ -38,7 +39,7 @@ class _MeemSakinLessonViewState extends State<MeemSakinLessonView> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final primaryColor = theme.colorScheme.primary;
-    final isIndopak = widget.state.scriptType == "indopak";
+    final arabicFont = qaidaArabicFontFamily(widget.state.scriptType);
 
     var items = widget.lesson.items;
     if (widget.isStudioMode && widget.showMissingOnly) {
@@ -60,14 +61,13 @@ class _MeemSakinLessonViewState extends State<MeemSakinLessonView> {
 
     return Column(
       children: [
-        // 3 Shafawi Filters
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
               FilterChip(
-                label: const Text("সকল নিয়ম"),
+                label: Text("সকল নিয়ম (${widget.lesson.items.length})"),
                 selected: _selectedCategory == "all",
                 onSelected: (_) => setState(() => _selectedCategory = "all"),
               ),
@@ -111,14 +111,13 @@ class _MeemSakinLessonViewState extends State<MeemSakinLessonView> {
           ),
         ),
 
-        // Grid of Meem Sakin Items
         Expanded(
           child: items.isEmpty
               ? Center(
                   child: Text(
                     widget.showMissingOnly
                         ? "এই ফিল্টারে কোনো অডিও মিসিং নেই!"
-                        : "কোনো আইটেম পাওয়া যায়নি",
+                        : "কোনো আইটেম পাওয়া যায়নি",
                     style: theme.textTheme.bodyMedium,
                   ),
                 )
@@ -131,13 +130,14 @@ class _MeemSakinLessonViewState extends State<MeemSakinLessonView> {
                     crossAxisCount: columns,
                     mainAxisSpacing: 10,
                     crossAxisSpacing: 10,
-                    childAspectRatio: columns == 1 ? 2.5 : 1.3,
+                    childAspectRatio: columns == 1 ? 2.4 : 1.3,
                   ),
                   itemCount: items.length,
                   itemBuilder: (context, index) {
                     final item = items[index];
-                    final isPlaying = widget.state.activePlayingItemId == item.itemId &&
-                        widget.state.isPlaying;
+                    final isPlaying =
+                        widget.state.activePlayingItemId == item.itemId &&
+                            widget.state.isPlaying;
                     final hasAudio =
                         widget.state.manifest[item.itemId]?.url != null;
                     final isAudioMissing = !hasAudio;
@@ -152,7 +152,7 @@ class _MeemSakinLessonViewState extends State<MeemSakinLessonView> {
                       ruleTitle = "ইদগামে শাফাবী (মীম মিলিয়ে গুন্নাহ)";
                     } else {
                       ruleColor = Colors.teal;
-                      ruleTitle = "ইযহারে শাফাবী (ঠোঁট মিলিয়ে স্পষ্ট)";
+                      ruleTitle = "ইযহারে শাফাবী (ঠোঁট মিলিয়ে স্পষ্ট)";
                     }
 
                     return Card(
@@ -191,7 +191,6 @@ class _MeemSakinLessonViewState extends State<MeemSakinLessonView> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  // Top Rule Pill
                                   Container(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 8,
@@ -213,42 +212,44 @@ class _MeemSakinLessonViewState extends State<MeemSakinLessonView> {
                                       ),
                                     ),
                                   ),
-
-                                  // Center Arabic
-                                  Center(
-                                    child: Text(
-                                      isIndopak
-                                          ? item.arabicIndopak
-                                          : item.arabicUthmani,
-                                      textDirection: TextDirection.rtl,
-                                      style: TextStyle(
-                                        fontFamily: isIndopak
-                                            ? "Noorehuda"
-                                            : "UthmanicHafs",
-                                        fontSize: 28,
-                                        fontWeight: FontWeight.bold,
-                                        color: isPlaying
-                                            ? primaryColor
-                                            : theme.textTheme.titleLarge?.color,
+                                  Expanded(
+                                    child: Center(
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          qaidaArabicText(
+                                            item,
+                                            widget.state.scriptType,
+                                          ),
+                                          textDirection: TextDirection.rtl,
+                                          style: TextStyle(
+                                            fontFamily: arabicFont,
+                                            fontSize: 28,
+                                            fontWeight: FontWeight.bold,
+                                            color: isPlaying
+                                                ? primaryColor
+                                                : theme
+                                                    .textTheme.titleLarge?.color,
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ),
-
-                                  // Pronunciation and Tajweed Hint
                                   Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Text(
-                                        item.transliterationBn,
-                                        style: TextStyle(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.bold,
-                                          color: primaryColor,
+                                      if (widget.state.showTransliteration)
+                                        Text(
+                                          item.transliterationBn,
+                                          style: TextStyle(
+                                            fontSize: 12.5,
+                                            fontWeight: FontWeight.bold,
+                                            color: primaryColor,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                         ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
                                       if (item.hintBn != null) ...[
                                         const Gap(2),
                                         Text(
@@ -269,8 +270,6 @@ class _MeemSakinLessonViewState extends State<MeemSakinLessonView> {
                                 ],
                               ),
                             ),
-
-                            // Studio Recording Icon
                             if (widget.isStudioMode)
                               Positioned(
                                 top: 6,
@@ -284,7 +283,8 @@ class _MeemSakinLessonViewState extends State<MeemSakinLessonView> {
                                     decoration: BoxDecoration(
                                       color: isAudioMissing
                                           ? Colors.red.withValues(alpha: 0.15)
-                                          : Colors.green.withValues(alpha: 0.15),
+                                          : Colors.green
+                                              .withValues(alpha: 0.15),
                                       shape: BoxShape.circle,
                                     ),
                                     child: Icon(

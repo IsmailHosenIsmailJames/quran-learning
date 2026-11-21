@@ -1,0 +1,448 @@
+{
+  "lessonId": "nadiatul_l02",
+  "trackId": "nadiatul",
+  "order": 2,
+  "titleEn": "Fasl 2: Half-Shapes & Letter Heads",
+  "titleBn": "ফসল ২: অর্ধ-হরফ ও হরফের মাথা পরিচয়",
+  "subtitleBn": "নাদিয়াতুল কায়দার ২-৩ পৃষ্ঠায় বর্ণিত যুক্ত হরফের মাথা ও আকৃতি পরিবর্তন",
+  "subtitleEn": "Initial and medial letter heads from pages 2-3 of Nadiatul Qaida",
+  "ruleSummaryBn": "দ্বিতীয় ফসলে প্রতিটি হরফের মিলিত বা অর্ধ-আকৃতি শেখানো হয়েছে। নুকতা ও মাথার গড়ন দেখেই হরফ চিনতে হয় (পৃষ্ঠা ২-৩)।",
+  "ruleSummaryEn": "Identify letters in connected words by recognizing their distinct heads and dot placements (pages 2-3).",
+  "lessonType": "compound_deconstruction",
+  "gridColumns": 2,
+  "items": [
+    {
+      "itemId": "nadiatul_l02_i01",
+      "arabicIndopak": "ب بـ ـبـ",
+      "arabicUthmani": "ب بـ ـبـ",
+      "transliterationEn": "Baa (Forms)",
+      "transliterationBn": "বা-এর অর্ধরূপ (নিচে ১ নুকতা)",
+      "tajweedTag": "none",
+      "displayOrder": 1,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ب",
+        "بـ",
+        "ـبـ"
+      ],
+      "hintBn": "বা-এর শুরু ও মধ্যের রূপ: ১ দাঁতের নিচে ১ নুকতা"
+    },
+    {
+      "itemId": "nadiatul_l02_i02",
+      "arabicIndopak": "ت تـ ـتـ",
+      "arabicUthmani": "ت تـ ـتـ",
+      "transliterationEn": "Taa (Forms)",
+      "transliterationBn": "তা-এর অর্ধরূপ (উপরে ২ নুকতা)",
+      "tajweedTag": "none",
+      "displayOrder": 2,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ت",
+        "تـ",
+        "ـتـ"
+      ],
+      "hintBn": "তা-এর মাথা ও নুকতা: উপরে ২ নুকতা"
+    },
+    {
+      "itemId": "nadiatul_l02_i03",
+      "arabicIndopak": "ث ثـ ـثـ",
+      "arabicUthmani": "ث ثـ ـثـ",
+      "transliterationEn": "Thaa (Forms)",
+      "transliterationBn": "ছা-এর অর্ধরূপ (উপরে ৩ নুকতা)",
+      "tajweedTag": "none",
+      "displayOrder": 3,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ث",
+        "ثـ",
+        "ـثـ"
+      ],
+      "hintBn": "ছা-এর মাথা ও নুকতা: উপরে ৩ নুকতা"
+    },
+    {
+      "itemId": "nadiatul_l02_i04",
+      "arabicIndopak": "ن نـ ـنـ",
+      "arabicUthmani": "ن نـ ـنـ",
+      "transliterationEn": "Noon (Forms)",
+      "transliterationBn": "নূনের অর্ধরূপ (উপরে ১ নুকতা)",
+      "tajweedTag": "none",
+      "displayOrder": 4,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ن",
+        "نـ",
+        "ـنـ"
+      ],
+      "hintBn": "যুক্ত অবস্থায় নূনের দাঁত বা-এর মতো, শুধু উপরে ১ নুকতা"
+    },
+    {
+      "itemId": "nadiatul_l02_i05",
+      "arabicIndopak": "ي يـ ـيـ",
+      "arabicUthmani": "ي يـ ـيـ",
+      "transliterationEn": "Yaa (Forms)",
+      "transliterationBn": "ইয়ার অর্ধরূপ (নিচে ২ নুকতা)",
+      "tajweedTag": "none",
+      "displayOrder": 5,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ي",
+        "يـ",
+        "ـيـ"
+      ],
+      "hintBn": "যুক্ত অবস্থায় ইয়ার নিচে ২ নুকতা থাকে"
+    },
+    {
+      "itemId": "nadiatul_l02_i06",
+      "arabicIndopak": "ج جـ ـجـ",
+      "arabicUthmani": "ج جـ ـجـ",
+      "transliterationEn": "Jeem (Forms)",
+      "transliterationBn": "জীমের মাথা (নিচে ১ নুকতা)",
+      "tajweedTag": "none",
+      "displayOrder": 6,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ج",
+        "جـ",
+        "ـجـ"
+      ],
+      "hintBn": "জীমের বাঁকা মাথা ও নিচে ১ নুকতা"
+    },
+    {
+      "itemId": "nadiatul_l02_i07",
+      "arabicIndopak": "ح حـ ـحـ",
+      "arabicUthmani": "ح حـ ـحـ",
+      "transliterationEn": "Haa (Forms)",
+      "transliterationBn": "হা-এর মাথা (নুকতাহীন)",
+      "tajweedTag": "none",
+      "displayOrder": 7,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ح",
+        "حـ",
+        "ـحـ"
+      ],
+      "hintBn": "নুকতাহীন হা-এর মাথা"
+    },
+    {
+      "itemId": "nadiatul_l02_i08",
+      "arabicIndopak": "خ خـ ـخـ",
+      "arabicUthmani": "خ خـ ـخـ",
+      "transliterationEn": "Khaa (Forms)",
+      "transliterationBn": "খা-এর মাথা (উপরে ১ নুকতা)",
+      "tajweedTag": "none",
+      "displayOrder": 8,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "خ",
+        "خـ",
+        "ـخـ"
+      ],
+      "hintBn": "খা-এর মাথার উপরে ১ নুকতা"
+    },
+    {
+      "itemId": "nadiatul_l02_i09",
+      "arabicIndopak": "س سـ ـسـ",
+      "arabicUthmani": "س سـ ـسـ",
+      "transliterationEn": "Seen (Forms)",
+      "transliterationBn": "সীনের ৩ দাঁতের মাথা",
+      "tajweedTag": "none",
+      "displayOrder": 9,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "س",
+        "سـ",
+        "ـسـ"
+      ],
+      "hintBn": "যুক্ত অবস্থায় সীনের ৩ দাঁত স্পষ্ট থাকে"
+    },
+    {
+      "itemId": "nadiatul_l02_i10",
+      "arabicIndopak": "ش شـ ـشـ",
+      "arabicUthmani": "ش شـ ـشـ",
+      "transliterationEn": "Sheen (Forms)",
+      "transliterationBn": "শীনের ৩ দাঁত ও ৩ নুকতা",
+      "tajweedTag": "none",
+      "displayOrder": 10,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ش",
+        "شـ",
+        "ـشـ"
+      ],
+      "hintBn": "৩ দাঁতের উপরে ৩ নুকতা শীন"
+    },
+    {
+      "itemId": "nadiatul_l02_i11",
+      "arabicIndopak": "ص صـ ـصـ",
+      "arabicUthmani": "ص صـ ـصـ",
+      "transliterationEn": "Saad (Forms)",
+      "transliterationBn": "ছোয়াদের গোল মাথা",
+      "tajweedTag": "none",
+      "displayOrder": 11,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ص",
+        "صـ",
+        "ـصـ"
+      ],
+      "hintBn": "নুকতাহীন ছোয়াদের গোল মাথা"
+    },
+    {
+      "itemId": "nadiatul_l02_i12",
+      "arabicIndopak": "ض ضـ ـضـ",
+      "arabicUthmani": "ض ضـ ـضـ",
+      "transliterationEn": "Daad (Forms)",
+      "transliterationBn": "দ্বোয়াদের মাথা (উপরে ১ নুকতা)",
+      "tajweedTag": "none",
+      "displayOrder": 12,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ض",
+        "ضـ",
+        "ـضـ"
+      ],
+      "hintBn": "ছোয়াদের মাথার উপরে ১ নুকতা দ্বোয়াদ"
+    },
+    {
+      "itemId": "nadiatul_l02_i13",
+      "arabicIndopak": "ع عـ ـعـ",
+      "arabicUthmani": "ع عـ ـعـ",
+      "transliterationEn": "Ayn (Forms)",
+      "transliterationBn": "আইনের মাথা (নুকতাহীন)",
+      "tajweedTag": "none",
+      "displayOrder": 13,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ع",
+        "عـ",
+        "ـعـ"
+      ],
+      "hintBn": "শুরুতে খোলা মাথা এবং মাঝে বন্ধ চ্যাপ্টা চোখ আইন"
+    },
+    {
+      "itemId": "nadiatul_l02_i14",
+      "arabicIndopak": "غ غـ ـغـ",
+      "arabicUthmani": "غ غـ ـغـ",
+      "transliterationEn": "Ghayn (Forms)",
+      "transliterationBn": "গাইনের মাথা (উপরে ১ নুকতা)",
+      "tajweedTag": "none",
+      "displayOrder": 14,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "غ",
+        "غـ",
+        "ـغـ"
+      ],
+      "hintBn": "আইনের মাথার উপরে ১ নুকতা গাইন"
+    },
+    {
+      "itemId": "nadiatul_l02_i15",
+      "arabicIndopak": "ف فـ ـفـ",
+      "arabicUthmani": "ف فـ ـفـ",
+      "transliterationEn": "Faa (Forms)",
+      "transliterationBn": "ফা-এর মাথা (উপরে ১ নুকতা)",
+      "tajweedTag": "none",
+      "displayOrder": 15,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ف",
+        "فـ",
+        "ـفـ"
+      ],
+      "hintBn": "গোল মাথার উপরে ১ নুকতা ফা"
+    },
+    {
+      "itemId": "nadiatul_l02_i16",
+      "arabicIndopak": "ق قـ ـقـ",
+      "arabicUthmani": "ق قـ ـقـ",
+      "transliterationEn": "Qaaf (Forms)",
+      "transliterationBn": "ক্বাফের মাথা (উপরে ২ নুকতা)",
+      "tajweedTag": "none",
+      "displayOrder": 16,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ق",
+        "قـ",
+        "ـقـ"
+      ],
+      "hintBn": "গোল মাথার উপরে ২ নুকতা ক্বাফ"
+    },
+    {
+      "itemId": "nadiatul_l02_i17",
+      "arabicIndopak": "ك كـ ـكـ",
+      "arabicUthmani": "ك كـ ـكـ",
+      "transliterationEn": "Kaaf (Forms)",
+      "transliterationBn": "কাফের বাঁকা মাথা",
+      "tajweedTag": "none",
+      "displayOrder": 17,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ك",
+        "كـ",
+        "ـكـ"
+      ],
+      "hintBn": "যুক্ত অবস্থায় কাফের মাথা S বা বাঁকা আকার ধারণ করে"
+    },
+    {
+      "itemId": "nadiatul_l02_i18",
+      "arabicIndopak": "ل لـ ـلـ",
+      "arabicUthmani": "ل لـ ـلـ",
+      "transliterationEn": "Laam (Forms)",
+      "transliterationBn": "লামের লম্বা মাথা",
+      "tajweedTag": "none",
+      "displayOrder": 18,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ل",
+        "لـ",
+        "ـلـ"
+      ],
+      "hintBn": "আলিফের মতো লম্বা হয়ে ডান-বাম উভয় দিকে যুক্ত হলে লাম"
+    },
+    {
+      "itemId": "nadiatul_l02_i19",
+      "arabicIndopak": "م مـ ـمـ",
+      "arabicUthmani": "م مـ ـمـ",
+      "transliterationEn": "Meem (Forms)",
+      "transliterationBn": "মীমের গোল মাথা",
+      "tajweedTag": "none",
+      "displayOrder": 19,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "م",
+        "مـ",
+        "ـمـ"
+      ],
+      "hintBn": "গোল ভরাট মাথা হলো মীম"
+    },
+    {
+      "itemId": "nadiatul_l02_i20",
+      "arabicIndopak": "ه هـ ـهـ ـه",
+      "arabicUthmani": "ه هـ ـهـ ـه",
+      "transliterationEn": "Haa (Forms)",
+      "transliterationBn": "গোল হা-এর বিভিন্ন রূপ",
+      "tajweedTag": "none",
+      "displayOrder": 20,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ه",
+        "هـ",
+        "ـهـ",
+        "ـه"
+      ],
+      "hintBn": "শুরুতে দু-চোখা, মাঝে বক্র এবং শেষে বাঁকা রূপ হলো গোল হা"
+    },
+    {
+      "itemId": "nadiatul_l02_i21",
+      "arabicIndopak": "ط ظ",
+      "arabicUthmani": "ط ظ",
+      "transliterationEn": "Twaa & Zwaa (Forms)",
+      "transliterationBn": "ত্বোয়া ও যোয়া (একই রূপ)",
+      "tajweedTag": "none",
+      "displayOrder": 21,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ط",
+        "ظ"
+      ],
+      "hintBn": "ত্বোয়া ও যোয়ার মূল আকৃতি সবসময় অটুট থাকে"
+    },
+    {
+      "itemId": "nadiatul_l02_i22",
+      "arabicIndopak": "ا د ذ ر ز و",
+      "arabicUthmani": "ا د ذ ر ز و",
+      "transliterationEn": "Non-Connecting 6",
+      "transliterationBn": "বামে যুক্ত হয় না ৬ হরফ",
+      "tajweedTag": "none",
+      "displayOrder": 22,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ا",
+        "د",
+        "ذ",
+        "ر",
+        "ز",
+        "و"
+      ],
+      "hintBn": "এই ৬টি হরফ ডানে যুক্ত হয় কিন্তু বামে কোনো হরফের সাথে যুক্ত হয় না"
+    },
+    {
+      "itemId": "nadiatul_l02_i23",
+      "arabicIndopak": "ب ج ف ص م هـ",
+      "arabicUthmani": "ب ج ف ص م هـ",
+      "transliterationEn": "Page 3 Row 1 Drill",
+      "transliterationBn": "মাথা চেনার মশক (সারি ১)",
+      "tajweedTag": "none",
+      "displayOrder": 23,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ب",
+        "ج",
+        "ف",
+        "ص",
+        "م",
+        "ه"
+      ],
+      "hintBn": "৩নং পৃষ্ঠার ১ম সারি: মিশ্র অর্ধ-হরফ দ্রুত চিনে পড়ুন"
+    },
+    {
+      "itemId": "nadiatul_l02_i24",
+      "arabicIndopak": "ك ش ع ل ب غ",
+      "arabicUthmani": "ك ش ع ل ب غ",
+      "transliterationEn": "Page 3 Row 2 Drill",
+      "transliterationBn": "মাথা চেনার মশক (সারি ২)",
+      "tajweedTag": "none",
+      "displayOrder": 24,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ك",
+        "ش",
+        "ع",
+        "ل",
+        "ب",
+        "غ"
+      ],
+      "hintBn": "৩নং পৃষ্ঠার ২য় সারি: কাফ, শীন, আইন, লাম, বা, গাইন"
+    },
+    {
+      "itemId": "nadiatul_l02_i25",
+      "arabicIndopak": "ك ق س ح ت م",
+      "arabicUthmani": "ك ق س ح ت م",
+      "transliterationEn": "Page 3 Row 3 Drill",
+      "transliterationBn": "মাথা চেনার মশক (সারি ৩)",
+      "tajweedTag": "none",
+      "displayOrder": 25,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ك",
+        "ق",
+        "س",
+        "ح",
+        "ت",
+        "م"
+      ],
+      "hintBn": "৩নং পৃষ্ঠার ৩য় সারি: বিভিন্ন কাফ, ক্বাফ, সীন, হা, তা, মীম"
+    },
+    {
+      "itemId": "nadiatul_l02_i26",
+      "arabicIndopak": "ض خ ج ي ث ئ ذ ع",
+      "arabicUthmani": "ض خ ج ي ث ئ ذ ع",
+      "transliterationEn": "Page 3 Rows 4-5 Drill",
+      "transliterationBn": "মাথা ও হামযাহ মশক (সারি ৪-৫)",
+      "tajweedTag": "none",
+      "displayOrder": 26,
+      "vowelCategory": "letter_heads",
+      "breakdownComponents": [
+        "ض",
+        "خ",
+        "ج",
+        "ي",
+        "ث",
+        "ئ",
+        "ذ",
+        "ع"
+      ],
+      "hintBn": "৩নং পৃষ্ঠার ৪র্থ-৫ম সারি: দ্বোয়াদ, খা, জীম, ইয়া, ছা, হামযাহ, যাল, আইন"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.d
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_state.dart";
+import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/admin_audio_upload_sheet.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
@@ -34,32 +35,46 @@ class WaqfSimulatorLessonView extends StatefulWidget {
 
 class _WaqfSimulatorLessonViewState extends State<WaqfSimulatorLessonView> {
   String _selectedCategory = "all";
-  bool _isWaqfMode = true; // true = Waqf (stopped), false = Wasl (connected)
+  bool _isWaqfMode = true;
+
+  static const Map<String, String> _categoryLabels = {
+    "sukoon_transform": "সুকুন রূপান্তর",
+    "taa_to_haa": "গোল-তা ‘হ্’ সাকিন",
+    "two_fathah_stretch": "দুই যবর ১-আলিফ",
+    "symbol": "কুরআনী সংকেত",
+    "rasmul_khat": "রসমুল খত",
+  };
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final primaryColor = theme.colorScheme.primary;
-    final isIndopak = widget.state.scriptType == "indopak";
+    final arabicFont = qaidaArabicFontFamily(widget.state.scriptType);
 
-    var items = widget.lesson.items;
+    var baseItems = widget.lesson.items;
     if (widget.isStudioMode && widget.showMissingOnly) {
-      items = items
+      baseItems = baseItems
           .where((i) => widget.state.manifest[i.itemId]?.url == null)
           .toList();
     }
 
-    if (_selectedCategory == "sukoon_transform") {
-      items =
-          items.where((i) => i.vowelCategory == "sukoon_transform").toList();
-    } else if (_selectedCategory == "taa_to_haa") {
-      items = items.where((i) => i.vowelCategory == "taa_to_haa").toList();
-    } else if (_selectedCategory == "two_fathah_stretch") {
-      items = items
-          .where((i) => i.vowelCategory == "two_fathah_stretch")
+    final categories = <String>[];
+    for (final item in baseItems) {
+      final cat = item.vowelCategory;
+      if (cat != null && cat.isNotEmpty && !categories.contains(cat)) {
+        categories.add(cat);
+      }
+    }
+
+    final bool hasTransforms = baseItems.any(
+      (i) => i.breakdownComponents != null && i.breakdownComponents!.length >= 2,
+    );
+
+    var items = baseItems;
+    if (_selectedCategory != "all") {
+      items = baseItems
+          .where((i) => i.vowelCategory == _selectedCategory)
           .toList();
-    } else if (_selectedCategory == "symbol") {
-      items = items.where((i) => i.vowelCategory == "symbol").toList();
     }
 
     final width = MediaQuery.of(context).size.width;
@@ -67,140 +82,124 @@ class _WaqfSimulatorLessonViewState extends State<WaqfSimulatorLessonView> {
 
     return Column(
       children: [
-        // Wasl vs Waqf Toggle Bar
-        Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(14),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: InkWell(
-                  onTap: () => setState(() => _isWaqfMode = false),
-                  borderRadius: BorderRadius.circular(10),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    decoration: BoxDecoration(
-                      color: !_isWaqfMode
-                          ? theme.colorScheme.surface
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(10),
-                      boxShadow: !_isWaqfMode
-                          ? [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.05),
-                                blurRadius: 4,
-                              )
-                            ]
-                          : null,
-                    ),
-                    child: Center(
-                      child: Text(
-                        "ওয়াসল (মিলিয়ে পড়ার রূপ)",
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: !_isWaqfMode
-                              ? FontWeight.bold
-                              : FontWeight.normal,
-                          color: !_isWaqfMode ? primaryColor : null,
+        if (hasTransforms)
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: InkWell(
+                    onTap: () => setState(() => _isWaqfMode = false),
+                    borderRadius: BorderRadius.circular(10),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      decoration: BoxDecoration(
+                        color: !_isWaqfMode
+                            ? theme.colorScheme.surface
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: !_isWaqfMode
+                            ? [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.05),
+                                  blurRadius: 4,
+                                )
+                              ]
+                            : null,
+                      ),
+                      child: Center(
+                        child: Text(
+                          "ওয়াসল (মিলিয়ে পড়ার রূপ)",
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: !_isWaqfMode
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                            color: !_isWaqfMode ? primaryColor : null,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              Expanded(
-                child: InkWell(
-                  onTap: () => setState(() => _isWaqfMode = true),
-                  borderRadius: BorderRadius.circular(10),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    decoration: BoxDecoration(
-                      color: _isWaqfMode
-                          ? theme.colorScheme.surface
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(10),
-                      boxShadow: _isWaqfMode
-                          ? [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.05),
-                                blurRadius: 4,
-                              )
-                            ]
-                          : null,
-                    ),
-                    child: Center(
-                      child: Text(
-                        "ওয়াকফ (থেমে পড়ার রূপ 🛑)",
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: _isWaqfMode
-                              ? FontWeight.bold
-                              : FontWeight.normal,
-                          color: _isWaqfMode ? Colors.red.shade700 : null,
+                Expanded(
+                  child: InkWell(
+                    onTap: () => setState(() => _isWaqfMode = true),
+                    borderRadius: BorderRadius.circular(10),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      decoration: BoxDecoration(
+                        color: _isWaqfMode
+                            ? theme.colorScheme.surface
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: _isWaqfMode
+                            ? [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.05),
+                                  blurRadius: 4,
+                                )
+                              ]
+                            : null,
+                      ),
+                      child: Center(
+                        child: Text(
+                          "ওয়াকফ (থেমে পড়ার রূপ)",
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: _isWaqfMode
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                            color: _isWaqfMode ? Colors.red.shade700 : null,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
 
-        // Category Filter Chips
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          child: Row(
-            children: [
-              FilterChip(
-                label: const Text("সকল"),
-                selected: _selectedCategory == "all",
-                onSelected: (_) => setState(() => _selectedCategory = "all"),
-              ),
-              const Gap(8),
-              FilterChip(
-                label: const Text("সুকুন রূপান্তর"),
-                selected: _selectedCategory == "sukoon_transform",
-                onSelected: (_) =>
-                    setState(() => _selectedCategory = "sukoon_transform"),
-              ),
-              const Gap(8),
-              FilterChip(
-                label: const Text("গোল-তা ‘হ্’ সাকিন"),
-                selected: _selectedCategory == "taa_to_haa",
-                onSelected: (_) =>
-                    setState(() => _selectedCategory = "taa_to_haa"),
-              ),
-              const Gap(8),
-              FilterChip(
-                label: const Text("দুই যবর ১-আলিফ"),
-                selected: _selectedCategory == "two_fathah_stretch",
-                onSelected: (_) =>
-                    setState(() => _selectedCategory = "two_fathah_stretch"),
-              ),
-              const Gap(8),
-              FilterChip(
-                label: const Text("কুরআনী সংকেত"),
-                selected: _selectedCategory == "symbol",
-                onSelected: (_) => setState(() => _selectedCategory = "symbol"),
-              ),
-            ],
+        if (categories.length > 1)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Row(
+              children: [
+                FilterChip(
+                  label: Text("সকল (${baseItems.length})"),
+                  selected: _selectedCategory == "all",
+                  onSelected: (_) =>
+                      setState(() => _selectedCategory = "all"),
+                ),
+                ...categories.map((cat) {
+                  return Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: FilterChip(
+                      label: Text(_categoryLabels[cat] ?? cat),
+                      selected: _selectedCategory == cat,
+                      onSelected: (_) =>
+                          setState(() => _selectedCategory = cat),
+                    ),
+                  );
+                }),
+              ],
+            ),
           ),
-        ),
 
-        // Grid of Waqf Items
         Expanded(
           child: items.isEmpty
               ? Center(
                   child: Text(
                     widget.showMissingOnly
                         ? "এই ফিল্টারে কোনো অডিও মিসিং নেই!"
-                        : "কোনো আইটেম পাওয়া যায়নি",
+                        : "কোনো আইটেম পাওয়া যায়নি",
                     style: theme.textTheme.bodyMedium,
                   ),
                 )
@@ -213,13 +212,14 @@ class _WaqfSimulatorLessonViewState extends State<WaqfSimulatorLessonView> {
                     crossAxisCount: columns,
                     mainAxisSpacing: 10,
                     crossAxisSpacing: 10,
-                    childAspectRatio: columns == 1 ? 2.4 : 1.3,
+                    childAspectRatio: columns == 1 ? 2.35 : 1.3,
                   ),
                   itemCount: items.length,
                   itemBuilder: (context, index) {
                     final item = items[index];
-                    final isPlaying = widget.state.activePlayingItemId == item.itemId &&
-                        widget.state.isPlaying;
+                    final isPlaying =
+                        widget.state.activePlayingItemId == item.itemId &&
+                            widget.state.isPlaying;
                     final hasAudio =
                         widget.state.manifest[item.itemId]?.url != null;
                     final isAudioMissing = !hasAudio;
@@ -229,10 +229,27 @@ class _WaqfSimulatorLessonViewState extends State<WaqfSimulatorLessonView> {
                     final displayText = hasTransform
                         ? (_isWaqfMode
                             ? item.breakdownComponents![1]
-                            : item.breakdownComponents![0])
-                        : (isIndopak
-                            ? item.arabicIndopak
-                            : item.arabicUthmani);
+                            : qaidaArabicText(item, widget.state.scriptType))
+                        : qaidaArabicText(item, widget.state.scriptType);
+
+                    final bool isSymbol = item.vowelCategory == "symbol";
+                    final bool isRasm = item.vowelCategory == "rasmul_khat";
+
+                    final String topTagText = isSymbol
+                        ? "ওয়াকফের সংকেত"
+                        : isRasm
+                            ? (_isWaqfMode
+                                ? "রসমুল খত (উচ্চারণ)"
+                                : "রসমুল খত (লিখিত রূপ)")
+                            : (_isWaqfMode
+                                ? "ওয়াকফ (থামা)"
+                                : "ওয়াসল (মিলিয়ে পড়া)");
+
+                    final Color tagColor = isSymbol
+                        ? Colors.indigo
+                        : isRasm
+                            ? Colors.deepOrange
+                            : (_isWaqfMode ? Colors.red : Colors.teal);
 
                     return Card(
                       elevation: isPlaying ? 3 : 0.5,
@@ -241,9 +258,7 @@ class _WaqfSimulatorLessonViewState extends State<WaqfSimulatorLessonView> {
                         side: BorderSide(
                           color: isPlaying
                               ? primaryColor
-                              : (_isWaqfMode
-                                  ? Colors.red.withValues(alpha: 0.3)
-                                  : Colors.teal.withValues(alpha: 0.3)),
+                              : tagColor.withValues(alpha: 0.3),
                           width: isPlaying ? 2 : 1,
                         ),
                       ),
@@ -272,77 +287,63 @@ class _WaqfSimulatorLessonViewState extends State<WaqfSimulatorLessonView> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  // Top Tag
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                          vertical: 3,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: _isWaqfMode
-                                              ? Colors.red
-                                                  .withValues(alpha: 0.12)
-                                              : Colors.teal
-                                                  .withValues(alpha: 0.12),
-                                          borderRadius:
-                                              BorderRadius.circular(6),
-                                        ),
-                                        child: Text(
-                                          _isWaqfMode
-                                              ? "ওয়াকফ মোড 🛑"
-                                              : "ওয়াসল মোড 🔗",
-                                          style: TextStyle(
-                                            fontSize: 9.5,
-                                            fontWeight: FontWeight.bold,
-                                            color: _isWaqfMode
-                                                ? Colors.red.shade800
-                                                : Colors.teal.shade800,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-
-                                  // Center Arabic Script
-                                  Center(
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 3,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: tagColor.withValues(alpha: 0.12),
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
                                     child: Text(
-                                      displayText,
-                                      textDirection: TextDirection.rtl,
+                                      topTagText,
                                       style: TextStyle(
-                                        fontFamily: isIndopak
-                                            ? "Noorehuda"
-                                            : "UthmanicHafs",
-                                        fontSize: 30,
+                                        fontSize: 9.5,
                                         fontWeight: FontWeight.bold,
-                                        color: isPlaying
-                                            ? primaryColor
-                                            : (_isWaqfMode
-                                                ? Colors.red.shade900
-                                                : theme.textTheme.titleLarge
-                                                    ?.color),
+                                        color: tagColor,
                                       ),
                                     ),
                                   ),
-
-                                  // Pronunciation and Rule
+                                  Expanded(
+                                    child: Center(
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          displayText,
+                                          textDirection: TextDirection.rtl,
+                                          style: TextStyle(
+                                            fontFamily: arabicFont,
+                                            fontSize: 30,
+                                            fontWeight: FontWeight.bold,
+                                            color: isPlaying
+                                                ? primaryColor
+                                                : (isSymbol || isRasm
+                                                    ? tagColor
+                                                    : (_isWaqfMode
+                                                        ? Colors.red.shade900
+                                                        : theme.textTheme
+                                                            .titleLarge?.color)),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                                   Column(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Text(
-                                        item.transliterationBn,
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.bold,
-                                          color: primaryColor,
+                                      if (widget.state.showTransliteration)
+                                        Text(
+                                          item.transliterationBn,
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.bold,
+                                            color: primaryColor,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
                                         ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
                                       if (item.hintBn != null) ...[
                                         const Gap(2),
                                         Text(
@@ -363,8 +364,6 @@ class _WaqfSimulatorLessonViewState extends State<WaqfSimulatorLessonView> {
                                 ],
                               ),
                             ),
-
-                            // Studio Recording Icon
                             if (widget.isStudioMode)
                               Positioned(
                                 top: 6,
@@ -378,7 +377,8 @@ class _WaqfSimulatorLessonViewState extends State<WaqfSimulatorLessonView> {
                                     decoration: BoxDecoration(
                                       color: isAudioMissing
                                           ? Colors.red.withValues(alpha: 0.15)
-                                          : Colors.green.withValues(alpha: 0.15),
+                                          : Colors.green
+                                              .withValues(alpha: 0.15),
                                       shape: BoxShape.circle,
                                     ),
                                     child: Icon(
