@@ -1,53 +1,82 @@
 import "dart:io";
+import "package:injectable/injectable.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_audio_cache_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_manifest_remote_ds.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/storage/qaida_audio_uploader.dart";
 import "package:quran_learning/src/features/qaida/domain/adapters/qaida_host_bridge.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
 import "package:quran_learning/src/features/qaida/domain/repositories/i_qaida_admin_repository.dart";
-import "package:flutter/foundation.dart";
-import "package:injectable/injectable.dart";
 
 @LazySingleton(as: IQaidaAdminRepository)
 class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
   final QaidaHostBridge _hostBridge;
   final QaidaManifestRemoteDataSource _manifestRemoteDs;
   final IQaidaAudioUploader _audioUploader;
+  final QaidaAudioCacheDataSource _audioCacheDs;
+  final QaidaProgressHiveDataSource _hiveDs;
 
   QaidaAdminRepositoryImpl(
     this._hostBridge,
     this._manifestRemoteDs,
     this._audioUploader,
+    this._audioCacheDs,
+    this._hiveDs,
   );
-
-  static const Set<String> _knownAuthorizedEmails = {
-    "md.ismailhosenismailjames@gmail.com",
-    "anonymous_qari",
-    "default_qari",
-  };
 
   @override
   String? get currentAdminEmail => _hostBridge.currentUserEmail;
 
+  /// Teacher tools & local voice recording are ALWAYS available locally.
   @override
-  Future<bool> checkIsAdmin() async {
-    final email = _hostBridge.currentUserEmail;
-    if (kDebugMode || email == null || email.trim().isEmpty) return true;
-    if (_knownAuthorizedEmails.contains(email.trim().toLowerCase())) {
-      return true;
-    }
-    return _manifestRemoteDs.isUserAdmin(email);
-  }
+  Future<bool> checkIsAdmin() async => true;
 
   @override
-  Stream<bool> watchIsAdmin() {
-    return _hostBridge.currentUserEmailStream.asyncMap((email) async {
-      if (kDebugMode || email == null || email.trim().isEmpty) return true;
-      if (_knownAuthorizedEmails.contains(email.trim().toLowerCase())) {
-        return true;
-      }
-      return _manifestRemoteDs.isUserAdmin(email);
-    });
+  Stream<bool> watchIsAdmin() =>
+      _hostBridge.currentUserEmailStream.map((_) => true);
+
+  @override
+  Future<QaidaAudioEntry> saveLocalItemAudio({
+    required String trackId,
+    required String lessonId,
+    required String itemId,
+    required File audioFile,
+  }) async {
+    if (!await audioFile.exists()) {
+      throw Exception("রেকর্ডিং ফাইল পাওয়া যায়নি।");
+    }
+
+    final savedFile = await _audioCacheDs.saveLocalRecording(
+      trackId: trackId,
+      lessonId: lessonId,
+      itemId: itemId,
+      sourceFile: audioFile,
+    );
+
+    await _hiveDs.setLocalRecordingMeta(
+      trackId: trackId,
+      lessonId: lessonId,
+      itemId: itemId,
+      path: savedFile.path,
+    );
+
+    final entry = QaidaAudioEntry(
+      storageKey: "local/$trackId/$lessonId/$itemId",
+      url: "file://${savedFile.path}",
+      version: 1,
+      uploadedBy: _hostBridge.currentUserEmail ?? "local_teacher",
+      updatedAt: DateTime.now().millisecondsSinceEpoch,
+    );
+
+    await _manifestRemoteDs.updateItemAudioEntry(
+      trackId: trackId,
+      lessonId: lessonId,
+      itemId: itemId,
+      entry: entry,
+    );
+
+    return entry;
   }
 
   @override
@@ -58,25 +87,19 @@ class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
     required File audioFile,
     void Function(double progress)? onProgress,
   }) async {
-    if (!await checkIsAdmin()) {
-      throw Exception("Unauthorized: Current account is not a verified Qaida admin.");
-    }
-
     if (!await audioFile.exists()) {
-      throw Exception("Selected audio file does not exist.");
+      throw Exception("নির্বাচিত অডিও ফাইল পাওয়া যায়নি।");
     }
 
-    // Maximum file size constraint (5MB)
     final fileBytes = await audioFile.length();
-    if (fileBytes > 5 * 1024 * 1024) {
-      throw Exception("Audio file exceeds maximum size limit of 5MB.");
+    if (fileBytes > 10 * 1024 * 1024) {
+      throw Exception("অডিও ফাইল ১০ মেগাবাইটের বেশি হতে পারবে না।");
     }
 
-    // Format validation
     final ext = audioFile.path.split(".").last.toLowerCase();
     const validExtensions = ["m4a", "mp3", "wav", "ogg", "aac"];
     if (!validExtensions.contains(ext)) {
-      throw Exception("Unsupported audio format .$ext. Allowed: ${validExtensions.join(', ')}");
+      throw Exception("অসমর্থিত ফরম্যাট .$ext");
     }
 
     String contentType = "audio/mp4";
@@ -88,14 +111,14 @@ class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
       contentType = "audio/ogg";
     }
 
-    // Determine next version number
-    final existingEntry =
-        await _manifestRemoteDs.getItemAudioEntry(lessonId, itemId);
+    final existingEntry = await _manifestRemoteDs.getItemAudioEntry(
+      lessonId,
+      itemId,
+      trackId: trackId,
+    );
     final int nextVersion = (existingEntry?.version ?? 0) + 1;
-
     final String storageKey = "$trackId/$lessonId/${itemId}_v$nextVersion.$ext";
 
-    // Perform upload via pluggable uploader
     final result = await _audioUploader.uploadAudio(
       localFile: audioFile,
       storageKey: storageKey,
@@ -103,7 +126,16 @@ class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
       onProgress: onProgress,
     );
 
-    // Update Firebase RTDB manifest
+    // Seed local disk cache immediately so the uploaded audio plays offline at once
+    await _audioCacheDs.seedCacheFromFile(
+      trackId: trackId,
+      lessonId: lessonId,
+      itemId: itemId,
+      version: nextVersion,
+      sourceFile: audioFile,
+      ext: ext,
+    );
+
     final entry = QaidaAudioEntry(
       storageKey: result.storageKey,
       url: result.url,
@@ -114,6 +146,7 @@ class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
     );
 
     await _manifestRemoteDs.updateItemAudioEntry(
+      trackId: trackId,
       lessonId: lessonId,
       itemId: itemId,
       entry: entry,
@@ -131,9 +164,18 @@ class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
 
     for (final lesson in lessons) {
       total += lesson.items.length;
-      final manifest =
-          await _manifestRemoteDs.getLessonManifest(lesson.lessonId);
-      final count = lesson.items.where((i) => manifest.containsKey(i.itemId)).length;
+      final manifest = await _manifestRemoteDs.getLessonManifest(
+        lesson.lessonId,
+        trackId: lesson.trackId,
+      );
+      final localRecs = await _hiveDs.getLocalRecordingsForLesson(
+        trackId: lesson.trackId,
+        lessonId: lesson.lessonId,
+      );
+
+      final count = lesson.items.where((i) {
+        return manifest.containsKey(i.itemId) || localRecs.containsKey(i.itemId);
+      }).length;
       lessonCounts[lesson.lessonId] = count;
       uploaded += count;
     }

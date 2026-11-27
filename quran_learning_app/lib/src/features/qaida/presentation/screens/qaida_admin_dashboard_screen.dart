@@ -1,15 +1,19 @@
+import "package:fluentui_system_icons/fluentui_system_icons.dart";
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:gap/gap.dart";
 import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/theme/app_colors.dart";
+import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_track.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_state.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/qaida_lesson_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/add_lesson_item_sheet.dart";
-import "package:fluentui_system_icons/fluentui_system_icons.dart";
-import "package:flutter/material.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
-import "package:gap/gap.dart";
 
+/// Redesigned Teacher / Qari Audio Coverage & Recording Studio supporting
+/// both Noorani & Nadiatul tracks.
 class QaidaAdminDashboardScreen extends StatelessWidget {
   final List<QaidaTrack> tracks;
   final List<QaidaLesson> allLessons;
@@ -23,13 +27,13 @@ class QaidaAdminDashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => getIt<QaidaAdminCubit>()..loadCoverageStats(allLessons),
+      create: (_) => getIt<QaidaAdminCubit>()..loadCoverageStats(allLessons),
       child: _QaidaAdminDashboardView(tracks: tracks, allLessons: allLessons),
     );
   }
 }
 
-class _QaidaAdminDashboardView extends StatelessWidget {
+class _QaidaAdminDashboardView extends StatefulWidget {
   final List<QaidaTrack> tracks;
   final List<QaidaLesson> allLessons;
 
@@ -39,190 +43,227 @@ class _QaidaAdminDashboardView extends StatelessWidget {
   });
 
   @override
+  State<_QaidaAdminDashboardView> createState() =>
+      _QaidaAdminDashboardViewState();
+}
+
+class _QaidaAdminDashboardViewState extends State<_QaidaAdminDashboardView> {
+  String _selectedTrackId = "noorani";
+
+  @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final primaryColor = theme.colorScheme.primary;
+    final p = context.palette;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          "কায়দা অডিও ড্যাশবোর্ড",
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
+        title: const Text("ক্বারী অডিও স্টুডিও"),
       ),
       body: BlocBuilder<QaidaAdminCubit, QaidaAdminState>(
         builder: (context, state) {
-          final total = state.coverageTotal;
-          final uploaded = state.coverageUploaded;
-          final percent = total > 0 ? (uploaded / total).clamp(0.0, 1.0) : 0.0;
+          final filteredLessons = widget.allLessons
+              .where((l) => l.trackId == _selectedTrackId)
+              .toList();
+
+          int trackTotal = 0;
+          int trackUploaded = 0;
+          for (final l in filteredLessons) {
+            trackTotal += l.items.length;
+            trackUploaded += state.lessonCoverageMap[l.lessonId] ?? 0;
+          }
+          final percent =
+              trackTotal > 0 ? (trackUploaded / trackTotal).clamp(0.0, 1.0) : 0.0;
 
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              // Top Overall Coverage Card
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: primaryColor.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: primaryColor.withValues(alpha: 0.3)),
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: ChoiceChip(
+                      label: const Center(child: Text("নূরানী কায়দা")),
+                      selected: _selectedTrackId == "noorani",
+                      onSelected: (_) {
+                        setState(() => _selectedTrackId = "noorani");
+                        context.read<QaidaAdminCubit>().loadCoverageStats(
+                              widget.allLessons,
+                              trackId: "noorani",
+                            );
+                      },
+                    ),
+                  ),
+                  const Gap(10),
+                  Expanded(
+                    child: ChoiceChip(
+                      label: const Center(child: Text("নাদিয়াতুল কায়দা")),
+                      selected: _selectedTrackId == "nadiatul",
+                      onSelected: (_) {
+                        setState(() => _selectedTrackId = "nadiatul");
+                        context.read<QaidaAdminCubit>().loadCoverageStats(
+                              widget.allLessons,
+                              trackId: "nadiatul",
+                            );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              const Gap(14),
+              MushafCard(
+                backgroundColor: p.emeraldSoft.withValues(alpha: 0.65),
+                accentColor: p.emerald,
+                padding: const EdgeInsets.all(18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
-                        Icon(FluentIcons.mic_sparkle_24_filled, color: primaryColor),
-                        const Gap(10),
-                        const Text(
-                          "সর্বমোট অডিও কভারেজ",
-                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                        Icon(
+                          FluentIcons.mic_sparkle_24_filled,
+                          color: p.emerald,
+                        ),
+                        const Gap(8),
+                        Text(
+                          "অডিও কভারেজ",
+                          style: TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 15.5,
+                            color: p.ink,
+                          ),
                         ),
                         const Spacer(),
                         Text(
-                          "${(percent * 100).toInt()}%",
+                          "${BanglaNumeralHelper.toBanglaDigits((percent * 100).round())}%",
                           style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w900,
-                            color: primaryColor,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                            color: p.emerald,
                           ),
                         ),
                       ],
                     ),
-                    const Gap(14),
-                    LinearProgressIndicator(
-                      value: percent,
-                      minHeight: 10,
+                    const Gap(12),
+                    ClipRRect(
                       borderRadius: BorderRadius.circular(6),
+                      child: LinearProgressIndicator(
+                        value: percent,
+                        minHeight: 8,
+                        backgroundColor: p.paper,
+                        valueColor: AlwaysStoppedAnimation<Color>(p.emerald),
+                      ),
                     ),
-                    const Gap(10),
+                    const Gap(8),
                     Text(
-                      "$uploaded / $total টি হরফে অডিও সংযুক্ত আছে",
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.hintColor,
+                      "${BanglaNumeralHelper.toBanglaDigits(trackUploaded)} / ${BanglaNumeralHelper.toBanglaDigits(trackTotal)}টি হরফে অডিও যুক্ত আছে",
+                      style: TextStyle(
+                        fontSize: 12.5,
                         fontWeight: FontWeight.w600,
+                        color: p.mutedInk,
                       ),
                     ),
                   ],
                 ),
               ),
-
-              const Gap(24),
-
-              Text(
-                "অধ্যায়ভিত্তিক স্ট্যাটাস (${allLessons.length}টি অধ্যায়)",
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+              const Gap(20),
+              SectionHeader(
+                title:
+                    "অধ্যায়সমূহ (${BanglaNumeralHelper.toBanglaDigits(filteredLessons.length)}টি)",
+                padding: EdgeInsets.zero,
               ),
-              const Gap(12),
-
-              ...allLessons.map((lesson) {
-                final int totalItems = lesson.items.length;
-                final int uploadedCount =
+              const Gap(10),
+              ...filteredLessons.map((lesson) {
+                final totalItems = lesson.items.length;
+                final uploadedCount =
                     state.lessonCoverageMap[lesson.lessonId] ?? 0;
-                final int customCount =
+                final customCount =
                     state.lessonCustomItemCounts[lesson.lessonId] ?? 0;
-                final bool isComplete =
+                final isComplete =
                     totalItems > 0 && uploadedCount >= totalItems;
 
-                return Card(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    side: BorderSide(
-                      color: isComplete
-                          ? Colors.green.withValues(alpha: 0.3)
-                          : theme.dividerColor.withValues(alpha: 0.15),
-                    ),
-                  ),
-                  child: ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: isComplete
-                          ? Colors.green.withValues(alpha: 0.15)
-                          : primaryColor.withValues(alpha: 0.1),
-                      child: Text(
-                        "${lesson.order}",
-                        style: TextStyle(
-                          color: isComplete ? Colors.green : primaryColor,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    title: Text(
-                      lesson.titleBn,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: MushafCard(
+                    padding: const EdgeInsets.all(14),
+                    child: Row(
                       children: [
-                        Text(
-                          "$uploadedCount / $totalItems টি অডিও আপলোড সম্পন্ন",
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: isComplete ? Colors.green : theme.hintColor,
-                          ),
+                        AyahMedallion(
+                          number: lesson.order,
+                          size: 40,
+                          isCompleted: isComplete,
                         ),
-                        if (customCount > 0)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 2),
-                            child: Row(
-                              children: [
-                                const Icon(
-                                  FluentIcons.sparkle_16_filled,
-                                  size: 13,
-                                  color: Colors.amber,
+                        const Gap(12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                lesson.titleBn,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 14,
+                                  color: p.ink,
                                 ),
-                                const Gap(4),
+                              ),
+                              const Gap(2),
+                              Text(
+                                "${BanglaNumeralHelper.toBanglaDigits(uploadedCount)} / ${BanglaNumeralHelper.toBanglaDigits(totalItems)} অডিও সম্পন্ন",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: isComplete ? p.success : p.mutedInk,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              if (customCount > 0)
                                 Text(
-                                  "$customCount টি অতিরিক্ত শব্দ ও মাখরাজ যুক্ত",
-                                  style: const TextStyle(
+                                  "${BanglaNumeralHelper.toBanglaDigits(customCount)}টি কাস্টম শব্দ",
+                                  style: TextStyle(
                                     fontSize: 11,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.amber,
+                                    color: p.gold,
+                                    fontWeight: FontWeight.w700,
                                   ),
                                 ),
-                              ],
-                            ),
+                            ],
                           ),
-                      ],
-                    ),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
+                        ),
                         IconButton(
-                          icon: const Icon(FluentIcons.add_circle_20_regular),
-                          tooltip: "নতুন শব্দ ও মাখরাজ যোগ",
-                          color: Colors.amber.shade800,
+                          icon: Icon(
+                            FluentIcons.add_circle_20_regular,
+                            color: p.gold,
+                          ),
                           onPressed: () {
                             AddLessonItemSheet.show(
                               context: context,
                               trackId: lesson.trackId,
                               lesson: lesson,
-                              onItemSaved: () {
-                                context.read<QaidaAdminCubit>().loadCoverageStats(allLessons);
-                              },
+                              onItemSaved: () => context
+                                  .read<QaidaAdminCubit>()
+                                  .loadCoverageStats(
+                                    widget.allLessons,
+                                    trackId: _selectedTrackId,
+                                  ),
                             );
                           },
                         ),
-                        const Gap(4),
                         FilledButton.tonal(
                           onPressed: () {
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    QaidaLessonScreen(lesson: lesson),
-                              ),
-                            );
+                            Navigator.of(context)
+                                .push(
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        QaidaLessonScreen(lesson: lesson),
+                                  ),
+                                )
+                                .then((_) {
+                              if (context.mounted) {
+                                context
+                                    .read<QaidaAdminCubit>()
+                                    .loadCoverageStats(
+                                      widget.allLessons,
+                                      trackId: _selectedTrackId,
+                                    );
+                              }
+                            });
                           },
-                          style: FilledButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(horizontal: 10),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                          ),
-                          child: const Text("স্টুডিও"),
+                          child: const Text("খুলুন"),
                         ),
                       ],
                     ),

@@ -1,4 +1,10 @@
 import "dart:async";
+import "package:dio/dio.dart";
+import "package:flutter/foundation.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:injectable/injectable.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_manifest_remote_ds.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
 import "package:quran_learning/src/features/qaida/data/services/qaida_audio_engine.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
@@ -6,20 +12,16 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.d
 import "package:quran_learning/src/features/qaida/domain/repositories/i_qaida_repository.dart";
 import "package:quran_learning/src/features/qaida/domain/usecases/download_qaida_lesson_usecase.dart";
 import "package:quran_learning/src/features/qaida/domain/usecases/save_lesson_progress_usecase.dart";
-import "package:quran_learning/src/features/qaida/domain/usecases/watch_audio_manifest_usecase.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_state.dart";
-import "package:dio/dio.dart";
-import "package:flutter/foundation.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
-import "package:injectable/injectable.dart";
 
 @injectable
 class QaidaLessonCubit extends Cubit<QaidaLessonState> {
   final IQaidaRepository _repository;
   final QaidaAudioEngine _audioEngine;
-  final WatchAudioManifestUseCase _watchAudioManifestUseCase;
   final SaveLessonProgressUseCase _saveLessonProgressUseCase;
   final DownloadQaidaLessonUseCase _downloadQaidaLessonUseCase;
+  final QaidaProgressHiveDataSource _hiveDs;
+  final QaidaManifestRemoteDataSource _manifestDs;
 
   StreamSubscription<String?>? _activeItemSub;
   StreamSubscription<bool>? _playingSub;
@@ -29,9 +31,10 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
   QaidaLessonCubit(
     this._repository,
     this._audioEngine,
-    this._watchAudioManifestUseCase,
     this._saveLessonProgressUseCase,
     this._downloadQaidaLessonUseCase,
+    this._hiveDs,
+    this._manifestDs,
   ) : super(const QaidaLessonState()) {
     _initEngineSubscriptions();
   }
@@ -62,8 +65,8 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
 
   Future<void> initLesson(QaidaLesson lesson) async {
     emit(state.copyWith(lesson: lesson, isLoading: true));
+    await _hiveDs.setLastLessonId(lesson.trackId, lesson.lessonId);
 
-    // Fetch any custom items already registered for this lesson
     QaidaLesson effectiveLesson = lesson;
     try {
       final customItems = await _repository.getCustomLessonItems(
@@ -87,11 +90,16 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
     }
 
     final script = await _repository.getPreferredScript();
+    final showTrans = await _hiveDs.getShowTransliteration();
+    final showTajweed = await _hiveDs.getShowTajweedColors();
     final speed = await _repository.getSavedPlaybackSpeed();
-    final progress = await _saveLessonProgressUseCase.getProgress(effectiveLesson.lessonId);
+    final progress =
+        await _saveLessonProgressUseCase.getProgress(effectiveLesson.lessonId);
 
-    // Initial one-time manifest load
-    final manifest = await _watchAudioManifestUseCase.getOnce(effectiveLesson.lessonId);
+    final manifest = await _manifestDs.getLessonManifest(
+      effectiveLesson.lessonId,
+      trackId: effectiveLesson.trackId,
+    );
     final isFullyCached = await _checkDownloadStatus(effectiveLesson, manifest);
 
     emit(
@@ -99,6 +107,8 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
         isLoading: false,
         lesson: effectiveLesson,
         scriptType: script,
+        showTransliteration: showTrans,
+        showTajweedColors: showTajweed,
         playbackSpeed: speed,
         progress: progress,
         manifest: manifest,
@@ -106,14 +116,18 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
       ),
     );
 
-    // Set engine speed
     await _audioEngine.setSpeed(speed);
 
-    // Subscribe to live manifest changes
     _manifestSub?.cancel();
-    _manifestSub = _watchAudioManifestUseCase(effectiveLesson.lessonId).listen((newManifest) async {
+    _manifestSub = _manifestDs
+        .watchLessonManifest(
+      effectiveLesson.lessonId,
+      trackId: effectiveLesson.trackId,
+    )
+        .listen((newManifest) async {
       if (!isClosed) {
-        final isDownloaded = await _checkDownloadStatus(effectiveLesson, newManifest);
+        final isDownloaded =
+            await _checkDownloadStatus(effectiveLesson, newManifest);
         emit(
           state.copyWith(
             manifest: newManifest,
@@ -122,6 +136,25 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
         );
       }
     });
+  }
+
+  Future<void> refreshManifest() async {
+    final lesson = state.lesson;
+    if (lesson == null) return;
+    final manifest = await _manifestDs.getLessonManifest(
+      lesson.lessonId,
+      trackId: lesson.trackId,
+      forceRefresh: true,
+    );
+    final isDownloaded = await _checkDownloadStatus(lesson, manifest);
+    if (!isClosed) {
+      emit(
+        state.copyWith(
+          manifest: manifest,
+          isFullyDownloaded: isDownloaded,
+        ),
+      );
+    }
   }
 
   Future<void> addOrUpdateCustomItem(QaidaItem item) async {
@@ -134,7 +167,8 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
       );
 
       final currentItems = List<QaidaItem>.from(state.lesson!.items);
-      final index = currentItems.indexWhere((i) => i.itemId == savedItem.itemId);
+      final index =
+          currentItems.indexWhere((i) => i.itemId == savedItem.itemId);
       if (index >= 0) {
         currentItems[index] = savedItem;
       } else {
@@ -143,7 +177,8 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
       currentItems.sort((a, b) => a.displayOrder.compareTo(b.displayOrder));
 
       final updatedLesson = state.lesson!.copyWith(items: currentItems);
-      final isDownloaded = await _checkDownloadStatus(updatedLesson, state.manifest);
+      final isDownloaded =
+          await _checkDownloadStatus(updatedLesson, state.manifest);
 
       emit(
         state.copyWith(
@@ -170,7 +205,8 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
       currentItems.removeWhere((i) => i.itemId == itemId);
 
       final updatedLesson = state.lesson!.copyWith(items: currentItems);
-      final isDownloaded = await _checkDownloadStatus(updatedLesson, state.manifest);
+      final isDownloaded =
+          await _checkDownloadStatus(updatedLesson, state.manifest);
 
       emit(
         state.copyWith(
@@ -181,32 +217,6 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
     } catch (e) {
       debugPrint("Error in removeCustomItem: $e");
       rethrow;
-    }
-  }
-
-  Future<void> reloadLessonItems() async {
-    if (state.lesson == null) return;
-    try {
-      final customItems = await _repository.getCustomLessonItems(
-        trackId: state.lesson!.trackId,
-        lessonId: state.lesson!.lessonId,
-      );
-
-      if (customItems.isNotEmpty) {
-        final Map<String, QaidaItem> itemMap = {};
-        for (final item in state.lesson!.items) {
-          itemMap[item.itemId] = item;
-        }
-        for (final item in customItems) {
-          itemMap[item.itemId] = item;
-        }
-        final mergedItems = itemMap.values.toList()
-          ..sort((a, b) => a.displayOrder.compareTo(b.displayOrder));
-
-        emit(state.copyWith(lesson: state.lesson!.copyWith(items: mergedItems)));
-      }
-    } catch (e) {
-      debugPrint("Error reloading lesson items: $e");
     }
   }
 
@@ -225,36 +235,52 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
 
   // ─── Playback & Progress Actions ────────────────────────────────────────
 
-  Future<bool> playItem(QaidaItem item) async {
-    if (state.lesson == null) return false;
+  Future<bool> playItem(QaidaItem item, {double? temporarySpeed}) async {
+    final lesson = state.lesson;
+    if (lesson == null) return false;
     final entry = state.manifest[item.itemId];
 
-    return await _audioEngine.playItem(
-      lessonId: state.lesson!.lessonId,
+    // Record local learning practice & mark item explored locally
+    _hiveDs.markItemCompleted(lesson.lessonId, item.itemId).then((_) async {
+      await _hiveDs.recordPracticeActivity(itemsIncrement: 1);
+      final updatedProgress =
+          await _saveLessonProgressUseCase.getProgress(lesson.lessonId);
+      if (!isClosed && updatedProgress != null) {
+        emit(state.copyWith(progress: updatedProgress));
+      }
+    });
+
+    return _audioEngine.playItem(
+      trackId: lesson.trackId,
+      lessonId: lesson.lessonId,
       itemId: item.itemId,
       audioUrl: entry?.url,
       version: entry?.version ?? 1,
+      temporarySpeed: temporarySpeed,
     );
   }
 
   void toggleAutoPlaySequence() {
-    if (state.lesson == null) return;
+    final lesson = state.lesson;
+    if (lesson == null) return;
 
     if (_audioEngine.isSequencePlaying) {
       _audioEngine.stopSequence();
       emit(state.copyWith(isSequencePlaying: false));
     } else {
-      final items = state.lesson!.items;
+      final items = lesson.items;
       final itemIds = items.map((i) => i.itemId).toList();
       final itemAudioUrls = {
         for (final item in items) item.itemId: state.manifest[item.itemId]?.url,
       };
       final itemVersions = {
-        for (final item in items) item.itemId: state.manifest[item.itemId]?.version ?? 1,
+        for (final item in items)
+          item.itemId: state.manifest[item.itemId]?.version ?? 1,
       };
 
       _audioEngine.playLessonSequence(
-        lessonId: state.lesson!.lessonId,
+        trackId: lesson.trackId,
+        lessonId: lesson.lessonId,
         itemIds: itemIds,
         itemAudioUrls: itemAudioUrls,
         itemVersions: itemVersions,
@@ -280,18 +306,26 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
     emit(state.copyWith(repeatCount: count));
   }
 
+  void setScript(String script) {
+    _repository.setPreferredScript(script);
+    emit(state.copyWith(scriptType: script));
+  }
+
   void toggleScript() {
     final next = state.scriptType == "indopak" ? "uthmani" : "indopak";
-    _repository.setPreferredScript(next);
-    emit(state.copyWith(scriptType: next));
+    setScript(next);
   }
 
   void toggleTransliteration() {
-    emit(state.copyWith(showTransliteration: !state.showTransliteration));
+    final next = !state.showTransliteration;
+    _hiveDs.setShowTransliteration(next);
+    emit(state.copyWith(showTransliteration: next));
   }
 
   void toggleTajweedColors() {
-    emit(state.copyWith(showTajweedColors: !state.showTajweedColors));
+    final next = !state.showTajweedColors;
+    _hiveDs.setShowTajweedColors(next);
+    emit(state.copyWith(showTajweedColors: next));
   }
 
   // ─── Bulk Lesson Download ───────────────────────────────────────────────
@@ -314,7 +348,8 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
         },
       );
 
-      final isFullyCached = await _checkDownloadStatus(state.lesson!, state.manifest);
+      final isFullyCached =
+          await _checkDownloadStatus(state.lesson!, state.manifest);
       if (!isClosed) {
         emit(
           state.copyWith(

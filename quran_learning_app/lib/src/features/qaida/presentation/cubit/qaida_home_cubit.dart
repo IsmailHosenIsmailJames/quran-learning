@@ -1,3 +1,10 @@
+import "package:flutter/foundation.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:injectable/injectable.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_audio_cache_ds.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_manifest_remote_ds.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/audio_cache_info.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson_progress.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_track.dart";
@@ -5,20 +12,23 @@ import "package:quran_learning/src/features/qaida/domain/repositories/i_qaida_re
 import "package:quran_learning/src/features/qaida/domain/usecases/get_lesson_detail_usecase.dart";
 import "package:quran_learning/src/features/qaida/domain/usecases/get_qaida_tracks_usecase.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_home_state.dart";
-import "package:flutter/foundation.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
-import "package:injectable/injectable.dart";
 
 @injectable
 class QaidaHomeCubit extends Cubit<QaidaHomeState> {
   final GetQaidaTracksUseCase _getTracksUseCase;
   final GetLessonDetailUseCase _getLessonDetailUseCase;
   final IQaidaRepository _repository;
+  final QaidaProgressHiveDataSource _hiveDs;
+  final QaidaAudioCacheDataSource _cacheDs;
+  final QaidaManifestRemoteDataSource _manifestDs;
 
   QaidaHomeCubit(
     this._getTracksUseCase,
     this._getLessonDetailUseCase,
     this._repository,
+    this._hiveDs,
+    this._cacheDs,
+    this._manifestDs,
   ) : super(const QaidaHomeState());
 
   Future<void> loadHomeData() async {
@@ -33,8 +43,12 @@ class QaidaHomeCubit extends Cubit<QaidaHomeState> {
 
       final lessons = await _loadLessonsForTrack(activeTrackId, tracks);
       final progressMap = await _repository.getAllProgress();
+      final stats = await _hiveDs.getLearningStats();
+      final bookmarks = await _hiveDs.getBookmarks();
+      final lastLessonId = await _hiveDs.getLastLessonId(activeTrackId);
 
       final metrics = _calculateMetrics(lessons, progressMap);
+      final cacheStatusMap = await _computeCacheStatuses(lessons);
 
       emit(
         state.copyWith(
@@ -43,9 +57,18 @@ class QaidaHomeCubit extends Cubit<QaidaHomeState> {
           selectedTrackId: activeTrackId,
           lessons: lessons,
           progressMap: progressMap,
+          lastLessonId: _resolveContinueLessonId(
+            lessons,
+            progressMap,
+            lastLessonId,
+          ),
           overallCompletedItems: metrics.completed,
           overallTotalItems: metrics.total,
           overallMasteryPercent: metrics.percent,
+          stats: stats,
+          cacheStatusMap: cacheStatusMap,
+          weakItemsTotal: _countWeakItems(progressMap),
+          bookmarkCount: bookmarks.length,
         ),
       );
     } catch (e) {
@@ -68,7 +91,11 @@ class QaidaHomeCubit extends Cubit<QaidaHomeState> {
     try {
       final lessons = await _loadLessonsForTrack(trackId, state.tracks);
       final progressMap = await _repository.getAllProgress();
+      final stats = await _hiveDs.getLearningStats();
+      final bookmarks = await _hiveDs.getBookmarks();
+      final lastLessonId = await _hiveDs.getLastLessonId(trackId);
       final metrics = _calculateMetrics(lessons, progressMap);
+      final cacheStatusMap = await _computeCacheStatuses(lessons);
 
       emit(
         state.copyWith(
@@ -76,9 +103,18 @@ class QaidaHomeCubit extends Cubit<QaidaHomeState> {
           selectedTrackId: trackId,
           lessons: lessons,
           progressMap: progressMap,
+          lastLessonId: _resolveContinueLessonId(
+            lessons,
+            progressMap,
+            lastLessonId,
+          ),
           overallCompletedItems: metrics.completed,
           overallTotalItems: metrics.total,
           overallMasteryPercent: metrics.percent,
+          stats: stats,
+          cacheStatusMap: cacheStatusMap,
+          weakItemsTotal: _countWeakItems(progressMap),
+          bookmarkCount: bookmarks.length,
         ),
       );
     } catch (e) {
@@ -88,15 +124,31 @@ class QaidaHomeCubit extends Cubit<QaidaHomeState> {
 
   Future<void> refreshProgress() async {
     final progressMap = await _repository.getAllProgress();
+    final stats = await _hiveDs.getLearningStats();
+    final bookmarks = await _hiveDs.getBookmarks();
+    final lastLessonId = await _hiveDs.getLastLessonId(state.selectedTrackId);
     final metrics = _calculateMetrics(state.lessons, progressMap);
-    emit(
-      state.copyWith(
-        progressMap: progressMap,
-        overallCompletedItems: metrics.completed,
-        overallTotalItems: metrics.total,
-        overallMasteryPercent: metrics.percent,
-      ),
-    );
+    final cacheStatusMap = await _computeCacheStatuses(state.lessons);
+
+    if (!isClosed) {
+      emit(
+        state.copyWith(
+          progressMap: progressMap,
+          lastLessonId: _resolveContinueLessonId(
+            state.lessons,
+            progressMap,
+            lastLessonId,
+          ),
+          overallCompletedItems: metrics.completed,
+          overallTotalItems: metrics.total,
+          overallMasteryPercent: metrics.percent,
+          stats: stats,
+          cacheStatusMap: cacheStatusMap,
+          weakItemsTotal: _countWeakItems(progressMap),
+          bookmarkCount: bookmarks.length,
+        ),
+      );
+    }
   }
 
   Future<List<QaidaLesson>> _loadLessonsForTrack(
@@ -125,6 +177,55 @@ class QaidaHomeCubit extends Cubit<QaidaHomeState> {
     return loaded;
   }
 
+  Future<Map<String, LessonAudioCacheStatus>> _computeCacheStatuses(
+    List<QaidaLesson> lessons,
+  ) async {
+    final futures = lessons.map((lesson) async {
+      final manifest = await _manifestDs.getLessonManifest(
+        lesson.lessonId,
+        trackId: lesson.trackId,
+      );
+      final status = await _cacheDs.getLessonCacheStatus(
+        trackId: lesson.trackId,
+        lessonId: lesson.lessonId,
+        itemIds: lesson.items.map((i) => i.itemId).toList(),
+        manifest: manifest,
+      );
+      return MapEntry(lesson.lessonId, status);
+    });
+    final entries = await Future.wait(futures);
+    return Map<String, LessonAudioCacheStatus>.fromEntries(entries);
+  }
+
+  String? _resolveContinueLessonId(
+    List<QaidaLesson> lessons,
+    Map<String, QaidaLessonProgress> progressMap,
+    String? savedLastLessonId,
+  ) {
+    if (lessons.isEmpty) return null;
+    if (savedLastLessonId != null &&
+        lessons.any((l) => l.lessonId == savedLastLessonId)) {
+      return savedLastLessonId;
+    }
+    for (final l in lessons) {
+      final p = progressMap[l.lessonId];
+      if (p == null || p.stars == 0) {
+        return l.lessonId;
+      }
+    }
+    return lessons.first.lessonId;
+  }
+
+  int _countWeakItems(Map<String, QaidaLessonProgress> progressMap) {
+    final unique = <String>{};
+    for (final entry in progressMap.entries) {
+      for (final itemId in entry.value.weakItemIds) {
+        unique.add("${entry.key}::$itemId");
+      }
+    }
+    return unique.length;
+  }
+
   ({int completed, int total, double percent}) _calculateMetrics(
     List<QaidaLesson> lessons,
     Map<String, QaidaLessonProgress> progressMap,
@@ -139,7 +240,8 @@ class QaidaHomeCubit extends Cubit<QaidaHomeState> {
       }
     }
 
-    final double percent = total > 0 ? (completed / total).clamp(0.0, 1.0) : 0.0;
+    final double percent =
+        total > 0 ? (completed / total).clamp(0.0, 1.0) : 0.0;
     return (completed: completed, total: total, percent: percent);
   }
 }

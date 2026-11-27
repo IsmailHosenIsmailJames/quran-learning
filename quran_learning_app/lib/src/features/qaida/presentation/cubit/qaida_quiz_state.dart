@@ -1,10 +1,10 @@
+import "package:freezed_annotation/freezed_annotation.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
-import "package:freezed_annotation/freezed_annotation.dart";
 
 part 'qaida_quiz_state.freezed.dart';
 
-enum QaidaQuizType { listening, visual }
+enum QaidaQuizType { listening, visual, makhraj }
 
 class QaidaQuizQuestion {
   final QaidaItem targetItem;
@@ -12,6 +12,7 @@ class QaidaQuizQuestion {
   final String? audioUrl;
   final List<QaidaItem> options;
   final String correctItemId;
+  final bool optionsShowMakhraj;
 
   const QaidaQuizQuestion({
     required this.targetItem,
@@ -19,6 +20,7 @@ class QaidaQuizQuestion {
     this.audioUrl,
     required this.options,
     required this.correctItemId,
+    this.optionsShowMakhraj = false,
   });
 }
 

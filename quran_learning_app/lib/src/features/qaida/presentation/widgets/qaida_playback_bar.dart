@@ -1,7 +1,10 @@
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
 import "package:gap/gap.dart";
+import "package:quran_learning/src/core/theme/app_colors.dart";
+import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 
+/// Sculpted Mushaf audio & study control dock at the bottom of a lesson.
 class QaidaPlaybackBar extends StatelessWidget {
   final bool isSequencePlaying;
   final double speed;
@@ -9,11 +12,14 @@ class QaidaPlaybackBar extends StatelessWidget {
   final bool isFullyDownloaded;
   final bool isDownloading;
   final double downloadProgress;
+  final bool isTeacherMode;
+  final bool isStudioMode;
   final VoidCallback onToggleAutoPlay;
   final ValueChanged<double> onSpeedChanged;
   final ValueChanged<int> onRepeatCountChanged;
   final VoidCallback onDownloadTap;
   final VoidCallback onStartQuizTap;
+  final VoidCallback? onToggleStudioTap;
 
   const QaidaPlaybackBar({
     super.key,
@@ -23,27 +29,35 @@ class QaidaPlaybackBar extends StatelessWidget {
     required this.isFullyDownloaded,
     required this.isDownloading,
     required this.downloadProgress,
+    this.isTeacherMode = false,
+    this.isStudioMode = false,
     required this.onToggleAutoPlay,
     required this.onSpeedChanged,
     required this.onRepeatCountChanged,
     required this.onDownloadTap,
     required this.onStartQuizTap,
+    this.onToggleStudioTap,
   });
 
-  String _formatRepeatText(int count) {
+  String _formatSpeed(double s) {
+    if (s == 0.75) return "০.৭৫x";
+    if (s == 1.0) return "১.০x";
+    if (s == 1.25) return "১.২৫x";
+    return "${BanglaNumeralHelper.toBanglaDigits(s)}x";
+  }
+
+  String _formatRepeat(int count) {
     if (count == -1) return "∞";
-    return "${count}x";
+    return "${BanglaNumeralHelper.toBanglaDigits(count)}x";
   }
 
   void _cycleSpeed() {
-    if (speed <= 0.65) {
-      onSpeedChanged(0.85);
-    } else if (speed <= 0.85) {
+    if (speed < 0.9) {
       onSpeedChanged(1.0);
-    } else if (speed <= 1.0) {
+    } else if (speed < 1.15) {
       onSpeedChanged(1.25);
     } else {
-      onSpeedChanged(0.65);
+      onSpeedChanged(0.75);
     }
   }
 
@@ -53,7 +67,7 @@ class QaidaPlaybackBar extends StatelessWidget {
     } else if (repeatCount == 3) {
       onRepeatCountChanged(5);
     } else if (repeatCount == 5) {
-      onRepeatCountChanged(-1); // Infinite
+      onRepeatCountChanged(-1);
     } else {
       onRepeatCountChanged(1);
     }
@@ -61,132 +75,172 @@ class QaidaPlaybackBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final primaryColor = theme.colorScheme.primary;
+    final p = context.palette;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E1E24) : Colors.white,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.08),
-            blurRadius: 16,
-            offset: const Offset(0, -4),
-          ),
-        ],
+        color: p.paper,
+        border: Border(top: BorderSide(color: p.border, width: 1)),
       ),
       child: SafeArea(
         top: false,
         child: Row(
           children: [
-            // Auto Play Button
             FilledButton.icon(
               onPressed: onToggleAutoPlay,
               style: FilledButton.styleFrom(
-                backgroundColor: isSequencePlaying ? Colors.amber.shade800 : primaryColor,
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                backgroundColor: isSequencePlaying ? p.gold : p.emerald,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               icon: Icon(
                 isSequencePlaying
                     ? FluentIcons.pause_20_filled
                     : FluentIcons.play_20_filled,
-                size: 18,
+                size: 17,
               ),
               label: Text(
-                isSequencePlaying ? "থামান" : "অটো-প্লে",
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5),
-              ),
-            ),
-
-            const Gap(10),
-
-            // Speed Selector Button
-            OutlinedButton(
-              onPressed: _cycleSpeed,
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-              child: Text(
-                "${speed}x",
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
+                isSequencePlaying ? "থামান" : "ধারাবাহিক",
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
                   fontSize: 13,
-                  color: primaryColor,
                 ),
               ),
             ),
-
             const Gap(8),
-
-            // Repeat Loop Selector Button
-            OutlinedButton(
-              onPressed: _cycleRepeat,
-              style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(FluentIcons.arrow_repeat_all_20_regular, size: 16, color: primaryColor),
-                  const Gap(4),
-                  Text(
-                    _formatRepeatText(repeatCount),
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13,
-                      color: primaryColor,
-                    ),
-                  ),
-                ],
-              ),
+            _DockPillButton(
+              label: _formatSpeed(speed),
+              tooltip: "গতি পরিবর্তন",
+              onTap: _cycleSpeed,
             ),
-
+            const Gap(6),
+            _DockPillButton(
+              icon: FluentIcons.arrow_repeat_all_20_regular,
+              label: _formatRepeat(repeatCount),
+              tooltip: "পুনরাবৃত্তি",
+              onTap: _cycleRepeat,
+            ),
             const Spacer(),
-
-            // Download Button
             if (isDownloading)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: SizedBox(
-                  width: 28,
-                  height: 28,
+                  width: 24,
+                  height: 24,
                   child: CircularProgressIndicator(
                     value: downloadProgress > 0 ? downloadProgress : null,
-                    strokeWidth: 2.8,
-                    color: primaryColor,
+                    strokeWidth: 2.5,
+                    color: p.emerald,
                   ),
                 ),
               )
             else
               IconButton(
                 onPressed: onDownloadTap,
+                visualDensity: VisualDensity.compact,
                 icon: Icon(
                   isFullyDownloaded
-                      ? FluentIcons.arrow_download_24_filled
+                      ? FluentIcons.checkmark_circle_24_filled
                       : FluentIcons.arrow_download_24_regular,
-                  color: isFullyDownloaded ? Colors.green : theme.iconTheme.color,
+                  color: isFullyDownloaded ? p.success : p.mutedInk,
                 ),
-                tooltip: isFullyDownloaded ? "অফলাইন ডাউনলোড সম্পন্ন" : "সম্পূর্ণ অধ্যায় ডাউনলোড করুন",
+                tooltip: isFullyDownloaded
+                    ? "অফলাইন অডিও প্রস্তুত"
+                    : "অধ্যায়ের অডিও ডাউনলোড",
               ),
-
-            const Gap(6),
-
-            // Start Quiz Button
-            IconButton.filledTonal(
+            const Gap(4),
+            if (isTeacherMode && onToggleStudioTap != null) ...[
+              IconButton(
+                onPressed: onToggleStudioTap,
+                visualDensity: VisualDensity.compact,
+                style: IconButton.styleFrom(
+                  backgroundColor: isStudioMode ? p.goldSoft : p.recessed,
+                ),
+                icon: Icon(
+                  isStudioMode
+                      ? FluentIcons.mic_sparkle_24_filled
+                      : FluentIcons.mic_24_regular,
+                  color: isStudioMode ? p.gold : p.ink,
+                  size: 20,
+                ),
+                tooltip: isStudioMode ? "স্টুডিও বন্ধ করুন" : "অডিও রেকর্ড মোড",
+              ),
+              const Gap(4),
+            ],
+            OutlinedButton.icon(
               onPressed: onStartQuizTap,
-              style: IconButton.styleFrom(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: p.emerald,
+                side: BorderSide(color: p.emerald.withValues(alpha: 0.4)),
+                backgroundColor: p.emeraldSoft.withValues(alpha: 0.6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
-              icon: const Icon(Icons.quiz_rounded, size: 20),
-              tooltip: "অনুশীলন কুইজ",
+              icon: const Icon(FluentIcons.quiz_new_20_regular, size: 17),
+              label: const Text(
+                "কুইজ",
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5),
+              ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DockPillButton extends StatelessWidget {
+  final IconData? icon;
+  final String label;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  const _DockPillButton({
+    this.icon,
+    required this.label,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Tooltip(
+      message: tooltip,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(10),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          decoration: BoxDecoration(
+            color: p.recessed,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: p.border),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[
+                Icon(icon, size: 15, color: p.emerald),
+                const Gap(4),
+              ],
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: p.ink,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

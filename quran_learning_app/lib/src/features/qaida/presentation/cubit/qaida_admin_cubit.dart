@@ -1,5 +1,11 @@
 import "dart:async";
 import "dart:io";
+import "package:file_picker/file_picker.dart";
+import "package:flutter/foundation.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:injectable/injectable.dart";
+import "package:just_audio/just_audio.dart";
+import "package:path_provider/path_provider.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
 import "package:quran_learning/src/features/qaida/domain/repositories/i_qaida_admin_repository.dart";
@@ -7,12 +13,6 @@ import "package:quran_learning/src/features/qaida/domain/repositories/i_qaida_re
 import "package:quran_learning/src/features/qaida/domain/usecases/check_qaida_admin_usecase.dart";
 import "package:quran_learning/src/features/qaida/domain/usecases/upload_qaida_item_audio_usecase.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_state.dart";
-import "package:file_picker/file_picker.dart";
-import "package:flutter/foundation.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
-import "package:injectable/injectable.dart";
-import "package:just_audio/just_audio.dart";
-import "package:path_provider/path_provider.dart";
 import "package:record/record.dart";
 
 @injectable
@@ -25,26 +25,28 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
   final AudioPlayer _previewPlayer = AudioPlayer();
   final AudioRecorder _audioRecorder = AudioRecorder();
   Timer? _recordTimer;
+  StreamSubscription<Amplitude>? _ampSub;
   StreamSubscription<bool>? _adminSub;
   StreamSubscription<PlayerState>? _previewSub;
+  double _currentAmplitude = 0.0;
+
+  double get currentAmplitude => _currentAmplitude;
 
   QaidaAdminCubit(
     this._checkAdminUseCase,
     this._uploadAudioUseCase,
     this._adminRepository,
     this._qaidaRepository,
-  ) : super(const QaidaAdminState()) {
+  ) : super(const QaidaAdminState(isAdmin: true)) {
     _initAdminListener();
     _initPreviewListener();
   }
 
   void _initAdminListener() {
-    // Initial check
     _checkAdminUseCase().then((isAdmin) {
       if (!isClosed) emit(state.copyWith(isAdmin: isAdmin));
     });
 
-    // Real-time auth changes
     _adminSub = _checkAdminUseCase.watch().listen((isAdmin) {
       if (!isClosed) {
         emit(
@@ -67,18 +69,19 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
     });
   }
 
-  // ─── Studio Mode Toggles ────────────────────────────────────────────────
-
   void toggleStudioMode() {
-    if (!state.isAdmin) return;
     emit(state.copyWith(isStudioMode: !state.isStudioMode));
+  }
+
+  void setStudioMode(bool active) {
+    emit(state.copyWith(isStudioMode: active));
   }
 
   void toggleShowMissingOnly() {
     emit(state.copyWith(showMissingOnly: !state.showMissingOnly));
   }
 
-  // ─── Direct In-App Audio Recording (Hafiz Studio) ───────────────────────
+  // ─── Direct In-App Audio Recording ──────────────────────────────────────
 
   Future<bool> startRecording() async {
     try {
@@ -86,7 +89,7 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
       if (await _audioRecorder.hasPermission()) {
         final tempDir = await getTemporaryDirectory();
         final filePath =
-            '${tempDir.path}/hafiz_studio_${DateTime.now().millisecondsSinceEpoch}.m4a';
+            "${tempDir.path}/ustad_rec_${DateTime.now().millisecondsSinceEpoch}.m4a";
 
         await _audioRecorder.start(
           const RecordConfig(
@@ -96,6 +99,15 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
           ),
           path: filePath,
         );
+
+        _ampSub?.cancel();
+        _ampSub = _audioRecorder
+            .onAmplitudeChanged(const Duration(milliseconds: 120))
+            .listen((amp) {
+          // Normalize dBFS (-60..0) to 0.0..1.0
+          final normalized = ((amp.current + 60) / 60).clamp(0.0, 1.0);
+          _currentAmplitude = normalized;
+        });
 
         _recordTimer?.cancel();
         emit(
@@ -115,7 +127,11 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
         });
         return true;
       } else {
-        emit(state.copyWith(errorMessage: "মাইক্রোফোন ব্যবহারের অনুমতি দেওয়া হয়নি"));
+        emit(
+          state.copyWith(
+            errorMessage: "মাইক্রোফোন ব্যবহারের অনুমতি প্রয়োজন।",
+          ),
+        );
         return false;
       }
     } catch (e) {
@@ -132,6 +148,8 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
 
   Future<File?> stopRecording() async {
     _recordTimer?.cancel();
+    _ampSub?.cancel();
+    _currentAmplitude = 0.0;
     try {
       final path = await _audioRecorder.stop();
       if (path != null) {
@@ -160,6 +178,8 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
 
   Future<void> cancelRecording() async {
     _recordTimer?.cancel();
+    _ampSub?.cancel();
+    _currentAmplitude = 0.0;
     try {
       await _audioRecorder.cancel();
     } catch (_) {}
@@ -187,14 +207,21 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
         return file;
       }
     } catch (e) {
-      emit(state.copyWith(errorMessage: "ফাইল সিলেক্ট করতে ব্যর্থ: $e"));
+      emit(state.copyWith(errorMessage: "ফাইল নির্বাচন করতে ব্যর্থ: $e"));
     }
     return null;
   }
 
   void clearSelectedFile() {
     _previewPlayer.stop();
-    emit(state.copyWith(selectedAudioFile: null, isPreviewPlaying: false));
+    emit(
+      state.copyWith(
+        selectedAudioFile: null,
+        isPreviewPlaying: false,
+        errorMessage: null,
+        successMessage: null,
+      ),
+    );
   }
 
   Future<void> togglePreviewPlayback() async {
@@ -216,7 +243,63 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
     }
   }
 
-  // ─── Upload Action ──────────────────────────────────────────────────────
+  // ─── Save Locally (100% Offline) ────────────────────────────────────────
+
+  Future<QaidaAudioEntry?> saveLocalAudio({
+    required String trackId,
+    required String lessonId,
+    required String itemId,
+    File? overrideFile,
+  }) async {
+    final file = overrideFile ?? state.selectedAudioFile;
+    if (file == null) {
+      emit(state.copyWith(errorMessage: "প্রথমে অডিও রেকর্ড বা নির্বাচন করুন।"));
+      return null;
+    }
+
+    await _previewPlayer.stop();
+    emit(
+      state.copyWith(
+        isUploading: true,
+        uploadProgress: 0.4,
+        uploadingItemId: itemId,
+        errorMessage: null,
+        successMessage: null,
+      ),
+    );
+
+    try {
+      final entry = await _adminRepository.saveLocalItemAudio(
+        trackId: trackId,
+        lessonId: lessonId,
+        itemId: itemId,
+        audioFile: file,
+      );
+
+      emit(
+        state.copyWith(
+          isUploading: false,
+          uploadProgress: 1.0,
+          uploadingItemId: null,
+          selectedAudioFile: null,
+          successMessage: "ডিভাইসে অফলাইন অডিও হিসেবে সংরক্ষিত হয়েছে!",
+        ),
+      );
+      return entry;
+    } catch (e) {
+      emit(
+        state.copyWith(
+          isUploading: false,
+          uploadProgress: 0.0,
+          uploadingItemId: null,
+          errorMessage: e.toString(),
+        ),
+      );
+      return null;
+    }
+  }
+
+  // ─── Cloud Upload Action (Optional R2 Publish) ──────────────────────────
 
   Future<QaidaAudioEntry?> uploadAudio({
     required String trackId,
@@ -226,7 +309,7 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
   }) async {
     final file = overrideFile ?? state.selectedAudioFile;
     if (file == null) {
-      emit(state.copyWith(errorMessage: "প্রথমে একটি অডিও ফাইল নির্বাচন করুন"));
+      emit(state.copyWith(errorMessage: "প্রথমে অডিও রেকর্ড বা নির্বাচন করুন।"));
       return null;
     }
 
@@ -258,7 +341,7 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
           uploadProgress: 1.0,
           uploadingItemId: null,
           selectedAudioFile: null,
-          successMessage: "অডিও সফলভাবে আপলোড ও পাবলিশ হয়েছে!",
+          successMessage: "অডিও ক্লাউডে পাবলিশ ও ক্যাশ হয়েছে!",
         ),
       );
       return entry;
@@ -268,7 +351,7 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
           isUploading: false,
           uploadProgress: 0.0,
           uploadingItemId: null,
-          errorMessage: e.toString(),
+          errorMessage: e.toString().replaceFirst("Exception: ", ""),
         ),
       );
       return null;
@@ -277,14 +360,18 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
 
   // ─── Coverage Analytics ─────────────────────────────────────────────────
 
-  Future<void> loadCoverageStats(List<QaidaLesson> lessons) async {
+  Future<void> loadCoverageStats(
+    List<QaidaLesson> lessons, {
+    String trackId = "noorani",
+  }) async {
     try {
       final stats = await _adminRepository.getAudioCoverageStats(lessons);
-      final allCustomItems = await _qaidaRepository.getAllCustomLessonItems("noorani");
-      final Map<String, int> customCounts = {};
-      for (final entry in allCustomItems.entries) {
-        customCounts[entry.key] = entry.value.length;
-      }
+      final allCustomItems =
+          await _qaidaRepository.getAllCustomLessonItems(trackId);
+      final Map<String, int> customCounts = {
+        for (final entry in allCustomItems.entries)
+          entry.key: entry.value.length,
+      };
 
       if (!isClosed) {
         emit(
@@ -305,6 +392,7 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
   Future<void> close() {
     _adminSub?.cancel();
     _previewSub?.cancel();
+    _ampSub?.cancel();
     _recordTimer?.cancel();
     _audioRecorder.dispose();
     _previewPlayer.dispose();

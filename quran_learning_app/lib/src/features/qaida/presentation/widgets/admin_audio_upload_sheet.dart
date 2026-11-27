@@ -1,13 +1,16 @@
+import "package:fluentui_system_icons/fluentui_system_icons.dart";
+import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:gap/gap.dart";
+import "package:quran_learning/src/core/theme/app_colors.dart";
+import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_state.dart";
-import "package:fluentui_system_icons/fluentui_system_icons.dart";
-import "package:flutter/material.dart";
-import "package:flutter_animate/flutter_animate.dart";
-import "package:flutter_bloc/flutter_bloc.dart";
-import "package:gap/gap.dart";
 
+/// Teacher / Qari Voice Studio Recorder Sheet.
+/// Supports instant 100% local offline saving AND optional Cloudflare R2 publishing.
 class AdminAudioUploadSheet extends StatefulWidget {
   final String trackId;
   final String lessonId;
@@ -85,8 +88,7 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final primaryColor = theme.colorScheme.primary;
+    final p = context.palette;
     final item = widget.allItems[_currentIndex];
     final liveAudio = widget.manifest[item.itemId];
     final currentAudioUrl = liveAudio?.url;
@@ -94,8 +96,8 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
 
     return Container(
       decoration: BoxDecoration(
-        color: theme.scaffoldBackgroundColor,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        color: p.paper,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
       padding: EdgeInsets.fromLTRB(
         20,
@@ -117,31 +119,28 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Drag Handle
               Center(
                 child: Container(
-                  width: 44,
-                  height: 4.5,
+                  width: 42,
+                  height: 4,
                   decoration: BoxDecoration(
-                    color: theme.dividerColor.withValues(alpha: 0.4),
+                    color: p.border,
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
               ),
               const Gap(14),
-
-              // Top Bar with Item Navigation
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(7),
+                    padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: primaryColor.withValues(alpha: 0.15),
+                      color: p.goldSoft,
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Icon(
                       FluentIcons.mic_sparkle_24_regular,
-                      color: primaryColor,
+                      color: p.gold,
                       size: 20,
                     ),
                   ),
@@ -150,28 +149,24 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          "হাফেজ ক্বারী স্টুডিও (Creator)",
+                        Text(
+                          "উস্তাদ ও ক্বারী ভয়েস স্টুডিও",
                           style: TextStyle(
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w800,
                             fontSize: 15,
+                            color: p.ink,
                           ),
                         ),
                         Text(
-                          "আইটেম ${_currentIndex + 1}/${widget.allItems.length} • ${item.itemId}",
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.hintColor,
-                            fontSize: 11.5,
-                          ),
+                          "আইটেম ${BanglaNumeralHelper.toBanglaDigits(_currentIndex + 1)}/${BanglaNumeralHelper.toBanglaDigits(widget.allItems.length)} · ${item.itemId}",
+                          style: TextStyle(fontSize: 11.5, color: p.mutedInk),
                         ),
                       ],
                     ),
                   ),
-                  // Prev / Next Mini Controls
                   IconButton(
-                    onPressed: _currentIndex > 0
-                        ? () => _goToPrevious(cubit)
-                        : null,
+                    onPressed:
+                        _currentIndex > 0 ? () => _goToPrevious(cubit) : null,
                     icon: const Icon(Icons.arrow_back_ios_rounded, size: 16),
                     tooltip: "পূর্ববর্তী",
                   ),
@@ -184,204 +179,121 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                   ),
                 ],
               ),
-
               const Gap(14),
-
-              // Central Letter Presentation Card
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                decoration: BoxDecoration(
-                  color: primaryColor.withValues(alpha: 0.06),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: primaryColor.withValues(alpha: 0.25),
-                  ),
-                ),
+              MushafCard(
+                backgroundColor: p.recessed.withValues(alpha: 0.5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 child: Column(
                   children: [
-                    // Large Arabic Script
                     Text(
                       item.arabicIndopak,
                       textAlign: TextAlign.center,
                       textDirection: TextDirection.rtl,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontFamily: "IndopakNastaleeq",
                         fontSize: 40,
-                        fontWeight: FontWeight.bold,
-                        height: 1.3,
+                        height: 1.4,
+                        color: p.ink,
                       ),
                     ),
                     const Gap(6),
-                    // Transliterations
                     Text(
-                      "${item.transliterationBn}  •  ${item.transliterationEn}",
+                      "${item.transliterationBn} · ${item.transliterationEn}",
                       style: TextStyle(
                         fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.8),
+                        fontWeight: FontWeight.w700,
+                        color: p.emerald,
                       ),
                     ),
-
-                    // Special Guidance / Makhraj / Breakdown
-                    if (item.breakdownComponents != null &&
-                        item.breakdownComponents!.isNotEmpty) ...[
-                      const Gap(8),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Text(
-                            "হরফ বিভাজন: ",
-                            style: TextStyle(fontSize: 11.5, color: Colors.grey),
-                          ),
-                          ...item.breakdownComponents!.map(
-                            (c) => Container(
-                              margin: const EdgeInsets.symmetric(horizontal: 2),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                                vertical: 1,
-                              ),
-                              decoration: BoxDecoration(
-                                color: primaryColor.withValues(alpha: 0.15),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: Text(
-                                c,
-                                style: TextStyle(
-                                  fontFamily: "IndopakNastaleeq",
-                                  fontWeight: FontWeight.bold,
-                                  color: primaryColor,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-
-                    if (item.hintBn != null) ...[
+                    if (item.hintBn != null && item.hintBn!.isNotEmpty) ...[
                       const Gap(6),
                       Text(
                         item.hintBn!,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          color: Colors.amber.shade900,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: TextStyle(fontSize: 11.5, color: p.mutedInk),
                       ),
                     ],
                   ],
                 ),
               ),
-
               const Gap(12),
-
-              // Live Status Badge
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
-                  color: currentAudioUrl != null
-                      ? Colors.green.withValues(alpha: 0.1)
-                      : Colors.orange.withValues(alpha: 0.1),
+                  color: (currentAudioUrl != null ? p.success : p.warning)
+                      .withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
-                    color: currentAudioUrl != null
-                        ? Colors.green.withValues(alpha: 0.3)
-                        : Colors.orange.withValues(alpha: 0.3),
+                    color: (currentAudioUrl != null ? p.success : p.warning)
+                        .withValues(alpha: 0.3),
                   ),
                 ),
                 child: Row(
                   children: [
                     Icon(
                       currentAudioUrl != null
-                          ? Icons.check_circle_outline
-                          : Icons.info_outline,
+                          ? FluentIcons.checkmark_circle_16_filled
+                          : FluentIcons.info_16_regular,
                       size: 16,
-                      color: currentAudioUrl != null ? Colors.green : Colors.orange,
+                      color: currentAudioUrl != null ? p.success : p.warning,
                     ),
                     const Gap(8),
                     Expanded(
                       child: Text(
                         currentAudioUrl != null
-                            ? "অডিও লাইভ আছে (v$currentVersion)"
-                            : "এখনো অডিও রেকর্ড/আপলোড করা হয়নি",
+                            ? (currentAudioUrl.startsWith("file://")
+                                ? "অফলাইন লোকাল রেকর্ডিং সংরক্ষিত আছে"
+                                : "অডিও প্রস্তুত আছে (v$currentVersion)")
+                            : "এখনো কোনো অডিও রেকর্ড করা হয়নি",
                         style: TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w600,
-                          color: currentAudioUrl != null
-                              ? Colors.green.shade800
-                              : Colors.orange.shade800,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color:
+                              currentAudioUrl != null ? p.success : p.warning,
                         ),
                       ),
                     ),
                   ],
                 ),
               ),
-
               const Gap(14),
-
-              // ─── Recording & File Input Section ──────────────────────────
               if (state.isRecording) ...[
-                // Active Recording View
-                Container(
-                  padding: const EdgeInsets.symmetric(vertical: 18),
-                  decoration: BoxDecoration(
-                    color: Colors.red.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: Colors.red.withValues(alpha: 0.4)),
+                MushafCard(
+                  backgroundColor: p.danger.withValues(alpha: 0.08),
+                  accentColor: p.danger,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 16,
+                    horizontal: 14,
                   ),
                   child: Column(
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            width: 12,
-                            height: 12,
-                            decoration: const BoxDecoration(
-                              color: Colors.red,
-                              shape: BoxShape.circle,
-                            ),
-                          )
-                              .animate(onPlay: (c) => c.repeat(reverse: true))
-                              .scale(begin: const Offset(0.8, 0.8), end: const Offset(1.3, 1.3), duration: 600.ms),
-                          const Gap(10),
-                          Text(
-                            "ভয়েস রেকর্ড হচ্ছে... 00:${state.recordingDuration.toString().padLeft(2, '0')}",
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 15,
-                              color: Colors.red,
-                            ),
-                          ),
-                        ],
+                      Text(
+                        "ভয়েস রেকর্ড হচ্ছে... 00:${state.recordingDuration.toString().padLeft(2, '0')}",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 15,
+                          color: p.danger,
+                        ),
                       ),
-                      const Gap(14),
+                      const Gap(12),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           OutlinedButton.icon(
                             onPressed: cubit.cancelRecording,
-                            icon: const Icon(Icons.close_rounded, size: 18),
+                            icon: const Icon(Icons.close_rounded, size: 17),
                             label: const Text("বাতিল"),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: Colors.grey.shade700,
-                            ),
                           ),
-                          const Gap(14),
+                          const Gap(12),
                           FilledButton.icon(
                             onPressed: cubit.stopRecording,
-                            icon: const Icon(Icons.stop_rounded, size: 20),
-                            label: const Text("রেকর্ডিং সম্পন্ন করুন"),
                             style: FilledButton.styleFrom(
-                              backgroundColor: Colors.red,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 12,
-                              ),
+                              backgroundColor: p.danger,
                             ),
+                            icon: const Icon(Icons.stop_rounded, size: 18),
+                            label: const Text("রেকর্ডিং সম্পন্ন"),
                           ),
                         ],
                       ),
@@ -389,20 +301,15 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                   ),
                 ),
               ] else if (file != null) ...[
-                // Recorded / Picked File Ready for Preview
-                Container(
+                MushafCard(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: theme.cardColor,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: primaryColor.withValues(alpha: 0.4)),
-                  ),
+                  isActive: true,
                   child: Row(
                     children: [
                       IconButton.filledTonal(
                         onPressed: state.isUploading
                             ? null
-                            : () => cubit.togglePreviewPlayback(),
+                            : cubit.togglePreviewPlayback,
                         icon: Icon(
                           state.isPreviewPlaying
                               ? FluentIcons.pause_20_filled
@@ -418,163 +325,145 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                               file.uri.pathSegments.last,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
                                 fontSize: 13,
+                                color: p.ink,
                               ),
                             ),
                             Text(
-                              "রেকর্ডিং প্রস্তুত • ${(file.lengthSync() / 1024).toStringAsFixed(1)} KB",
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: Colors.green.shade700,
+                              "প্রস্তুত · ${(file.lengthSync() / 1024).toStringAsFixed(1)} KB",
+                              style: TextStyle(
+                                fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
-                                fontSize: 11,
+                                color: p.success,
                               ),
                             ),
                           ],
                         ),
                       ),
                       IconButton(
-                        onPressed: state.isUploading
-                            ? null
-                            : () => cubit.clearSelectedFile(),
+                        onPressed:
+                            state.isUploading ? null : cubit.clearSelectedFile,
                         icon: const Icon(Icons.refresh_rounded, size: 20),
-                        tooltip: "পুনরায় রেকর্ড করুন",
+                        tooltip: "পুনরায় রেকর্ড",
                       ),
                     ],
                   ),
                 ),
               ] else ...[
-                // Dual Action Buttons: In-App Voice Record OR File Pick
                 Row(
                   children: [
                     Expanded(
                       flex: 6,
                       child: FilledButton.icon(
-                        onPressed: state.isUploading
-                            ? null
-                            : () => cubit.startRecording(),
+                        onPressed:
+                            state.isUploading ? null : cubit.startRecording,
                         style: FilledButton.styleFrom(
-                          backgroundColor: Colors.red.shade700,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
+                          backgroundColor: p.danger,
                         ),
-                        icon: const Icon(FluentIcons.mic_24_filled),
-                        label: const Text(
-                          "এখনই রেকর্ড করুন",
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
+                        icon: const Icon(FluentIcons.mic_24_filled, size: 19),
+                        label: const Text("এখনই রেকর্ড করুন"),
                       ),
                     ),
                     const Gap(8),
                     Expanded(
                       flex: 4,
                       child: OutlinedButton.icon(
-                        onPressed: state.isUploading
-                            ? null
-                            : () => cubit.pickAudioFile(),
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(14),
-                          ),
+                        onPressed:
+                            state.isUploading ? null : cubit.pickAudioFile,
+                        icon: const Icon(
+                          FluentIcons.folder_open_20_regular,
+                          size: 18,
                         ),
-                        icon: const Icon(FluentIcons.folder_open_20_regular, size: 18),
-                        label: const Text(
-                          "ফাইল বেছে নিন",
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                        label: const Text("ফাইল"),
                       ),
                     ),
                   ],
                 ),
               ],
-
               if (state.errorMessage != null) ...[
                 const Gap(8),
                 Text(
                   state.errorMessage!,
-                  style: const TextStyle(color: Colors.red, fontSize: 12),
                   textAlign: TextAlign.center,
+                  style: TextStyle(color: p.danger, fontSize: 12),
                 ),
               ],
-
               if (state.successMessage != null) ...[
                 const Gap(8),
                 Text(
                   state.successMessage!,
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Colors.green.shade800,
-                    fontWeight: FontWeight.bold,
+                    color: p.success,
+                    fontWeight: FontWeight.w700,
                     fontSize: 12,
                   ),
-                  textAlign: TextAlign.center,
                 ),
               ],
-
               const Gap(14),
-
-              // Upload Action or Advance Button
-              if (state.isUploading) ...[
+              if (state.isUploading)
                 Column(
                   children: [
                     LinearProgressIndicator(
-                      value: state.uploadProgress > 0 ? state.uploadProgress : null,
+                      value:
+                          state.uploadProgress > 0 ? state.uploadProgress : null,
                       borderRadius: BorderRadius.circular(8),
+                      color: p.emerald,
                     ),
                     const Gap(6),
                     Text(
-                      "আপলোড হচ্ছে... ${(state.uploadProgress * 100).toInt()}%",
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.hintColor,
+                      "সংরক্ষণ হচ্ছে... ${(state.uploadProgress * 100).toInt()}%",
+                      style: TextStyle(fontSize: 12, color: p.mutedInk),
+                    ),
+                  ],
+                )
+              else
+                Row(
+                  children: [
+                    Expanded(
+                      child: FilledButton.icon(
+                        onPressed: file == null
+                            ? null
+                            : () => cubit.saveLocalAudio(
+                                  trackId: widget.trackId,
+                                  lessonId: widget.lessonId,
+                                  itemId: item.itemId,
+                                ),
+                        icon: const Icon(
+                          FluentIcons.save_20_filled,
+                          size: 18,
+                        ),
+                        label: const Text("অফলাইনে সেভ"),
+                      ),
+                    ),
+                    const Gap(8),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: file == null
+                            ? null
+                            : () => cubit.uploadAudio(
+                                  trackId: widget.trackId,
+                                  lessonId: widget.lessonId,
+                                  itemId: item.itemId,
+                                ),
+                        icon: const Icon(
+                          FluentIcons.cloud_arrow_up_20_regular,
+                          size: 18,
+                        ),
+                        label: const Text("ক্লাউডে আপলোড"),
                       ),
                     ),
                   ],
                 ),
-              ] else ...[
-                FilledButton.icon(
-                  onPressed: file == null
-                      ? null
-                      : () => cubit.uploadAudio(
-                            trackId: widget.trackId,
-                            lessonId: widget.lessonId,
-                            itemId: item.itemId,
-                          ),
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                  ),
-                  icon: const Icon(FluentIcons.cloud_arrow_up_24_filled),
-                  label: Text(
-                    currentAudioUrl != null
-                        ? "নতুন ভার্সনে আপডেট করুন (v${currentVersion + 1})"
-                        : "আপলোড ও লাইভ করুন",
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14,
-                    ),
-                  ),
-                ),
-              ],
-
-              const Gap(10),
-
-              // Bottom Quick Next / Finish Navigation
+              const Gap(8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   TextButton.icon(
-                    onPressed: _currentIndex > 0
-                        ? () => _goToPrevious(cubit)
-                        : null,
+                    onPressed:
+                        _currentIndex > 0 ? () => _goToPrevious(cubit) : null,
                     icon: const Icon(Icons.chevron_left_rounded),
                     label: const Text("পূর্ববর্তী হরফ"),
                   ),

@@ -3,16 +3,24 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_en
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
 
 abstract class IQaidaAdminRepository {
-  /// Checks whether the currently logged-in user is an authorized Qaida admin.
+  /// Checks whether the user has an optional cloud-publishing Qari email configured.
   Future<bool> checkIsAdmin();
 
-  /// Real-time stream of admin authorization status based on auth state changes.
+  /// Real-time stream of admin/teacher status.
   Stream<bool> watchIsAdmin();
 
-  /// Current signed-in admin email address, if any.
+  /// Current configured Qari email address, if any.
   String? get currentAdminEmail;
 
-  /// Uploads audio for a specific item and updates the Firebase Realtime DB manifest.
+  /// Saves a teacher recording 100% locally on disk (works completely offline).
+  Future<QaidaAudioEntry> saveLocalItemAudio({
+    required String trackId,
+    required String lessonId,
+    required String itemId,
+    required File audioFile,
+  });
+
+  /// Uploads audio for a specific item to Cloudflare R2 and caches locally.
   Future<QaidaAudioEntry> uploadItemAudio({
     required String trackId,
     required String lessonId,

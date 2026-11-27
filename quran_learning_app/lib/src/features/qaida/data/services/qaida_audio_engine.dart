@@ -1,10 +1,10 @@
 import "dart:async";
 import "dart:io";
-import "package:quran_learning/src/features/qaida/data/datasources/qaida_audio_cache_ds.dart";
-import "package:quran_learning/src/features/qaida/domain/adapters/qaida_host_bridge.dart";
 import "package:flutter/foundation.dart";
 import "package:injectable/injectable.dart";
 import "package:just_audio/just_audio.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_audio_cache_ds.dart";
+import "package:quran_learning/src/features/qaida/domain/adapters/qaida_host_bridge.dart";
 
 @lazySingleton
 class QaidaAudioEngine {
@@ -22,11 +22,11 @@ class QaidaAudioEngine {
 
   String? _currentlyPlayingItemId;
   double _currentSpeed = 1.0;
-  int _repeatCount = 1; // 1 = play once, 3 = 3x, 5 = 5x, -1 = infinite
+  int _repeatCount = 1;
   int _currentIteration = 0;
   bool _isDisposed = false;
   bool _isSequencePlaying = false;
-  Completer<void>? _sequenceCompleter;
+  int _playRequestSeq = 0;
 
   QaidaAudioEngine(this._hostBridge, this._cacheDataSource) {
     _initListeners();
@@ -71,85 +71,106 @@ class QaidaAudioEngine {
     }
   }
 
-  // ─── Single Item Playback ───────────────────────────────────────────────
+  // ─── Single Item Playback (Cache-First, Single-Flight) ──────────────────
 
-  /// Plays a single Qaida item pronunciation.
-  /// Resolves from local cache if available; otherwise streams and caches in background.
   Future<bool> playItem({
+    String? trackId,
     required String lessonId,
     required String itemId,
     String? audioUrl,
     int version = 1,
     String ext = "m4a",
+    double? temporarySpeed,
   }) async {
-    // 1. Pause any running Quran recitation in the host app
+    final requestToken = ++_playRequestSeq;
+    final resolvedTrack =
+        trackId ?? QaidaAudioCacheDataSource.inferTrackId(lessonId);
+
     await _hostBridge.pauseExternalAudio();
 
-    // 2. Stop sequence playback if another single item is tapped
     if (_isSequencePlaying) {
-      stopSequence();
+      _isSequencePlaying = false;
     }
 
     _currentlyPlayingItemId = itemId;
     _currentIteration = 1;
-    _activeItemIdController.add(itemId);
+    if (!_isDisposed) _activeItemIdController.add(itemId);
 
     try {
-      // Check local cache first
-      final File? cachedFile = await _cacheDataSource.getCachedAudioFile(
+      // 1. Check local teacher recording OR local disk cache first
+      File? localFile = await _cacheDataSource.resolvePlayableFile(
+        trackId: resolvedTrack,
         lessonId: lessonId,
         itemId: itemId,
         version: version,
         ext: ext,
       );
 
-      if (cachedFile != null) {
-        await _player.stop();
-        await _player.setFilePath(cachedFile.path);
-        await _player.setSpeed(_currentSpeed);
-        await _player.play();
+      if (requestToken != _playRequestSeq || _isDisposed) return false;
+
+      if (localFile != null) {
+        await _playFromFile(
+          localFile,
+          speed: temporarySpeed ?? _currentSpeed,
+        );
         return true;
       }
 
-      // If not cached, but URL is provided, stream and cache simultaneously
+      // 2. If not cached and URL exists, download via single-flight cache first
       if (audioUrl != null && audioUrl.isNotEmpty) {
-        await _player.stop();
-        await _player.setUrl(audioUrl);
-        await _player.setSpeed(_currentSpeed);
-        await _player.play();
+        try {
+          localFile = await _cacheDataSource
+              .downloadAndCacheAudio(
+                url: audioUrl,
+                trackId: resolvedTrack,
+                lessonId: lessonId,
+                itemId: itemId,
+                version: version,
+                ext: ext,
+              )
+              .timeout(const Duration(seconds: 6));
 
-        // Background download into local cache for next time
-        _cacheDataSource
-            .downloadAndCacheAudio(
-              url: audioUrl,
-              lessonId: lessonId,
-              itemId: itemId,
-              version: version,
-              ext: ext,
-            )
-            .catchError((e) {
-              debugPrint("Background audio caching error ($itemId): $e");
-              return File("");
-            });
-        return true;
+          if (requestToken != _playRequestSeq || _isDisposed) return false;
+
+          await _playFromFile(
+            localFile,
+            speed: temporarySpeed ?? _currentSpeed,
+          );
+          return true;
+        } catch (_) {
+          if (requestToken != _playRequestSeq || _isDisposed) return false;
+          // Fallback to direct stream if cache download timed out or failed
+          await _player.stop();
+          await _player.setUrl(audioUrl);
+          await _player.setSpeed(temporarySpeed ?? _currentSpeed);
+          await _player.play();
+          return true;
+        }
       }
 
-      // No audio available
       _currentlyPlayingItemId = null;
-      _activeItemIdController.add(null);
+      if (!_isDisposed) _activeItemIdController.add(null);
       return false;
     } catch (e) {
       debugPrint("Error playing Qaida audio ($itemId): $e");
-      _currentlyPlayingItemId = null;
-      _activeItemIdController.add(null);
+      if (requestToken == _playRequestSeq && !_isDisposed) {
+        _currentlyPlayingItemId = null;
+        _activeItemIdController.add(null);
+      }
       return false;
     }
   }
 
-  void _handlePlaybackCompleted() async {
-    if (_isSequencePlaying) return; // Handled by sequence loop
+  Future<void> _playFromFile(File file, {required double speed}) async {
+    await _player.stop();
+    await _player.setFilePath(file.path);
+    await _player.setSpeed(speed);
+    await _player.play();
+  }
 
-    // Check repeat logic for single item
+  void _handlePlaybackCompleted() async {
+    if (_isSequencePlaying || _isDisposed) return;
+
     if (_repeatCount == -1 || _currentIteration < _repeatCount) {
       _currentIteration++;
       try {
@@ -159,15 +180,14 @@ class QaidaAudioEngine {
       } catch (_) {}
     }
 
-    // Finished all repeats
     _currentlyPlayingItemId = null;
-    _activeItemIdController.add(null);
+    if (!_isDisposed) _activeItemIdController.add(null);
   }
 
-  // ─── Sequence Auto-Play ─────────────────────────────────────────────────
+  // ─── Sequence Auto-Play with Lookahead Prefetch ─────────────────────────
 
-  /// Plays a sequence of tiles automatically (Lesson Auto-Play).
   Future<void> playLessonSequence({
+    String? trackId,
     required String lessonId,
     required List<String> itemIds,
     required Map<String, String?> itemAudioUrls,
@@ -176,94 +196,141 @@ class QaidaAudioEngine {
     void Function()? onSequenceCompleted,
   }) async {
     if (itemIds.isEmpty) return;
+    final resolvedTrack =
+        trackId ?? QaidaAudioCacheDataSource.inferTrackId(lessonId);
+    final seqToken = ++_playRequestSeq;
+
     await _hostBridge.pauseExternalAudio();
-
     _isSequencePlaying = true;
-    _sequenceCompleter = Completer<void>();
 
-    for (final id in itemIds) {
-      if (!_isSequencePlaying) break;
+    for (int i = 0; i < itemIds.length; i++) {
+      if (!_isSequencePlaying || seqToken != _playRequestSeq || _isDisposed) {
+        break;
+      }
 
+      final id = itemIds[i];
       final url = itemAudioUrls[id];
       final version = itemVersions?[id] ?? 1;
 
       onItemStarted?.call(id);
       _currentlyPlayingItemId = id;
-      _activeItemIdController.add(id);
+      if (!_isDisposed) _activeItemIdController.add(id);
 
-      File? cachedFile = await _cacheDataSource.getCachedAudioFile(
+      // Silently prefetch next 2 items in background
+      _prefetchAhead(
+        trackId: resolvedTrack,
+        lessonId: lessonId,
+        itemIds: itemIds,
+        startIndex: i + 1,
+        count: 2,
+        itemAudioUrls: itemAudioUrls,
+        itemVersions: itemVersions,
+      );
+
+      File? localFile = await _cacheDataSource.resolvePlayableFile(
+        trackId: resolvedTrack,
         lessonId: lessonId,
         itemId: id,
         version: version,
       );
 
+      if (!_isSequencePlaying || seqToken != _playRequestSeq || _isDisposed) {
+        break;
+      }
+
       try {
-        await _player.stop();
-        if (cachedFile != null) {
-          await _player.setFilePath(cachedFile.path);
-        } else if (url != null && url.isNotEmpty) {
-          await _player.setUrl(url);
-          // Background cache
-          _cacheDataSource.downloadAndCacheAudio(
+        if (localFile == null && url != null && url.isNotEmpty) {
+          localFile = await _cacheDataSource.downloadAndCacheAudio(
             url: url,
+            trackId: resolvedTrack,
             lessonId: lessonId,
             itemId: id,
             version: version,
-          ).catchError((_) => File(""));
+          );
+        }
+
+        if (!_isSequencePlaying || seqToken != _playRequestSeq || _isDisposed) {
+          break;
+        }
+
+        await _player.stop();
+        if (localFile != null) {
+          await _player.setFilePath(localFile.path);
+        } else if (url != null && url.isNotEmpty) {
+          await _player.setUrl(url);
         } else {
-          // Skip if missing audio
-          await Future.delayed(const Duration(milliseconds: 600));
+          await Future.delayed(const Duration(milliseconds: 500));
           continue;
         }
 
         await _player.setSpeed(_currentSpeed);
         await _player.play();
 
-        // Wait until completion or cancelled
         await _player.playerStateStream.firstWhere(
           (s) =>
               s.processingState == ProcessingState.completed ||
-              !_isSequencePlaying,
+              !_isSequencePlaying ||
+              seqToken != _playRequestSeq,
         );
 
-        // Gentle pause between tiles
-        if (_isSequencePlaying) {
-          await Future.delayed(const Duration(milliseconds: 350));
+        if (_isSequencePlaying && seqToken == _playRequestSeq) {
+          await Future.delayed(const Duration(milliseconds: 300));
         }
       } catch (e) {
         debugPrint("Sequence item error ($id): $e");
       }
     }
 
-    _isSequencePlaying = false;
-    _currentlyPlayingItemId = null;
-    _activeItemIdController.add(null);
-    onSequenceCompleted?.call();
-    _sequenceCompleter?.complete();
+    if (seqToken == _playRequestSeq) {
+      _isSequencePlaying = false;
+      _currentlyPlayingItemId = null;
+      if (!_isDisposed) _activeItemIdController.add(null);
+      onSequenceCompleted?.call();
+    }
+  }
+
+  void _prefetchAhead({
+    required String trackId,
+    required String lessonId,
+    required List<String> itemIds,
+    required int startIndex,
+    required int count,
+    required Map<String, String?> itemAudioUrls,
+    Map<String, int>? itemVersions,
+  }) {
+    final end = (startIndex + count).clamp(0, itemIds.length);
+    for (int j = startIndex; j < end; j++) {
+      final nextId = itemIds[j];
+      final nextUrl = itemAudioUrls[nextId];
+      if (nextUrl != null && nextUrl.isNotEmpty) {
+        final nextVer = itemVersions?[nextId] ?? 1;
+        _cacheDataSource
+            .downloadAndCacheAudio(
+              url: nextUrl,
+              trackId: trackId,
+              lessonId: lessonId,
+              itemId: nextId,
+              version: nextVer,
+            )
+            .catchError((_) => File(""));
+      }
+    }
   }
 
   void stopSequence() {
+    _playRequestSeq++;
     _isSequencePlaying = false;
     _player.stop();
     _currentlyPlayingItemId = null;
-    _activeItemIdController.add(null);
+    if (!_isDisposed) _activeItemIdController.add(null);
   }
 
-  // ─── Basic Playback Controls ────────────────────────────────────────────
-
-  Future<void> pause() async {
-    await _player.pause();
-  }
-
-  Future<void> resume() async {
-    await _player.play();
-  }
+  Future<void> pause() async => _player.pause();
+  Future<void> resume() async => _player.play();
 
   Future<void> stop() async {
     stopSequence();
     await _player.stop();
-    _currentlyPlayingItemId = null;
-    _activeItemIdController.add(null);
   }
 
   Future<void> dispose() async {

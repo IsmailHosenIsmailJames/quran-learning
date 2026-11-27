@@ -24,6 +24,8 @@ import 'package:quran_learning/src/features/qaida/data/datasources/qaida_manifes
     as _i760;
 import 'package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart'
     as _i215;
+import 'package:quran_learning/src/features/qaida/data/datasources/qaida_teacher_local_ds.dart'
+    as _i616;
 import 'package:quran_learning/src/features/qaida/data/datasources/storage/cloudflare_r2_audio_uploader.dart'
     as _i888;
 import 'package:quran_learning/src/features/qaida/data/datasources/storage/qaida_audio_uploader.dart'
@@ -54,6 +56,8 @@ import 'package:quran_learning/src/features/qaida/domain/usecases/upload_qaida_i
     as _i260;
 import 'package:quran_learning/src/features/qaida/domain/usecases/watch_audio_manifest_usecase.dart'
     as _i644;
+import 'package:quran_learning/src/features/qaida/presentation/cubit/app_preferences_cubit.dart'
+    as _i840;
 import 'package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_cubit.dart'
     as _i562;
 import 'package:quran_learning/src/features/qaida/presentation/cubit/qaida_home_cubit.dart'
@@ -78,12 +82,15 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i539.QaidaAudioCacheDataSource());
     gh.lazySingleton<_i518.QaidaCurriculumLocalDataSource>(
         () => _i518.QaidaCurriculumLocalDataSource());
-    gh.lazySingleton<_i242.QaidaCurriculumRemoteDataSource>(
-        () => _i242.QaidaCurriculumRemoteDataSource());
     gh.lazySingleton<_i760.QaidaManifestRemoteDataSource>(
         () => _i760.QaidaManifestRemoteDataSource());
     gh.lazySingleton<_i215.QaidaProgressHiveDataSource>(
         () => _i215.QaidaProgressHiveDataSource());
+    gh.lazySingleton<_i616.QaidaTeacherLocalDataSource>(
+        () => _i616.QaidaTeacherLocalDataSource());
+    gh.lazySingleton<_i242.QaidaCurriculumRemoteDataSource>(() =>
+        _i242.QaidaCurriculumRemoteDataSource(
+            gh<_i215.QaidaProgressHiveDataSource>()));
     gh.lazySingleton<_i803.QaidaHostBridge>(() =>
         _i855.StandaloneQaidaHostBridge(
             gh<_i215.QaidaProgressHiveDataSource>()));
@@ -93,12 +100,6 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i803.QaidaHostBridge>(),
           gh<_i539.QaidaAudioCacheDataSource>(),
         ));
-    gh.lazySingleton<_i393.IQaidaAdminRepository>(
-        () => _i986.QaidaAdminRepositoryImpl(
-              gh<_i803.QaidaHostBridge>(),
-              gh<_i760.QaidaManifestRemoteDataSource>(),
-              gh<_i820.IQaidaAudioUploader>(),
-            ));
     gh.lazySingleton<_i826.IQaidaRepository>(() => _i368.QaidaRepositoryImpl(
           gh<_i518.QaidaCurriculumLocalDataSource>(),
           gh<_i242.QaidaCurriculumRemoteDataSource>(),
@@ -107,6 +108,14 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i539.QaidaAudioCacheDataSource>(),
           gh<_i301.QaidaAudioEngine>(),
         ));
+    gh.lazySingleton<_i393.IQaidaAdminRepository>(
+        () => _i986.QaidaAdminRepositoryImpl(
+              gh<_i803.QaidaHostBridge>(),
+              gh<_i760.QaidaManifestRemoteDataSource>(),
+              gh<_i820.IQaidaAudioUploader>(),
+              gh<_i539.QaidaAudioCacheDataSource>(),
+              gh<_i215.QaidaProgressHiveDataSource>(),
+            ));
     gh.lazySingleton<_i887.DownloadQaidaLessonUseCase>(
         () => _i887.DownloadQaidaLessonUseCase(gh<_i826.IQaidaRepository>()));
     gh.lazySingleton<_i253.GetLessonDetailUseCase>(
@@ -117,25 +126,34 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i904.SaveLessonProgressUseCase(gh<_i826.IQaidaRepository>()));
     gh.lazySingleton<_i644.WatchAudioManifestUseCase>(
         () => _i644.WatchAudioManifestUseCase(gh<_i826.IQaidaRepository>()));
-    gh.factory<_i320.QaidaHomeCubit>(() => _i320.QaidaHomeCubit(
-          gh<_i275.GetQaidaTracksUseCase>(),
-          gh<_i253.GetLessonDetailUseCase>(),
-          gh<_i826.IQaidaRepository>(),
+    gh.factory<_i254.QaidaQuizCubit>(() => _i254.QaidaQuizCubit(
+          gh<_i301.QaidaAudioEngine>(),
+          gh<_i904.SaveLessonProgressUseCase>(),
+          gh<_i215.QaidaProgressHiveDataSource>(),
         ));
     gh.factory<_i295.QaidaLessonCubit>(() => _i295.QaidaLessonCubit(
           gh<_i826.IQaidaRepository>(),
           gh<_i301.QaidaAudioEngine>(),
-          gh<_i644.WatchAudioManifestUseCase>(),
           gh<_i904.SaveLessonProgressUseCase>(),
           gh<_i887.DownloadQaidaLessonUseCase>(),
+          gh<_i215.QaidaProgressHiveDataSource>(),
+          gh<_i760.QaidaManifestRemoteDataSource>(),
+        ));
+    gh.lazySingleton<_i840.AppPreferencesCubit>(() => _i840.AppPreferencesCubit(
+          gh<_i215.QaidaProgressHiveDataSource>(),
+          gh<_i301.QaidaAudioEngine>(),
         ));
     gh.lazySingleton<_i258.CheckQaidaAdminUseCase>(
         () => _i258.CheckQaidaAdminUseCase(gh<_i393.IQaidaAdminRepository>()));
     gh.lazySingleton<_i260.UploadQaidaItemAudioUseCase>(() =>
         _i260.UploadQaidaItemAudioUseCase(gh<_i393.IQaidaAdminRepository>()));
-    gh.factory<_i254.QaidaQuizCubit>(() => _i254.QaidaQuizCubit(
-          gh<_i301.QaidaAudioEngine>(),
-          gh<_i904.SaveLessonProgressUseCase>(),
+    gh.factory<_i320.QaidaHomeCubit>(() => _i320.QaidaHomeCubit(
+          gh<_i275.GetQaidaTracksUseCase>(),
+          gh<_i253.GetLessonDetailUseCase>(),
+          gh<_i826.IQaidaRepository>(),
+          gh<_i215.QaidaProgressHiveDataSource>(),
+          gh<_i539.QaidaAudioCacheDataSource>(),
+          gh<_i760.QaidaManifestRemoteDataSource>(),
         ));
     gh.factory<_i562.QaidaAdminCubit>(() => _i562.QaidaAdminCubit(
           gh<_i258.CheckQaidaAdminUseCase>(),

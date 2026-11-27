@@ -1,3 +1,8 @@
+import "dart:async";
+import "dart:math";
+import "package:dio/dio.dart";
+import "package:flutter/foundation.dart";
+import "package:injectable/injectable.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_audio_cache_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_curriculum_local_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_curriculum_remote_ds.dart";
@@ -11,9 +16,6 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.d
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson_progress.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_track.dart";
 import "package:quran_learning/src/features/qaida/domain/repositories/i_qaida_repository.dart";
-import "package:dio/dio.dart";
-import "package:flutter/foundation.dart";
-import "package:injectable/injectable.dart";
 
 @LazySingleton(as: IQaidaRepository)
 class QaidaRepositoryImpl implements IQaidaRepository {
@@ -46,7 +48,6 @@ class QaidaRepositoryImpl implements IQaidaRepository {
       lessonFileName: lessonFileName,
     );
 
-    // Fetch custom items added by Qari / Reciter (from remote or local Hive cache)
     try {
       final customItems = await _curriculumRemoteDs.getCustomLessonItems(
         trackId: trackId,
@@ -54,7 +55,6 @@ class QaidaRepositoryImpl implements IQaidaRepository {
       );
 
       if (customItems.isNotEmpty) {
-        // Merge base items with custom items, deduplicated by itemId
         final Map<String, QaidaItem> itemMap = {};
         for (final item in baseLesson.items) {
           itemMap[item.itemId] = item;
@@ -68,7 +68,9 @@ class QaidaRepositoryImpl implements IQaidaRepository {
         return baseLesson.copyWith(items: mergedItems);
       }
     } catch (e) {
-      debugPrint("Warning merging custom items for lesson ${baseLesson.lessonId}: $e");
+      debugPrint(
+        "Warning merging local custom items for lesson ${baseLesson.lessonId}: $e",
+      );
     }
 
     return baseLesson;
@@ -113,7 +115,9 @@ class QaidaRepositoryImpl implements IQaidaRepository {
       _curriculumRemoteDs.getMakhrajPresets();
 
   @override
-  Future<Map<String, List<QaidaItem>>> getAllCustomLessonItems(String trackId) =>
+  Future<Map<String, List<QaidaItem>>> getAllCustomLessonItems(
+    String trackId,
+  ) =>
       _curriculumRemoteDs.getAllCustomLessonItems(trackId);
 
   @override
@@ -147,11 +151,15 @@ class QaidaRepositoryImpl implements IQaidaRepository {
       );
 
   @override
-  Future<Map<String, QaidaAudioEntry>> getLessonAudioManifest(String lessonId) =>
+  Future<Map<String, QaidaAudioEntry>> getLessonAudioManifest(
+    String lessonId,
+  ) =>
       _manifestRemoteDs.getLessonManifest(lessonId);
 
   @override
-  Stream<Map<String, QaidaAudioEntry>> watchLessonAudioManifest(String lessonId) =>
+  Stream<Map<String, QaidaAudioEntry>> watchLessonAudioManifest(
+    String lessonId,
+  ) =>
       _manifestRemoteDs.watchLessonManifest(lessonId);
 
   @override
@@ -219,36 +227,58 @@ class QaidaRepositoryImpl implements IQaidaRepository {
     );
   }
 
+  /// Downloads all remote audio entries in a lesson with a concurrency pool of 4.
   @override
   Future<void> downloadLessonAudio({
     required String lessonId,
     required Map<String, QaidaAudioEntry> entries,
-    void Function(double progress, int downloadedCount, int totalCount)? onProgress,
+    void Function(double progress, int downloadedCount, int totalCount)?
+        onProgress,
     CancelToken? cancelToken,
   }) async {
-    final total = entries.length;
-    if (total == 0) return;
+    final list = entries.entries.toList();
+    final total = list.length;
+    if (total == 0) {
+      onProgress?.call(1.0, 0, 0);
+      return;
+    }
 
-    int downloaded = 0;
-    for (final entry in entries.entries) {
-      if (cancelToken?.isCancelled == true) break;
-      final itemId = entry.key;
-      final audioEntry = entry.value;
+    final trackId = QaidaAudioCacheDataSource.inferTrackId(lessonId);
+    int completed = 0;
+    int nextIndex = 0;
+    final workerCount = min(4, total);
 
-      try {
-        await _audioCacheDs.downloadAndCacheAudio(
-          url: audioEntry.url,
-          lessonId: lessonId,
-          itemId: itemId,
-          version: audioEntry.version,
-          cancelToken: cancelToken,
-        );
-        downloaded++;
-        onProgress?.call(downloaded / total, downloaded, total);
-      } catch (e) {
-        debugPrint("Error downloading $itemId: $e");
+    Future<void> runWorker() async {
+      while (true) {
+        if (cancelToken?.isCancelled == true) break;
+        final idx = nextIndex++;
+        if (idx >= total) break;
+
+        final entry = list[idx];
+        final itemId = entry.key;
+        final audioEntry = entry.value;
+
+        try {
+          await _audioCacheDs.downloadAndCacheAudio(
+            url: audioEntry.url,
+            trackId: trackId,
+            lessonId: lessonId,
+            itemId: itemId,
+            version: audioEntry.version,
+            cancelToken: cancelToken,
+          );
+        } catch (e) {
+          if (e is! DioException || e.type != DioExceptionType.cancel) {
+            debugPrint("Error downloading $itemId: $e");
+          }
+        } finally {
+          completed++;
+          onProgress?.call(completed / total, completed, total);
+        }
       }
     }
+
+    await Future.wait(List.generate(workerCount, (_) => runWorker()));
   }
 
   @override

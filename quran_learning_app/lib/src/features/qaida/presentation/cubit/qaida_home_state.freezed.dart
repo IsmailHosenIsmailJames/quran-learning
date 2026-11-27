@@ -24,6 +24,10 @@ mixin _$QaidaHomeState {
   int get overallCompletedItems;
   int get overallTotalItems;
   double get overallMasteryPercent;
+  LearningStats get stats;
+  Map<String, LessonAudioCacheStatus> get cacheStatusMap;
+  int get weakItemsTotal;
+  int get bookmarkCount;
   String? get errorMessage;
 
   /// Create a copy of QaidaHomeState
@@ -59,6 +63,14 @@ mixin _$QaidaHomeState {
             (identical(
                     other.overallMasteryPercent, _this.overallMasteryPercent) ||
                 other.overallMasteryPercent == _this.overallMasteryPercent) &&
+            (identical(other.stats, _this.stats) ||
+                other.stats == _this.stats) &&
+            const DeepCollectionEquality()
+                .equals(other.cacheStatusMap, _this.cacheStatusMap) &&
+            (identical(other.weakItemsTotal, _this.weakItemsTotal) ||
+                other.weakItemsTotal == _this.weakItemsTotal) &&
+            (identical(other.bookmarkCount, _this.bookmarkCount) ||
+                other.bookmarkCount == _this.bookmarkCount) &&
             (identical(other.errorMessage, _this.errorMessage) ||
                 other.errorMessage == _this.errorMessage));
   }
@@ -77,13 +89,17 @@ mixin _$QaidaHomeState {
         _this.overallCompletedItems,
         _this.overallTotalItems,
         _this.overallMasteryPercent,
+        _this.stats,
+        const DeepCollectionEquality().hash(_this.cacheStatusMap),
+        _this.weakItemsTotal,
+        _this.bookmarkCount,
         _this.errorMessage);
   }
 
   @override
   String toString() {
     final _this = this as QaidaHomeState;
-    return 'QaidaHomeState(isLoading: ${_this.isLoading}, tracks: ${_this.tracks}, selectedTrackId: ${_this.selectedTrackId}, lessons: ${_this.lessons}, progressMap: ${_this.progressMap}, lastLessonId: ${_this.lastLessonId}, overallCompletedItems: ${_this.overallCompletedItems}, overallTotalItems: ${_this.overallTotalItems}, overallMasteryPercent: ${_this.overallMasteryPercent}, errorMessage: ${_this.errorMessage})';
+    return 'QaidaHomeState(isLoading: ${_this.isLoading}, tracks: ${_this.tracks}, selectedTrackId: ${_this.selectedTrackId}, lessons: ${_this.lessons}, progressMap: ${_this.progressMap}, lastLessonId: ${_this.lastLessonId}, overallCompletedItems: ${_this.overallCompletedItems}, overallTotalItems: ${_this.overallTotalItems}, overallMasteryPercent: ${_this.overallMasteryPercent}, stats: ${_this.stats}, cacheStatusMap: ${_this.cacheStatusMap}, weakItemsTotal: ${_this.weakItemsTotal}, bookmarkCount: ${_this.bookmarkCount}, errorMessage: ${_this.errorMessage})';
   }
 }
 
@@ -103,6 +119,10 @@ abstract mixin class $QaidaHomeStateCopyWith<$Res> {
       int overallCompletedItems,
       int overallTotalItems,
       double overallMasteryPercent,
+      LearningStats stats,
+      Map<String, LessonAudioCacheStatus> cacheStatusMap,
+      int weakItemsTotal,
+      int bookmarkCount,
       String? errorMessage});
 }
 
@@ -128,6 +148,10 @@ class _$QaidaHomeStateCopyWithImpl<$Res>
     Object? overallCompletedItems = null,
     Object? overallTotalItems = null,
     Object? overallMasteryPercent = null,
+    Object? stats = null,
+    Object? cacheStatusMap = null,
+    Object? weakItemsTotal = null,
+    Object? bookmarkCount = null,
     Object? errorMessage = freezed,
   }) {
     return _then(QaidaHomeState(
@@ -167,6 +191,22 @@ class _$QaidaHomeStateCopyWithImpl<$Res>
           ? _self.overallMasteryPercent
           : overallMasteryPercent // ignore: cast_nullable_to_non_nullable
               as double,
+      stats: null == stats
+          ? _self.stats
+          : stats // ignore: cast_nullable_to_non_nullable
+              as LearningStats,
+      cacheStatusMap: null == cacheStatusMap
+          ? _self.cacheStatusMap
+          : cacheStatusMap // ignore: cast_nullable_to_non_nullable
+              as Map<String, LessonAudioCacheStatus>,
+      weakItemsTotal: null == weakItemsTotal
+          ? _self.weakItemsTotal
+          : weakItemsTotal // ignore: cast_nullable_to_non_nullable
+              as int,
+      bookmarkCount: null == bookmarkCount
+          ? _self.bookmarkCount
+          : bookmarkCount // ignore: cast_nullable_to_non_nullable
+              as int,
       errorMessage: freezed == errorMessage
           ? _self.errorMessage
           : errorMessage // ignore: cast_nullable_to_non_nullable
@@ -278,6 +318,10 @@ extension QaidaHomeStatePatterns on QaidaHomeState {
             int overallCompletedItems,
             int overallTotalItems,
             double overallMasteryPercent,
+            LearningStats stats,
+            Map<String, LessonAudioCacheStatus> cacheStatusMap,
+            int weakItemsTotal,
+            int bookmarkCount,
             String? errorMessage)?
         $default, {
     required TResult orElse(),
@@ -295,6 +339,10 @@ extension QaidaHomeStatePatterns on QaidaHomeState {
             _that.overallCompletedItems,
             _that.overallTotalItems,
             _that.overallMasteryPercent,
+            _that.stats,
+            _that.cacheStatusMap,
+            _that.weakItemsTotal,
+            _that.bookmarkCount,
             _that.errorMessage);
       case _:
         return orElse();
@@ -326,6 +374,10 @@ extension QaidaHomeStatePatterns on QaidaHomeState {
             int overallCompletedItems,
             int overallTotalItems,
             double overallMasteryPercent,
+            LearningStats stats,
+            Map<String, LessonAudioCacheStatus> cacheStatusMap,
+            int weakItemsTotal,
+            int bookmarkCount,
             String? errorMessage)
         $default,
   ) {
@@ -342,6 +394,10 @@ extension QaidaHomeStatePatterns on QaidaHomeState {
             _that.overallCompletedItems,
             _that.overallTotalItems,
             _that.overallMasteryPercent,
+            _that.stats,
+            _that.cacheStatusMap,
+            _that.weakItemsTotal,
+            _that.bookmarkCount,
             _that.errorMessage);
       case _:
         throw StateError('Unexpected subclass');
@@ -372,6 +428,10 @@ extension QaidaHomeStatePatterns on QaidaHomeState {
             int overallCompletedItems,
             int overallTotalItems,
             double overallMasteryPercent,
+            LearningStats stats,
+            Map<String, LessonAudioCacheStatus> cacheStatusMap,
+            int weakItemsTotal,
+            int bookmarkCount,
             String? errorMessage)?
         $default,
   ) {
@@ -388,6 +448,10 @@ extension QaidaHomeStatePatterns on QaidaHomeState {
             _that.overallCompletedItems,
             _that.overallTotalItems,
             _that.overallMasteryPercent,
+            _that.stats,
+            _that.cacheStatusMap,
+            _that.weakItemsTotal,
+            _that.bookmarkCount,
             _that.errorMessage);
       case _:
         return null;
@@ -408,10 +472,15 @@ class _QaidaHomeState implements QaidaHomeState {
       this.overallCompletedItems = 0,
       this.overallTotalItems = 0,
       this.overallMasteryPercent = 0.0,
+      this.stats = const LearningStats(),
+      Map<String, LessonAudioCacheStatus> cacheStatusMap = const {},
+      this.weakItemsTotal = 0,
+      this.bookmarkCount = 0,
       this.errorMessage})
       : _tracks = tracks,
         _lessons = lessons,
-        _progressMap = progressMap;
+        _progressMap = progressMap,
+        _cacheStatusMap = cacheStatusMap;
 
   @override
   @JsonKey()
@@ -458,6 +527,24 @@ class _QaidaHomeState implements QaidaHomeState {
   @JsonKey()
   final double overallMasteryPercent;
   @override
+  @JsonKey()
+  final LearningStats stats;
+  final Map<String, LessonAudioCacheStatus> _cacheStatusMap;
+  @override
+  @JsonKey()
+  Map<String, LessonAudioCacheStatus> get cacheStatusMap {
+    if (_cacheStatusMap is EqualUnmodifiableMapView) return _cacheStatusMap;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_cacheStatusMap);
+  }
+
+  @override
+  @JsonKey()
+  final int weakItemsTotal;
+  @override
+  @JsonKey()
+  final int bookmarkCount;
+  @override
   final String? errorMessage;
 
   /// Create a copy of QaidaHomeState
@@ -489,6 +576,13 @@ class _QaidaHomeState implements QaidaHomeState {
                 other.overallTotalItems == overallTotalItems) &&
             (identical(other.overallMasteryPercent, overallMasteryPercent) ||
                 other.overallMasteryPercent == overallMasteryPercent) &&
+            (identical(other.stats, stats) || other.stats == stats) &&
+            const DeepCollectionEquality()
+                .equals(other.cacheStatusMap, _cacheStatusMap) &&
+            (identical(other.weakItemsTotal, weakItemsTotal) ||
+                other.weakItemsTotal == weakItemsTotal) &&
+            (identical(other.bookmarkCount, bookmarkCount) ||
+                other.bookmarkCount == bookmarkCount) &&
             (identical(other.errorMessage, errorMessage) ||
                 other.errorMessage == errorMessage));
   }
@@ -506,12 +600,16 @@ class _QaidaHomeState implements QaidaHomeState {
         overallCompletedItems,
         overallTotalItems,
         overallMasteryPercent,
+        stats,
+        const DeepCollectionEquality().hash(_cacheStatusMap),
+        weakItemsTotal,
+        bookmarkCount,
         errorMessage);
   }
 
   @override
   String toString() {
-    return 'QaidaHomeState(isLoading: $isLoading, tracks: $tracks, selectedTrackId: $selectedTrackId, lessons: $lessons, progressMap: $progressMap, lastLessonId: $lastLessonId, overallCompletedItems: $overallCompletedItems, overallTotalItems: $overallTotalItems, overallMasteryPercent: $overallMasteryPercent, errorMessage: $errorMessage)';
+    return 'QaidaHomeState(isLoading: $isLoading, tracks: $tracks, selectedTrackId: $selectedTrackId, lessons: $lessons, progressMap: $progressMap, lastLessonId: $lastLessonId, overallCompletedItems: $overallCompletedItems, overallTotalItems: $overallTotalItems, overallMasteryPercent: $overallMasteryPercent, stats: $stats, cacheStatusMap: $cacheStatusMap, weakItemsTotal: $weakItemsTotal, bookmarkCount: $bookmarkCount, errorMessage: $errorMessage)';
   }
 }
 
@@ -533,6 +631,10 @@ abstract mixin class _$QaidaHomeStateCopyWith<$Res>
       int overallCompletedItems,
       int overallTotalItems,
       double overallMasteryPercent,
+      LearningStats stats,
+      Map<String, LessonAudioCacheStatus> cacheStatusMap,
+      int weakItemsTotal,
+      int bookmarkCount,
       String? errorMessage});
 }
 
@@ -558,6 +660,10 @@ class __$QaidaHomeStateCopyWithImpl<$Res>
     Object? overallCompletedItems = null,
     Object? overallTotalItems = null,
     Object? overallMasteryPercent = null,
+    Object? stats = null,
+    Object? cacheStatusMap = null,
+    Object? weakItemsTotal = null,
+    Object? bookmarkCount = null,
     Object? errorMessage = freezed,
   }) {
     return _then(_QaidaHomeState(
@@ -597,6 +703,22 @@ class __$QaidaHomeStateCopyWithImpl<$Res>
           ? _self.overallMasteryPercent
           : overallMasteryPercent // ignore: cast_nullable_to_non_nullable
               as double,
+      stats: null == stats
+          ? _self.stats
+          : stats // ignore: cast_nullable_to_non_nullable
+              as LearningStats,
+      cacheStatusMap: null == cacheStatusMap
+          ? _self._cacheStatusMap
+          : cacheStatusMap // ignore: cast_nullable_to_non_nullable
+              as Map<String, LessonAudioCacheStatus>,
+      weakItemsTotal: null == weakItemsTotal
+          ? _self.weakItemsTotal
+          : weakItemsTotal // ignore: cast_nullable_to_non_nullable
+              as int,
+      bookmarkCount: null == bookmarkCount
+          ? _self.bookmarkCount
+          : bookmarkCount // ignore: cast_nullable_to_non_nullable
+              as int,
       errorMessage: freezed == errorMessage
           ? _self.errorMessage
           : errorMessage // ignore: cast_nullable_to_non_nullable

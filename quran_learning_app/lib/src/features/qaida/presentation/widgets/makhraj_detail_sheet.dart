@@ -1,19 +1,29 @@
-import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
-import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
-import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
-import "package:quran_learning/src/features/qaida/presentation/widgets/add_lesson_item_sheet.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:flutter/material.dart";
-import "package:fluttertoast/fluttertoast.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:just_audio/just_audio.dart";
 import "package:path_provider/path_provider.dart";
+import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/theme/app_colors.dart";
+import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
+import "package:quran_learning/src/features/qaida/presentation/cubit/app_preferences_cubit.dart";
+import "package:quran_learning/src/features/qaida/presentation/screens/letter_tracing_screen.dart";
+import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
+import "package:quran_learning/src/features/qaida/presentation/widgets/add_lesson_item_sheet.dart";
 import "package:record/record.dart";
 
+/// Rich Focus Inspection Sheet for any Qaida item:
+/// Makhraj articulation, letter forms, normal & slow audio, self-record compare,
+/// bookmarking, tracing practice, and Teacher-only editing.
 class MakhrajDetailSheet extends StatefulWidget {
   final QaidaItem item;
   final String scriptType;
   final VoidCallback onPlayAudio;
+  final VoidCallback? onPlaySlowAudio;
   final QaidaLesson? lesson;
   final String? trackId;
 
@@ -22,6 +32,7 @@ class MakhrajDetailSheet extends StatefulWidget {
     required this.item,
     required this.scriptType,
     required this.onPlayAudio,
+    this.onPlaySlowAudio,
     this.lesson,
     this.trackId,
   });
@@ -31,6 +42,7 @@ class MakhrajDetailSheet extends StatefulWidget {
     required QaidaItem item,
     required String scriptType,
     required VoidCallback onPlayAudio,
+    VoidCallback? onPlaySlowAudio,
     QaidaLesson? lesson,
     String? trackId,
   }) {
@@ -42,6 +54,7 @@ class MakhrajDetailSheet extends StatefulWidget {
         item: item,
         scriptType: scriptType,
         onPlayAudio: onPlayAudio,
+        onPlaySlowAudio: onPlaySlowAudio,
         lesson: lesson,
         trackId: trackId,
       ),
@@ -55,14 +68,18 @@ class MakhrajDetailSheet extends StatefulWidget {
 class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
   final AudioRecorder _recorder = AudioRecorder();
   final AudioPlayer _userPlayer = AudioPlayer();
+  final QaidaProgressHiveDataSource _hiveDs =
+      getIt<QaidaProgressHiveDataSource>();
 
   bool _isRecording = false;
   String? _recordedFilePath;
   bool _isPlayingUserVoice = false;
+  bool _isBookmarked = false;
 
   @override
   void initState() {
     super.initState();
+    _loadBookmark();
     _userPlayer.playerStateStream.listen((state) {
       if (mounted) {
         setState(() {
@@ -71,6 +88,33 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
         });
       }
     });
+  }
+
+  Future<void> _loadBookmark() async {
+    final lessonId = widget.lesson?.lessonId ?? "";
+    if (lessonId.isEmpty) return;
+    final bookmarked =
+        await _hiveDs.isBookmarked(lessonId, widget.item.itemId);
+    if (mounted) setState(() => _isBookmarked = bookmarked);
+  }
+
+  Future<void> _toggleBookmark() async {
+    final lessonId = widget.lesson?.lessonId ?? "";
+    if (lessonId.isEmpty) return;
+    final next = await _hiveDs.toggleBookmark(lessonId, widget.item.itemId);
+    if (mounted) {
+      setState(() => _isBookmarked = next);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            next
+                ? "বুকমার্কে সংরক্ষিত হয়েছে"
+                : "বুকমার্ক থেকে সরানো হয়েছে",
+          ),
+          duration: const Duration(seconds: 1),
+        ),
+      );
+    }
   }
 
   @override
@@ -82,7 +126,6 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
 
   Future<void> _toggleRecording() async {
     if (_isRecording) {
-      // Stop recording
       final path = await _recorder.stop();
       if (mounted) {
         setState(() {
@@ -91,7 +134,6 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
         });
       }
     } else {
-      // Start recording
       if (await _recorder.hasPermission()) {
         final tempDir = await getTemporaryDirectory();
         final path =
@@ -103,8 +145,10 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
             _recordedFilePath = null;
           });
         }
-      } else {
-        Fluttertoast.showToast(msg: "মাইক্রোফোন পারমিশন প্রয়োজন");
+      } else if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("মাইক্রোফোন ব্যবহারের অনুমতি প্রয়োজন")),
+        );
       }
     }
   }
@@ -122,20 +166,22 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final primaryColor = theme.colorScheme.primary;
+    final p = context.palette;
+    final isTeacherMode =
+        context.watch<AppPreferencesCubit>().state.isTeacherMode;
 
     final arabicText = qaidaArabicText(widget.item, widget.scriptType);
     final fontFamily = qaidaArabicFontFamily(widget.scriptType);
-
     final makhraj = widget.item.makhraj;
     final forms = widget.item.forms;
 
     return Container(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.of(context).size.height * 0.9,
+      ),
       decoration: BoxDecoration(
-        color: theme.scaffoldBackgroundColor,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        color: p.paper,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
       child: SafeArea(
@@ -145,51 +191,48 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Bottom sheet drag handle
               Center(
                 child: Container(
-                  width: 44,
-                  height: 4.5,
+                  width: 42,
+                  height: 4,
                   decoration: BoxDecoration(
-                    color: theme.dividerColor.withValues(alpha: 0.4),
+                    color: p.border,
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
               ),
               const Gap(16),
 
-              // Header Row: Character & Name
+              // Header: Arabic Specimen + Name + Audio / Bookmark
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Prominent Arabic Character
                   Container(
-                    width: 72,
-                    height: 72,
+                    width: 78,
+                    height: 78,
+                    padding: const EdgeInsets.all(6),
                     decoration: BoxDecoration(
-                      color: primaryColor.withValues(alpha: isDark ? 0.2 : 0.1),
+                      color: p.emeraldSoft,
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(
-                        color: primaryColor.withValues(alpha: 0.4),
-                        width: 1.5,
+                        color: p.emerald.withValues(alpha: 0.35),
                       ),
                     ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      arabicText,
-                      textDirection: TextDirection.rtl,
-                      style: TextStyle(
-                        fontFamily: fontFamily,
-                        fontSize: 44,
-                        color: primaryColor,
-                        height: widget.scriptType == "indopak" ? 1.6 : 1.3,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        arabicText,
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(
+                          fontFamily: fontFamily,
+                          fontSize: 44,
+                          color: p.emerald,
+                          height: widget.scriptType == "indopak" ? 1.45 : 1.2,
+                        ),
                       ),
                     ),
                   ),
-
-                  const Gap(16),
-
-                  // Transliteration & Tajweed Tag
+                  const Gap(14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,69 +241,112 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                           widget.item.transliterationBn.isNotEmpty
                               ? widget.item.transliterationBn
                               : widget.item.transliterationEn,
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            fontWeight: FontWeight.bold,
+                          style: TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w800,
+                            color: p.ink,
                           ),
                         ),
                         if (widget.item.transliterationEn.isNotEmpty) ...[
                           const Gap(2),
                           Text(
                             widget.item.transliterationEn,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              color: theme.hintColor,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: p.mutedInk,
                             ),
                           ),
                         ],
                         if (widget.item.tajweedTag != "none") ...[
                           const Gap(6),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 3,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.teal.withValues(alpha: 0.15),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              widget.item.tajweedTag.toUpperCase(),
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.teal,
-                              ),
-                            ),
+                          TajweedRulePill(
+                            label: widget.item.tajweedTag.toUpperCase(),
+                            color:
+                                tajweedColorForTag(widget.item.tajweedTag, p),
                           ),
                         ],
                       ],
                     ),
                   ),
-
-                  // Listen Teacher Button
-                  IconButton.filled(
-                    onPressed: widget.onPlayAudio,
-                    icon: const Icon(FluentIcons.speaker_2_24_filled),
-                    tooltip: "ওস্তাদের উচ্চারণ শুনুন",
+                  Column(
+                    children: [
+                      if (widget.lesson != null)
+                        IconButton(
+                          onPressed: _toggleBookmark,
+                          icon: Icon(
+                            _isBookmarked
+                                ? FluentIcons.bookmark_24_filled
+                                : FluentIcons.bookmark_24_regular,
+                            color: _isBookmarked ? p.gold : p.mutedInk,
+                          ),
+                          tooltip: "বুকমার্ক",
+                        ),
+                    ],
                   ),
                 ],
               ),
 
-              const Gap(20),
+              const Gap(14),
 
-              // Makhraj Articulation Details Card
-              if (makhraj != null) ...[
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? theme.colorScheme.surfaceContainerHighest
-                            .withValues(alpha: 0.4)
-                        : Colors.grey.shade100,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: theme.dividerColor.withValues(alpha: 0.15),
+              // Audio Playback Row (Normal & Slow 0.7x + Trace Writing)
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: widget.onPlayAudio,
+                      icon: const Icon(
+                        FluentIcons.speaker_2_20_filled,
+                        size: 18,
+                      ),
+                      label: const Text("উচ্চারণ শুনুন"),
                     ),
                   ),
+                  if (widget.onPlaySlowAudio != null) ...[
+                    const Gap(8),
+                    OutlinedButton.icon(
+                      onPressed: widget.onPlaySlowAudio,
+                      icon: const Icon(
+                        FluentIcons.top_speed_20_regular,
+                        size: 17,
+                      ),
+                      label: const Text("ধীরে (০.৭x)"),
+                    ),
+                  ],
+                  const Gap(8),
+                  OutlinedButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => LetterTracingScreen(
+                            items: widget.lesson?.items ?? [widget.item],
+                            initialIndex: widget.lesson != null
+                                ? widget.lesson!.items
+                                    .indexOf(widget.item)
+                                    .clamp(0, widget.lesson!.items.length - 1)
+                                : 0,
+                          ),
+                        ),
+                      );
+                    },
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 12,
+                      ),
+                    ),
+                    child: const Icon(FluentIcons.pen_20_regular, size: 18),
+                  ),
+                ],
+              ),
+
+              const Gap(16),
+
+              // Makhraj Articulation Card
+              if (makhraj != null) ...[
+                MushafCard(
+                  backgroundColor: p.recessed.withValues(alpha: 0.55),
+                  padding: const EdgeInsets.all(14),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -269,77 +355,202 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                           Icon(
                             FluentIcons.sound_wave_circle_24_regular,
                             size: 20,
-                            color: primaryColor,
+                            color: p.emerald,
                           ),
                           const Gap(8),
                           Expanded(
                             child: Text(
                               makhraj.titleBn,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: primaryColor,
+                              style: TextStyle(
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w800,
+                                color: p.emerald,
                               ),
                             ),
                           ),
                         ],
                       ),
-                      if (makhraj.titleEn != null) ...[
+                      if (makhraj.titleEn != null &&
+                          makhraj.titleEn!.isNotEmpty) ...[
                         const Gap(2),
                         Text(
                           makhraj.titleEn!,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: theme.hintColor,
-                          ),
+                          style: TextStyle(fontSize: 11.5, color: p.mutedInk),
                         ),
                       ],
-                      const Gap(10),
+                      const Gap(8),
                       Text(
                         makhraj.guideBn,
-                        style: theme.textTheme.bodyMedium?.copyWith(
+                        style: TextStyle(
+                          fontSize: 13.5,
                           height: 1.5,
+                          color: p.ink,
                         ),
                       ),
-                      if (makhraj.guideEn != null) ...[
-                        const Gap(8),
+                      if (makhraj.guideEn != null &&
+                          makhraj.guideEn!.isNotEmpty) ...[
+                        const Gap(6),
                         Text(
                           makhraj.guideEn!,
-                          style: theme.textTheme.bodySmall?.copyWith(
+                          style: TextStyle(
+                            fontSize: 12,
                             height: 1.4,
-                            color: theme.hintColor,
+                            color: p.mutedInk,
                           ),
                         ),
                       ],
                     ],
                   ),
                 ),
-                const Gap(16),
-              ] else ...[
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.amber.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: Colors.amber.withValues(alpha: 0.3)),
-                  ),
-                  child: const Row(
+                const Gap(14),
+              ],
+
+              // Hint Card if present
+              if (widget.item.hintBn != null &&
+                  widget.item.hintBn!.isNotEmpty) ...[
+                MushafCard(
+                  backgroundColor: p.goldSoft.withValues(alpha: 0.65),
+                  accentColor: p.gold,
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(FluentIcons.info_24_regular, color: Colors.amber),
-                      Gap(12),
+                      Icon(
+                        FluentIcons.lightbulb_20_regular,
+                        size: 18,
+                        color: p.gold,
+                      ),
+                      const Gap(8),
                       Expanded(
                         child: Text(
-                          "এই শব্দের সাথে এখনো মাখরাজের তথ্য যোগ করা হয়নি।",
-                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+                          widget.item.hintBn!,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            height: 1.4,
+                            color: p.ink,
+                          ),
                         ),
                       ),
                     ],
                   ),
                 ),
-                const Gap(16),
+                const Gap(14),
               ],
 
-              // Edit Custom Vocabulary & Makhraj Button (if lesson context provided)
-              if (widget.lesson != null) ...[
-                FilledButton.tonalIcon(
+              // Self-Record & Compare
+              MushafCard(
+                backgroundColor: p.recessed.withValues(alpha: 0.45),
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          FluentIcons.mic_20_regular,
+                          size: 18,
+                          color: p.emerald,
+                        ),
+                        const Gap(8),
+                        Text(
+                          "নিজের উচ্চারণ রেকর্ড ও তুলনা",
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 13.5,
+                            color: p.ink,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const Gap(10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        FilledButton.icon(
+                          onPressed: _toggleRecording,
+                          style: FilledButton.styleFrom(
+                            backgroundColor:
+                                _isRecording ? p.danger : p.emerald,
+                          ),
+                          icon: Icon(
+                            _isRecording
+                                ? Icons.stop_rounded
+                                : Icons.fiber_manual_record_rounded,
+                            size: 16,
+                          ),
+                          label: Text(
+                            _isRecording ? "রেকর্ডিং থামান" : "নিজে বলুন",
+                          ),
+                        ),
+                        if (_recordedFilePath != null && !_isRecording)
+                          OutlinedButton.icon(
+                            onPressed: _playUserRecording,
+                            icon: Icon(
+                              _isPlayingUserVoice
+                                  ? Icons.pause_rounded
+                                  : Icons.play_arrow_rounded,
+                              size: 18,
+                            ),
+                            label: const Text("আমার কণ্ঠ"),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
+              // Letter Shapes (Forms) Breakdown
+              if (forms != null &&
+                  (forms.initial != null ||
+                      forms.medial != null ||
+                      forms.finalForm != null)) ...[
+                const Gap(16),
+                Text(
+                  "হরফের রূপভেদ (আকৃতি)",
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                    color: p.ink,
+                  ),
+                ),
+                const Gap(10),
+                Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: Row(
+                    children: [
+                      _FormTile(
+                        label: "একক",
+                        character: forms.isolated ?? arabicText,
+                        fontFamily: fontFamily,
+                      ),
+                      const Gap(8),
+                      _FormTile(
+                        label: "শুরুতে",
+                        character: forms.initial ?? "-",
+                        fontFamily: fontFamily,
+                      ),
+                      const Gap(8),
+                      _FormTile(
+                        label: "মাঝে",
+                        character: forms.medial ?? "-",
+                        fontFamily: fontFamily,
+                      ),
+                      const Gap(8),
+                      _FormTile(
+                        label: "শেষে",
+                        character: forms.finalForm ?? "-",
+                        fontFamily: fontFamily,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+
+              // Teacher-only edit footer
+              if (isTeacherMode && widget.lesson != null) ...[
+                const Gap(16),
+                OutlinedButton.icon(
                   onPressed: () {
                     Navigator.of(context).pop();
                     AddLessonItemSheet.show(
@@ -349,158 +560,17 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                       existingItem: widget.item,
                     );
                   },
-                  icon: const Icon(FluentIcons.mic_sparkle_20_filled,
-                      color: Colors.teal, size: 20),
+                  icon: Icon(
+                    FluentIcons.edit_20_regular,
+                    size: 18,
+                    color: p.gold,
+                  ),
                   label: Text(
                     widget.item.isCustom
-                        ? "এই শব্দ, মাখরাজ ও ওস্তাদের অডিও সম্পাদনা"
-                        : "এই শব্দের মাখরাজ পরিবর্তন বা নতুন অডিও রেকর্ড করুন",
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13,
-                    ),
-                  ),
-                  style: FilledButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 13),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
+                        ? "উস্তাদ সম্পাদনা (শব্দ, মাখরাজ ও অডিও)"
+                        : "উস্তাদ নোট / কাস্টম সংস্করণ তৈরি করুন",
                   ),
                 ),
-                const Gap(16),
-              ],
-
-              // Self-Record & Compare Section (নিজের কণ্ঠ রেকর্ড ও তুলনা)
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.05)
-                      : Colors.black.withValues(alpha: 0.03),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: primaryColor.withValues(alpha: 0.2),
-                  ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Icon(FluentIcons.mic_24_regular,
-                            size: 18, color: primaryColor),
-                        const Gap(8),
-                        Text(
-                          "নিজের উচ্চারণ রেকর্ড ও তুলনা",
-                          style: theme.textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const Gap(12),
-                    Row(
-                      children: [
-                        // Record/Stop Button
-                        FilledButton.icon(
-                          onPressed: _toggleRecording,
-                          style: FilledButton.styleFrom(
-                            backgroundColor:
-                                _isRecording ? Colors.red : primaryColor,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                          ),
-                          icon: Icon(
-                            _isRecording
-                                ? Icons.stop_rounded
-                                : Icons.fiber_manual_record_rounded,
-                            size: 16,
-                          ),
-                          label: Text(_isRecording ? "রেকর্ডিং থামান" : "রেকর্ড করুন"),
-                        ),
-                        const Gap(10),
-
-                        // Play My Voice Button
-                        if (_recordedFilePath != null && !_isRecording) ...[
-                          OutlinedButton.icon(
-                            onPressed: _playUserRecording,
-                            style: OutlinedButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            icon: Icon(
-                              _isPlayingUserVoice
-                                  ? Icons.pause_rounded
-                                  : Icons.play_arrow_rounded,
-                              size: 18,
-                            ),
-                            label: const Text("আমার উচ্চারণ"),
-                          ),
-                          const Gap(8),
-                          // Compare Teacher Button
-                          IconButton.filledTonal(
-                            onPressed: widget.onPlayAudio,
-                            icon: const Icon(FluentIcons.speaker_2_16_filled),
-                            tooltip: "ওস্তাদের সাথে মেলান",
-                          ),
-                        ],
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-
-              const Gap(20),
-
-              // Letter Shapes (Forms) Breakdown
-              if (forms != null &&
-                  (forms.initial != null ||
-                      forms.medial != null ||
-                      forms.finalForm != null)) ...[
-                Text(
-                  "হরফের রূপভেদ (Letter Forms)",
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const Gap(10),
-                Directionality(
-                  textDirection: TextDirection.rtl,
-                  child: Row(
-                    children: [
-                      _buildFormCard(
-                        context: context,
-                        label: "একক",
-                        character: forms.isolated ?? arabicText,
-                        fontFamily: fontFamily,
-                      ),
-                      const Gap(8),
-                      _buildFormCard(
-                        context: context,
-                        label: "শুরুতে",
-                        character: forms.initial ?? "-",
-                        fontFamily: fontFamily,
-                      ),
-                      const Gap(8),
-                      _buildFormCard(
-                        context: context,
-                        label: "মাঝে",
-                        character: forms.medial ?? "-",
-                        fontFamily: fontFamily,
-                      ),
-                      const Gap(8),
-                      _buildFormCard(
-                        context: context,
-                        label: "শেষে",
-                        character: forms.finalForm ?? "-",
-                        fontFamily: fontFamily,
-                      ),
-                    ],
-                  ),
-                ),
-                const Gap(16),
               ],
             ],
           ),
@@ -508,28 +578,27 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
       ),
     );
   }
+}
 
-  Widget _buildFormCard({
-    required BuildContext context,
-    required String label,
-    required String character,
-    required String fontFamily,
-  }) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+class _FormTile extends StatelessWidget {
+  final String label;
+  final String character;
+  final String fontFamily;
 
+  const _FormTile({
+    required this.label,
+    required this.character,
+    required this.fontFamily,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
     return Expanded(
-      child: Container(
+      child: MushafCard(
+        backgroundColor: p.recessed.withValues(alpha: 0.45),
         padding: const EdgeInsets.symmetric(vertical: 10),
-        decoration: BoxDecoration(
-          color: isDark
-              ? Colors.white.withValues(alpha: 0.05)
-              : Colors.black.withValues(alpha: 0.03),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: theme.dividerColor.withValues(alpha: 0.15),
-          ),
-        ),
+        borderRadius: 12,
         child: Column(
           children: [
             Text(
@@ -537,14 +606,16 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
               style: TextStyle(
                 fontFamily: fontFamily,
                 fontSize: 28,
+                color: p.ink,
               ),
             ),
             const Gap(4),
             Text(
               label,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: theme.hintColor,
+              style: TextStyle(
                 fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: p.mutedInk,
               ),
             ),
           ],

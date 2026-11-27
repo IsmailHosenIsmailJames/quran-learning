@@ -1,12 +1,14 @@
 import "dart:async";
 import "package:dio/dio.dart";
-import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
-import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
-import "package:firebase_database/firebase_database.dart";
 import "package:flutter/foundation.dart";
 import "package:hive_ce_flutter/hive_flutter.dart";
 import "package:injectable/injectable.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_audio_cache_ds.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
 
+/// Remote audio manifest fetcher & offline Hive mirror.
+/// Audio is the ONLY remote resource; all curriculum, progress & teacher data are local.
 @lazySingleton
 class QaidaManifestRemoteDataSource {
   static const String defaultApiUrl =
@@ -14,17 +16,15 @@ class QaidaManifestRemoteDataSource {
   static const String defaultCdnBaseUrl =
       "https://pub-c7e31c0be2124376a054e24302b00a4b.r2.dev";
 
-  final Dio _dio = Dio();
+  final Dio _dio = Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 8),
+      receiveTimeout: const Duration(seconds: 12),
+    ),
+  );
 
-  QaidaManifestRemoteDataSource();
-
-  FirebaseDatabase? get _database {
-    try {
-      return FirebaseDatabase.instance;
-    } catch (_) {
-      return null;
-    }
-  }
+  final Map<String, StreamController<Map<String, QaidaAudioEntry>>>
+      _lessonControllers = {};
 
   Box get _manifestBox =>
       Hive.box(QaidaProgressHiveDataSource.manifestBoxName);
@@ -35,12 +35,13 @@ class QaidaManifestRemoteDataSource {
     }
   }
 
-  /// Base public storage URL configured in Cloudflare R2 / Backend.
-  Future<String?> getStorageBaseUrl() async {
-    return defaultCdnBaseUrl;
-  }
+  String _manifestKey(String trackId, String lessonId) => "$trackId:$lessonId";
+  String _etagKey(String trackId, String lessonId) =>
+      "etag:$trackId:$lessonId";
 
-  /// Checks whether an email address has admin privileges via Cloudflare API.
+  Future<String?> getStorageBaseUrl() async => defaultCdnBaseUrl;
+
+  /// Checks whether an email address has Qari/Admin privileges on Cloudflare D1.
   Future<bool> isUserAdmin(String email) async {
     if (email.trim().isEmpty) return false;
     try {
@@ -52,162 +53,181 @@ class QaidaManifestRemoteDataSource {
         return response.data["isAdmin"] == true;
       }
     } catch (e) {
-      debugPrint("Cloudflare admin check failed ($email): $e");
-    }
-
-    // Secondary fallback to Firebase RTDB if configured
-    final db = _database;
-    if (db != null) {
-      try {
-        final sanitized = email.trim().toLowerCase().replaceAll(".", "_");
-        final snapshot =
-            await db.ref("qaida_config/admins/$sanitized").get();
-        if (snapshot.exists && snapshot.value == true) {
-          return true;
-        }
-      } catch (_) {}
+      debugPrint("Cloudflare Qari verification failed ($email): $e");
     }
     return false;
   }
 
-  /// Retrieves the audio manifest for an entire lesson (online via Cloudflare edge with offline Hive fallback).
-  Future<Map<String, QaidaAudioEntry>> getLessonManifest(String lessonId) async {
+  /// Fetches track-aware audio manifest from Cloudflare Edge with ETag caching
+  /// and seamless offline Hive fallback.
+  Future<Map<String, QaidaAudioEntry>> getLessonManifest(
+    String lessonId, {
+    String? trackId,
+    bool forceRefresh = false,
+  }) async {
     await _ensureBoxOpen();
+    final resolvedTrack =
+        trackId ?? QaidaAudioCacheDataSource.inferTrackId(lessonId);
+    final cacheKey = _manifestKey(resolvedTrack, lessonId);
+    final etagKey = _etagKey(resolvedTrack, lessonId);
+    final cachedEtag = forceRefresh ? null : _manifestBox.get(etagKey) as String?;
 
-    // 1. Primary: Cloudflare Workers Edge API (Ultra fast & Edge cached)
     try {
       final response = await _dio.get(
-        "$defaultApiUrl/api/v1/manifest/noorani/$lessonId",
+        "$defaultApiUrl/api/v1/manifest/$resolvedTrack/$lessonId",
+        options: Options(
+          headers: {
+            if (cachedEtag != null && cachedEtag.isNotEmpty)
+              "If-None-Match": cachedEtag,
+          },
+          validateStatus: (status) =>
+              status != null && (status == 200 || status == 304),
+        ),
       );
+
+      if (response.statusCode == 304) {
+        return _getCachedLessonManifest(resolvedTrack, lessonId);
+      }
+
       if (response.statusCode == 200 && response.data != null) {
-        final entriesRaw = response.data["entries"] as Map<String, dynamic>;
+        final entriesRaw =
+            response.data["entries"] as Map<String, dynamic>? ?? {};
         final Map<String, QaidaAudioEntry> entries = {};
 
         for (final entry in entriesRaw.entries) {
           if (entry.value is Map) {
-            final entryMap = Map<String, dynamic>.from(entry.value as Map);
-            entries[entry.key] = QaidaAudioEntry.fromJson(entryMap);
+            try {
+              entries[entry.key] = QaidaAudioEntry.fromJson(
+                Map<String, dynamic>.from(entry.value as Map),
+              );
+            } catch (_) {}
           }
         }
 
-        // Cache into local Hive box for offline use
-        await _manifestBox.put(lessonId, entriesRaw);
+        await _manifestBox.put(cacheKey, entriesRaw);
+        final newEtag = response.headers.value("etag");
+        if (newEtag != null && newEtag.isNotEmpty) {
+          await _manifestBox.put(etagKey, newEtag);
+        }
+
+        _notifyLessonControllers(lessonId, entries);
         return entries;
       }
     } catch (e) {
-      debugPrint("Cloudflare manifest fetch failed ($lessonId): $e, trying fallbacks.");
+      debugPrint(
+        "Audio manifest offline/fallback ($resolvedTrack/$lessonId): $e",
+      );
     }
 
-    // 2. Secondary fallback: Firebase RTDB
-    final db = _database;
-    if (db != null) {
-      try {
-        final snapshot =
-            await db.ref("qaida/audio_manifest/$lessonId").get();
-        if (snapshot.exists && snapshot.value is Map) {
-          final Map<String, dynamic> rawMap =
-              Map<String, dynamic>.from(snapshot.value as Map);
-          final Map<String, QaidaAudioEntry> entries = {};
-
-          for (final entry in rawMap.entries) {
-            if (entry.value is Map) {
-              final entryMap = Map<String, dynamic>.from(entry.value as Map);
-              entries[entry.key] = QaidaAudioEntry.fromJson(entryMap);
-            }
-          }
-
-          // Cache into local Hive box for offline use
-          await _manifestBox.put(lessonId, rawMap);
-          return entries;
-        }
-      } catch (e) {
-        debugPrint("Firebase manifest fetch failed ($lessonId): $e, falling back to Hive cache.");
-      }
-    }
-
-    // 3. Tertiary fallback: Local Hive cache
-    return _getCachedLessonManifest(lessonId);
+    return _getCachedLessonManifest(resolvedTrack, lessonId);
   }
 
-  /// Real-time stream of audio manifest updates for a specific lesson.
-  Stream<Map<String, QaidaAudioEntry>> watchLessonManifest(String lessonId) {
-    final db = _database;
-    if (db == null) {
-      return Stream.value(_getCachedLessonManifest(lessonId));
-    }
-    return db
-        .ref("qaida/audio_manifest/$lessonId")
-        .onValue
-        .map((event) {
-      final Map<String, QaidaAudioEntry> entries = {};
-      final val = event.snapshot.value;
-      if (val is Map) {
-        final rawMap = Map<String, dynamic>.from(val);
-        for (final entry in rawMap.entries) {
-          if (entry.value is Map) {
-            final entryMap = Map<String, dynamic>.from(entry.value as Map);
-            entries[entry.key] = QaidaAudioEntry.fromJson(entryMap);
-          }
-        }
-        // Asynchronously update local cache
-        _manifestBox.put(lessonId, rawMap);
+  /// Fetches item audio counts per lesson for a track (`noorani` or `nadiatul`).
+  Future<Map<String, int>> getTrackManifestSummary(String trackId) async {
+    try {
+      final response = await _dio.get(
+        "$defaultApiUrl/api/v1/manifest/$trackId/summary",
+      );
+      if (response.statusCode == 200 && response.data != null) {
+        final raw = response.data["lessons"] as Map<String, dynamic>? ?? {};
+        return raw.map(
+          (k, v) => MapEntry(k, (v as num?)?.toInt() ?? 0),
+        );
       }
-      return entries;
-    }).handleError((error) {
-      debugPrint("Error in watchLessonManifest stream: $error");
-      return _getCachedLessonManifest(lessonId);
+    } catch (e) {
+      debugPrint("Track summary fetch warning ($trackId): $e");
+    }
+    return {};
+  }
+
+  /// Broadcasts cached manifest immediately and emits updated manifest when refreshed.
+  Stream<Map<String, QaidaAudioEntry>> watchLessonManifest(
+    String lessonId, {
+    String? trackId,
+  }) {
+    final resolvedTrack =
+        trackId ?? QaidaAudioCacheDataSource.inferTrackId(lessonId);
+    final controller = _lessonControllers.putIfAbsent(
+      lessonId,
+      () => StreamController<Map<String, QaidaAudioEntry>>.broadcast(),
+    );
+
+    // Trigger immediate cache emit + background edge sync
+    Future.microtask(() async {
+      await _ensureBoxOpen();
+      final cached = _getCachedLessonManifest(resolvedTrack, lessonId);
+      if (cached.isNotEmpty && !controller.isClosed) {
+        controller.add(cached);
+      }
+      final fresh = await getLessonManifest(lessonId, trackId: resolvedTrack);
+      if (!controller.isClosed) {
+        controller.add(fresh);
+      }
     });
+
+    return controller.stream;
   }
 
-  /// Retrieves an individual audio entry for an item.
   Future<QaidaAudioEntry?> getItemAudioEntry(
     String lessonId,
-    String itemId,
-  ) async {
-    final manifest = await getLessonManifest(lessonId);
+    String itemId, {
+    String? trackId,
+  }) async {
+    final manifest = await getLessonManifest(lessonId, trackId: trackId);
     return manifest[itemId];
   }
 
-  /// Writes an audio entry to Firebase RTDB and updates local Hive mirror.
+  /// Updates local Hive manifest mirror and notifies active watchers immediately.
   Future<void> updateItemAudioEntry({
+    String? trackId,
     required String lessonId,
     required String itemId,
     required QaidaAudioEntry entry,
   }) async {
     await _ensureBoxOpen();
-    final db = _database;
-    if (db != null) {
-      try {
-        final ref = db.ref("qaida/audio_manifest/$lessonId/$itemId");
-        await ref.set(entry.toJson());
-      } catch (e) {
-        debugPrint("Error saving audio entry to Firebase RTDB: $e");
-      }
-    }
-
-    // Update local Hive mirror
-    final cached = _getCachedLessonManifest(lessonId);
+    final resolvedTrack =
+        trackId ?? QaidaAudioCacheDataSource.inferTrackId(lessonId);
+    final cached = _getCachedLessonManifest(resolvedTrack, lessonId);
     cached[itemId] = entry;
-    final Map<String, dynamic> rawMap = {
+    final rawMap = {
       for (final e in cached.entries) e.key: e.value.toJson(),
     };
-    await _manifestBox.put(lessonId, rawMap);
+    await _manifestBox.put(_manifestKey(resolvedTrack, lessonId), rawMap);
+    _notifyLessonControllers(lessonId, cached);
   }
 
-  Map<String, QaidaAudioEntry> _getCachedLessonManifest(String lessonId) {
-    final raw = _manifestBox.get(lessonId);
+  Map<String, QaidaAudioEntry> _getCachedLessonManifest(
+    String trackId,
+    String lessonId,
+  ) {
+    if (!Hive.isBoxOpen(QaidaProgressHiveDataSource.manifestBoxName)) {
+      return {};
+    }
+    final raw =
+        _manifestBox.get(_manifestKey(trackId, lessonId)) ?? _manifestBox.get(lessonId);
     if (raw is Map) {
       final Map<String, QaidaAudioEntry> entries = {};
       for (final e in raw.entries) {
         if (e.value is Map) {
           try {
-            entries[e.key.toString()] =
-                QaidaAudioEntry.fromJson(Map<String, dynamic>.from(e.value as Map));
+            entries[e.key.toString()] = QaidaAudioEntry.fromJson(
+              Map<String, dynamic>.from(e.value as Map),
+            );
           } catch (_) {}
         }
       }
       return entries;
     }
     return {};
+  }
+
+  void _notifyLessonControllers(
+    String lessonId,
+    Map<String, QaidaAudioEntry> entries,
+  ) {
+    final ctrl = _lessonControllers[lessonId];
+    if (ctrl != null && !ctrl.isClosed) {
+      ctrl.add(entries);
+    }
   }
 }

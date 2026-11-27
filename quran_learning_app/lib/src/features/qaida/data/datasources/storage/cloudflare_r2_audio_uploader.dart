@@ -22,10 +22,16 @@ class CloudflareR2AudioUploader implements IQaidaAudioUploader {
     required String contentType,
     void Function(double progress)? onProgress,
   }) async {
-    // Parse storageKey components: e.g. "noorani/noorani_01/noorani_01_i01_v1.m4a"
+    final email = _hostBridge.currentUserEmail?.trim();
+    if (email == null || email.isEmpty) {
+      throw Exception(
+        "ক্লাউডে আপলোড করতে অনুগ্রহ করে সেটিংস থেকে অনুমোদিত ক্বারী ইমেইল যুক্ত করুন।",
+      );
+    }
+
     final parts = storageKey.split("/");
     final trackId = parts.isNotEmpty ? parts[0] : "noorani";
-    final lessonId = parts.length > 1 ? parts[1] : "noorani_01";
+    final lessonId = parts.length > 1 ? parts[1] : "noorani_l01";
     final filename = parts.length > 2 ? parts[2] : parts.last;
     final itemId = filename.split("_v").first;
 
@@ -43,8 +49,7 @@ class CloudflareR2AudioUploader implements IQaidaAudioUploader {
           "x-lesson-id": lessonId,
           "x-item-id": itemId,
           "x-reciter-id": "default",
-          "x-uploaded-by":
-              _hostBridge.currentUserEmail ?? "md.ismailhosenismailjames@gmail.com",
+          "x-uploaded-by": email,
           "x-duration-ms": "1200",
         },
       ),
@@ -63,7 +68,9 @@ class CloudflareR2AudioUploader implements IQaidaAudioUploader {
       final bytes = entry["fileBytes"] as int? ?? fileBytes;
       final duration = entry["durationMs"] as int? ?? 1200;
 
-      debugPrint("CloudflareR2AudioUploader: Successfully uploaded $returnedKey -> $url");
+      debugPrint(
+        "CloudflareR2AudioUploader: Successfully uploaded $returnedKey -> $url",
+      );
 
       return QaidaUploadResult(
         url: url,
@@ -72,12 +79,12 @@ class CloudflareR2AudioUploader implements IQaidaAudioUploader {
         durationMs: duration,
       );
     } else {
-      throw Exception("Failed to upload audio to Cloudflare R2: ${response.statusMessage}");
+      throw Exception(
+        "Failed to upload audio to Cloudflare R2: ${response.statusMessage}",
+      );
     }
   }
 
   @override
-  Future<void> deleteAudio({required String storageKey}) async {
-    // Deletion / archiving handled on backend if required
-  }
+  Future<void> deleteAudio({required String storageKey}) async {}
 }
