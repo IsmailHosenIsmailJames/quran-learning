@@ -20,6 +20,7 @@ abstract class QaidaLessonState with _$QaidaLessonState {
     @Default(1) int repeatCount,
     @Default({}) Map<String, QaidaAudioEntry> manifest,
     QaidaLessonProgress? progress,
+    @Default({}) Map<String, int> practiceCounts,
     @Default(false) bool isFullyDownloaded,
     @Default(false) bool isDownloading,
     @Default(0.0) double downloadProgress,

@@ -15,6 +15,8 @@ class QaidaQuizCubit extends Cubit<QaidaQuizState> {
   final SaveLessonProgressUseCase _saveProgressUseCase;
   final QaidaProgressHiveDataSource _hiveDs;
 
+  final Set<String> _correctItemIds = {};
+
   QaidaQuizCubit(
     this._audioEngine,
     this._saveProgressUseCase,
@@ -27,6 +29,7 @@ class QaidaQuizCubit extends Cubit<QaidaQuizState> {
     QaidaQuizType? type,
     List<QaidaItem>? focusItems,
   }) {
+    _correctItemIds.clear();
     final pool =
         (focusItems != null && focusItems.length >= 2) ? focusItems : lesson.items;
 
@@ -146,8 +149,9 @@ class QaidaQuizCubit extends Cubit<QaidaQuizState> {
     final int newScore = isCorrect ? state.score + 10 : state.score;
     final List<String> updatedWeak = List.from(state.weakItemIds);
 
-    if (!isCorrect &&
-        !updatedWeak.contains(currentQuestion.targetItem.itemId)) {
+    if (isCorrect) {
+      _correctItemIds.add(currentQuestion.targetItem.itemId);
+    } else if (!updatedWeak.contains(currentQuestion.targetItem.itemId)) {
       updatedWeak.add(currentQuestion.targetItem.itemId);
     }
 
@@ -185,6 +189,7 @@ class QaidaQuizCubit extends Cubit<QaidaQuizState> {
           score: state.score,
           stars: stars,
           weakItems: state.weakItemIds,
+          masteredItems: _correctItemIds.toList(),
         );
       }
       await _hiveDs.recordPracticeActivity(

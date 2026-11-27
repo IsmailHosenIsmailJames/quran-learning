@@ -1,3 +1,4 @@
+import "dart:async";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:material_ui/material_ui.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
@@ -8,6 +9,7 @@ import "package:quran_learning/src/core/di/injection.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
+import "package:quran_learning/src/features/qaida/data/services/qaida_audio_engine.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/app_preferences_cubit.dart";
@@ -70,17 +72,26 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
   final AudioPlayer _userPlayer = AudioPlayer();
   final QaidaProgressHiveDataSource _hiveDs =
       getIt<QaidaProgressHiveDataSource>();
+  late final QaidaAudioEngine? _audioEngine =
+      getIt.isRegistered<QaidaAudioEngine>() ? getIt<QaidaAudioEngine>() : null;
+
+  StreamSubscription<PlayerState>? _userPlayerSub;
+  StreamSubscription<String?>? _qariItemSub;
+  StreamSubscription<bool>? _qariPlayingSub;
 
   bool _isRecording = false;
   String? _recordedFilePath;
   bool _isPlayingUserVoice = false;
+  bool _isPlayingQariVoice = false;
+  bool _isComparePlaying = false;
+  int _compareSeqToken = 0;
   bool _isBookmarked = false;
 
   @override
   void initState() {
     super.initState();
     _loadBookmark();
-    _userPlayer.playerStateStream.listen((state) {
+    _userPlayerSub = _userPlayer.playerStateStream.listen((state) {
       if (mounted) {
         setState(() {
           _isPlayingUserVoice = state.playing &&
@@ -88,6 +99,21 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
         });
       }
     });
+    final engine = _audioEngine;
+    if (engine != null) {
+      _qariItemSub = engine.activeItemIdStream.listen((_) => _syncQariState());
+      _qariPlayingSub = engine.isPlayingStream.listen((_) => _syncQariState());
+    }
+  }
+
+  void _syncQariState() {
+    final engine = _audioEngine;
+    if (!mounted || engine == null) return;
+    final playingThis = engine.currentlyPlayingItemId == widget.item.itemId &&
+        engine.isPlaying;
+    if (playingThis != _isPlayingQariVoice) {
+      setState(() => _isPlayingQariVoice = playingThis);
+    }
   }
 
   Future<void> _loadBookmark() async {
@@ -119,12 +145,20 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
 
   @override
   void dispose() {
+    _compareSeqToken++;
+    _userPlayerSub?.cancel();
+    _qariItemSub?.cancel();
+    _qariPlayingSub?.cancel();
     _recorder.dispose();
     _userPlayer.dispose();
     super.dispose();
   }
 
   Future<void> _toggleRecording() async {
+    _compareSeqToken++;
+    if (_isComparePlaying && mounted) {
+      setState(() => _isComparePlaying = false);
+    }
     if (_isRecording) {
       final path = await _recorder.stop();
       if (mounted) {
@@ -134,6 +168,8 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
         });
       }
     } else {
+      await _userPlayer.stop();
+      await _audioEngine?.stop();
       if (await _recorder.hasPermission()) {
         final tempDir = await getTemporaryDirectory();
         final path =
@@ -153,14 +189,80 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
     }
   }
 
+  Future<void> _playQariVoice() async {
+    _compareSeqToken++;
+    if (_isComparePlaying && mounted) {
+      setState(() => _isComparePlaying = false);
+    }
+    await _userPlayer.stop();
+    widget.onPlayAudio();
+  }
+
   Future<void> _playUserRecording() async {
     if (_recordedFilePath == null) return;
+    _compareSeqToken++;
+    if (_isComparePlaying && mounted) {
+      setState(() => _isComparePlaying = false);
+    }
     if (_userPlayer.playing) {
       await _userPlayer.stop();
     } else {
+      await _audioEngine?.stop();
       await _userPlayer.stop();
       await _userPlayer.setFilePath(_recordedFilePath!);
       await _userPlayer.play();
+    }
+  }
+
+  Future<void> _playCompareSequence() async {
+    if (_recordedFilePath == null) return;
+    if (_isComparePlaying) {
+      _compareSeqToken++;
+      await _audioEngine?.stop();
+      await _userPlayer.stop();
+      if (mounted) setState(() => _isComparePlaying = false);
+      return;
+    }
+
+    final token = ++_compareSeqToken;
+    setState(() => _isComparePlaying = true);
+
+    try {
+      await _userPlayer.stop();
+      widget.onPlayAudio();
+
+      final engine = _audioEngine;
+      if (engine != null) {
+        // Give async playItem a brief moment to start before awaiting completion.
+        await Future.delayed(const Duration(milliseconds: 220));
+        if (token != _compareSeqToken || !mounted) return;
+        if (engine.currentlyPlayingItemId != null || engine.isPlaying) {
+          await engine.activeItemIdStream
+              .firstWhere((id) => id == null || token != _compareSeqToken)
+              .timeout(const Duration(seconds: 8), onTimeout: () => null);
+        }
+      }
+
+      if (token != _compareSeqToken || !mounted) return;
+      await Future.delayed(const Duration(milliseconds: 350));
+      if (token != _compareSeqToken || !mounted || _recordedFilePath == null) {
+        return;
+      }
+
+      await _userPlayer.stop();
+      await _userPlayer.setFilePath(_recordedFilePath!);
+      await _userPlayer.play();
+      await _userPlayer.playerStateStream
+          .firstWhere(
+            (s) =>
+                s.processingState == ProcessingState.completed ||
+                token != _compareSeqToken,
+          )
+          .timeout(const Duration(seconds: 8), onTimeout: () => _userPlayer.playerState);
+    } finally {
+      if (token == _compareSeqToken && mounted) {
+        setState(() => _isComparePlaying = false);
+      }
     }
   }
 
@@ -437,12 +539,12 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                 const Gap(14),
               ],
 
-              // Self-Record & Compare
+              // Self-Record & Side-by-Side Qari Compare
               MushafCard(
                 backgroundColor: p.recessed.withValues(alpha: 0.45),
                 padding: const EdgeInsets.all(14),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Row(
                       children: [
@@ -452,50 +554,126 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                           color: p.emerald,
                         ),
                         const Gap(8),
-                        Text(
-                          "নিজের উচ্চারণ রেকর্ড ও তুলনা",
-                          style: TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 13.5,
-                            color: p.ink,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const Gap(10),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        FilledButton.icon(
-                          onPressed: _toggleRecording,
-                          style: FilledButton.styleFrom(
-                            backgroundColor:
-                                _isRecording ? p.danger : p.emerald,
-                          ),
-                          icon: Icon(
-                            _isRecording
-                                ? Icons.stop_rounded
-                                : Icons.fiber_manual_record_rounded,
-                            size: 16,
-                          ),
-                          label: Text(
-                            _isRecording ? "রেকর্ডিং থামান" : "নিজে বলুন",
+                        Expanded(
+                          child: Text(
+                            "নিজের উচ্চারণ রেকর্ড ও তুলনা",
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13.5,
+                              color: p.ink,
+                            ),
                           ),
                         ),
                         if (_recordedFilePath != null && !_isRecording)
-                          OutlinedButton.icon(
-                            onPressed: _playUserRecording,
-                            icon: Icon(
-                              _isPlayingUserVoice
-                                  ? Icons.pause_rounded
-                                  : Icons.play_arrow_rounded,
-                              size: 18,
+                          InkWell(
+                            onTap: _toggleRecording,
+                            borderRadius: BorderRadius.circular(10),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 4,
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.refresh_rounded,
+                                    size: 15,
+                                    color: p.mutedInk,
+                                  ),
+                                  const Gap(4),
+                                  Text(
+                                    "পুনরায় রেকর্ড",
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: p.mutedInk,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                            label: const Text("আমার কণ্ঠ"),
                           ),
                       ],
                     ),
+                    const Gap(12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _VoiceCompareButton(
+                            icon: _isPlayingQariVoice
+                                ? FluentIcons.speaker_2_24_filled
+                                : FluentIcons.speaker_2_20_regular,
+                            label: "ক্বারীর কণ্ঠ",
+                            subtitle: _isPlayingQariVoice
+                                ? "চলছে..."
+                                : "শুনুন",
+                            accentColor: p.emerald,
+                            isActive: _isPlayingQariVoice,
+                            onTap: _playQariVoice,
+                          ),
+                        ),
+                        const Gap(10),
+                        Expanded(
+                          child: _recordedFilePath != null && !_isRecording
+                              ? _VoiceCompareButton(
+                                  icon: _isPlayingUserVoice
+                                      ? Icons.pause_rounded
+                                      : Icons.play_arrow_rounded,
+                                  label: "আমার কণ্ঠ",
+                                  subtitle: _isPlayingUserVoice
+                                      ? "চলছে..."
+                                      : "শুনুন",
+                                  accentColor: p.gold,
+                                  isActive: _isPlayingUserVoice,
+                                  onTap: _playUserRecording,
+                                )
+                              : _VoiceCompareButton(
+                                  icon: _isRecording
+                                      ? Icons.stop_rounded
+                                      : Icons.fiber_manual_record_rounded,
+                                  label: _isRecording
+                                      ? "রেকর্ডিং থামান"
+                                      : "নিজে বলুন",
+                                  subtitle: _isRecording
+                                      ? "রেকর্ড হচ্ছে..."
+                                      : "রেকর্ড করুন",
+                                  accentColor:
+                                      _isRecording ? p.danger : p.gold,
+                                  isActive: _isRecording,
+                                  onTap: _toggleRecording,
+                                ),
+                        ),
+                      ],
+                    ),
+                    if (_recordedFilePath != null && !_isRecording) ...[
+                      const Gap(10),
+                      FilledButton.tonalIcon(
+                        onPressed: _playCompareSequence,
+                        style: FilledButton.styleFrom(
+                          backgroundColor: _isComparePlaying
+                              ? p.emerald.withValues(alpha: 0.16)
+                              : p.paper,
+                          foregroundColor: p.emerald,
+                          side: BorderSide(color: p.border),
+                        ),
+                        icon: Icon(
+                          _isComparePlaying
+                              ? Icons.stop_rounded
+                              : FluentIcons.arrow_swap_20_regular,
+                          size: 18,
+                        ),
+                        label: Text(
+                          _isComparePlaying
+                              ? "তুলনা থামান"
+                              : "পরপর শুনুন (ক্বারী → আমি)",
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -620,6 +798,80 @@ class _FormTile extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _VoiceCompareButton extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String subtitle;
+  final Color accentColor;
+  final bool isActive;
+  final VoidCallback onTap;
+
+  const _VoiceCompareButton({
+    required this.icon,
+    required this.label,
+    required this.subtitle,
+    required this.accentColor,
+    required this.isActive,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return MushafCard(
+      isActive: isActive,
+      accentColor: accentColor,
+      backgroundColor: isActive
+          ? accentColor.withValues(alpha: 0.14)
+          : p.paper,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+      borderRadius: 14,
+      onTap: onTap,
+      child: Row(
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: accentColor.withValues(alpha: 0.14),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, size: 18, color: accentColor),
+          ),
+          const Gap(10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: p.ink,
+                  ),
+                ),
+                Text(
+                  subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: isActive ? accentColor : p.mutedInk,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

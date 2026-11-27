@@ -60,6 +60,7 @@ abstract class IQaidaRepository {
     required int score,
     required int stars,
     List<String>? weakItems,
+    List<String>? masteredItems,
   });
 
   /// Fetches the audio manifest for a lesson (cached + online).

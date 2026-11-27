@@ -247,6 +247,51 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                 tooltip:
                     prefs.isTeacherMode ? "ক্লাসরুম বোর্ড" : "ফোকাস মোড",
               ),
+              if (prefs.isTeacherMode)
+                IconButton(
+                  onPressed: () => _showUstadToolsSheet(
+                    context,
+                    lesson,
+                    cubit,
+                    adminCubit,
+                    state,
+                  ),
+                  icon: Icon(
+                    effectiveStudio
+                        ? FluentIcons.mic_sparkle_24_filled
+                        : FluentIcons.wrench_24_regular,
+                    color: effectiveStudio ? p.gold : null,
+                  ),
+                  tooltip: "উস্তাদ টুলস",
+                )
+              else if (state.isDownloading)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      value: state.downloadProgress > 0
+                          ? state.downloadProgress
+                          : null,
+                      strokeWidth: 2.2,
+                      color: p.emerald,
+                    ),
+                  ),
+                )
+              else
+                IconButton(
+                  onPressed: cubit.downloadLessonAudio,
+                  icon: Icon(
+                    state.isFullyDownloaded
+                        ? FluentIcons.checkmark_circle_24_filled
+                        : FluentIcons.arrow_download_24_regular,
+                    color: state.isFullyDownloaded ? p.success : null,
+                  ),
+                  tooltip: state.isFullyDownloaded
+                      ? "অফলাইন অডিও প্রস্তুত"
+                      : "অধ্যায়ের অডিও ডাউনলোড",
+                ),
               IconButton(
                 onPressed: () => _showDisplaySettingsSheet(context, cubit, state),
                 icon: const Icon(FluentIcons.text_font_size_24_regular),
@@ -258,28 +303,23 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
             isSequencePlaying: state.isSequencePlaying,
             speed: state.playbackSpeed,
             repeatCount: state.repeatCount,
-            isFullyDownloaded: state.isFullyDownloaded,
-            isDownloading: state.isDownloading,
-            downloadProgress: state.downloadProgress,
-            isTeacherMode: prefs.isTeacherMode,
-            isStudioMode: effectiveStudio,
             onToggleAutoPlay: cubit.toggleAutoPlaySequence,
             onSpeedChanged: (s) {
               cubit.setSpeed(s);
               context.read<AppPreferencesCubit>().setPlaybackSpeed(s);
             },
             onRepeatCountChanged: cubit.setRepeatCount,
-            onDownloadTap: cubit.downloadLessonAudio,
-            onToggleStudioTap: adminCubit.toggleStudioMode,
             onStartQuizTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => QaidaQuizScreen(
-                    lesson: lesson,
-                    manifest: state.manifest,
-                  ),
-                ),
-              );
+              Navigator.of(context)
+                  .push(
+                    MaterialPageRoute(
+                      builder: (_) => QaidaQuizScreen(
+                        lesson: lesson,
+                        manifest: state.manifest,
+                      ),
+                    ),
+                  )
+                  .then((_) => cubit.refreshProgress());
             },
           ),
           floatingActionButton: effectiveStudio
@@ -588,6 +628,187 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                       onChanged: (v) {
                         cubit.toggleTajweedColors();
                         prefsCubit.setShowTajweedColors(v);
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  void _showUstadToolsSheet(
+    BuildContext context,
+    QaidaLesson lesson,
+    QaidaLessonCubit cubit,
+    QaidaAdminCubit adminCubit,
+    QaidaLessonState lessonState,
+  ) {
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: cubit),
+          BlocProvider.value(value: adminCubit),
+        ],
+        child: Builder(
+          builder: (ctx) {
+            final p = ctx.palette;
+            final liveLessonState = ctx.watch<QaidaLessonCubit>().state;
+            final liveAdminState = ctx.watch<QaidaAdminCubit>().state;
+
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+              child: SafeArea(
+                top: false,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      "উস্তাদ টুলস",
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                        color: p.ink,
+                      ),
+                    ),
+                    const Gap(4),
+                    Text(
+                      lesson.titleBn,
+                      style: TextStyle(fontSize: 12, color: p.mutedInk),
+                    ),
+                    const Gap(14),
+                    MushafCard(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 4,
+                      ),
+                      backgroundColor: liveAdminState.isStudioMode
+                          ? p.goldSoft
+                          : p.recessed.withValues(alpha: 0.5),
+                      accentColor:
+                          liveAdminState.isStudioMode ? p.gold : p.border,
+                      child: SwitchListTile(
+                        contentPadding: EdgeInsets.zero,
+                        secondary: Icon(
+                          FluentIcons.mic_sparkle_24_filled,
+                          color:
+                              liveAdminState.isStudioMode ? p.gold : p.mutedInk,
+                        ),
+                        title: const Text(
+                          "অডিও রেকর্ডিং স্টুডিও",
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                          ),
+                        ),
+                        subtitle: const Text(
+                          "যেকোনো হরফে চাপ দিয়ে কণ্ঠ রেকর্ড করুন",
+                          style: TextStyle(fontSize: 11.5),
+                        ),
+                        value: liveAdminState.isStudioMode,
+                        onChanged: (_) => adminCubit.toggleStudioMode(),
+                      ),
+                    ),
+                    const Gap(10),
+                    ListTile(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        side: BorderSide(color: p.border),
+                      ),
+                      leading: Icon(
+                        FluentIcons.add_circle_24_regular,
+                        color: p.gold,
+                      ),
+                      title: const Text(
+                        "নতুন শব্দ ও মাখরাজ যোগ",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        AddLessonItemSheet.show(
+                          context: context,
+                          trackId: lesson.trackId,
+                          lesson: liveLessonState.lesson ?? lesson,
+                        );
+                      },
+                    ),
+                    const Gap(10),
+                    ListTile(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        side: BorderSide(color: p.border),
+                      ),
+                      leading: liveLessonState.isDownloading
+                          ? SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(
+                                value: liveLessonState.downloadProgress > 0
+                                    ? liveLessonState.downloadProgress
+                                    : null,
+                                strokeWidth: 2.2,
+                                color: p.emerald,
+                              ),
+                            )
+                          : Icon(
+                              liveLessonState.isFullyDownloaded
+                                  ? FluentIcons.checkmark_circle_24_filled
+                                  : FluentIcons.arrow_download_24_regular,
+                              color: liveLessonState.isFullyDownloaded
+                                  ? p.success
+                                  : p.emerald,
+                            ),
+                      title: Text(
+                        liveLessonState.isFullyDownloaded
+                            ? "অফলাইন অডিও প্রস্তুত"
+                            : "অধ্যায়ের অডিও ডাউনলোড",
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
+                      ),
+                      onTap: liveLessonState.isDownloading
+                          ? null
+                          : () {
+                              cubit.downloadLessonAudio();
+                            },
+                    ),
+                    const Gap(10),
+                    ListTile(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        side: BorderSide(color: p.border),
+                      ),
+                      leading: Icon(
+                        FluentIcons.whiteboard_24_regular,
+                        color: p.emerald,
+                      ),
+                      title: const Text(
+                        "ক্লাসরুম বোর্ড খুলুন",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
+                      ),
+                      onTap: () {
+                        Navigator.of(ctx).pop();
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => ClassroomBoardScreen(
+                              lesson: lesson,
+                              manifest: liveLessonState.manifest,
+                              student: _activeStudent,
+                            ),
+                          ),
+                        );
                       },
                     ),
                   ],

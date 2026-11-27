@@ -18,6 +18,8 @@ import "package:quran_learning/src/features/qaida/presentation/cubit/app_prefere
 import "package:quran_learning/src/features/qaida/presentation/screens/classroom_board_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/letter_tracing_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/makhraj_atlas_screen.dart";
+import "package:quran_learning/src/features/qaida/presentation/widgets/makhraj_detail_sheet.dart";
+import "package:quran_learning/src/features/qaida/presentation/widgets/qaida_playback_bar.dart";
 
 class _FakeHostBridge implements QaidaHostBridge {
   @override
@@ -224,5 +226,66 @@ void main() {
     await tester.tap(find.byTooltip("ব্ল্যাকবোর্ড মোড"));
     await tester.pumpAndSettle();
     expect(find.byTooltip("কাগজ বোর্ড"), findsOneWidget);
+  });
+
+  testWidgets("MakhrajDetailSheet shows side-by-side Qari and Student voice compare controls", (tester) async {
+    int playCalls = 0;
+    const item = QaidaItem(
+      itemId: "i1",
+      arabicIndopak: "ق",
+      arabicUthmani: "ق",
+      transliterationEn: "Qaaf",
+      transliterationBn: "ক্বফ",
+      displayOrder: 1,
+    );
+
+    await tester.pumpWidget(
+      BlocProvider.value(
+        value: GetIt.instance<AppPreferencesCubit>(),
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Scaffold(
+            body: MakhrajDetailSheet(
+              item: item,
+              scriptType: "indopak",
+              onPlayAudio: () => playCalls++,
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text("ক্বারীর কণ্ঠ"), findsOneWidget);
+    expect(find.text("নিজে বলুন"), findsOneWidget);
+
+    await tester.tap(find.text("ক্বারীর কণ্ঠ"));
+    await tester.pump();
+    expect(playCalls, 1);
+  });
+
+  testWidgets("QaidaPlaybackBar renders without overflow at 320px width", (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.lightTheme,
+        home: Scaffold(
+          bottomNavigationBar: SizedBox(
+            width: 320,
+            child: QaidaPlaybackBar(
+              isSequencePlaying: false,
+              speed: 1.0,
+              repeatCount: 1,
+              onToggleAutoPlay: () {},
+              onSpeedChanged: (_) {},
+              onRepeatCountChanged: (_) {},
+              onStartQuizTap: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text("ধারাবাহিক"), findsOneWidget);
+    expect(find.text("কুইজ"), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

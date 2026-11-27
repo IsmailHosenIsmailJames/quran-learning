@@ -20,12 +20,14 @@ class SaveLessonProgressUseCase {
     required int score,
     required int stars,
     List<String>? weakItems,
+    List<String>? masteredItems,
   }) {
     return _repository.recordQuizResult(
       lessonId: lessonId,
       score: score,
       stars: stars,
       weakItems: weakItems,
+      masteredItems: masteredItems,
     );
   }
 

@@ -91,11 +91,34 @@ class QaidaProgressHiveDataSource {
     }
   }
 
+  Future<Map<String, int>> getLessonPracticeCounts(String lessonId) async {
+    await ensureBoxesOpen();
+    final raw = _statsBox.get("practice_counts:$lessonId");
+    if (raw is Map) {
+      return raw.map(
+        (k, v) => MapEntry(k.toString(), (v as num?)?.toInt() ?? 0),
+      );
+    }
+    return {};
+  }
+
+  Future<Map<String, int>> incrementItemPracticeCount(
+    String lessonId,
+    String itemId,
+  ) async {
+    await ensureBoxesOpen();
+    final counts = await getLessonPracticeCounts(lessonId);
+    counts[itemId] = (counts[itemId] ?? 0) + 1;
+    await _statsBox.put("practice_counts:$lessonId", counts);
+    return counts;
+  }
+
   Future<void> recordQuizResult({
     required String lessonId,
     required int score,
     required int stars,
     List<String>? weakItems,
+    List<String>? masteredItems,
   }) async {
     await ensureBoxesOpen();
     final current = await getLessonProgress(lessonId) ??
@@ -104,11 +127,26 @@ class QaidaProgressHiveDataSource {
           updatedAt: DateTime.now().millisecondsSinceEpoch,
         );
 
+    final completedSet = current.completedItemIds.toSet();
+    if (masteredItems != null) {
+      completedSet.addAll(masteredItems);
+    }
+
+    final weakSet = current.weakItemIds.toSet();
+    if (masteredItems != null) {
+      weakSet.removeAll(masteredItems);
+    }
+    if (weakItems != null) {
+      weakSet.addAll(weakItems);
+      completedSet.removeAll(weakItems);
+    }
+
     final updated = current.copyWith(
+      completedItemIds: completedSet.toList(),
       quizBestScore:
           score > current.quizBestScore ? score : current.quizBestScore,
       stars: stars > current.stars ? stars : current.stars,
-      weakItemIds: weakItems ?? current.weakItemIds,
+      weakItemIds: weakSet.toList(),
       updatedAt: DateTime.now().millisecondsSinceEpoch,
     );
     await saveLessonProgress(updated);

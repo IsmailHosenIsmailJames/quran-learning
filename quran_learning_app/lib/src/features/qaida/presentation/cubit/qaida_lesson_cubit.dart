@@ -95,6 +95,8 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
     final speed = await _repository.getSavedPlaybackSpeed();
     final progress =
         await _saveLessonProgressUseCase.getProgress(effectiveLesson.lessonId);
+    final practiceCounts =
+        await _hiveDs.getLessonPracticeCounts(effectiveLesson.lessonId);
 
     final manifest = await _manifestDs.getLessonManifest(
       effectiveLesson.lessonId,
@@ -111,6 +113,7 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
         showTajweedColors: showTajweed,
         playbackSpeed: speed,
         progress: progress,
+        practiceCounts: practiceCounts,
         manifest: manifest,
         isFullyDownloaded: isFullyCached,
       ),
@@ -233,6 +236,23 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
     );
   }
 
+  Future<void> refreshProgress() async {
+    final lesson = state.lesson;
+    if (lesson == null) return;
+    final progress =
+        await _saveLessonProgressUseCase.getProgress(lesson.lessonId);
+    final practiceCounts =
+        await _hiveDs.getLessonPracticeCounts(lesson.lessonId);
+    if (!isClosed) {
+      emit(
+        state.copyWith(
+          progress: progress,
+          practiceCounts: practiceCounts,
+        ),
+      );
+    }
+  }
+
   // ─── Playback & Progress Actions ────────────────────────────────────────
 
   Future<bool> playItem(QaidaItem item, {double? temporarySpeed}) async {
@@ -240,13 +260,14 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
     if (lesson == null) return false;
     final entry = state.manifest[item.itemId];
 
-    // Record local learning practice & mark item explored locally
-    _hiveDs.markItemCompleted(lesson.lessonId, item.itemId).then((_) async {
+    // Record local practice count & streak without prematurely marking Done (✓).
+    // Quiz-verified mastery promotes items to `completedItemIds`.
+    _hiveDs
+        .incrementItemPracticeCount(lesson.lessonId, item.itemId)
+        .then((counts) async {
       await _hiveDs.recordPracticeActivity(itemsIncrement: 1);
-      final updatedProgress =
-          await _saveLessonProgressUseCase.getProgress(lesson.lessonId);
-      if (!isClosed && updatedProgress != null) {
-        emit(state.copyWith(progress: updatedProgress));
+      if (!isClosed) {
+        emit(state.copyWith(practiceCounts: counts));
       }
     });
 

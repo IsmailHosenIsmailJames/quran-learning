@@ -142,12 +142,14 @@ class QaidaRepositoryImpl implements IQaidaRepository {
     required int score,
     required int stars,
     List<String>? weakItems,
+    List<String>? masteredItems,
   }) =>
       _progressHiveDs.recordQuizResult(
         lessonId: lessonId,
         score: score,
         stars: stars,
         weakItems: weakItems,
+        masteredItems: masteredItems,
       );
 
   @override

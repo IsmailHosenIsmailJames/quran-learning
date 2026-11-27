@@ -241,6 +241,7 @@ class _MushafGridTile extends StatelessWidget {
     final isActive = state.activePlayingItemId == item.itemId;
     final isCompleted =
         state.progress?.completedItemIds.contains(item.itemId) ?? false;
+    final practiceCount = state.practiceCounts[item.itemId] ?? 0;
     final hasAudio = state.manifest[item.itemId]?.url != null;
     final studentMastery = config.studentMasteryFor(item);
 
@@ -258,7 +259,7 @@ class _MushafGridTile extends StatelessWidget {
       backgroundColor: isActive
           ? p.emeraldSoft.withValues(alpha: 0.7)
           : isCompleted
-              ? p.recessed.withValues(alpha: 0.45)
+              ? p.emeraldSoft.withValues(alpha: 0.25)
               : p.paper,
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
       onTap: () => config.isStudioMode
@@ -313,7 +314,27 @@ class _MushafGridTile extends StatelessWidget {
               child: Icon(
                 FluentIcons.checkmark_circle_16_filled,
                 size: 15,
-                color: p.emerald.withValues(alpha: 0.75),
+                color: p.emerald.withValues(alpha: 0.85),
+              ),
+            )
+          else if (practiceCount > 0 && !isActive)
+            Positioned(
+              top: 2,
+              left: 2,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: List.generate(
+                  practiceCount.clamp(1, 3),
+                  (_) => Container(
+                    width: 4.5,
+                    height: 4.5,
+                    margin: const EdgeInsets.only(right: 2),
+                    decoration: BoxDecoration(
+                      color: p.gold.withValues(alpha: 0.7),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
               ),
             ),
           if (!config.isStudioMode && hasAudio)

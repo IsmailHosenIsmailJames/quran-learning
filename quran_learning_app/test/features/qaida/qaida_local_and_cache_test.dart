@@ -1,9 +1,11 @@
 import "dart:io";
 
 import "package:flutter_test/flutter_test.dart";
+import "package:hive_ce_flutter/hive_flutter.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_audio_cache_ds.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/learning_stats.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/sabak_entry.dart";
@@ -162,6 +164,45 @@ void main() {
         ),
         isTrue,
       );
+    });
+  });
+
+  group("Quiz-Verified Mastery vs Practice Counts", () {
+    late Directory hiveDir;
+    late QaidaProgressHiveDataSource hiveDs;
+
+    setUp(() async {
+      hiveDir = await Directory.systemTemp.createTemp("qaida_mastery_test_");
+      Hive.init(hiveDir.path);
+      hiveDs = QaidaProgressHiveDataSource();
+      await hiveDs.ensureBoxesOpen();
+    });
+
+    tearDown(() async {
+      await Hive.close();
+      if (await hiveDir.exists()) {
+        await hiveDir.delete(recursive: true);
+      }
+    });
+
+    test("Practice taps increment practiceCounts without marking completedItemIds; quiz pass promotes mastered items", () async {
+      final counts = await hiveDs.incrementItemPracticeCount("noorani_l01", "i01");
+      expect(counts["i01"], 1);
+      final beforeQuiz = await hiveDs.getLessonProgress("noorani_l01");
+      expect(beforeQuiz?.completedItemIds ?? const [], isEmpty);
+
+      await hiveDs.recordQuizResult(
+        lessonId: "noorani_l01",
+        score: 80,
+        stars: 2,
+        masteredItems: const ["i01"],
+        weakItems: const ["i02"],
+      );
+
+      final afterQuiz = await hiveDs.getLessonProgress("noorani_l01");
+      expect(afterQuiz?.completedItemIds, contains("i01"));
+      expect(afterQuiz?.weakItemIds, contains("i02"));
+      expect(afterQuiz?.completedItemIds, isNot(contains("i02")));
     });
   });
 }

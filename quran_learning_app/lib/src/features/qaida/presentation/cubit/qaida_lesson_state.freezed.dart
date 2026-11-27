@@ -27,6 +27,7 @@ mixin _$QaidaLessonState {
   int get repeatCount;
   Map<String, QaidaAudioEntry> get manifest;
   QaidaLessonProgress? get progress;
+  Map<String, int> get practiceCounts;
   bool get isFullyDownloaded;
   bool get isDownloading;
   double get downloadProgress;
@@ -70,6 +71,8 @@ mixin _$QaidaLessonState {
                 .equals(other.manifest, _this.manifest) &&
             (identical(other.progress, _this.progress) ||
                 other.progress == _this.progress) &&
+            const DeepCollectionEquality()
+                .equals(other.practiceCounts, _this.practiceCounts) &&
             (identical(other.isFullyDownloaded, _this.isFullyDownloaded) ||
                 other.isFullyDownloaded == _this.isFullyDownloaded) &&
             (identical(other.isDownloading, _this.isDownloading) ||
@@ -97,6 +100,7 @@ mixin _$QaidaLessonState {
         _this.repeatCount,
         const DeepCollectionEquality().hash(_this.manifest),
         _this.progress,
+        const DeepCollectionEquality().hash(_this.practiceCounts),
         _this.isFullyDownloaded,
         _this.isDownloading,
         _this.downloadProgress,
@@ -106,7 +110,7 @@ mixin _$QaidaLessonState {
   @override
   String toString() {
     final _this = this as QaidaLessonState;
-    return 'QaidaLessonState(lesson: ${_this.lesson}, isLoading: ${_this.isLoading}, scriptType: ${_this.scriptType}, showTransliteration: ${_this.showTransliteration}, showTajweedColors: ${_this.showTajweedColors}, activePlayingItemId: ${_this.activePlayingItemId}, isPlaying: ${_this.isPlaying}, isSequencePlaying: ${_this.isSequencePlaying}, playbackSpeed: ${_this.playbackSpeed}, repeatCount: ${_this.repeatCount}, manifest: ${_this.manifest}, progress: ${_this.progress}, isFullyDownloaded: ${_this.isFullyDownloaded}, isDownloading: ${_this.isDownloading}, downloadProgress: ${_this.downloadProgress}, errorMessage: ${_this.errorMessage})';
+    return 'QaidaLessonState(lesson: ${_this.lesson}, isLoading: ${_this.isLoading}, scriptType: ${_this.scriptType}, showTransliteration: ${_this.showTransliteration}, showTajweedColors: ${_this.showTajweedColors}, activePlayingItemId: ${_this.activePlayingItemId}, isPlaying: ${_this.isPlaying}, isSequencePlaying: ${_this.isSequencePlaying}, playbackSpeed: ${_this.playbackSpeed}, repeatCount: ${_this.repeatCount}, manifest: ${_this.manifest}, progress: ${_this.progress}, practiceCounts: ${_this.practiceCounts}, isFullyDownloaded: ${_this.isFullyDownloaded}, isDownloading: ${_this.isDownloading}, downloadProgress: ${_this.downloadProgress}, errorMessage: ${_this.errorMessage})';
   }
 }
 
@@ -129,6 +133,7 @@ abstract mixin class $QaidaLessonStateCopyWith<$Res> {
       int repeatCount,
       Map<String, QaidaAudioEntry> manifest,
       QaidaLessonProgress? progress,
+      Map<String, int> practiceCounts,
       bool isFullyDownloaded,
       bool isDownloading,
       double downloadProgress,
@@ -163,6 +168,7 @@ class _$QaidaLessonStateCopyWithImpl<$Res>
     Object? repeatCount = null,
     Object? manifest = null,
     Object? progress = freezed,
+    Object? practiceCounts = null,
     Object? isFullyDownloaded = null,
     Object? isDownloading = null,
     Object? downloadProgress = null,
@@ -217,6 +223,10 @@ class _$QaidaLessonStateCopyWithImpl<$Res>
           ? _self.progress
           : progress // ignore: cast_nullable_to_non_nullable
               as QaidaLessonProgress?,
+      practiceCounts: null == practiceCounts
+          ? _self.practiceCounts
+          : practiceCounts // ignore: cast_nullable_to_non_nullable
+              as Map<String, int>,
       isFullyDownloaded: null == isFullyDownloaded
           ? _self.isFullyDownloaded
           : isFullyDownloaded // ignore: cast_nullable_to_non_nullable
@@ -371,6 +381,7 @@ extension QaidaLessonStatePatterns on QaidaLessonState {
             int repeatCount,
             Map<String, QaidaAudioEntry> manifest,
             QaidaLessonProgress? progress,
+            Map<String, int> practiceCounts,
             bool isFullyDownloaded,
             bool isDownloading,
             double downloadProgress,
@@ -394,6 +405,7 @@ extension QaidaLessonStatePatterns on QaidaLessonState {
             _that.repeatCount,
             _that.manifest,
             _that.progress,
+            _that.practiceCounts,
             _that.isFullyDownloaded,
             _that.isDownloading,
             _that.downloadProgress,
@@ -431,6 +443,7 @@ extension QaidaLessonStatePatterns on QaidaLessonState {
             int repeatCount,
             Map<String, QaidaAudioEntry> manifest,
             QaidaLessonProgress? progress,
+            Map<String, int> practiceCounts,
             bool isFullyDownloaded,
             bool isDownloading,
             double downloadProgress,
@@ -453,6 +466,7 @@ extension QaidaLessonStatePatterns on QaidaLessonState {
             _that.repeatCount,
             _that.manifest,
             _that.progress,
+            _that.practiceCounts,
             _that.isFullyDownloaded,
             _that.isDownloading,
             _that.downloadProgress,
@@ -489,6 +503,7 @@ extension QaidaLessonStatePatterns on QaidaLessonState {
             int repeatCount,
             Map<String, QaidaAudioEntry> manifest,
             QaidaLessonProgress? progress,
+            Map<String, int> practiceCounts,
             bool isFullyDownloaded,
             bool isDownloading,
             double downloadProgress,
@@ -511,6 +526,7 @@ extension QaidaLessonStatePatterns on QaidaLessonState {
             _that.repeatCount,
             _that.manifest,
             _that.progress,
+            _that.practiceCounts,
             _that.isFullyDownloaded,
             _that.isDownloading,
             _that.downloadProgress,
@@ -537,11 +553,13 @@ class _QaidaLessonState implements QaidaLessonState {
       this.repeatCount = 1,
       Map<String, QaidaAudioEntry> manifest = const {},
       this.progress,
+      Map<String, int> practiceCounts = const {},
       this.isFullyDownloaded = false,
       this.isDownloading = false,
       this.downloadProgress = 0.0,
       this.errorMessage})
-      : _manifest = manifest;
+      : _manifest = manifest,
+        _practiceCounts = practiceCounts;
 
   @override
   final QaidaLesson? lesson;
@@ -582,6 +600,15 @@ class _QaidaLessonState implements QaidaLessonState {
 
   @override
   final QaidaLessonProgress? progress;
+  final Map<String, int> _practiceCounts;
+  @override
+  @JsonKey()
+  Map<String, int> get practiceCounts {
+    if (_practiceCounts is EqualUnmodifiableMapView) return _practiceCounts;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_practiceCounts);
+  }
+
   @override
   @JsonKey()
   final bool isFullyDownloaded;
@@ -629,6 +656,8 @@ class _QaidaLessonState implements QaidaLessonState {
             const DeepCollectionEquality().equals(other.manifest, _manifest) &&
             (identical(other.progress, progress) ||
                 other.progress == progress) &&
+            const DeepCollectionEquality()
+                .equals(other.practiceCounts, _practiceCounts) &&
             (identical(other.isFullyDownloaded, isFullyDownloaded) ||
                 other.isFullyDownloaded == isFullyDownloaded) &&
             (identical(other.isDownloading, isDownloading) ||
@@ -655,6 +684,7 @@ class _QaidaLessonState implements QaidaLessonState {
         repeatCount,
         const DeepCollectionEquality().hash(_manifest),
         progress,
+        const DeepCollectionEquality().hash(_practiceCounts),
         isFullyDownloaded,
         isDownloading,
         downloadProgress,
@@ -663,7 +693,7 @@ class _QaidaLessonState implements QaidaLessonState {
 
   @override
   String toString() {
-    return 'QaidaLessonState(lesson: $lesson, isLoading: $isLoading, scriptType: $scriptType, showTransliteration: $showTransliteration, showTajweedColors: $showTajweedColors, activePlayingItemId: $activePlayingItemId, isPlaying: $isPlaying, isSequencePlaying: $isSequencePlaying, playbackSpeed: $playbackSpeed, repeatCount: $repeatCount, manifest: $manifest, progress: $progress, isFullyDownloaded: $isFullyDownloaded, isDownloading: $isDownloading, downloadProgress: $downloadProgress, errorMessage: $errorMessage)';
+    return 'QaidaLessonState(lesson: $lesson, isLoading: $isLoading, scriptType: $scriptType, showTransliteration: $showTransliteration, showTajweedColors: $showTajweedColors, activePlayingItemId: $activePlayingItemId, isPlaying: $isPlaying, isSequencePlaying: $isSequencePlaying, playbackSpeed: $playbackSpeed, repeatCount: $repeatCount, manifest: $manifest, progress: $progress, practiceCounts: $practiceCounts, isFullyDownloaded: $isFullyDownloaded, isDownloading: $isDownloading, downloadProgress: $downloadProgress, errorMessage: $errorMessage)';
   }
 }
 
@@ -688,6 +718,7 @@ abstract mixin class _$QaidaLessonStateCopyWith<$Res>
       int repeatCount,
       Map<String, QaidaAudioEntry> manifest,
       QaidaLessonProgress? progress,
+      Map<String, int> practiceCounts,
       bool isFullyDownloaded,
       bool isDownloading,
       double downloadProgress,
@@ -724,6 +755,7 @@ class __$QaidaLessonStateCopyWithImpl<$Res>
     Object? repeatCount = null,
     Object? manifest = null,
     Object? progress = freezed,
+    Object? practiceCounts = null,
     Object? isFullyDownloaded = null,
     Object? isDownloading = null,
     Object? downloadProgress = null,
@@ -778,6 +810,10 @@ class __$QaidaLessonStateCopyWithImpl<$Res>
           ? _self.progress
           : progress // ignore: cast_nullable_to_non_nullable
               as QaidaLessonProgress?,
+      practiceCounts: null == practiceCounts
+          ? _self._practiceCounts
+          : practiceCounts // ignore: cast_nullable_to_non_nullable
+              as Map<String, int>,
       isFullyDownloaded: null == isFullyDownloaded
           ? _self.isFullyDownloaded
           : isFullyDownloaded // ignore: cast_nullable_to_non_nullable
