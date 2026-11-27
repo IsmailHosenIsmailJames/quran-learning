@@ -42,7 +42,7 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 3,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "ক্বাফ ও র পুর"
+      "hintBn": "ক্বফ ও র পুর"
     },
     {
       "itemId": "nadiatul_l13_i04",
@@ -60,11 +60,11 @@
       "arabicIndopak": "صَدَّقَ",
       "arabicUthmani": "صَدَّقَ",
       "transliterationEn": "Saddaqa",
-      "transliterationBn": "ছোয়াদ্-দাক্বা",
+      "transliterationBn": "ছ্বদ্-দাক্বা",
       "tajweedTag": "normal_tashdid",
       "displayOrder": 5,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "ছোয়াদ ও ক্বাফ মোটা"
+      "hintBn": "ছোয়াদ ও ক্বফ মোটা"
     },
     {
       "itemId": "nadiatul_l13_i06",
@@ -108,7 +108,7 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 9,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "ক্বাফ মোটা ও ওয়াও তাশদীদ"
+      "hintBn": "ক্বফ মোটা ও ওয়াও তাশদীদ"
     },
     {
       "itemId": "nadiatul_l13_i10",
@@ -119,7 +119,7 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 10,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "ক্বাফ মোটা, দাল তাশদীদ ও তা সাকিন"
+      "hintBn": "ক্বফ মোটা, দাল তাশদীদ ও তা সাকিন"
     },
     {
       "itemId": "nadiatul_l13_i11",
@@ -313,7 +313,7 @@
       "arabicIndopak": "وَعَمِلُوا الصّٰلِحٰتِ",
       "arabicUthmani": "وَعَمِلُوا ٱلصَّٰلِحَٰتِ",
       "transliterationEn": "Wa 'amilus-saalihaati",
-      "transliterationBn": "ওয়া'আমিলুছ্-ছোয়া-লিহা-তি",
+      "transliterationBn": "ওয়া'আমিলুছ্-ছ্ব-লিহা-তি",
       "tajweedTag": "normal_tashdid",
       "displayOrder": 28,
       "vowelCategory": "shamsiyyah_rule",

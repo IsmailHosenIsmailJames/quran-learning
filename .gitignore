@@ -1,9 +1,14 @@
 # Backend (Node / Cloudflare Workers)
+node_modules/
 backend/node_modules/
 backend/dist/
 backend/.wrangler/
 backend/.env
 backend/.env.*
+
+# Reference PDFs
+Bangla-Noorani-Qaida-Latest.pdf
+Nadiatul-quran-kayda.pdf
 
 # Flutter Mobile App
 quran_learning_app/build/
@@ -13,6 +18,7 @@ quran_learning_app/.flutter-plugins-dependencies
 quran_learning_app/.packages
 quran_learning_app/.pub/
 quran_learning_app/android/.gradle/
+quran_learning_app/android/build/
 quran_learning_app/android/app/build/
 quran_learning_app/ios/Pods/
 quran_learning_app/ios/.symlinks/

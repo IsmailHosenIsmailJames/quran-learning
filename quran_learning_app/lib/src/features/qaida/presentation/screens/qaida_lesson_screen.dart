@@ -337,8 +337,10 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                   label: const Text("নতুন শব্দ"),
                 )
               : null,
-          body: Column(
-            children: [
+          body: ResponsiveCenter(
+            maxWidth: 920,
+            child: Column(
+              children: [
               if (_activeStudent != null)
                 Container(
                   padding: const EdgeInsets.symmetric(
@@ -422,54 +424,6 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                     ],
                   ),
                 ),
-              if (lesson.ruleSummaryBn != null &&
-                  lesson.ruleSummaryBn!.isNotEmpty)
-                InkWell(
-                  onTap: () => setState(() => _ruleExpanded = !_ruleExpanded),
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 9,
-                    ),
-                    decoration: BoxDecoration(
-                      color: p.emeraldSoft.withValues(alpha: 0.55),
-                      border: Border(bottom: BorderSide(color: p.border)),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(
-                          FluentIcons.lightbulb_20_regular,
-                          size: 18,
-                          color: p.emerald,
-                        ),
-                        const Gap(8),
-                        Expanded(
-                          child: Text(
-                            lesson.ruleSummaryBn!,
-                            maxLines: _ruleExpanded ? 10 : 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 12,
-                              height: 1.45,
-                              color: p.ink,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        const Gap(6),
-                        Icon(
-                          _ruleExpanded
-                              ? Icons.keyboard_arrow_up_rounded
-                              : Icons.keyboard_arrow_down_rounded,
-                          size: 18,
-                          color: p.emerald,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
               Expanded(
                 child: _buildUnifiedLessonView(
                   context: context,
@@ -479,9 +433,64 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                   adminCubit: adminCubit,
                   isStudioMode: effectiveStudio,
                   showMissingOnly: adminState.showMissingOnly,
+                  topSlivers: [
+                    if (lesson.ruleSummaryBn != null &&
+                        lesson.ruleSummaryBn!.isNotEmpty)
+                      SliverToBoxAdapter(
+                        child: InkWell(
+                          onTap: () =>
+                              setState(() => _ruleExpanded = !_ruleExpanded),
+                          child: Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: p.emeraldSoft.withValues(alpha: 0.55),
+                              border:
+                                  Border(bottom: BorderSide(color: p.border)),
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Icon(
+                                  FluentIcons.lightbulb_20_regular,
+                                  size: 18,
+                                  color: p.emerald,
+                                ),
+                                const Gap(8),
+                                Expanded(
+                                  child: Text(
+                                    lesson.ruleSummaryBn!,
+                                    maxLines: _ruleExpanded ? 10 : 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      height: 1.4,
+                                      color: p.ink,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                                const Gap(6),
+                                Icon(
+                                  _ruleExpanded
+                                      ? Icons.keyboard_arrow_up_rounded
+                                      : Icons.keyboard_arrow_down_rounded,
+                                  size: 18,
+                                  color: p.emerald,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ],
+            ),
           ),
         );
       },
@@ -496,6 +505,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
     required QaidaAdminCubit adminCubit,
     required bool isStudioMode,
     required bool showMissingOnly,
+    List<Widget> topSlivers = const [],
   }) {
     final config = LessonViewConfig(
       lesson: lesson,
@@ -505,6 +515,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
       isStudioMode: isStudioMode,
       showMissingOnly: showMissingOnly,
       activeStudent: _activeStudent,
+      topSlivers: topSlivers,
       onItemTap: (item) => cubit.playItem(item),
       onItemLongPress: (item) {
         MakhrajDetailSheet.show(

@@ -136,7 +136,7 @@
       "arabicIndopak": "خا",
       "arabicUthmani": "خا",
       "transliterationEn": "Khaa-Alif",
-      "transliterationBn": "খা-আলিফ",
+      "transliterationBn": "খ-আলিফ",
       "tajweedTag": "istila",
       "displayOrder": 9,
       "vowelCategory": "alif_join",
@@ -144,7 +144,7 @@
         "خ",
         "ا"
       ],
-      "hintBn": "উপরে ১ নুকতা মোটা খা-এর মাথা + আলিফ"
+      "hintBn": "উপরে ১ নুকতা মোটা খ-এর মাথা + আলিফ"
     },
     {
       "itemId": "noorani_l04_i10",
@@ -301,7 +301,7 @@
       "arabicIndopak": "قو",
       "arabicUthmani": "قو",
       "transliterationEn": "Qaaf-Waaw",
-      "transliterationBn": "ক্বাফ-ওয়াও",
+      "transliterationBn": "ক্বফ-ওয়াও",
       "tajweedTag": "istila",
       "displayOrder": 20,
       "vowelCategory": "waw_yaa_join",
@@ -309,7 +309,7 @@
         "ق",
         "و"
       ],
-      "hintBn": "উপরে ২ নুকতা ক্বাফ + ওয়াও"
+      "hintBn": "উপরে ২ নুকতা ক্বফ + ওয়াও"
     },
     {
       "itemId": "noorani_l04_i21",
@@ -583,7 +583,7 @@
       "arabicIndopak": "قلم",
       "arabicUthmani": "قلم",
       "transliterationEn": "Qaaf-Laam-Meem",
-      "transliterationBn": "ক্বাফ-লাম-মীম",
+      "transliterationBn": "ক্বফ-লাম-মীম",
       "tajweedTag": "none",
       "displayOrder": 38,
       "vowelCategory": "three_letter",
@@ -592,7 +592,7 @@
         "ل",
         "م"
       ],
-      "hintBn": "ক্বাফ + লাম + মীম"
+      "hintBn": "ক্বফ + লাম + মীম"
     },
     {
       "itemId": "noorani_l04_i39",
@@ -700,7 +700,7 @@
       "arabicIndopak": "ينقلب",
       "arabicUthmani": "ينقلب",
       "transliterationEn": "Yaa-Noon-Qaaf-Laam-Baa",
-      "transliterationBn": "ইয়া-নূন-ক্বাফ-লাম-বা",
+      "transliterationBn": "ইয়া-নূন-ক্বফ-লাম-বা",
       "tajweedTag": "none",
       "displayOrder": 45,
       "vowelCategory": "multi_letter",
@@ -711,7 +711,7 @@
         "ل",
         "ب"
       ],
-      "hintBn": "ইয়া + নূন + ক্বাফ + লাম + বা"
+      "hintBn": "ইয়া + নূন + ক্বফ + লাম + বা"
     },
     {
       "itemId": "noorani_l04_i46",

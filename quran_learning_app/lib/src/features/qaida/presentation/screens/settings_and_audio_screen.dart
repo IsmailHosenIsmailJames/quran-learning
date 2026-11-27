@@ -1,5 +1,6 @@
 import "package:dio/dio.dart";
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
+import "package:flutter/foundation.dart";
 import "package:material_ui/material_ui.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
@@ -52,10 +53,20 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
   }
 
   Future<void> _loadAudioOverview() async {
-    final remoteBytes = await _cacheDs.getTotalRemoteCacheBytes();
-    final localBytes = await _cacheDs.getTotalLocalRecordingBytes();
-    final files = await _cacheDs.countCachedFiles();
-    final recs = await _cacheDs.countLocalRecordings();
+    int remoteBytes = 0;
+    int localBytes = 0;
+    int files = 0;
+    int recs = 0;
+    if (!kIsWeb) {
+      try {
+        remoteBytes = await _cacheDs.getTotalRemoteCacheBytes();
+        localBytes = await _cacheDs.getTotalLocalRecordingBytes();
+        files = await _cacheDs.countCachedFiles();
+        recs = await _cacheDs.countLocalRecordings();
+      } catch (e) {
+        debugPrint("Audio cache overview skipped: $e");
+      }
+    }
     final tracks = await _localDs.getTracks();
 
     final Map<String, List<QaidaLesson>> map = {};
@@ -144,50 +155,117 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
   }
 
   Future<void> _configureOptionalQariEmail() async {
-    final ctrl = TextEditingController(
+    final emailCtrl = TextEditingController(
       text: _hostBridge.currentUserEmail ?? "",
     );
-    final saved = await showDialog<bool>(
+    final passCtrl = TextEditingController();
+    final hasToken =
+        (_hostBridge.cloudSessionToken?.trim().isNotEmpty ?? false);
+
+    final action = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text("ক্লাউড ক্বারী ইমেইল (ঐচ্ছিক)"),
+        title: const Text("ক্লাউড ক্বারী লগইন (ঐচ্ছিক)"),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              "অফলাইন রেকর্ডিংয়ের জন্য লগইন প্রয়োজন নেই। শুধুমাত্র ক্লাউড R2-তে প্রকাশ করতে অনুমোদিত ইমেইল লিখুন।",
+              "অফলাইন রেকর্ডিংয়ের জন্য লগইন প্রয়োজন নেই। ক্লাউড R2-তে প্রকাশ করতে অনুমোদিত ক্বারী ইমেইল ও স্টুডিও পাসকোড দিয়ে লগইন করুন।",
               style: TextStyle(fontSize: 12.5),
             ),
             const Gap(12),
             TextField(
-              controller: ctrl,
+              controller: emailCtrl,
               keyboardType: TextInputType.emailAddress,
               decoration: const InputDecoration(
                 labelText: "ক্বারী ইমেইল",
-                hintText: "example@domain.com",
+                hintText: "qari@example.com",
+              ),
+            ),
+            const Gap(10),
+            TextField(
+              controller: passCtrl,
+              obscureText: true,
+              decoration: InputDecoration(
+                labelText: "স্টুডিও পাসকোড",
+                hintText: hasToken
+                    ? "সেশন পরিবর্তন করতে পাসকোড দিন"
+                    : "পাসকোড লিখুন",
               ),
             ),
           ],
         ),
         actions: [
+          if (hasToken || emailCtrl.text.trim().isNotEmpty)
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop("logout"),
+              child: const Text("লগআউট"),
+            ),
           TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
+            onPressed: () => Navigator.of(ctx).pop("cancel"),
             child: const Text("বাতিল"),
           ),
           FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text("সংরক্ষণ"),
+            onPressed: () => Navigator.of(ctx).pop("save"),
+            child: const Text("লগইন / সংরক্ষণ"),
           ),
         ],
       ),
     );
 
-    if (saved == true) {
-      await _hostBridge.setActiveQariEmail(ctrl.text.trim());
+    final email = emailCtrl.text.trim();
+    final passcode = passCtrl.text.trim();
+    emailCtrl.dispose();
+    passCtrl.dispose();
+
+    if (action == "logout" || (action == "save" && email.isEmpty)) {
+      await _hostBridge.setActiveQariEmail(null);
+      await _hostBridge.setCloudSessionToken(null);
+      if (mounted) {
+        setState(() {});
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text("ক্লাউড সেশন মুছে ফেলা হয়েছে")),
+        );
+      }
+      return;
+    }
+
+    if (action != "save") return;
+
+    if (passcode.isNotEmpty) {
+      try {
+        final session = await _manifestDs.signInQariWithPasscode(
+          email: email,
+          passcode: passcode,
+        );
+        await _hostBridge.setActiveQariEmail(session.email);
+        await _hostBridge.setCloudSessionToken(session.token);
+        if (mounted) {
+          setState(() {});
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                "ক্লাউড লগইন সফল: ${session.name ?? session.email}",
+              ),
+            ),
+          );
+        }
+      } catch (e) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                e.toString().replaceFirst("Exception: ", ""),
+              ),
+            ),
+          );
+        }
+      }
+    } else {
+      await _hostBridge.setActiveQariEmail(email);
       if (mounted) setState(() {});
     }
-    ctrl.dispose();
   }
 
   String _formatBytes(int bytes) {
@@ -267,23 +345,12 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                       style: TextStyle(fontSize: 12, color: p.mutedInk),
                     ),
                     const Gap(12),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: ChoiceChip(
-                            label: const Center(child: Text("শিক্ষার্থী মোড")),
-                            selected: !prefs.isTeacherMode,
-                            onSelected: (_) => prefsCubit.setTeacherMode(false),
-                          ),
-                        ),
-                        const Gap(10),
-                        Expanded(
-                          child: ChoiceChip(
-                            label: const Center(child: Text("উস্তাদ মোড")),
-                            selected: prefs.isTeacherMode,
-                            onSelected: (_) => prefsCubit.setTeacherMode(true),
-                          ),
-                        ),
+                    _SegmentedPillRow<bool>(
+                      selectedValue: prefs.isTeacherMode,
+                      onChanged: (v) => prefsCubit.setTeacherMode(v),
+                      options: const [
+                        (value: false, label: "শিক্ষার্থী মোড"),
+                        (value: true, label: "উস্তাদ মোড"),
                       ],
                     ),
                   ],
@@ -293,105 +360,136 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
 
               // Audio Cache Overview
               const SectionHeader(
-                title: "অফলাইন অডিও ক্যাশ",
-                subtitle: "ক্যাশ করলে ইন্টারনেট ছাড়াই তিলাওয়াত শোনা যাবে",
+                title: kIsWeb ? "ওয়েব অডিও স্ট্রিমিং" : "অফলাইন অডিও ক্যাশ",
+                subtitle: kIsWeb
+                    ? "ব্রাউজারে তিলাওয়াত সরাসরি অনলাইন থেকে স্ট্রিম হয়"
+                    : "ক্যাশ করলে ইন্টারনেট ছাড়াই তিলাওয়াত শোনা যাবে",
                 padding: EdgeInsets.zero,
               ),
               const Gap(10),
-              MushafCard(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _CacheStatTile(
-                            label: "ডাউনলোড ক্যাশ",
-                            value: _formatBytes(_remoteBytes),
-                            sub:
-                                "${BanglaNumeralHelper.toBanglaDigits(_cachedFiles)}টি ফাইল",
+              if (kIsWeb)
+                MushafCard(
+                  padding: const EdgeInsets.all(14),
+                  backgroundColor: p.recessed.withValues(alpha: 0.55),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        FluentIcons.cloud_checkmark_24_regular,
+                        color: p.emerald,
+                        size: 22,
+                      ),
+                      const Gap(12),
+                      Expanded(
+                        child: Text(
+                          "ওয়েব সংস্করণে ক্বারীর তিলাওয়াত সরাসরি ক্লাউড থেকে চলে; অফলাইন ফাইল ডাউনলোড শুধু মোবাইল অ্যাপে সক্রিয় থাকে।",
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            height: 1.45,
+                            color: p.ink.withValues(alpha: 0.88),
                           ),
                         ),
-                        const Gap(12),
-                        Expanded(
-                          child: _CacheStatTile(
-                            label: "উস্তাদ রেকর্ডিং",
-                            value: _formatBytes(_localRecBytes),
-                            sub:
-                                "${BanglaNumeralHelper.toBanglaDigits(_localRecCount)}টি ফাইল",
-                          ),
-                        ),
-                      ],
-                    ),
-                    const Gap(12),
-                    ..._tracks.map((track) {
-                      final isThisDownloading =
-                          _downloadingTrackId == track.trackId;
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    track.titleBn,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 13.5,
-                                      color: p.ink,
-                                    ),
-                                  ),
-                                  if (isThisDownloading)
-                                    Padding(
-                                      padding: const EdgeInsets.only(top: 4),
-                                      child: LinearProgressIndicator(
-                                        value: _trackDownloadProgress,
-                                        minHeight: 4,
-                                        color: p.emerald,
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                            const Gap(8),
-                            if (isThisDownloading)
-                              TextButton(
-                                onPressed: () => _cancelToken?.cancel(),
-                                child: const Text("বাতিল"),
-                              )
-                            else
-                              OutlinedButton.icon(
-                                onPressed: _downloadingTrackId == null
-                                    ? () => _downloadEntireTrack(track.trackId)
-                                    : null,
-                                icon: const Icon(
-                                  FluentIcons.arrow_download_20_regular,
-                                  size: 16,
-                                ),
-                                label: const Text("সব ডাউনলোড"),
-                              ),
-                          ],
-                        ),
-                      );
-                    }),
-                    if (_remoteBytes > 0) ...[
-                      const Gap(4),
-                      TextButton.icon(
-                        onPressed: _clearRemoteCache,
-                        style: TextButton.styleFrom(foregroundColor: p.danger),
-                        icon: const Icon(
-                          FluentIcons.delete_20_regular,
-                          size: 17,
-                        ),
-                        label: const Text("রিমোট ক্যাশ পরিষ্কার করুন"),
                       ),
                     ],
-                  ],
+                  ),
+                )
+              else
+                MushafCard(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _CacheStatTile(
+                              label: "ডাউনলোড ক্যাশ",
+                              value: _formatBytes(_remoteBytes),
+                              sub:
+                                  "${BanglaNumeralHelper.toBanglaDigits(_cachedFiles)}টি ফাইল",
+                            ),
+                          ),
+                          const Gap(12),
+                          Expanded(
+                            child: _CacheStatTile(
+                              label: "উস্তাদ রেকর্ডিং",
+                              value: _formatBytes(_localRecBytes),
+                              sub:
+                                  "${BanglaNumeralHelper.toBanglaDigits(_localRecCount)}টি ফাইল",
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Gap(12),
+                      ..._tracks.map((track) {
+                        final isThisDownloading =
+                            _downloadingTrackId == track.trackId;
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      track.titleBn,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 13.5,
+                                        color: p.ink,
+                                      ),
+                                    ),
+                                    if (isThisDownloading)
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 4),
+                                        child: LinearProgressIndicator(
+                                          value: _trackDownloadProgress,
+                                          minHeight: 4,
+                                          color: p.emerald,
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                              const Gap(8),
+                              if (isThisDownloading)
+                                TextButton(
+                                  onPressed: () => _cancelToken?.cancel(),
+                                  child: const Text("বাতিল"),
+                                )
+                              else
+                                OutlinedButton.icon(
+                                  onPressed: _downloadingTrackId == null
+                                      ? () =>
+                                          _downloadEntireTrack(track.trackId)
+                                      : null,
+                                  icon: const Icon(
+                                    FluentIcons.arrow_download_20_regular,
+                                    size: 16,
+                                  ),
+                                  label: const Text("সব ডাউনলোড"),
+                                ),
+                            ],
+                          ),
+                        );
+                      }),
+                      if (_remoteBytes > 0) ...[
+                        const Gap(4),
+                        TextButton.icon(
+                          onPressed: _clearRemoteCache,
+                          style:
+                              TextButton.styleFrom(foregroundColor: p.danger),
+                          icon: const Icon(
+                            FluentIcons.delete_20_regular,
+                            size: 17,
+                          ),
+                          label: const Text("রিমোট ক্যাশ পরিষ্কার করুন"),
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
-              ),
               const Gap(20),
 
               // Appearance & Reading Preferences
@@ -414,34 +512,13 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                       ),
                     ),
                     const Gap(8),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: ChoiceChip(
-                            label: const Center(child: Text("সিস্টেম")),
-                            selected: prefs.themeMode == ThemeMode.system,
-                            onSelected: (_) =>
-                                prefsCubit.setThemeMode(ThemeMode.system),
-                          ),
-                        ),
-                        const Gap(6),
-                        Expanded(
-                          child: ChoiceChip(
-                            label: const Center(child: Text("কাগজ (আলো)")),
-                            selected: prefs.themeMode == ThemeMode.light,
-                            onSelected: (_) =>
-                                prefsCubit.setThemeMode(ThemeMode.light),
-                          ),
-                        ),
-                        const Gap(6),
-                        Expanded(
-                          child: ChoiceChip(
-                            label: const Center(child: Text("তাহাজ্জুদ")),
-                            selected: prefs.themeMode == ThemeMode.dark,
-                            onSelected: (_) =>
-                                prefsCubit.setThemeMode(ThemeMode.dark),
-                          ),
-                        ),
+                    _SegmentedPillRow<ThemeMode>(
+                      selectedValue: prefs.themeMode,
+                      onChanged: prefsCubit.setThemeMode,
+                      options: const [
+                        (value: ThemeMode.system, label: "সিস্টেম"),
+                        (value: ThemeMode.light, label: "আলো"),
+                        (value: ThemeMode.dark, label: "তাহাজ্জুদ"),
                       ],
                     ),
                     const Gap(12),
@@ -454,25 +531,12 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                       ),
                     ),
                     const Gap(8),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: ChoiceChip(
-                            label: const Center(child: Text("ইন্দোপাক")),
-                            selected: prefs.scriptType == "indopak",
-                            onSelected: (_) =>
-                                prefsCubit.setScriptType("indopak"),
-                          ),
-                        ),
-                        const Gap(8),
-                        Expanded(
-                          child: ChoiceChip(
-                            label: const Center(child: Text("উসমানী")),
-                            selected: prefs.scriptType == "uthmani",
-                            onSelected: (_) =>
-                                prefsCubit.setScriptType("uthmani"),
-                          ),
-                        ),
+                    _SegmentedPillRow<String>(
+                      selectedValue: prefs.scriptType,
+                      onChanged: prefsCubit.setScriptType,
+                      options: const [
+                        (value: "indopak", label: "ইন্দোপাক"),
+                        (value: "uthmani", label: "উসমানী"),
                       ],
                     ),
                     const Gap(6),
@@ -540,10 +604,21 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                           FluentIcons.mail_24_regular,
                           color: p.emerald,
                         ),
-                        title: const Text("ক্লাউড ক্বারী ইমেইল (ঐচ্ছিক)"),
+                        title: const Text("ক্লাউড ক্বারী লগইন (ঐচ্ছিক)"),
                         subtitle: Text(
-                          _hostBridge.currentUserEmail ??
-                              "সেট করা নেই (শুধু ক্লাউড আপলোডের জন্য)",
+                          () {
+                            final email = _hostBridge.currentUserEmail;
+                            final hasToken =
+                                _hostBridge.cloudSessionToken?.isNotEmpty ??
+                                    false;
+                            if (email != null && hasToken) {
+                              return "সাইন-ইন সক্রিয় • $email";
+                            }
+                            if (email != null) {
+                              return "শুধু ইমেইল সংরক্ষিত ($email) • আপলোডের জন্য পাসকোড দিন";
+                            }
+                            return "অফলাইন মোড (লগইন ঐচ্ছিক)";
+                          }(),
                         ),
                         trailing: const Icon(Icons.edit_outlined, size: 18),
                         onTap: _configureOptionalQariEmail,
@@ -555,6 +630,68 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _SegmentedPillRow<T> extends StatelessWidget {
+  final T selectedValue;
+  final ValueChanged<T> onChanged;
+  final List<({T value, String label})> options;
+
+  const _SegmentedPillRow({
+    required this.selectedValue,
+    required this.onChanged,
+    required this.options,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: p.recessed,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: p.border),
+      ),
+      child: Row(
+        children: options.map((opt) {
+          final isSelected = opt.value == selectedValue;
+          return Expanded(
+            child: InkWell(
+              onTap: () => onChanged(opt.value),
+              borderRadius: BorderRadius.circular(10),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 160),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 9),
+                decoration: BoxDecoration(
+                  color: isSelected ? p.emeraldSoft : Colors.transparent,
+                  borderRadius: BorderRadius.circular(10),
+                  border: isSelected
+                      ? Border.all(color: p.emerald.withValues(alpha: 0.45))
+                      : null,
+                ),
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      opt.label,
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight:
+                            isSelected ? FontWeight.w800 : FontWeight.w600,
+                        color: isSelected ? p.emerald : p.ink,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        }).toList(),
       ),
     );
   }

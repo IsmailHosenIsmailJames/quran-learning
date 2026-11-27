@@ -19,6 +19,7 @@ class LessonViewConfig {
   final void Function(QaidaItem item) onItemLongPress;
   final void Function(QaidaItem item) onAdminRecordTap;
   final void Function(QaidaItem item, bool mastered)? onMarkStudentItem;
+  final List<Widget> topSlivers;
 
   const LessonViewConfig({
     required this.lesson,
@@ -32,6 +33,7 @@ class LessonViewConfig {
     required this.onItemLongPress,
     required this.onAdminRecordTap,
     this.onMarkStudentItem,
+    this.topSlivers = const [],
   });
 
   List<QaidaItem> get visibleItems {
@@ -54,38 +56,82 @@ class LessonViewConfig {
   }
 }
 
-/// Shared FilterChip strip for lesson categories.
+/// Shared FilterChip strip for lesson categories and inline compact actions.
 class LessonFilterStrip extends StatelessWidget {
   final List<({String id, String label, Color? accent})> filters;
   final String selectedId;
   final ValueChanged<String> onSelected;
+  final Widget? leading;
+  final Widget? trailing;
+  final EdgeInsetsGeometry padding;
 
   const LessonFilterStrip({
     super.key,
     required this.filters,
     required this.selectedId,
     required this.onSelected,
+    this.leading,
+    this.trailing,
+    this.padding = const EdgeInsets.fromLTRB(16, 6, 16, 4),
   });
+
+  /// Returns `true` only when [distinctCategories] splits [items] into
+  /// genuine subsets (2+ categories, or 1 tagged subset mixed with untagged items).
+  static bool shouldShowCategories(
+    List<QaidaItem> items,
+    Set<String> distinctCategories,
+  ) {
+    if (distinctCategories.length >= 2) return true;
+    if (distinctCategories.length == 1) {
+      return items.any(
+        (i) => i.vowelCategory == null || i.vowelCategory!.isEmpty,
+      );
+    }
+    return false;
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (filters.length <= 1) return const SizedBox.shrink();
+    final hasCategories = filters.length > 1;
+    if (!hasCategories && leading == null && trailing == null) {
+      return const SizedBox.shrink();
+    }
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      padding: padding,
       child: Row(
-        children: filters.map((f) {
-          final isSelected = f.id == selectedId;
-          return Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: FilterChip(
-              label: Text(f.label),
-              selected: isSelected,
-              onSelected: (_) => onSelected(f.id),
-              showCheckmark: false,
+        children: [
+          if (leading != null)
+            Padding(
+              padding: EdgeInsets.only(
+                right: (hasCategories || trailing != null) ? 8 : 0,
+              ),
+              child: leading!,
             ),
-          );
-        }).toList(),
+          if (leading != null && hasCategories)
+            Container(
+              width: 1,
+              height: 20,
+              margin: const EdgeInsets.only(right: 8),
+              color: Theme.of(context).dividerColor.withValues(alpha: 0.45),
+            ),
+          if (hasCategories)
+            ...filters.map((f) {
+              final isSelected = f.id == selectedId;
+              return Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: FilterChip(
+                  label: Text(f.label),
+                  selected: isSelected,
+                  onSelected: (_) => onSelected(f.id),
+                  showCheckmark: false,
+                  visualDensity: VisualDensity.compact,
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+              );
+            }),
+          if (trailing != null) trailing!,
+        ],
       ),
     );
   }

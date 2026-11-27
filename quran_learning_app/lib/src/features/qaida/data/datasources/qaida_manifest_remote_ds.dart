@@ -130,14 +130,60 @@ class QaidaManifestRemoteDataSource {
       );
       if (response.statusCode == 200 && response.data != null) {
         final raw = response.data["lessons"] as Map<String, dynamic>? ?? {};
-        return raw.map(
-          (k, v) => MapEntry(k, (v as num?)?.toInt() ?? 0),
-        );
+        return raw.map((k, v) {
+          if (v is num) return MapEntry(k, v.toInt());
+          if (v is Map) {
+            return MapEntry(k, (v["publishedCount"] as num?)?.toInt() ?? 0);
+          }
+          return MapEntry(k, 0);
+        });
       }
     } catch (e) {
       debugPrint("Track summary fetch warning ($trackId): $e");
     }
     return {};
+  }
+
+  /// Authenticates a Qari/Scholar against Cloudflare D1 & returns a session Bearer token.
+  Future<({String token, String email, String? name, String role})>
+      signInQariWithPasscode({
+    required String email,
+    required String passcode,
+  }) async {
+    try {
+      final response = await _dio.post(
+        "$defaultApiUrl/api/v1/auth/login",
+        data: {
+          "email": email.trim(),
+          "passcode": passcode,
+        },
+        options: Options(
+          contentType: Headers.jsonContentType,
+          validateStatus: (status) => status != null && status < 500,
+        ),
+      );
+      final data = response.data;
+      if (response.statusCode == 200 &&
+          data is Map &&
+          data["success"] == true &&
+          data["token"] is String) {
+        final user = data["user"] as Map? ?? {};
+        return (
+          token: data["token"] as String,
+          email: (user["email"] as String?) ?? email.trim().toLowerCase(),
+          name: user["name"] as String?,
+          role: (user["role"] as String?) ?? "qari",
+        );
+      }
+      final errMsg = data is Map ? data["error"]?.toString() : null;
+      throw Exception(
+        errMsg ?? "ক্লাউড লগইন ব্যর্থ হয়েছে (${response.statusCode ?? 'unknown'})",
+      );
+    } on DioException catch (e) {
+      throw Exception(
+        "নেটওয়ার্ক সমস্যার কারণে ক্লাউড লগইন সম্পন্ন হয়নি: ${e.message}",
+      );
+    }
   }
 
   /// Broadcasts cached manifest immediately and emits updated manifest when refreshed.

@@ -36,6 +36,8 @@ import 'package:quran_learning/src/features/qaida/data/repositories/qaida_reposi
     as _i368;
 import 'package:quran_learning/src/features/qaida/data/services/qaida_audio_engine.dart'
     as _i301;
+import 'package:quran_learning/src/features/qaida/data/services/quiz_sound_effects_service.dart'
+    as _i394;
 import 'package:quran_learning/src/features/qaida/domain/adapters/qaida_host_bridge.dart'
     as _i803;
 import 'package:quran_learning/src/features/qaida/domain/repositories/i_qaida_admin_repository.dart'
@@ -91,6 +93,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i242.QaidaCurriculumRemoteDataSource>(() =>
         _i242.QaidaCurriculumRemoteDataSource(
             gh<_i215.QaidaProgressHiveDataSource>()));
+    gh.lazySingleton<_i394.QuizSoundEffectsService>(() =>
+        _i394.QuizSoundEffectsService(gh<_i215.QaidaProgressHiveDataSource>()));
     gh.lazySingleton<_i803.QaidaHostBridge>(() =>
         _i855.StandaloneQaidaHostBridge(
             gh<_i215.QaidaProgressHiveDataSource>()));
@@ -130,6 +134,7 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i301.QaidaAudioEngine>(),
           gh<_i904.SaveLessonProgressUseCase>(),
           gh<_i215.QaidaProgressHiveDataSource>(),
+          gh<_i394.QuizSoundEffectsService>(),
         ));
     gh.factory<_i295.QaidaLessonCubit>(() => _i295.QaidaLessonCubit(
           gh<_i826.IQaidaRepository>(),

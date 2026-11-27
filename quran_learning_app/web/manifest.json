@@ -1,11 +1,11 @@
 {
-    "name": "quran_learning",
-    "short_name": "quran_learning",
+    "name": "সহজ কুরআন শিক্ষা (কায়দা)",
+    "short_name": "কুরআন শিক্ষা",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F7F3EA",
+    "theme_color": "#0F5A45",
+    "description": "সহজ কুরআন শিক্ষা — নূরানী ও নাদিয়াতুল কায়দা, বিশুদ্ধ মাখরাজ ও তাজবীদ অনুশীলন।",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

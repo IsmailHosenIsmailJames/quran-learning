@@ -1,4 +1,4 @@
-import { Hono } from 'hono';
+import { Context, Hono } from 'hono';
 import { DbRepository } from '../db/queries';
 import { requireRole } from '../middleware/auth';
 import { AppVariables, Env } from '../types';
@@ -293,10 +293,13 @@ audioRouter.delete('/:trackId/:lessonId/:itemId', requireRole('admin', 'scholar'
 });
 
 async function handleStream(
-  c: any,
+  c: Context<{ Bindings: Env; Variables: AppVariables }>,
   headOnly: boolean
 ): Promise<Response> {
   const key = c.req.param('key');
+  if (!key) {
+    return c.text('Audio key is required', 400);
+  }
   const rangeHeader = c.req.header('range');
 
   if (headOnly) {
@@ -332,14 +335,14 @@ async function handleStream(
     const end = range.offset + range.length - 1;
     headers.set('content-range', `bytes ${range.offset}-${end}/${r2Object.size}`);
     headers.set('content-length', range.length.toString());
-    return new Response('body' in r2Object ? (r2Object.body as any) : null, {
+    return new Response('body' in r2Object ? (r2Object.body as BodyInit) : null, {
       status: 206,
       headers,
     });
   }
 
   headers.set('content-length', r2Object.size.toString());
-  return new Response('body' in r2Object ? (r2Object.body as any) : null, {
+  return new Response('body' in r2Object ? (r2Object.body as BodyInit) : null, {
     status: 200,
     headers,
   });

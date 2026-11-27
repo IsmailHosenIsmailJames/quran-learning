@@ -49,7 +49,7 @@
       "arabicIndopak": "رَ رَا رِ رِيْ رُ رُوْ",
       "arabicUthmani": "رَ رَا رِ رِي رُ رُو",
       "transliterationEn": "Ra / Raa / Ri / Ree / Ru / Roo",
-      "transliterationBn": "রা - রা-আ / রি - রি-ই / রু - রু-উ",
+      "transliterationBn": "র - র-আ / রি - রি-ই / রু - রু-উ",
       "tajweedTag": "madd",
       "displayOrder": 4,
       "vowelCategory": "madd_letter",
@@ -71,7 +71,7 @@
       "arabicIndopak": "صَ صَا صِ صِيْ صُ صُوْ",
       "arabicUthmani": "صَ صَا صِ صِي صُ صُو",
       "transliterationEn": "Sa / Saa / Si / See / Su / Soo",
-      "transliterationBn": "ছোয়া - ছোয়া-আ / ছোয়ি - ছোয়ি-ই / ছোয়ু - ছোয়ু-উ",
+      "transliterationBn": "ছ্ব - ছ্ব-আ / ছ্বি - ছ্বি-ই / ছ্বু - ছ্বু-উ",
       "tajweedTag": "madd",
       "displayOrder": 6,
       "vowelCategory": "madd_letter",
@@ -82,7 +82,7 @@
       "arabicIndopak": "ظَ ظَا ظِ ظِيْ ظُ ظُوْ",
       "arabicUthmani": "ظَ ظَا ظِ ظِي ظُ ظُو",
       "transliterationEn": "Zwa / Zwaa / Zwi / Zwee / Zwu / Zwoo",
-      "transliterationBn": "যোয়া - যোয়া-আ / যোয়ি - যোয়ি-ই / যোয়ু - যোয়ু-উ",
+      "transliterationBn": "য্ব - য্ব-আ / য্বি - য্বি-ই / য্বু - য্বু-উ",
       "tajweedTag": "madd",
       "displayOrder": 7,
       "vowelCategory": "madd_letter",
@@ -284,7 +284,7 @@
       "tajweedTag": "leen",
       "displayOrder": 25,
       "vowelCategory": "leen_letter",
-      "hintBn": "পৃষ্ঠা ১৩: ক্বাফ মোটা করে ওয়াও লীন নরম সুরে তাড়াতাড়ি পড়ুন"
+      "hintBn": "পৃষ্ঠা ১৩: ক্বফ মোটা করে ওয়াও লীন নরম সুরে তাড়াতাড়ি পড়ুন"
     },
     {
       "itemId": "nadiatul_l10_i26",
@@ -317,7 +317,7 @@
       "tajweedTag": "leen",
       "displayOrder": 28,
       "vowelCategory": "leen_letter",
-      "hintBn": "খা মোটা ও ইয়া লীন তাড়াতাড়ি"
+      "hintBn": "খ মোটা ও ইয়া লীন তাড়াতাড়ি"
     },
     {
       "itemId": "nadiatul_l10_i29",
@@ -328,7 +328,7 @@
       "tajweedTag": "leen",
       "displayOrder": 29,
       "vowelCategory": "leen_letter",
-      "hintBn": "খা মোটা করে ওয়াও লীন তাড়াতাড়ি ও ফা দুই যবর"
+      "hintBn": "খ মোটা করে ওয়াও লীন তাড়াতাড়ি ও ফা দুই যবর"
     },
     {
       "itemId": "nadiatul_l10_i30",
@@ -427,7 +427,7 @@
       "tajweedTag": "madd",
       "displayOrder": 38,
       "vowelCategory": "word_practice",
-      "hintBn": "খা ও ছোয়াদ মোটা + ওয়াও মাদ ১ আলিফ"
+      "hintBn": "খ ও ছোয়াদ মোটা + ওয়াও মাদ ১ আলিফ"
     },
     {
       "itemId": "nadiatul_l10_i39",
@@ -456,11 +456,11 @@
       "arabicIndopak": "خَبِيْرًا",
       "arabicUthmani": "خَبِيرًا",
       "transliterationEn": "Khabeeran",
-      "transliterationBn": "খাবীরান্",
+      "transliterationBn": "খবীরান্",
       "tajweedTag": "madd",
       "displayOrder": 41,
       "vowelCategory": "word_practice",
-      "hintBn": "খা মোটা + বা-এ ইয়া মাদ ১ আলিফ"
+      "hintBn": "খ মোটা + বা-এ ইয়া মাদ ১ আলিফ"
     },
     {
       "itemId": "nadiatul_l10_i42",

@@ -71,8 +71,11 @@ class QaidaPlaybackBar extends StatelessWidget {
       ),
       child: SafeArea(
         top: false,
-        child: Row(
-          children: [
+        child: ResponsiveCenter(
+          maxWidth: 920,
+          heightFactor: 1.0,
+          child: Row(
+            children: [
             Flexible(
               flex: 4,
               child: FilledButton.icon(
@@ -141,6 +144,7 @@ class QaidaPlaybackBar extends StatelessWidget {
               ),
             ),
           ],
+          ),
         ),
       ),
     );

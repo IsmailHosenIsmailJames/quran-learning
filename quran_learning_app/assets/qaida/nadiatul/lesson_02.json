@@ -128,7 +128,7 @@
       "arabicIndopak": "خ خـ ـخـ",
       "arabicUthmani": "خ خـ ـخـ",
       "transliterationEn": "Khaa (Forms)",
-      "transliterationBn": "খা-এর মাথা (উপরে ১ নুকতা)",
+      "transliterationBn": "খ-এর মাথা (উপরে ১ নুকতা)",
       "tajweedTag": "none",
       "displayOrder": 8,
       "vowelCategory": "letter_heads",
@@ -137,7 +137,7 @@
         "خـ",
         "ـخـ"
       ],
-      "hintBn": "খা-এর মাথার উপরে ১ নুকতা"
+      "hintBn": "খ-এর মাথার উপরে ১ নুকতা"
     },
     {
       "itemId": "nadiatul_l02_i09",
@@ -256,7 +256,7 @@
       "arabicIndopak": "ق قـ ـقـ",
       "arabicUthmani": "ق قـ ـقـ",
       "transliterationEn": "Qaaf (Forms)",
-      "transliterationBn": "ক্বাফের মাথা (উপরে ২ নুকতা)",
+      "transliterationBn": "ক্বফের মাথা (উপরে ২ নুকতা)",
       "tajweedTag": "none",
       "displayOrder": 16,
       "vowelCategory": "letter_heads",
@@ -265,7 +265,7 @@
         "قـ",
         "ـقـ"
       ],
-      "hintBn": "গোল মাথার উপরে ২ নুকতা ক্বাফ"
+      "hintBn": "গোল মাথার উপরে ২ নুকতা ক্বফ"
     },
     {
       "itemId": "nadiatul_l02_i17",
@@ -421,7 +421,7 @@
         "ت",
         "م"
       ],
-      "hintBn": "৩নং পৃষ্ঠার ৩য় সারি: বিভিন্ন কাফ, ক্বাফ, সীন, হা, তা, মীম"
+      "hintBn": "৩নং পৃষ্ঠার ৩য় সারি: বিভিন্ন কাফ, ক্বফ, সীন, হা, তা, মীম"
     },
     {
       "itemId": "nadiatul_l02_i26",
@@ -442,7 +442,7 @@
         "ذ",
         "ع"
       ],
-      "hintBn": "৩নং পৃষ্ঠার ৪র্থ-৫ম সারি: দ্বোয়াদ, খা, জীম, ইয়া, ছা, হামযাহ, যাল, আইন"
+      "hintBn": "৩নং পৃষ্ঠার ৪র্থ-৫ম সারি: দ্বোয়াদ, খ, জীম, ইয়া, ছা, হামযাহ, যাল, আইন"
     }
   ]
 }

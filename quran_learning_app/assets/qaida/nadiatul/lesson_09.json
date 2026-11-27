@@ -86,18 +86,18 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 7,
       "vowelCategory": "qalqalah",
-      "hintBn": "ক্বাফ সাকিনে মোটা ক্বলক্বলাহ"
+      "hintBn": "ক্বফ সাকিনে মোটা ক্বলক্বলাহ"
     },
     {
       "itemId": "nadiatul_l09_i08",
       "arabicIndopak": "اَقْ اِقْ اُقْ",
       "arabicUthmani": "أَقْ إِقْ أُقْ",
       "transliterationEn": "Aq / Iq / Uq",
-      "transliterationBn": "আক্ব্ / ইক্ব্ / উক্ব্ (ক্বাফ ক্বলক্বলাহ)",
+      "transliterationBn": "আক্ব্ / ইক্ব্ / উক্ব্ (ক্বফ ক্বলক্বলাহ)",
       "tajweedTag": "qalqalah",
       "displayOrder": 8,
       "vowelCategory": "qalqalah",
-      "hintBn": "ক্বাফ হরফে জযম হলে জিহ্বার গোড়া তালুতে লাগিয়ে প্রতিধ্বনি"
+      "hintBn": "ক্বফ হরফে জযম হলে জিহ্বার গোড়া তালুতে লাগিয়ে প্রতিধ্বনি"
     },
     {
       "itemId": "nadiatul_l09_i09",
@@ -141,7 +141,7 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 12,
       "vowelCategory": "qalqalah",
-      "hintBn": "ক্বাফ মোটা এবং দাল সাকিনে ক্বলক্বলাহ"
+      "hintBn": "ক্বফ মোটা এবং দাল সাকিনে ক্বলক্বলাহ"
     },
     {
       "itemId": "nadiatul_l09_i13",
@@ -207,7 +207,7 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 18,
       "vowelCategory": "normal_jazm",
-      "hintBn": "ক্বাফ মোটা করে লাম ও মীম সাকিন পড়ুন"
+      "hintBn": "ক্বফ মোটা করে লাম ও মীম সাকিন পড়ুন"
     },
     {
       "itemId": "nadiatul_l09_i19",

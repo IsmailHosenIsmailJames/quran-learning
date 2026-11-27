@@ -12,6 +12,10 @@
     "logs": {
       "enabled": true,
       "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.2
     }
   },
   "r2_buckets": [
@@ -30,6 +34,7 @@
   "vars": {
     "CDN_BASE_URL": "https://pub-c7e31c0be2124376a054e24302b00a4b.r2.dev",
     "ENVIRONMENT": "production",
-    "FIREBASE_PROJECT_ID": "alquranwithaudio"
+    "FIREBASE_PROJECT_ID": "alquranwithaudio",
+    "WEB_APP_URL": "https://al-bayan-quran.albayan-quran.workers.dev"
   }
 }

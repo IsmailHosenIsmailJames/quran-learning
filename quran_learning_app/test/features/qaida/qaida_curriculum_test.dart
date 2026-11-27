@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quran_learning/src/features/qaida/domain/entities/makhraj_preset.dart';
 import 'package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart';
+import 'package:quran_learning/src/features/qaida/presentation/screens/letter_tracing_screen.dart';
 import 'package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart';
 
 const Set<String> _validLessonTypes = {
@@ -260,6 +262,104 @@ void main() {
       }
       for (final letter in ['ت', 'س', 'ع', 'م', 'ر', 'خ']) {
         expect(isQalqalahArabicLetter(letter), isFalse, reason: letter);
+      }
+    });
+  });
+
+  group('Bangla Pronunciation & Makhraj Consistency', () {
+    test('Single letter names and Halq makhraj match Bangla Noorani standard', () {
+      for (final path in [
+        'assets/qaida/noorani/lesson_01.json',
+        'assets/qaida/nadiatul/lesson_01.json',
+      ]) {
+        final lesson = QaidaLesson.fromJson(
+          jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>,
+        );
+        final byArabic = {
+          for (final item in lesson.items) item.arabicIndopak.trim(): item,
+        };
+
+        expect(byArabic['خ']?.transliterationBn, 'খ', reason: path);
+        expect(byArabic['ق']?.transliterationBn, 'ক্বফ', reason: path);
+        expect(byArabic['ص']?.transliterationBn, 'ছোয়াদ', reason: path);
+        expect(byArabic['ض']?.transliterationBn, 'দ্বোয়াদ', reason: path);
+        expect(byArabic['ط']?.transliterationBn, 'ত্বোয়া', reason: path);
+        expect(byArabic['ظ']?.transliterationBn, 'যোয়া', reason: path);
+
+        expect(
+          byArabic['ء']?.makhraj?.titleBn.contains('হলকের শুরু'),
+          isTrue,
+          reason: '$path ء makhraj',
+        );
+        expect(
+          byArabic['ه']?.makhraj?.titleBn.contains('হলকের শুরু'),
+          isTrue,
+          reason: '$path ه makhraj',
+        );
+        expect(
+          byArabic['غ']?.makhraj?.titleBn.contains('হলকের শেষ'),
+          isTrue,
+          reason: '$path غ makhraj',
+        );
+        expect(
+          byArabic['خ']?.makhraj?.titleBn.contains('হলকের শেষ'),
+          isTrue,
+          reason: '$path خ makhraj',
+        );
+      }
+
+      final tracingByArabic = {
+        for (final item in LetterTracingScreen.defaultAlphabetItems)
+          item.arabicIndopak.trim(): item.transliterationBn,
+      };
+      expect(tracingByArabic['خ'], 'খ');
+      expect(tracingByArabic['ق'], 'ক্বফ');
+      expect(tracingByArabic['ص'], 'ছোয়াদ');
+      expect(tracingByArabic['ض'], 'দ্বোয়াদ');
+      expect(tracingByArabic['ظ'], 'যোয়া');
+      expect(tracingByArabic['ه'], 'গোল হা');
+    });
+
+    test('Zero deprecated or corrupted Bangla transliteration tokens across all 32 JSONs and MakhrajPresets', () {
+      const forbiddenTokens = [
+        'দ্দদ',
+        'ছোয়ি',
+        'ছোয়ু',
+        'দ্বোয়ি',
+        'দ্বোয়ু',
+        'যোয়ি',
+        'যোয়ু',
+        'ছোয়ামাদ',
+        'ছোয়াদ্-',
+        'উন্ন',
+        'ক্বাফ',
+      ];
+
+      for (final track in ['noorani', 'nadiatul']) {
+        final total = track == 'noorani' ? 14 : 18;
+        for (int i = 1; i <= total; i++) {
+          final fileName = 'lesson_${i.toString().padLeft(2, '0')}.json';
+          final raw = File('assets/qaida/$track/$fileName').readAsStringSync();
+          for (final tok in forbiddenTokens) {
+            expect(
+              raw.contains(tok),
+              isFalse,
+              reason: '$track/$fileName must not contain "$tok"',
+            );
+          }
+        }
+      }
+
+      for (final preset in MakhrajPreset.authentic17Presets) {
+        final combined = '${preset.titleBn} ${preset.guideBn}';
+        for (final tok in forbiddenTokens) {
+          expect(
+            combined.contains(tok),
+            isFalse,
+            reason: 'MakhrajPreset ${preset.id} must not contain "$tok"',
+          );
+        }
+        expect(combined.contains('ছ্বদ'), isFalse);
       }
     });
   });

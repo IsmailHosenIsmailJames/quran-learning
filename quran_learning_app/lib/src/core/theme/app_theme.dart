@@ -46,6 +46,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
+      fontFamily: "NotoSansBengali",
       colorScheme: colorScheme,
       scaffoldBackgroundColor: palette.canvas,
       cardColor: palette.paper,
@@ -139,7 +140,8 @@ class AppTheme {
           fontSize: 12.5,
           fontWeight: FontWeight.w600,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        labelPadding: const EdgeInsets.symmetric(horizontal: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: palette.paper,

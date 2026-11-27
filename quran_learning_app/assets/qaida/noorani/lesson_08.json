@@ -152,7 +152,7 @@
       "tajweedTag": "madd_aridi",
       "displayOrder": 13,
       "vowelCategory": "3_alif",
-      "hintBn": "মাদ্দে আরেযী (৩ আলিফ): খা মোটা, ইয়া মাদের পর নূনে ওয়াকফ"
+      "hintBn": "মাদ্দে আরেযী (৩ আলিফ): খ মোটা, ইয়া মাদের পর নূনে ওয়াকফ"
     },
     {
       "itemId": "noorani_l08_i14",
@@ -306,14 +306,14 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 27,
       "vowelCategory": "4_alif",
-      "hintBn": "মাদ্দে লাযিম কালমী মুছাক্কাল (৪ আলিফ): ৪ আলিফ টেনে ক্বাফ তাশদীদ মোটা"
+      "hintBn": "মাদ্দে লাযিম কালমী মুছাক্কাল (৪ আলিফ): ৪ আলিফ টেনে ক্বফ তাশদীদ মোটা"
     },
     {
       "itemId": "noorani_l08_i28",
       "arabicIndopak": "وَلَا الضَّآلِّيْنَ",
       "arabicUthmani": "وَلَا ٱلضَّآلِّينَ",
       "transliterationEn": "Walad-daaaalleen",
-      "transliterationBn": "ওয়ালাদ-দোয়াল্লীন (লাযিম কালমী মুছাক্কাল)",
+      "transliterationBn": "ওয়ালাদ্ব-দ্ব-ল্লীন (লাযিম কালমী মুছাক্কাল)",
       "tajweedTag": "madd_lazim",
       "displayOrder": 28,
       "vowelCategory": "4_alif",
@@ -379,7 +379,7 @@
       "arabicIndopak": "طٰهٰ",
       "arabicUthmani": "طٰهٰ",
       "transliterationEn": "Twaa-Haa",
-      "transliterationBn": "ত্বোয়া-হা",
+      "transliterationBn": "ত্ব-হা",
       "tajweedTag": "madd_tabii",
       "displayOrder": 34,
       "vowelCategory": "muqattaat",
@@ -390,7 +390,7 @@
       "arabicIndopak": "طٰسٓمٓ",
       "arabicUthmani": "طٰسٓمٓ",
       "transliterationEn": "Twaa-Seeeem-Meeeem",
-      "transliterationBn": "ত্বোয়া-সী-ম্-মী-ম্",
+      "transliterationBn": "ত্ব-সী-ম্-মী-ম্",
       "tajweedTag": "madd_lazim",
       "displayOrder": 35,
       "vowelCategory": "muqattaat",
@@ -401,7 +401,7 @@
       "arabicIndopak": "طٰسٓ",
       "arabicUthmani": "طٰسٓ",
       "transliterationEn": "Twaa-Seeeen",
-      "transliterationBn": "ত্বোয়া-সী-ন্",
+      "transliterationBn": "ত্ব-সী-ন্",
       "tajweedTag": "madd_lazim",
       "displayOrder": 36,
       "vowelCategory": "muqattaat",
@@ -449,7 +449,7 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 40,
       "vowelCategory": "muqattaat",
-      "hintBn": "আইন, সীন ও ক্বাফ ৪ আলিফ; মাঝে ইখফা গুন্নাহসহ পড়তে হবে"
+      "hintBn": "আইন, সীন ও ক্বফ ৪ আলিফ; মাঝে ইখফা গুন্নাহসহ পড়তে হবে"
     },
     {
       "itemId": "noorani_l08_i41",

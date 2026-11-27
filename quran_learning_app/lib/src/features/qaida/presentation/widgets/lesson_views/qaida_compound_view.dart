@@ -5,6 +5,7 @@ import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/lesson_views/lesson_view_callbacks.dart";
+import "package:quran_learning/src/features/qaida/presentation/widgets/lesson_views/qaida_adaptive_grid.dart";
 
 /// Unified view for `compound_deconstruction` lessons (Murakkabat & letter heads).
 class QaidaCompoundView extends StatefulWidget {
@@ -37,107 +38,140 @@ class _QaidaCompoundViewState extends State<QaidaCompoundView> {
     final baseItems = widget.config.visibleItems;
 
     final seen = <String>{};
-    final filters = <({String id, String label, Color? accent})>[
-      (
-        id: "all",
-        label: "সকল (${BanglaNumeralHelper.toBanglaDigits(baseItems.length)})",
-        accent: p.emerald,
-      ),
-    ];
     for (final item in baseItems) {
       final cat = item.vowelCategory;
-      if (cat != null && cat.isNotEmpty && seen.add(cat)) {
-        filters.add((
-          id: cat,
-          label: _categoryLabels[cat] ?? cat,
-          accent: p.emerald,
-        ));
+      if (cat != null && cat.isNotEmpty) {
+        seen.add(cat);
       }
     }
 
-    final items = _selectedCategory == "all"
-        ? baseItems
-        : baseItems.where((i) => i.vowelCategory == _selectedCategory).toList();
-
-    final width = MediaQuery.of(context).size.width;
-    final int columns = width > 900 ? 5 : (width > 600 ? 4 : 2);
-
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-          child: MushafCard(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            backgroundColor: p.recessed.withValues(alpha: 0.65),
-            child: Row(
-              children: [
-                Icon(
-                  FluentIcons.puzzle_piece_20_regular,
-                  size: 19,
-                  color: p.emerald,
-                ),
-                const Gap(10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "মুরাক্কাব বিশ্লেষণ",
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 13,
-                          color: p.ink,
-                        ),
-                      ),
-                      Text(
-                        _isDeconstructMode
-                            ? "যুক্ত হরফের পৃথক মাথা নিচে দেখানো হচ্ছে"
-                            : "সংযুক্ত পূর্ণাঙ্গ রূপ প্রদর্শিত হচ্ছে",
-                        style: TextStyle(fontSize: 11, color: p.mutedInk),
-                      ),
-                    ],
-                  ),
-                ),
-                Switch.adaptive(
-                  value: _isDeconstructMode,
-                  activeTrackColor: p.emerald,
-                  onChanged: (v) => setState(() => _isDeconstructMode = v),
-                ),
-              ],
+    final filters = LessonFilterStrip.shouldShowCategories(baseItems, seen)
+        ? <({String id, String label, Color? accent})>[
+            (
+              id: "all",
+              label:
+                  "সকল (${BanglaNumeralHelper.toBanglaDigits(baseItems.length)})",
+              accent: p.emerald,
             ),
+            for (final cat in seen)
+              (
+                id: cat,
+                label: _categoryLabels[cat] ?? cat,
+                accent: p.emerald,
+              ),
+          ]
+        : const <({String id, String label, Color? accent})>[];
+
+    final effectiveCategory =
+        filters.any((f) => f.id == _selectedCategory) ? _selectedCategory : "all";
+    final items = effectiveCategory == "all"
+        ? baseItems
+        : baseItems
+            .where((i) => i.vowelCategory == effectiveCategory)
+            .toList();
+
+    final hasAnyBreakdown = baseItems.any(
+      (i) => i.breakdownComponents != null && i.breakdownComponents!.isNotEmpty,
+    );
+
+    return CustomScrollView(
+      slivers: [
+        ...widget.config.topSlivers,
+        SliverToBoxAdapter(
+          child: LessonFilterStrip(
+            leading: hasAnyBreakdown
+                ? FilterChip(
+                    avatar: Icon(
+                      _isDeconstructMode
+                          ? FluentIcons.puzzle_piece_20_filled
+                          : FluentIcons.puzzle_piece_20_regular,
+                      size: 16,
+                      color: _isDeconstructMode ? p.emerald : p.mutedInk,
+                    ),
+                    label: const Text("বিশ্লেষণ"),
+                    selected: _isDeconstructMode,
+                    onSelected: (v) => setState(() => _isDeconstructMode = v),
+                    showCheckmark: false,
+                    visualDensity: VisualDensity.compact,
+                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  )
+                : null,
+            filters: filters,
+            selectedId: effectiveCategory,
+            onSelected: (id) => setState(() => _selectedCategory = id),
           ),
         ),
-        LessonFilterStrip(
-          filters: filters,
-          selectedId: _selectedCategory,
-          onSelected: (id) => setState(() => _selectedCategory = id),
-        ),
-        Expanded(
-          child: Directionality(
-            textDirection: TextDirection.rtl,
-            child: GridView.builder(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                crossAxisSpacing: 10,
-                mainAxisSpacing: 10,
-                childAspectRatio: _isDeconstructMode ? 0.88 : 1.06,
+        if (items.isEmpty)
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Center(
+              child: Text(
+                widget.config.showMissingOnly
+                    ? "এই অধ্যায়ে কোনো অডিও বাকি নেই!"
+                    : "কোনো আইটেম পাওয়া যায়নি",
+                style: TextStyle(color: p.mutedInk),
               ),
-              itemCount: items.length,
-              itemBuilder: (context, index) {
-                final item = items[index];
-                final isActive = state.activePlayingItemId == item.itemId;
-                final hasAudio = state.manifest[item.itemId]?.url != null;
-                final comps = item.breakdownComponents ?? const [];
+            ),
+          )
+        else
+          SliverQaidaAdaptiveRows(
+            items: items,
+            maxColsResolver: (w) => w > 900 ? 5 : (w > 600 ? 4 : 3),
+            spanResolver: (item, availableWidth, maxCols, textScaler) {
+              return QaidaAdaptiveLayoutEngine.resolveRequiredSpan(
+                availableWidth: availableWidth,
+                maxCols: maxCols,
+                crossAxisSpacing: 10,
+                tileHorizontalPadding: 22,
+                arabicText: qaidaArabicText(item, state.scriptType),
+                arabicStyle: TextStyle(
+                  fontFamily: arabicFont,
+                  fontSize: 28,
+                  height: 1.35,
+                ),
+                transliterationText:
+                    state.showTransliteration ? item.transliterationBn : null,
+                transliterationStyle: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                ),
+                breakdownChips: _isDeconstructMode
+                    ? (item.breakdownComponents ?? const [])
+                    : const [],
+                chipStyle: TextStyle(
+                  fontFamily: arabicFont,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                ),
+                textScaler: textScaler,
+              );
+            },
+            itemBuilder: (
+              context,
+              item, {
+              required isFullWidth,
+              required span,
+              required gridUnits,
+            }) {
+              final isActive = state.activePlayingItemId == item.itemId;
+              final hasAudio = state.manifest[item.itemId]?.url != null;
+              final comps = item.breakdownComponents ?? const [];
 
-                return MushafCard(
-                  isActive: isActive,
-                  padding: const EdgeInsets.all(10),
-                  onTap: () => widget.config.isStudioMode
-                      ? widget.config.onAdminRecordTap(item)
-                      : widget.config.onItemTap(item),
-                  onLongPress: () => widget.config.onItemLongPress(item),
+              return MushafCard(
+                isActive: isActive,
+                padding: isFullWidth
+                    ? const EdgeInsets.fromLTRB(16, 14, 16, 12)
+                    : const EdgeInsets.fromLTRB(10, 12, 10, 10),
+                onTap: () => widget.config.isStudioMode
+                    ? widget.config.onAdminRecordTap(item)
+                    : widget.config.onItemTap(item),
+                onLongPress: () => widget.config.onItemLongPress(item),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: _isDeconstructMode ? 96 : 78,
+                  ),
                   child: Stack(
+                    alignment: Alignment.center,
                     children: [
                       if (widget.config.isStudioMode)
                         Positioned(
@@ -157,22 +191,24 @@ class _QaidaCompoundViewState extends State<QaidaCompoundView> {
                             ),
                           ),
                         ),
-                      Center(
+                      Padding(
+                        padding: EdgeInsets.only(
+                          top: widget.config.isStudioMode ? 12 : 0,
+                        ),
                         child: Column(
+                          mainAxisSize: MainAxisSize.min,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Flexible(
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: Text(
-                                  qaidaArabicText(item, state.scriptType),
-                                  textDirection: TextDirection.rtl,
-                                  style: TextStyle(
-                                    fontFamily: arabicFont,
-                                    fontSize: 34,
-                                    height: 1.35,
-                                    color: p.ink,
-                                  ),
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                qaidaArabicText(item, state.scriptType),
+                                textDirection: TextDirection.rtl,
+                                style: TextStyle(
+                                  fontFamily: arabicFont,
+                                  fontSize: isFullWidth ? 32 : 30,
+                                  height: 1.35,
+                                  color: p.ink,
                                 ),
                               ),
                             ),
@@ -197,6 +233,7 @@ class _QaidaCompoundViewState extends State<QaidaCompoundView> {
                                     ),
                                     child: Text(
                                       c,
+                                      textDirection: TextDirection.rtl,
                                       style: TextStyle(
                                         fontFamily: arabicFont,
                                         fontSize: 15,
@@ -208,16 +245,20 @@ class _QaidaCompoundViewState extends State<QaidaCompoundView> {
                                 }).toList(),
                               ),
                             ],
-                            if (state.showTransliteration) ...[
-                              const Gap(4),
+                            if (state.showTransliteration &&
+                                item.transliterationBn.isNotEmpty) ...[
+                              const Gap(5),
                               Text(
                                 item.transliterationBn,
-                                maxLines: 1,
+                                textDirection: TextDirection.ltr,
+                                maxLines: isFullWidth ? 3 : 2,
                                 overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
                                 style: TextStyle(
-                                  fontSize: 11,
+                                  fontSize: isFullWidth ? 12 : 11.5,
                                   fontWeight: FontWeight.w600,
                                   color: p.mutedInk,
+                                  height: 1.3,
                                 ),
                               ),
                             ],
@@ -226,11 +267,10 @@ class _QaidaCompoundViewState extends State<QaidaCompoundView> {
                       ),
                     ],
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            },
           ),
-        ),
       ],
     );
   }

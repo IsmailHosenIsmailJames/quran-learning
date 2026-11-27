@@ -218,8 +218,10 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
         ],
       ),
       body: SafeArea(
-        child: Column(
-          children: [
+        child: ResponsiveCenter(
+          maxWidth: 960,
+          child: Column(
+            children: [
             // Main Presentation & Drawing Board
             Expanded(
               child: Padding(
@@ -493,6 +495,7 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
               ),
             ),
           ],
+          ),
         ),
       ),
     );

@@ -501,14 +501,15 @@ class _ContinueHeroCard extends StatelessWidget {
                   ],
                 ),
                 const Gap(14),
-                Row(
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 6,
                   children: [
                     _HeroMiniStat(
                       icon: Icons.local_fire_department_rounded,
                       label:
                           "${BanglaNumeralHelper.toBanglaDigits(state.stats.streakDays)} দিন ধারাবাহিক",
                     ),
-                    const Gap(12),
                     _HeroMiniStat(
                       icon: FluentIcons.checkmark_starburst_20_filled,
                       label:

@@ -34,6 +34,7 @@ class QaidaAudioCacheDataSource {
 
   Future<String> getAudioCacheDirPath() async {
     if (_cachedBasePath != null) return _cachedBasePath!;
+    if (kIsWeb) return "web_virtual_audio_cache";
     final appDocDir = await getApplicationDocumentsDirectory();
     final dir = Directory("${appDocDir.path}/qaida_audio");
     if (!await dir.exists()) {
@@ -91,6 +92,7 @@ class QaidaAudioCacheDataSource {
     int version = 1,
     String ext = "m4a",
   }) async {
+    if (kIsWeb) return null;
     final resolvedTrack = trackId ?? inferTrackId(lessonId);
 
     // 1. Local teacher recording takes highest priority
@@ -122,6 +124,7 @@ class QaidaAudioCacheDataSource {
     required String lessonId,
     required String itemId,
   }) async {
+    if (kIsWeb) return false;
     final resolvedTrack = trackId ?? inferTrackId(lessonId);
     for (final ext in const ["m4a", "mp3", "wav", "aac", "ogg"]) {
       final path = await getLocalRecordingFilePath(
@@ -190,6 +193,7 @@ class QaidaAudioCacheDataSource {
     int version = 1,
     String ext = "m4a",
   }) async {
+    if (kIsWeb) return null;
     try {
       final resolvedTrack = trackId ?? inferTrackId(lessonId);
       final path = await getRemoteCacheFilePath(
@@ -228,6 +232,9 @@ class QaidaAudioCacheDataSource {
     CancelToken? cancelToken,
     void Function(double progress)? onProgress,
   }) async {
+    if (kIsWeb) {
+      throw UnsupportedError("Disk audio caching is unavailable on Web");
+    }
     final resolvedTrack = trackId ?? inferTrackId(lessonId);
     final resolvedExt = _extractExtFromUrl(url, fallback: ext);
     final finalPath = await getRemoteCacheFilePath(
@@ -361,6 +368,7 @@ class QaidaAudioCacheDataSource {
     required List<String> itemIds,
     Map<String, int>? versions,
   }) async {
+    if (kIsWeb) return false;
     if (itemIds.isEmpty) return true;
     final resolvedTrack = trackId ?? inferTrackId(lessonId);
     for (final id in itemIds) {
@@ -383,6 +391,17 @@ class QaidaAudioCacheDataSource {
     required List<String> itemIds,
     required Map<String, QaidaAudioEntry> manifest,
   }) async {
+    if (kIsWeb) {
+      return LessonAudioCacheStatus(
+        lessonId: lessonId,
+        trackId: trackId,
+        totalItems: itemIds.length,
+        manifestCount: manifest.length,
+        cachedCount: 0,
+        localRecordingCount: 0,
+        cachedBytes: 0,
+      );
+    }
     int cachedCount = 0;
     int localRecordingCount = 0;
     int bytes = 0;
@@ -427,6 +446,7 @@ class QaidaAudioCacheDataSource {
   }
 
   Future<void> deleteLessonCache(String lessonId, {String? trackId}) async {
+    if (kIsWeb) return;
     final base = await getAudioCacheDirPath();
     final resolvedTrack = trackId ?? inferTrackId(lessonId);
     for (final dir in [
@@ -441,6 +461,7 @@ class QaidaAudioCacheDataSource {
 
   /// Clears ONLY downloaded remote cache, leaving teacher's `local_recordings` untouched.
   Future<void> clearAllRemoteCache() async {
+    if (kIsWeb) return;
     final base = await getAudioCacheDirPath();
     final cacheDir = Directory("$base/cache");
     if (await cacheDir.exists()) {
@@ -451,16 +472,19 @@ class QaidaAudioCacheDataSource {
   Future<int> getTotalCachedAudioBytes() => getTotalRemoteCacheBytes();
 
   Future<int> getTotalRemoteCacheBytes() async {
+    if (kIsWeb) return 0;
     final base = await getAudioCacheDirPath();
     return _calculateDirBytes(Directory("$base/cache"));
   }
 
   Future<int> getTotalLocalRecordingBytes() async {
+    if (kIsWeb) return 0;
     final base = await getAudioCacheDirPath();
     return _calculateDirBytes(Directory("$base/local_recordings"));
   }
 
   Future<int> countCachedFiles() async {
+    if (kIsWeb) return 0;
     final base = await getAudioCacheDirPath();
     final dir = Directory("$base/cache");
     if (!await dir.exists()) return 0;
@@ -474,6 +498,7 @@ class QaidaAudioCacheDataSource {
   }
 
   Future<int> countLocalRecordings() async {
+    if (kIsWeb) return 0;
     final base = await getAudioCacheDirPath();
     final dir = Directory("$base/local_recordings");
     if (!await dir.exists()) return 0;

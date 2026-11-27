@@ -5,6 +5,19 @@ import { AppVariables, Env } from '../types';
 
 export const recitersRouter = new Hono<{ Bindings: Env; Variables: AppVariables }>();
 
+interface ReciterPayload {
+  id?: string;
+  name?: string;
+  nameEn?: string;
+  title?: string;
+  style?: string;
+  qiraat?: string;
+  bio?: string;
+  qualification?: string;
+  avatarUrl?: string;
+  isDefault?: boolean;
+}
+
 // GET /api/v1/reciters
 recitersRouter.get('/', async (c) => {
   const db = new DbRepository(c.env.DB);
@@ -20,9 +33,9 @@ recitersRouter.get('/', async (c) => {
 // POST /api/v1/reciters
 recitersRouter.post('/', requireRole('admin', 'scholar'), async (c) => {
   const authUser = c.get('authUser')!;
-  let body: any;
+  let body: ReciterPayload;
   try {
-    body = await c.req.json();
+    body = await c.req.json<ReciterPayload>();
   } catch {
     return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
   }
@@ -60,9 +73,9 @@ recitersRouter.post('/', requireRole('admin', 'scholar'), async (c) => {
 recitersRouter.put('/:id', requireRole('admin', 'scholar'), async (c) => {
   const authUser = c.get('authUser')!;
   const { id } = c.req.param();
-  let body: any;
+  let body: ReciterPayload;
   try {
-    body = await c.req.json();
+    body = await c.req.json<ReciterPayload>();
   } catch {
     return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
   }

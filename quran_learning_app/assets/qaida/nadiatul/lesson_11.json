@@ -20,7 +20,7 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 1,
       "vowelCategory": "word_practice",
-      "hintBn": "র পুর, হা-এ ইয়া মাদ ১ আলিফ, ক্বাফ দুই যের"
+      "hintBn": "র পুর, হা-এ ইয়া মাদ ১ আলিফ, ক্বফ দুই যের"
     },
     {
       "itemId": "nadiatul_l11_i02",
@@ -71,11 +71,11 @@
       "arabicIndopak": "خَبِيْرٌ",
       "arabicUthmani": "خَبِيرٌ",
       "transliterationEn": "Khabeerun",
-      "transliterationBn": "খাবীরুন্",
+      "transliterationBn": "খবীরুন্",
       "tajweedTag": "normal_jazm",
       "displayOrder": 6,
       "vowelCategory": "word_practice",
-      "hintBn": "খা মোটা, বা-এ ইয়া মাদ ১ আলিফ"
+      "hintBn": "খ মোটা, বা-এ ইয়া মাদ ১ আলিফ"
     },
     {
       "itemId": "nadiatul_l11_i07",
@@ -115,11 +115,11 @@
       "arabicIndopak": "خَلَقْنَا",
       "arabicUthmani": "خَلَقْنَا",
       "transliterationEn": "Khalaqnaa",
-      "transliterationBn": "খালাক্ব্না",
+      "transliterationBn": "খলাক্ব্না",
       "tajweedTag": "qalqalah",
       "displayOrder": 10,
       "vowelCategory": "qalqalah",
-      "hintBn": "খা মোটা, ক্বাফ সাকিনে ক্বলক্বলাহ ও নূনে ১ আলিফ মাদ"
+      "hintBn": "খ মোটা, ক্বফ সাকিনে ক্বলক্বলাহ ও নূনে ১ আলিফ মাদ"
     },
     {
       "itemId": "nadiatul_l11_i11",
@@ -185,7 +185,7 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 16,
       "vowelCategory": "normal_jazm",
-      "hintBn": "ছা নরম, ক্বাফ মোটা ও তা সাকিন"
+      "hintBn": "ছা নরম, ক্বফ মোটা ও তা সাকিন"
     },
     {
       "itemId": "nadiatul_l11_i17",
@@ -218,14 +218,14 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 19,
       "vowelCategory": "word_practice",
-      "hintBn": "লাম সাকিন স্পষ্ট ও ক্বাফ মোটা"
+      "hintBn": "লাম সাকিন স্পষ্ট ও ক্বফ মোটা"
     },
     {
       "itemId": "nadiatul_l11_i20",
       "arabicIndopak": "اَلْحٰفِظٰتُ",
       "arabicUthmani": "ٱلْحَٰفِظَٰتُ",
       "transliterationEn": "Al-Haafizaatu",
-      "transliterationBn": "আল্-হা-ফিযোয়া-তু",
+      "transliterationBn": "আল্-হা-ফিয্ব-তু",
       "tajweedTag": "normal_jazm",
       "displayOrder": 20,
       "vowelCategory": "word_practice",
@@ -295,7 +295,7 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 26,
       "vowelCategory": "normal_jazm",
-      "hintBn": "মীম-লাম সাকিনের মাঝে আলিফ বাদ, ক্বাফ আলিফ ১ আলিফ মাদ"
+      "hintBn": "মীম-লাম সাকিনের মাঝে আলিফ বাদ, ক্বফ আলিফ ১ আলিফ মাদ"
     },
     {
       "itemId": "nadiatul_l11_i27",

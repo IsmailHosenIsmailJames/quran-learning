@@ -93,11 +93,11 @@
       "arabicIndopak": "غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّآلِّيْنَ",
       "arabicUthmani": "غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
       "transliterationEn": "Ghayril-maghdoobi 'alayhim wa lad-daaaalleen",
-      "transliterationBn": "গইরিল মাগ্দূবি 'আলাইহিম ওয়ালাদ্দোয়াল্লীন (ফাতিহা ৭)",
+      "transliterationBn": "গইরিল মাগ্দূবি 'আলাইহিম ওয়ালাদ্ব-দ্ব-ল্লীন (ফাতিহা ৭)",
       "tajweedTag": "fatihah",
       "displayOrder": 8,
       "vowelCategory": "fatihah",
-      "hintBn": "গাইন-দ্বোয়াদ মোটা, দোয়াদ-লামে ৪ আলিফ মাদ্দে লাযিম কালমী মুছাক্কাল"
+      "hintBn": "গাইন-দ্বোয়াদ মোটা, দ্বোয়াদ-লামে ৪ আলিফ মাদ্দে লাযিম কালমী মুছাক্কাল"
     },
     {
       "itemId": "noorani_l14_i09",
@@ -137,11 +137,11 @@
       "arabicIndopak": "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ",
       "arabicUthmani": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
       "transliterationEn": "Min sharril-waswaasil-khannaas",
-      "transliterationBn": "মিং শাররিল ওয়াসওয়াসিল খান্নাস (নাস ৪)",
+      "transliterationBn": "মিং শাররিল ওয়াসওয়াসিল খন্নাস (নাস ৪)",
       "tajweedTag": "naas",
       "displayOrder": 12,
       "vowelCategory": "naas",
-      "hintBn": "মিং-শার্ ইখফা গুন্নাহ, খা মোটা ও নূন তাশদীদে ওয়াজিব গুন্নাহ"
+      "hintBn": "মিং-শার্ ইখফা গুন্নাহ, খ মোটা ও নূন তাশদীদে ওয়াজিব গুন্নাহ"
     },
     {
       "itemId": "noorani_l14_i13",
@@ -174,18 +174,18 @@
       "tajweedTag": "falaq",
       "displayOrder": 15,
       "vowelCategory": "falaq",
-      "hintBn": "ক্বাফ সাকিনে ওয়াকফ করায় জোরালো মোটা ক্বলক্বলাহ"
+      "hintBn": "ক্বফ সাকিনে ওয়াকফ করায় জোরালো মোটা ক্বলক্বলাহ"
     },
     {
       "itemId": "noorani_l14_i16",
       "arabicIndopak": "مِنْ شَرِّ مَا خَلَقَ",
       "arabicUthmani": "مِن شَرِّ مَا خَلَقَ",
       "transliterationEn": "Min sharri maa khalaq",
-      "transliterationBn": "মিং শাররি মা খালাক্ব (ফালাক্ব ২)",
+      "transliterationBn": "মিং শাররি মা খলাক্ব (ফালাক্ব ২)",
       "tajweedTag": "falaq",
       "displayOrder": 16,
       "vowelCategory": "falaq",
-      "hintBn": "নূন সাকিনে ইখফা, খা মোটা ও শেষে ক্বাফ ক্বলক্বলাহ"
+      "hintBn": "নূন সাকিনে ইখফা, খ মোটা ও শেষে ক্বফ ক্বলক্বলাহ"
     },
     {
       "itemId": "noorani_l14_i17",
@@ -236,7 +236,7 @@
       "arabicIndopak": "اَللّٰهُ الصَّمَدُ",
       "arabicUthmani": "ٱللَّهُ ٱلصَّمَدُ",
       "transliterationEn": "Allaahus-Samad",
-      "transliterationBn": "আল্লাহুছ-ছোয়ামাদ (ইখলাস ২)",
+      "transliterationBn": "আল্লাহুছ্-ছ্বমাদ্ (ইখলাস ২)",
       "tajweedTag": "ikhlas",
       "displayOrder": 21,
       "vowelCategory": "ikhlas",

@@ -21,6 +21,13 @@ class MakhrajPreset {
     required this.guideEn,
   });
 
+  /// Individual Arabic tokens parsed cleanly from [letters].
+  List<String> get letterList => letters
+      .split(RegExp(r"[,،·]"))
+      .map((s) => s.trim())
+      .where((s) => s.isNotEmpty)
+      .toList();
+
   factory MakhrajPreset.fromJson(Map<String, dynamic> json) {
     return MakhrajPreset(
       id: json['id'] as int? ?? 0,
@@ -55,10 +62,10 @@ class MakhrajPreset {
       numberBn: "১",
       zoneKey: "jauf",
       zoneNameBn: "জাওফ (মুখের খালি জায়গা)",
-      letters: "মদ্দের হরফ (ا, و, ى)",
+      letters: "ا, و, ي",
       titleBn: "মাখরাজ ১: মুখের খালি জায়গা",
       titleEn: "Makhraj 1: Empty space of mouth (Al-Jawf)",
-      guideBn: "মুখ ও গলার ভেতরের খালি জায়গা হইতে মদ্দের ৩টি হরফ (যবরের পর খালি আলিফ, পেশের পর জযমওয়ালা ওয়াও, যেরের পর জযমওয়ালা ইয়া) স্বাভাবিক বাতাসে উচ্চারিত হয়।",
+      guideBn: "মুখ ও গলার ভেতরের খালি জায়গা হইতে মাদের ৩টি হরফ (যবরের পর খালি আলিফ, পেশের পর জযমওয়ালা ওয়াও, যেরের পর জযমওয়ালা ইয়া) স্বাভাবিক বাতাসে উচ্চারিত হয়।",
       guideEn: "Originates from the open oral cavity for elongated vowel sounds.",
     ),
     MakhrajPreset(
@@ -67,9 +74,9 @@ class MakhrajPreset {
       zoneKey: "halq",
       zoneNameBn: "হলক (কণ্ঠনালী)",
       letters: "ء, هـ",
-      titleBn: "মাখরাজ ২: হলকের শেষ ভাগ",
+      titleBn: "মাখরাজ ২: হলকের শুরু (বুকের দিক)",
       titleEn: "Makhraj 2: Bottom of the throat",
-      guideBn: "হলক বা কণ্ঠনালীর শেষ ভাগ (বুকের দিক) হইতে হামযাহ (ء) এবং হা (هـ) উচ্চারিত হয়।",
+      guideBn: "হলক বা কণ্ঠনালীর শুরু ভাগ (বুকের দিক · আক্বসাল হলক) হইতে হামযাহ (ء) এবং গোল হা (هـ) উচ্চারিত হয়।",
       guideEn: "Produced from the deepest part of the throat near the chest.",
     ),
     MakhrajPreset(
@@ -89,9 +96,9 @@ class MakhrajPreset {
       zoneKey: "halq",
       zoneNameBn: "হলক (কণ্ঠনালী)",
       letters: "غ, خ",
-      titleBn: "মাখরাজ ৪: হলকের শুরু ভাগ",
+      titleBn: "মাখরাজ ৪: হলকের শেষ (মুখের দিক)",
       titleEn: "Makhraj 4: Top of the throat",
-      guideBn: "হলক বা কণ্ঠনালীর শুরু ভাগ (মুখের দিক) হইতে গাইন (غ) এবং খা (خ) উচ্চারিত হয়।",
+      guideBn: "হলক বা কণ্ঠনালীর শেষ ভাগ (মুখের দিক · আদনাল হলক) হইতে গাইন (غ) এবং খ (خ) উচ্চারিত হয়।",
       guideEn: "Produced from the top part of the throat closest to the mouth.",
     ),
     MakhrajPreset(
@@ -124,7 +131,7 @@ class MakhrajPreset {
       letters: "ج, ش, ي",
       titleBn: "মাখরাজ ৭: জিহ্বার মধ্যভাগ",
       titleEn: "Makhraj 7: Middle of the tongue",
-      guideBn: "জিহ্বার মধ্যভাগ তার বরাবর ওপরের তালুর সাথে লাগিয়ে জিম (ج), শীন (ش) এবং ইয়া (ي) উচ্চারিত হয়।",
+      guideBn: "জিহ্বার মধ্যভাগ তার বরাবর ওপরের তালুর সাথে লাগিয়ে জীম (ج), শীন (ش) এবং ইয়া (ي) উচ্চারিত হয়।",
       guideEn: "Middle of the tongue contacts the upper roof of the mouth.",
     ),
     MakhrajPreset(
@@ -135,7 +142,7 @@ class MakhrajPreset {
       letters: "ض",
       titleBn: "মাখরাজ ৮: জিহ্বার গোড়ার কিনারা",
       titleEn: "Makhraj 8: Tongue side edge & molars",
-      guideBn: "জিহ্বার গোড়ার কিনারা ওপরের মাড়ির দাঁতের গোড়ার সাথে লাগিয়ে দ্দদ (ض) উচ্চারিত হয়।",
+      guideBn: "জিহ্বার গোড়ার কিনারা ওপরের মাড়ির দাঁতের গোড়ার সাথে লাগিয়ে দ্বোয়াদ (ض) উচ্চারিত হয়।",
       guideEn: "Side edge of the tongue touches the upper molar teeth.",
     ),
     MakhrajPreset(
@@ -190,7 +197,7 @@ class MakhrajPreset {
       letters: "ز, س, ص",
       titleBn: "মাখরাজ ১৩: জিহ্বার আগা ও নিচের দুই দাঁতের পেট",
       titleEn: "Makhraj 13: Tongue tip & lower incisors",
-      guideBn: "জিহ্বার আগা সামনের নিচের দুই দাঁতের পেটের সাথে লাগিয়ে যা (ز), সীন (س) এবং ছ্বদ (ص) শিস ধ্বনি সহ উচ্চারিত হয়।",
+      guideBn: "জিহ্বার আগা সামনের নিচের দুই দাঁতের পেটের সাথে লাগিয়ে যা (ز), সীন (س) এবং ছোয়াদ (ص) শিস ধ্বনি সহ উচ্চারিত হয়।",
       guideEn: "Tip of the tongue rests just above the lower front teeth creating whistle effect.",
     ),
     MakhrajPreset(
@@ -201,7 +208,7 @@ class MakhrajPreset {
       letters: "ث, ذ, ظ",
       titleBn: "মাখরাজ ১৪: জিহ্বার আগা ও ওপরের দুই দাঁতের আগা",
       titleEn: "Makhraj 14: Tongue tip & upper incisor edges",
-      guideBn: "জিহ্বার আগা সামনের ওপরের দুই দাঁতের আগার সাথে লাগিয়ে নরমভাবে ছা (ث), যাল (ذ) এবং জোয়া (ظ) উচ্চারিত হয়।",
+      guideBn: "জিহ্বার আগা সামনের ওপরের দুই দাঁতের আগার সাথে লাগিয়ে নরমভাবে ছা (ث), যাল (ذ) এবং যোয়া (ظ) উচ্চারিত হয়।",
       guideEn: "Tip of the tongue touches the cutting edges of the upper two front teeth.",
     ),
     MakhrajPreset(
@@ -231,7 +238,7 @@ class MakhrajPreset {
       numberBn: "১৭",
       zoneKey: "khaishum",
       zoneNameBn: "খাইশুম (নাকের বাঁশি)",
-      letters: "গুন্নাহ (نّ, مّ)",
+      letters: "نّ, مّ",
       titleBn: "মাখরাজ ১৭: নাকের বাঁশি (গুন্নাহ)",
       titleEn: "Makhraj 17: Nasal cavity (Ghunnah)",
       guideBn: "নাকের বাঁশি হইতে নূন ও মীম মুশদ্দাদ সহ গুন্নাহর সব ধ্বনি নাকের মাধ্যমে উচ্চারিত হয়।",

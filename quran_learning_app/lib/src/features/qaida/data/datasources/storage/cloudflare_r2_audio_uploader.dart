@@ -29,6 +29,21 @@ class CloudflareR2AudioUploader implements IQaidaAudioUploader {
       );
     }
 
+    final studioToken = _hostBridge.cloudSessionToken?.trim();
+    final firebaseToken =
+        (studioToken == null || studioToken.isEmpty)
+            ? (await _hostBridge.getFirebaseIdToken())?.trim()
+            : null;
+    final token =
+        (studioToken != null && studioToken.isNotEmpty)
+            ? studioToken
+            : firebaseToken;
+    if (token == null || token.isEmpty) {
+      throw Exception(
+        "ক্লাউডে আপলোড করতে অনুগ্রহ করে সেটিংস থেকে ক্বারী ইমেইল ও পাসকোড দিয়ে লগইন করুন।",
+      );
+    }
+
     final parts = storageKey.split("/");
     final trackId = parts.isNotEmpty ? parts[0] : "noorani";
     final lessonId = parts.length > 1 ? parts[1] : "noorani_l01";
@@ -43,6 +58,7 @@ class CloudflareR2AudioUploader implements IQaidaAudioUploader {
       data: fileStream,
       options: Options(
         headers: {
+          "authorization": "Bearer $token",
           "content-type": contentType,
           "content-length": fileBytes,
           "x-track-id": trackId,

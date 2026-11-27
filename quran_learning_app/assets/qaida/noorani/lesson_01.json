@@ -135,7 +135,7 @@
       "tajweedTag": "none",
       "makhraj": {
         "zoneKey": "halq_mid",
-        "titleBn": "কণ্ঠনালীর মধ্যভাগ (ওয়াসাতুল হলক)",
+        "titleBn": "হলকের মধ্যভাগ (ওয়াসাতুল হলক)",
         "titleEn": "Middle Throat (Wasat al-Halq)",
         "guideBn": "হলক বা কণ্ঠনালীর মাঝামাঝি স্থান থেকে পরিষ্কার ও বাতাসযুক্তভাবে উচ্চারিত হয়।",
         "guideEn": "Pronounced cleanly from the center of the throat with an open whisper."
@@ -154,11 +154,11 @@
       "arabicIndopak": "خ",
       "arabicUthmani": "خ",
       "transliterationEn": "Khaa",
-      "transliterationBn": "খা",
+      "transliterationBn": "খ",
       "tajweedTag": "istila",
       "makhraj": {
         "zoneKey": "halq_top",
-        "titleBn": "কণ্ঠনালীর শুরু (আদনাল হলক)",
+        "titleBn": "হলকের শেষ (মুখের দিক · আদনাল হলক)",
         "titleEn": "Upper Throat (Adna al-Halq)",
         "guideBn": "কণ্ঠনালীর ওপরের অংশ (মুখের নিকটবর্তী) থেকে ভারী/মোটা করে উচ্চারিত হয়।",
         "guideEn": "Produced from the top of the throat closest to the mouth with deep elevation."
@@ -411,7 +411,7 @@
       "tajweedTag": "none",
       "makhraj": {
         "zoneKey": "halq_mid",
-        "titleBn": "কণ্ঠনালীর মধ্যভাগ (ওয়াসাতুল হলক)",
+        "titleBn": "হলকের মধ্যভাগ (ওয়াসাতুল হলক)",
         "titleEn": "Middle of the Throat (Wasat al-Halq)",
         "guideBn": "কণ্ঠনালীর মধ্যস্থল কিছুটা সংকুচিত করে গভীর ও স্পষ্ট স্বরধ্বনি সহকারে উচ্চারিত হয়।",
         "guideEn": "Produced by gently constricting the epiglottis in the middle throat."
@@ -434,7 +434,7 @@
       "tajweedTag": "istila",
       "makhraj": {
         "zoneKey": "halq_top",
-        "titleBn": "কণ্ঠনালীর শুরু (আদনাল হলক)",
+        "titleBn": "হলকের শেষ (মুখের দিক · আদনাল হলক)",
         "titleEn": "Upper Throat (Adna al-Halq)",
         "guideBn": "কণ্ঠনালীর ওপরের অংশ থেকে স্বরতন্ত্রীর কম্পন সহকারে ভারী ও গলায় নাড়াচাড়া দিয়ে উচ্চারিত হয়।",
         "guideEn": "Top of the throat near the uvula, pronounced with a smooth thick gargle."
@@ -476,7 +476,7 @@
       "arabicIndopak": "ق",
       "arabicUthmani": "ق",
       "transliterationEn": "Qaaf",
-      "transliterationBn": "ক্বাফ",
+      "transliterationBn": "ক্বফ",
       "tajweedTag": "qalqalah",
       "makhraj": {
         "zoneKey": "lisan_back",
@@ -492,7 +492,7 @@
         "final": "ـق"
       },
       "displayOrder": 21,
-      "hintBn": "লেখার ৬ নং দল (৩ হরফ: ن ق ل) • মোটা হরফ ও ক্বলক্বলাহ • নামের পার্থক্য: ك (কাফ) বনাম ق (ক্বাফ)।"
+      "hintBn": "লেখার ৬ নং দল (৩ হরফ: ن ق ل) • মোটা হরফ ও ক্বলক্বলাহ • নামের পার্থক্য: ك (কাফ) বনাম ق (ক্বফ)।"
     },
     {
       "itemId": "noorani_l01_i22",
@@ -505,7 +505,7 @@
         "zoneKey": "lisan_back",
         "titleBn": "জিহ্বার গোড়া ও শক্ত তালু",
         "titleEn": "Root of Tongue & Hard Palate",
-        "guideBn": "ক্বাফ-এর স্থান থেকে জিহ্বার গোড়া সামান্য একটু এগিয়ে শক্ত তালুর সাথে লাগিয়ে হালকা উচ্চারণে হয়।",
+        "guideBn": "ক্বফ-এর স্থান থেকে জিহ্বার গোড়া সামান্য একটু এগিয়ে শক্ত তালুর সাথে লাগিয়ে হালকা উচ্চারণে হয়।",
         "guideEn": "Root of the tongue contacts the palate just forward of Qaaf with a light puff."
       },
       "forms": {
@@ -515,7 +515,7 @@
         "final": "ـك"
       },
       "displayOrder": 22,
-      "hintBn": "লেখার ২ নং দল (৫ হরফ) • পাতলা কাফ • নামের পার্থক্য: ك (কাফ) বনাম ق (ক্বাফ)।"
+      "hintBn": "লেখার ২ নং দল (৫ হরফ) • পাতলা কাফ • নামের পার্থক্য: ك (কাফ) বনাম ق (ক্বফ)।"
     },
     {
       "itemId": "noorani_l01_i23",
@@ -618,7 +618,7 @@
       "tajweedTag": "none",
       "makhraj": {
         "zoneKey": "halq_bottom",
-        "titleBn": "কণ্ঠনালীর শেষভাগ (আক্বসাল হলক)",
+        "titleBn": "হলকের শুরু (বুকের দিক · আক্বসাল হলক)",
         "titleEn": "Deepest Throat (Aqsa al-Halq)",
         "guideBn": "বুকের নিকটবর্তী কণ্ঠনালীর গভীরতম গোড়া থেকে অনায়াসে নরম বাতাসে উচ্চারিত হয়।",
         "guideEn": "Originates from the base of the throat nearest the chest without resistance."
@@ -641,7 +641,7 @@
       "tajweedTag": "none",
       "makhraj": {
         "zoneKey": "halq_bottom",
-        "titleBn": "কণ্ঠনালীর শেষভাগ (আক্বসাল হলক)",
+        "titleBn": "হলকের শুরু (বুকের দিক · আক্বসাল হলক)",
         "titleEn": "Deepest Throat (Aqsa al-Halq)",
         "guideBn": "কণ্ঠনালীর একদম গভীর তলদেশ থেকে স্পষ্ট ও ঝটকাসহ উচ্চারিত হয়।",
         "guideEn": "Glottal stop produced from the deepest throat with an energetic catch."

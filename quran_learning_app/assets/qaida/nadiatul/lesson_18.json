@@ -20,7 +20,7 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 1,
       "vowelCategory": "verse_waqf",
-      "hintBn": "লীনের হরফ ও ক্বাফ (ق) ওয়াকফ চিহ্নে থামার অভ্যাস করুন"
+      "hintBn": "লীনের হরফ ও ক্বফ (ق) ওয়াকফ চিহ্নে থামার অভ্যাস করুন"
     },
     {
       "itemId": "nadiatul_l18_i02",
@@ -64,14 +64,14 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 5,
       "vowelCategory": "verse_waqf",
-      "hintBn": "নূন-ক্বাফে মোটা ইখফা, ৩ আলিফ মুনফাসিল ও শেষে মাদ্দে এওয়াজ"
+      "hintBn": "নূন-ক্বফে মোটা ইখফা, ৩ আলিফ মুনফাসিল ও শেষে মাদ্দে এওয়াজ"
     },
     {
       "itemId": "nadiatul_l18_i06",
       "arabicIndopak": "اِنَّ رَبَّهُمْ بِهِمْ يَوْمَئِذٍ لَّخَبِيْرٌ",
       "arabicUthmani": "إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍ لَّخَبِيرٌ",
       "transliterationEn": "Inna Rabbahum bihim yawma-idhil-la-Khabeer",
-      "transliterationBn": "ইন্না রাব্বাহুম্ বিহিম্ ইয়াওমা-ইযিল্লাখাবীর্",
+      "transliterationBn": "ইন্না রব্বাহুম্ বিহিম্ ইয়াওমা-ইযিল্লাখবীর্",
       "tajweedTag": "verse_waqf",
       "displayOrder": 6,
       "vowelCategory": "verse_waqf",
@@ -97,7 +97,7 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 8,
       "vowelCategory": "verse_waqf",
-      "hintBn": "যোয়া-র আগে মোটা ইখফা, খা-ক্বাফ মোটা ও তা সাকিন"
+      "hintBn": "যোয়া-র আগে মোটা ইখফা, খ-ক্বফ মোটা ও তা সাকিন"
     },
     {
       "itemId": "nadiatul_l18_i09",
@@ -170,7 +170,7 @@
       "arabicIndopak": "سَتَجِدُنِىْٓ اِنْ شَآءَ اللّٰهُ مِنَ الصّٰلِحِيْنَ",
       "arabicUthmani": "سَتَجِدُنِيٓ إِن شَآءَ ٱللَّهُ مِنَ ٱلصَّٰلِحِينَ",
       "transliterationEn": "Satajiduneee in shaaa'al-Laahu minas-saaliheen",
-      "transliterationBn": "সাতাজিদুনী- ইং শা-আল্ল-হু মিনাছ্-ছোয়া-লিহীন",
+      "transliterationBn": "সাতাজিদুনী- ইং শা-আল্ল-হু মিনাছ্-ছ্ব-লিহীন",
       "tajweedTag": "verse_waqf",
       "displayOrder": 15,
       "vowelCategory": "verse_waqf",
@@ -192,7 +192,7 @@
       "arabicIndopak": "قَالَ لَا تَخَفْ ۖ نَجَوْتَ مِنَ الْقَوْمِ الظّٰلِمِيْنَ",
       "arabicUthmani": "قَالَ لَا تَخَفْ ۖ نَجَوْتَ مِنَ ٱلْقَوْمِ ٱلظَّٰلِمِينَ",
       "transliterationEn": "Qaala laa takhaf, najawta minal-qawmiz-zaalimeen",
-      "transliterationBn": "ক্বা-লা লা তাখফ (ক্বিফ), নাজাওতা মিনাল ক্বওমিয্ যোয়া-লিমীন",
+      "transliterationBn": "ক্বা-লা লা তাখফ (ক্বিফ), নাজাওতা মিনাল ক্বওমিয্-য্ব-লিমীন",
       "tajweedTag": "verse_waqf",
       "displayOrder": 17,
       "vowelCategory": "verse_waqf",
@@ -251,7 +251,7 @@
       "tajweedTag": "dua_quranic",
       "displayOrder": 22,
       "vowelCategory": "dua_quranic",
-      "hintBn": "দাল ও ক্বাফ ক্বলক্বলাহ, ৩ আলিফ মুনফাসিল, ইদগাম বা-গুন্নাহ ও বেলা-গুন্নাহ — জ্ঞান বৃদ্ধির দু'আ"
+      "hintBn": "দাল ও ক্বফ ক্বলক্বলাহ, ৩ আলিফ মুনফাসিল, ইদগাম বা-গুন্নাহ ও বেলা-গুন্নাহ — জ্ঞান বৃদ্ধির দু'আ"
     },
     {
       "itemId": "nadiatul_l18_i23",

@@ -46,50 +46,66 @@ class _QaidaRecitationViewState extends State<QaidaRecitationView> {
     final baseItems = widget.config.visibleItems;
 
     final seen = <String>{};
-    final filters = <({String id, String label, Color? accent})>[
-      (
-        id: "all",
-        label: "সকল (${BanglaNumeralHelper.toBanglaDigits(baseItems.length)})",
-        accent: p.emerald,
-      ),
-    ];
     for (final item in baseItems) {
       final cat = item.vowelCategory;
-      if (cat != null && cat.isNotEmpty && seen.add(cat)) {
-        filters.add((
-          id: cat,
-          label: _categoryLabels[cat] ?? cat,
-          accent: p.emerald,
-        ));
+      if (cat != null && cat.isNotEmpty) {
+        seen.add(cat);
       }
     }
+    final filters = LessonFilterStrip.shouldShowCategories(baseItems, seen)
+        ? <({String id, String label, Color? accent})>[
+            (
+              id: "all",
+              label:
+                  "সকল (${BanglaNumeralHelper.toBanglaDigits(baseItems.length)})",
+              accent: p.emerald,
+            ),
+            for (final cat in seen)
+              (
+                id: cat,
+                label: _categoryLabels[cat] ?? cat,
+                accent: p.emerald,
+              ),
+          ]
+        : const <({String id, String label, Color? accent})>[];
 
-    final items = _selectedCategory == "all"
+    final effectiveCategory =
+        filters.any((f) => f.id == _selectedCategory) ? _selectedCategory : "all";
+    final items = effectiveCategory == "all"
         ? baseItems
-        : baseItems.where((i) => i.vowelCategory == _selectedCategory).toList();
+        : baseItems
+            .where((i) => i.vowelCategory == effectiveCategory)
+            .toList();
 
-    return Column(
-      children: [
-        LessonFilterStrip(
-          filters: filters,
-          selectedId: _selectedCategory,
-          onSelected: (id) => setState(() => _selectedCategory = id),
+    return CustomScrollView(
+      slivers: [
+        ...widget.config.topSlivers,
+        SliverToBoxAdapter(
+          child: LessonFilterStrip(
+            filters: filters,
+            selectedId: effectiveCategory,
+            onSelected: (id) => setState(() => _selectedCategory = id),
+          ),
         ),
-        Expanded(
-          child: items.isEmpty
-              ? Center(
-                  child: Text(
-                    widget.config.showMissingOnly
-                        ? "এই ফিল্টারে কোনো অডিও বাকি নেই!"
-                        : "কোনো আয়াত পাওয়া যায়নি",
-                    style: TextStyle(color: p.mutedInk),
-                  ),
-                )
-              : ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
-                  itemCount: items.length,
-                  separatorBuilder: (_, __) => const Gap(12),
-                  itemBuilder: (context, index) {
+        if (items.isEmpty)
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Center(
+              child: Text(
+                widget.config.showMissingOnly
+                    ? "এই ফিল্টারে কোনো অডিও বাকি নেই!"
+                    : "কোনো আয়াত পাওয়া যায়নি",
+                style: TextStyle(color: p.mutedInk),
+              ),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 28),
+            sliver: SliverList.separated(
+              itemCount: items.length,
+              separatorBuilder: (_, __) => const Gap(12),
+              itemBuilder: (context, index) {
                     final item = items[index];
                     final isActive = state.activePlayingItemId == item.itemId;
                     final hasAudio = state.manifest[item.itemId]?.url != null;
@@ -216,8 +232,8 @@ class _QaidaRecitationViewState extends State<QaidaRecitationView> {
                       ),
                     );
                   },
-                ),
-        ),
+            ),
+          ),
       ],
     );
   }

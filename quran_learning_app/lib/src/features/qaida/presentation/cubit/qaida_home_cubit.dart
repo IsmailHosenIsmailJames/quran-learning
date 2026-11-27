@@ -180,21 +180,27 @@ class QaidaHomeCubit extends Cubit<QaidaHomeState> {
   Future<Map<String, LessonAudioCacheStatus>> _computeCacheStatuses(
     List<QaidaLesson> lessons,
   ) async {
-    final futures = lessons.map((lesson) async {
-      final manifest = await _manifestDs.getLessonManifest(
-        lesson.lessonId,
-        trackId: lesson.trackId,
-      );
-      final status = await _cacheDs.getLessonCacheStatus(
-        trackId: lesson.trackId,
-        lessonId: lesson.lessonId,
-        itemIds: lesson.items.map((i) => i.itemId).toList(),
-        manifest: manifest,
-      );
-      return MapEntry(lesson.lessonId, status);
-    });
-    final entries = await Future.wait(futures);
-    return Map<String, LessonAudioCacheStatus>.fromEntries(entries);
+    if (kIsWeb) return const {};
+    try {
+      final futures = lessons.map((lesson) async {
+        final manifest = await _manifestDs.getLessonManifest(
+          lesson.lessonId,
+          trackId: lesson.trackId,
+        );
+        final status = await _cacheDs.getLessonCacheStatus(
+          trackId: lesson.trackId,
+          lessonId: lesson.lessonId,
+          itemIds: lesson.items.map((i) => i.itemId).toList(),
+          manifest: manifest,
+        );
+        return MapEntry(lesson.lessonId, status);
+      });
+      final entries = await Future.wait(futures);
+      return Map<String, LessonAudioCacheStatus>.fromEntries(entries);
+    } catch (e) {
+      debugPrint("Cache status check skipped: $e");
+      return const {};
+    }
   }
 
   String? _resolveContinueLessonId(

@@ -87,7 +87,10 @@ class MushafCard extends StatelessWidget {
               ]
             : null,
       ),
-      child: child,
+      child: Material(
+        type: MaterialType.transparency,
+        child: child,
+      ),
     );
 
     final wrapped = (onTap != null || onLongPress != null)
@@ -351,6 +354,32 @@ class TajweedRulePill extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Centers content cleanly on wide desktop/tablet viewports without constraining mobile layouts.
+class ResponsiveCenter extends StatelessWidget {
+  final Widget child;
+  final double maxWidth;
+  final double? heightFactor;
+
+  const ResponsiveCenter({
+    super.key,
+    required this.child,
+    this.maxWidth = 920,
+    this.heightFactor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.topCenter,
+      heightFactor: heightFactor,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: maxWidth),
+        child: child,
       ),
     );
   }

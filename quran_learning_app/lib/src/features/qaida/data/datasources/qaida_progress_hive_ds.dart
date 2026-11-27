@@ -16,6 +16,7 @@ class QaidaProgressHiveDataSource {
   static const String localRecordingsBoxName = "qaida_local_recordings_box";
 
   static const String activeQariEmailKey = "active_qari_email";
+  static const String cloudSessionTokenKey = "cloud_session_token";
 
   Box get _progressBox => Hive.box(progressBoxName);
   Box get _settingsBox => Hive.box(settingsBoxName);
@@ -491,6 +492,16 @@ class QaidaProgressHiveDataSource {
     await _settingsBox.put("show_tajweed_colors", show);
   }
 
+  Future<bool> getQuizSfxMuted() async {
+    await ensureBoxesOpen();
+    return _settingsBox.get("quiz_sfx_muted", defaultValue: false) as bool;
+  }
+
+  Future<void> setQuizSfxMuted(bool muted) async {
+    await ensureBoxesOpen();
+    await _settingsBox.put("quiz_sfx_muted", muted);
+  }
+
   Future<String?> getLastLessonId(String trackId) async {
     await ensureBoxesOpen();
     final raw = _settingsBox.get("last_lesson_id_by_track");
@@ -531,6 +542,22 @@ class QaidaProgressHiveDataSource {
       await _settingsBox.delete(activeQariEmailKey);
     } else {
       await _settingsBox.put(activeQariEmailKey, email.trim());
+    }
+  }
+
+  String? getCloudSessionTokenSync() {
+    if (!Hive.isBoxOpen(settingsBoxName)) return null;
+    final val = _settingsBox.get(cloudSessionTokenKey) as String?;
+    if (val == null || val.trim().isEmpty) return null;
+    return val.trim();
+  }
+
+  Future<void> setCloudSessionToken(String? token) async {
+    await ensureBoxesOpen();
+    if (token == null || token.trim().isEmpty) {
+      await _settingsBox.delete(cloudSessionTokenKey);
+    } else {
+      await _settingsBox.put(cloudSessionTokenKey, token.trim());
     }
   }
 }

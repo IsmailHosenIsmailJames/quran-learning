@@ -69,138 +69,173 @@ class _QaidaTajweedRulesViewState extends State<QaidaTajweedRulesView> {
         );
 
     final seen = <String>{};
-    final filters = <({String id, String label, Color? accent})>[
-      (
-        id: "all",
-        label:
-            "সকল নিয়ম (${BanglaNumeralHelper.toBanglaDigits(baseItems.length)})",
-        accent: p.emerald,
-      ),
-    ];
     for (final item in baseItems) {
       final cat = item.vowelCategory;
-      if (cat != null && cat.isNotEmpty && seen.add(cat)) {
-        filters.add((
-          id: cat,
-          label: _categoryLabels[cat] ?? cat,
-          accent: tajweedColorForTag(cat, p),
-        ));
+      if (cat != null && cat.isNotEmpty) {
+        seen.add(cat);
       }
     }
+    final filters = LessonFilterStrip.shouldShowCategories(baseItems, seen)
+        ? <({String id, String label, Color? accent})>[
+            (
+              id: "all",
+              label:
+                  "সকল নিয়ম (${BanglaNumeralHelper.toBanglaDigits(baseItems.length)})",
+              accent: p.emerald,
+            ),
+            for (final cat in seen)
+              (
+                id: cat,
+                label: _categoryLabels[cat] ?? cat,
+                accent: tajweedColorForTag(cat, p),
+              ),
+          ]
+        : const <({String id, String label, Color? accent})>[];
 
-    final items = _selectedCategory == "all"
+    final effectiveCategory =
+        filters.any((f) => f.id == _selectedCategory) ? _selectedCategory : "all";
+    final items = effectiveCategory == "all"
         ? baseItems
-        : baseItems.where((i) => i.vowelCategory == _selectedCategory).toList();
+        : baseItems
+            .where((i) => i.vowelCategory == effectiveCategory)
+            .toList();
 
     final width = MediaQuery.of(context).size.width;
     final int columns = width > 900 ? 3 : (width > 600 ? 2 : 1);
 
-    return Column(
-      children: [
+    return CustomScrollView(
+      slivers: [
+        ...widget.config.topSlivers,
         if (hasTransforms)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
-            child: Container(
-              padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                color: p.recessed,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: p.border),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: InkWell(
-                      onTap: () => setState(() => _isWaqfMode = false),
-                      borderRadius: BorderRadius.circular(10),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        decoration: BoxDecoration(
-                          color: !_isWaqfMode ? p.paper : Colors.transparent,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Center(
-                          child: Text(
-                            "ওয়াসল (মিলিয়ে পড়া)",
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: !_isWaqfMode
-                                  ? FontWeight.w800
-                                  : FontWeight.w500,
-                              color: !_isWaqfMode ? p.emerald : p.mutedInk,
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
+              child: Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: p.recessed,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: p.border),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: InkWell(
+                        onTap: () => setState(() => _isWaqfMode = false),
+                        borderRadius: BorderRadius.circular(10),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          decoration: BoxDecoration(
+                            color: !_isWaqfMode ? p.paper : Colors.transparent,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Center(
+                            child: Text(
+                              "ওয়াসল (মিলিয়ে পড়া)",
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: !_isWaqfMode
+                                    ? FontWeight.w800
+                                    : FontWeight.w500,
+                                color: !_isWaqfMode ? p.emerald : p.mutedInk,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  Expanded(
-                    child: InkWell(
-                      onTap: () => setState(() => _isWaqfMode = true),
-                      borderRadius: BorderRadius.circular(10),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 180),
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        decoration: BoxDecoration(
-                          color: _isWaqfMode ? p.paper : Colors.transparent,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Center(
-                          child: Text(
-                            "ওয়াকফ (থেমে পড়া)",
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: _isWaqfMode
-                                  ? FontWeight.w800
-                                  : FontWeight.w500,
-                              color: _isWaqfMode ? p.tajweedHeavy : p.mutedInk,
+                    Expanded(
+                      child: InkWell(
+                        onTap: () => setState(() => _isWaqfMode = true),
+                        borderRadius: BorderRadius.circular(10),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          decoration: BoxDecoration(
+                            color: _isWaqfMode ? p.paper : Colors.transparent,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Center(
+                            child: Text(
+                              "ওয়াকফ (থেমে পড়া)",
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: _isWaqfMode
+                                    ? FontWeight.w800
+                                    : FontWeight.w500,
+                                color: _isWaqfMode ? p.tajweedHeavy : p.mutedInk,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
-        LessonFilterStrip(
-          filters: filters,
-          selectedId: _selectedCategory,
-          onSelected: (id) => setState(() => _selectedCategory = id),
+        SliverToBoxAdapter(
+          child: LessonFilterStrip(
+            filters: filters,
+            selectedId: effectiveCategory,
+            onSelected: (id) => setState(() => _selectedCategory = id),
+          ),
         ),
-        Expanded(
-          child: items.isEmpty
-              ? Center(
-                  child: Text(
-                    widget.config.showMissingOnly
-                        ? "এই ফিল্টারে কোনো অডিও বাকি নেই!"
-                        : "কোনো নিয়ম পাওয়া যায়নি",
-                    style: TextStyle(color: p.mutedInk),
-                  ),
-                )
-              : GridView.builder(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: columns,
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 10,
-                    childAspectRatio: columns == 1 ? 2.2 : 1.32,
-                  ),
-                  itemCount: items.length,
-                  itemBuilder: (context, index) {
-                    final item = items[index];
-                    return _RuleCard(
-                      item: item,
-                      arabicFont: arabicFont,
-                      isWaqfLesson: isWaqfLesson,
-                      isWaqfMode: _isWaqfMode,
-                      config: widget.config,
-                    );
-                  },
-                ),
-        ),
+        if (items.isEmpty)
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Center(
+              child: Text(
+                widget.config.showMissingOnly
+                    ? "এই ফিল্টারে কোনো অডিও বাকি নেই!"
+                    : "কোনো নিয়ম পাওয়া যায়নি",
+                style: TextStyle(color: p.mutedInk),
+              ),
+            ),
+          )
+        else if (columns == 1)
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
+            sliver: SliverList.separated(
+              itemCount: items.length,
+              separatorBuilder: (_, __) => const Gap(10),
+              itemBuilder: (context, index) {
+                return _RuleCard(
+                  item: items[index],
+                  arabicFont: arabicFont,
+                  isWaqfLesson: isWaqfLesson,
+                  isWaqfMode: _isWaqfMode,
+                  config: widget.config,
+                );
+              },
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
+            sliver: SliverGrid(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: columns,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 1.32,
+              ),
+              delegate: SliverChildBuilderDelegate(
+                (context, index) {
+                  return _RuleCard(
+                    item: items[index],
+                    arabicFont: arabicFont,
+                    isWaqfLesson: isWaqfLesson,
+                    isWaqfMode: _isWaqfMode,
+                    config: widget.config,
+                  );
+                },
+                childCount: items.length,
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -247,6 +282,7 @@ class _RuleCard extends StatelessWidget {
       onLongPress: () => config.onItemLongPress(item),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
@@ -273,7 +309,8 @@ class _RuleCard extends StatelessWidget {
                 ),
             ],
           ),
-          Expanded(
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
             child: Center(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
@@ -298,7 +335,7 @@ class _RuleCard extends StatelessWidget {
               if (state.showTransliteration)
                 Text(
                   item.transliterationBn,
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 13,

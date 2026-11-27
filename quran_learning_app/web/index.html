@@ -18,29 +18,78 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="সহজ কুরআন শিক্ষা — নূরানী ও নাদিয়াতুল কায়দা, বিশুদ্ধ মাখরাজ ও তাজবীদ অনুশীলন।">
+  <meta name="theme-color" content="#0F5A45">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="quran_learning">
+  <meta name="apple-mobile-web-app-title" content="সহজ কুরআন শিক্ষা">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>quran_learning</title>
+  <title>সহজ কুরআন শিক্ষা — নূরানী ও নাদিয়াতুল কায়দা</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #F7F3EA;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #mushaf-splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background-color: #F7F3EA;
+      color: #0F5A45;
+      z-index: 9999;
+      transition: opacity 0.25s ease;
+    }
+    #mushaf-splash .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #E3F0EB;
+      border-top-color: #0F5A45;
+      border-radius: 50%;
+      animation: mushaf-spin 0.85s linear infinite;
+    }
+    #mushaf-splash .title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    #mushaf-splash .subtitle {
+      font-size: 12.5px;
+      color: #635D53;
+    }
+    @keyframes mushaf-spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div id="mushaf-splash" aria-label="Loading">
+    <div class="spinner"></div>
+    <div class="title">সহজ কুরআন শিক্ষা</div>
+    <div class="subtitle">নূরানী ও নাদিয়াতুল কায়দা লোড হচ্ছে...</div>
+  </div>
+  <script>
+    window.addEventListener("flutter-first-frame", function () {
+      var splash = document.getElementById("mushaf-splash");
+      if (splash) {
+        splash.style.opacity = "0";
+        setTimeout(function () { splash.remove(); }, 280);
+      }
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

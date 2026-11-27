@@ -75,7 +75,7 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 6,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "হ পরিষ্কার ও ক্বাফ তাশদীদ মোটা"
+      "hintBn": "হ পরিষ্কার ও ক্বফ তাশদীদ মোটা"
     },
     {
       "itemId": "nadiatul_l12_i07",
@@ -86,7 +86,7 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 7,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "ক্বাফ মোটা ও দাল তাশদীদ"
+      "hintBn": "ক্বফ মোটা ও দাল তাশদীদ"
     },
     {
       "itemId": "nadiatul_l12_i08",
@@ -141,7 +141,7 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 12,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "মোটা ক্বাফ তাশদীদ + দুই যবর"
+      "hintBn": "মোটা ক্বফ তাশদীদ + দুই যবর"
     },
     {
       "itemId": "nadiatul_l12_i13",
@@ -185,7 +185,7 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 16,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "ক্বাফ তাশদীদ দুই পেশ"
+      "hintBn": "ক্বফ তাশদীদ দুই পেশ"
     },
     {
       "itemId": "nadiatul_l12_i17",
@@ -269,7 +269,7 @@
       "arabicIndopak": "ظَنَّ",
       "arabicUthmani": "ظَنَّ",
       "transliterationEn": "Zanna",
-      "transliterationBn": "যোয়ান্না (ওয়াজিব গুন্নাহ)",
+      "transliterationBn": "য্বন্না (ওয়াজিব গুন্নাহ)",
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 24,
       "vowelCategory": "wajib_ghunnah",

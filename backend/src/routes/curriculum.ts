@@ -1,10 +1,50 @@
 import { Hono } from 'hono';
 import { AUTHENTIC_17_MAKHRAJ_PRESETS } from '../data/makhrajPresets';
+import { TajweedRule, TajweedRuleExample } from '../data/tajweedRules';
 import { DbRepository } from '../db/queries';
 import { optionalAuth, requireRole } from '../middleware/auth';
-import { AppVariables, CreateCustomLessonItemInput, CreateLessonInput, CustomLessonItem, Env } from '../types';
+import {
+  AppVariables,
+  CreateCustomLessonItemInput,
+  CreateLessonInput,
+  CustomLessonItem,
+  Env,
+} from '../types';
 
 export const curriculumRouter = new Hono<{ Bindings: Env; Variables: AppVariables }>();
+
+interface TajweedRuleBody {
+  id?: string;
+  category?: string;
+  titleBn?: string;
+  titleEn?: string;
+  arabicLetters?: string;
+  summaryBn?: string;
+  summaryEn?: string;
+  detailedGuideBn?: string;
+  examples?: TajweedRuleExample[];
+  relatedLessonId?: string;
+  colorHex?: string;
+  orderIndex?: number;
+  audioUrl?: string;
+}
+
+interface TrackBody {
+  trackId?: string;
+  titleBn?: string;
+  titleEn?: string;
+  descriptionBn?: string;
+  descriptionEn?: string;
+  level?: string;
+  iconKey?: string;
+  orderIndex?: number;
+}
+
+interface LessonBody extends Partial<CreateLessonInput> {
+  items?: Array<Omit<CreateCustomLessonItemInput, 'trackId' | 'lessonId'>>;
+}
+
+type CustomItemBody = Partial<CreateCustomLessonItemInput>;
 
 // GET /api/v1/curriculum/makhraj-presets
 curriculumRouter.get('/makhraj-presets', (c) => {
@@ -47,9 +87,9 @@ curriculumRouter.get('/tajweed-rules', async (c) => {
 // POST /api/v1/curriculum/tajweed-rules
 curriculumRouter.post('/tajweed-rules', requireRole('admin', 'scholar'), async (c) => {
   const authUser = c.get('authUser')!;
-  let body: any;
+  let body: TajweedRuleBody;
   try {
-    body = await c.req.json();
+    body = await c.req.json<TajweedRuleBody>();
   } catch {
     return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
   }
@@ -59,10 +99,23 @@ curriculumRouter.post('/tajweed-rules', requireRole('admin', 'scholar'), async (
   }
 
   const db = new DbRepository(c.env.DB);
-  const saved = await db.upsertTajweedRule({
-    ...body,
+  const rulePayload: TajweedRule & { updatedBy?: string } = {
+    id: body.id,
+    category: body.category || 'general',
+    titleBn: body.titleBn,
+    titleEn: body.titleEn || body.titleBn,
+    arabicLetters: body.arabicLetters || '',
+    summaryBn: body.summaryBn,
+    summaryEn: body.summaryEn || '',
+    detailedGuideBn: body.detailedGuideBn || body.summaryBn,
+    examples: body.examples || [],
+    relatedLessonId: body.relatedLessonId,
+    colorHex: body.colorHex || '#0F5A45',
+    orderIndex: body.orderIndex ?? 100,
+    audioUrl: body.audioUrl,
     updatedBy: authUser.email,
-  });
+  };
+  const saved = await db.upsertTajweedRule(rulePayload);
   await db.logAudit({
     actorEmail: authUser.email,
     actorRole: authUser.role,
@@ -78,9 +131,9 @@ curriculumRouter.post('/tajweed-rules', requireRole('admin', 'scholar'), async (
 curriculumRouter.put('/tajweed-rules/:id', requireRole('admin', 'scholar'), async (c) => {
   const authUser = c.get('authUser')!;
   const { id } = c.req.param();
-  let body: any;
+  let body: TajweedRuleBody;
   try {
-    body = await c.req.json();
+    body = await c.req.json<TajweedRuleBody>();
   } catch {
     return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
   }
@@ -90,11 +143,23 @@ curriculumRouter.put('/tajweed-rules/:id', requireRole('admin', 'scholar'), asyn
   }
 
   const db = new DbRepository(c.env.DB);
-  const saved = await db.upsertTajweedRule({
-    ...body,
+  const rulePayload: TajweedRule & { updatedBy?: string } = {
     id,
+    category: body.category || 'general',
+    titleBn: body.titleBn,
+    titleEn: body.titleEn || body.titleBn,
+    arabicLetters: body.arabicLetters || '',
+    summaryBn: body.summaryBn,
+    summaryEn: body.summaryEn || '',
+    detailedGuideBn: body.detailedGuideBn || body.summaryBn,
+    examples: body.examples || [],
+    relatedLessonId: body.relatedLessonId,
+    colorHex: body.colorHex || '#0F5A45',
+    orderIndex: body.orderIndex ?? 100,
+    audioUrl: body.audioUrl,
     updatedBy: authUser.email,
-  });
+  };
+  const saved = await db.upsertTajweedRule(rulePayload);
   await db.logAudit({
     actorEmail: authUser.email,
     actorRole: authUser.role,
@@ -132,9 +197,9 @@ curriculumRouter.get('/tracks', async (c) => {
 // POST /api/v1/curriculum/tracks
 curriculumRouter.post('/tracks', requireRole('admin', 'scholar'), async (c) => {
   const authUser = c.get('authUser')!;
-  let body: any;
+  let body: TrackBody;
   try {
-    body = await c.req.json();
+    body = await c.req.json<TrackBody>();
   } catch {
     return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
   }
@@ -171,9 +236,9 @@ curriculumRouter.post('/tracks', requireRole('admin', 'scholar'), async (c) => {
 curriculumRouter.put('/tracks/:trackId', requireRole('admin', 'scholar'), async (c) => {
   const authUser = c.get('authUser')!;
   const { trackId } = c.req.param();
-  let body: any;
+  let body: TrackBody;
   try {
-    body = await c.req.json();
+    body = await c.req.json<TrackBody>();
   } catch {
     return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
   }
@@ -193,6 +258,14 @@ curriculumRouter.put('/tracks/:trackId', requireRole('admin', 'scholar'), async 
     iconKey: body.iconKey,
     orderIndex: body.orderIndex,
     createdBy: authUser.email,
+  });
+
+  await db.logAudit({
+    actorEmail: authUser.email,
+    actorRole: authUser.role,
+    action: 'update_track',
+    targetType: 'track',
+    targetId: track.trackId,
   });
 
   return c.json({ success: true, track });
@@ -239,9 +312,9 @@ curriculumRouter.get('/:trackId/lessons', optionalAuth, async (c) => {
 curriculumRouter.post('/:trackId/lessons', requireRole('admin', 'scholar'), async (c) => {
   const authUser = c.get('authUser')!;
   const { trackId } = c.req.param();
-  let body: any;
+  let body: LessonBody;
   try {
-    body = await c.req.json();
+    body = await c.req.json<LessonBody>();
   } catch {
     return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
   }
@@ -297,9 +370,9 @@ curriculumRouter.post('/:trackId/lessons', requireRole('admin', 'scholar'), asyn
 curriculumRouter.put('/:trackId/lessons/:lessonId', requireRole('admin', 'scholar'), async (c) => {
   const authUser = c.get('authUser')!;
   const { trackId, lessonId } = c.req.param();
-  let body: any;
+  let body: LessonBody;
   try {
-    body = await c.req.json();
+    body = await c.req.json<LessonBody>();
   } catch {
     return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
   }
@@ -401,9 +474,9 @@ curriculumRouter.post(
   async (c) => {
     const authUser = c.get('authUser')!;
     const { trackId, lessonId } = c.req.param();
-    let body: { items?: any[] };
+    let body: { items?: CustomItemBody[] };
     try {
-      body = await c.req.json();
+      body = await c.req.json<{ items?: CustomItemBody[] }>();
     } catch {
       return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
     }
@@ -412,7 +485,30 @@ curriculumRouter.post(
       return c.json({ success: false, error: 'items array must not be empty.' }, 400);
     }
 
-    const validItems = body.items.filter((i) => i && i.arabicIndopak && i.transliterationBn);
+    const validItems: Array<Omit<CreateCustomLessonItemInput, 'trackId' | 'lessonId'>> = body.items
+      .filter((i): i is CustomItemBody & { arabicIndopak: string; transliterationBn: string } =>
+        Boolean(i && i.arabicIndopak && i.transliterationBn)
+      )
+      .map((i) => ({
+        itemId: i.itemId,
+        arabicIndopak: i.arabicIndopak,
+        arabicUthmani: i.arabicUthmani,
+        transliterationBn: i.transliterationBn,
+        transliterationEn: i.transliterationEn,
+        tajweedTag: i.tajweedTag,
+        vowelCategory: i.vowelCategory,
+        breakdownComponents: i.breakdownComponents,
+        forms: i.forms,
+        tajweedExplanationBn: i.tajweedExplanationBn,
+        makhrajZoneKey: i.makhrajZoneKey,
+        makhrajTitleBn: i.makhrajTitleBn,
+        makhrajTitleEn: i.makhrajTitleEn,
+        makhrajGuideBn: i.makhrajGuideBn,
+        makhrajGuideEn: i.makhrajGuideEn,
+        hintBn: i.hintBn,
+        displayOrder: i.displayOrder,
+        status: i.status,
+      }));
     if (validItems.length === 0) {
       return c.json(
         { success: false, error: 'Each item requires arabicIndopak and transliterationBn.' },
@@ -446,6 +542,7 @@ curriculumRouter.put(
   '/:trackId/:lessonId/items/reorder',
   requireRole('admin', 'scholar', 'qari'),
   async (c) => {
+    const authUser = c.get('authUser')!;
     const { trackId, lessonId } = c.req.param();
     let body: { orderedItemIds?: string[] };
     try {
@@ -460,6 +557,14 @@ curriculumRouter.put(
 
     const db = new DbRepository(c.env.DB);
     await db.reorderCustomLessonItems(trackId, lessonId, body.orderedItemIds);
+    await db.logAudit({
+      actorEmail: authUser.email,
+      actorRole: authUser.role,
+      action: 'reorder_items',
+      targetType: 'lesson',
+      targetId: `${trackId}:${lessonId}`,
+      details: { count: body.orderedItemIds.length },
+    });
     return c.json({ success: true, message: 'Item order updated.' });
   }
 );
@@ -473,9 +578,9 @@ curriculumRouter.post(
     const { trackId, lessonId } = c.req.param();
     const db = new DbRepository(c.env.DB);
 
-    let body: any;
+    let body: CustomItemBody;
     try {
-      body = await c.req.json();
+      body = await c.req.json<CustomItemBody>();
     } catch {
       return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
     }
@@ -543,9 +648,9 @@ curriculumRouter.put(
     const { trackId, lessonId, itemId } = c.req.param();
     const db = new DbRepository(c.env.DB);
 
-    let body: any;
+    let body: CustomItemBody;
     try {
-      body = await c.req.json();
+      body = await c.req.json<CustomItemBody>();
     } catch {
       return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
     }
@@ -582,6 +687,14 @@ curriculumRouter.put(
       displayOrder: body.displayOrder,
       status: body.status || 'published',
       createdBy: authUser.email,
+    });
+
+    await db.logAudit({
+      actorEmail: authUser.email,
+      actorRole: authUser.role,
+      action: 'update_item',
+      targetType: 'lesson_item',
+      targetId: item.id,
     });
 
     return c.json({

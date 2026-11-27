@@ -339,7 +339,7 @@
       "tajweedTag": "izhar",
       "displayOrder": 30,
       "vowelCategory": "izhar",
-      "hintBn": "নূন সাকিনের পর খা: গুন্নাহ ছাড়া স্পষ্ট"
+      "hintBn": "নূন সাকিনের পর খ: গুন্নাহ ছাড়া স্পষ্ট"
     },
     {
       "itemId": "noorani_l09_i31",
@@ -449,7 +449,7 @@
       "tajweedTag": "ikhfa",
       "displayOrder": 40,
       "vowelCategory": "ikhfa",
-      "hintBn": "ক্বাফ হরফের পূর্বে মোটা গুন্নাহ এবং বা সাকিনে ক্বলক্বলাহ"
+      "hintBn": "ক্বফ হরফের পূর্বে মোটা গুন্নাহ এবং বা সাকিনে ক্বলক্বলাহ"
     }
   ]
 }

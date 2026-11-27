@@ -211,7 +211,7 @@
       "arabicIndopak": "كَ قَ",
       "arabicUthmani": "كَ قَ",
       "transliterationEn": "Kaaf vs Qaaf",
-      "transliterationBn": "কাফ (ك) বনাম ক্বাফ (ق)",
+      "transliterationBn": "কাফ (ك) বনাম ক্বফ (ق)",
       "tajweedTag": "heavy",
       "displayOrder": 14,
       "vowelCategory": "sound_contrast",
@@ -219,7 +219,7 @@
         "كَ",
         "قَ"
       ],
-      "hintBn": "কাফ (ك): শক্ত তালু থেকে পাতলা আওয়াজে • ক্বাফ (ق): নরম তালু থেকে মোটা আওয়াজে"
+      "hintBn": "কাফ (ك): শক্ত তালু থেকে পাতলা আওয়াজে • ক্বফ (ق): নরম তালু থেকে মোটা আওয়াজে"
     },
     {
       "itemId": "noorani_l03_i15",
@@ -256,7 +256,7 @@
       "arabicIndopak": "غَ غَغُ غِغَ غُغِ",
       "arabicUthmani": "غَ غَغُ غِغَ غُغِ",
       "transliterationEn": "Makhraj 3: Ghayn & Khaa",
-      "transliterationBn": "মাখরাজ ৩: গাইন ও খা (হলকের শেষ)",
+      "transliterationBn": "মাখরাজ ৩: গাইন ও খ (হলকের শেষ)",
       "tajweedTag": "heavy",
       "displayOrder": 17,
       "vowelCategory": "makhraj_drill",
@@ -271,7 +271,7 @@
       "arabicIndopak": "قَ قَقُ قِقَ قُقِ",
       "arabicUthmani": "قَ قَقُ قِقَ قُقِ",
       "transliterationEn": "Makhraj 4: Qaaf",
-      "transliterationBn": "মাখরাজ ৪: ক্বাফ (জিহ্বার গোড়া ও নরম তালু)",
+      "transliterationBn": "মাখরাজ ৪: ক্বফ (জিহ্বার গোড়া ও নরম তালু)",
       "tajweedTag": "heavy",
       "displayOrder": 18,
       "vowelCategory": "makhraj_drill",
@@ -296,7 +296,7 @@
         "كِ",
         "كُ"
       ],
-      "hintBn": "ক্বাফ থেকে একটু এগিয়ে শক্ত তালুতে লাগিয়ে পাতলা আওয়াজে: কা - কি - কু"
+      "hintBn": "ক্বফ থেকে একটু এগিয়ে শক্ত তালুতে লাগিয়ে পাতলা আওয়াজে: কা - কি - কু"
     },
     {
       "itemId": "noorani_l03_i20",

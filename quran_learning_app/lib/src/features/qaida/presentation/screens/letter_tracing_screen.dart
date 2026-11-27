@@ -5,7 +5,9 @@ import "package:gap/gap.dart";
 import "package:quran_learning/src/core/di/injection.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_manifest_remote_ds.dart";
 import "package:quran_learning/src/features/qaida/data/services/qaida_audio_engine.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
 import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
 
@@ -30,17 +32,17 @@ class LetterTracingScreen extends StatefulWidget {
         QaidaItem(itemId: "tr_04", arabicIndopak: "ث", arabicUthmani: "ث", transliterationEn: "Thaa", transliterationBn: "ছা", displayOrder: 4),
         QaidaItem(itemId: "tr_05", arabicIndopak: "ج", arabicUthmani: "ج", transliterationEn: "Jeem", transliterationBn: "জীম", displayOrder: 5),
         QaidaItem(itemId: "tr_06", arabicIndopak: "ح", arabicUthmani: "ح", transliterationEn: "Haa", transliterationBn: "হা", displayOrder: 6),
-        QaidaItem(itemId: "tr_07", arabicIndopak: "خ", arabicUthmani: "خ", transliterationEn: "Khaa", transliterationBn: "খা", displayOrder: 7),
+        QaidaItem(itemId: "tr_07", arabicIndopak: "خ", arabicUthmani: "خ", transliterationEn: "Khaa", transliterationBn: "খ", displayOrder: 7),
         QaidaItem(itemId: "tr_08", arabicIndopak: "د", arabicUthmani: "د", transliterationEn: "Daal", transliterationBn: "দাল", displayOrder: 8),
         QaidaItem(itemId: "tr_09", arabicIndopak: "ذ", arabicUthmani: "ذ", transliterationEn: "Dhaal", transliterationBn: "যাল", displayOrder: 9),
         QaidaItem(itemId: "tr_10", arabicIndopak: "ر", arabicUthmani: "ر", transliterationEn: "Raa", transliterationBn: "র", displayOrder: 10),
         QaidaItem(itemId: "tr_11", arabicIndopak: "ز", arabicUthmani: "ز", transliterationEn: "Zaa", transliterationBn: "যা", displayOrder: 11),
         QaidaItem(itemId: "tr_12", arabicIndopak: "س", arabicUthmani: "س", transliterationEn: "Seen", transliterationBn: "সীন", displayOrder: 12),
         QaidaItem(itemId: "tr_13", arabicIndopak: "ش", arabicUthmani: "ش", transliterationEn: "Sheen", transliterationBn: "শীন", displayOrder: 13),
-        QaidaItem(itemId: "tr_14", arabicIndopak: "ص", arabicUthmani: "ص", transliterationEn: "Saad", transliterationBn: "ছ্বদ", displayOrder: 14),
-        QaidaItem(itemId: "tr_15", arabicIndopak: "ض", arabicUthmani: "ض", transliterationEn: "Daad", transliterationBn: "দ্বদ", displayOrder: 15),
+        QaidaItem(itemId: "tr_14", arabicIndopak: "ص", arabicUthmani: "ص", transliterationEn: "Saad", transliterationBn: "ছোয়াদ", displayOrder: 14),
+        QaidaItem(itemId: "tr_15", arabicIndopak: "ض", arabicUthmani: "ض", transliterationEn: "Daad", transliterationBn: "দ্বোয়াদ", displayOrder: 15),
         QaidaItem(itemId: "tr_16", arabicIndopak: "ط", arabicUthmani: "ط", transliterationEn: "Taa", transliterationBn: "ত্বোয়া", displayOrder: 16),
-        QaidaItem(itemId: "tr_17", arabicIndopak: "ظ", arabicUthmani: "ظ", transliterationEn: "Zaa", transliterationBn: "জোয়া", displayOrder: 17),
+        QaidaItem(itemId: "tr_17", arabicIndopak: "ظ", arabicUthmani: "ظ", transliterationEn: "Zaa", transliterationBn: "যোয়া", displayOrder: 17),
         QaidaItem(itemId: "tr_18", arabicIndopak: "ع", arabicUthmani: "ع", transliterationEn: "Ayn", transliterationBn: "আইন", displayOrder: 18),
         QaidaItem(itemId: "tr_19", arabicIndopak: "غ", arabicUthmani: "غ", transliterationEn: "Ghayn", transliterationBn: "গাইন", displayOrder: 19),
         QaidaItem(itemId: "tr_20", arabicIndopak: "ف", arabicUthmani: "ف", transliterationEn: "Faa", transliterationBn: "ফা", displayOrder: 20),
@@ -50,7 +52,7 @@ class LetterTracingScreen extends StatefulWidget {
         QaidaItem(itemId: "tr_24", arabicIndopak: "م", arabicUthmani: "م", transliterationEn: "Meem", transliterationBn: "মীম", displayOrder: 24),
         QaidaItem(itemId: "tr_25", arabicIndopak: "ن", arabicUthmani: "ن", transliterationEn: "Noon", transliterationBn: "নূন", displayOrder: 25),
         QaidaItem(itemId: "tr_26", arabicIndopak: "و", arabicUthmani: "و", transliterationEn: "Waaw", transliterationBn: "ওয়াও", displayOrder: 26),
-        QaidaItem(itemId: "tr_27", arabicIndopak: "ه", arabicUthmani: "ه", transliterationEn: "Haa", transliterationBn: "হা", displayOrder: 27),
+        QaidaItem(itemId: "tr_27", arabicIndopak: "ه", arabicUthmani: "ه", transliterationEn: "Haa", transliterationBn: "গোল হা", displayOrder: 27),
         QaidaItem(itemId: "tr_28", arabicIndopak: "ء", arabicUthmani: "ء", transliterationEn: "Hamzah", transliterationBn: "হামযাহ", displayOrder: 28),
         QaidaItem(itemId: "tr_29", arabicIndopak: "ي", arabicUthmani: "ي", transliterationEn: "Yaa", transliterationBn: "ইয়া", displayOrder: 29),
       ];
@@ -65,6 +67,7 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
   List<Offset> _activeStroke = [];
   bool _showGhostGuide = true;
   double _strokeWidth = 10.0;
+  Map<String, QaidaAudioEntry> _manifest = const {};
 
   @override
   void initState() {
@@ -72,6 +75,142 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
     _currentIndex = widget.items.isEmpty
         ? 0
         : widget.initialIndex.clamp(0, widget.items.length - 1);
+    _loadManifest();
+  }
+
+  Future<void> _loadManifest() async {
+    if (!getIt.isRegistered<QaidaManifestRemoteDataSource>()) return;
+    try {
+      final manifest = await getIt<QaidaManifestRemoteDataSource>()
+          .getLessonManifest("noorani_l01", trackId: "noorani");
+      if (mounted) {
+        setState(() => _manifest = manifest);
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _playCurrentLetter() async {
+    if (!getIt.isRegistered<QaidaAudioEngine>()) return;
+    final n = _currentIndex + 1;
+    const lessonId = "noorani_l01";
+    final itemId = "noorani_l01_i${n.toString().padLeft(2, '0')}";
+    final played = await getIt<QaidaAudioEngine>().playItem(
+      trackId: "noorani",
+      lessonId: lessonId,
+      itemId: itemId,
+      audioUrl: _manifest[itemId]?.url,
+      version: _manifest[itemId]?.version ?? 1,
+    );
+    if (!played && mounted) {
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          const SnackBar(
+            content: Text("অডিও এখনো যুক্ত করা হয়নি বা ইন্টারনেট সংযোগ নেই"),
+            duration: Duration(seconds: 2),
+          ),
+        );
+    }
+  }
+
+  Future<void> _openQuickJumpSheet() async {
+    final p = context.palette;
+    final arabicFont = qaidaArabicFontFamily(widget.scriptType);
+    final chosen = await showModalBottomSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                "হরফ বাছাই করুন",
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: p.ink,
+                ),
+              ),
+              const Gap(4),
+              Text(
+                "সরাসরি যেকোনো হরফ অনুশীলন করতে ট্যাপ করুন",
+                style: TextStyle(fontSize: 12, color: p.mutedInk),
+              ),
+              const Gap(12),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(ctx).height * 0.45,
+                ),
+                child: SingleChildScrollView(
+                  child: Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: List.generate(widget.items.length, (idx) {
+                        final it = widget.items[idx];
+                        final selected = idx == _currentIndex;
+                        return InkWell(
+                          onTap: () => Navigator.of(ctx).pop(idx),
+                          borderRadius: BorderRadius.circular(12),
+                          child: Container(
+                            width: 62,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: selected ? p.emeraldSoft : p.recessed,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: selected ? p.emerald : p.border,
+                                width: selected ? 1.6 : 1,
+                              ),
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  qaidaArabicText(it, widget.scriptType),
+                                  textDirection: TextDirection.rtl,
+                                  style: TextStyle(
+                                    fontFamily: arabicFont,
+                                    fontSize: 22,
+                                    color: selected ? p.emerald : p.ink,
+                                    height: 1.2,
+                                  ),
+                                ),
+                                const Gap(2),
+                                Text(
+                                  it.transliterationBn,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 10.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: selected ? p.emerald : p.mutedInk,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (chosen != null) {
+      _goTo(chosen);
+    }
   }
 
   void _goTo(int index) {
@@ -113,69 +252,81 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
             tooltip: _showGhostGuide ? "নমুনা লুকান" : "নমুনা দেখান",
           ),
           IconButton(
-            onPressed: () {
-              final n = _currentIndex + 1;
-              final lessonId = "noorani_l01";
-              final itemId = "noorani_l01_i${n.toString().padLeft(2, '0')}";
-              getIt<QaidaAudioEngine>().playItem(
-                trackId: "noorani",
-                lessonId: lessonId,
-                itemId: itemId,
-              );
-            },
+            onPressed: _playCurrentLetter,
             icon: Icon(FluentIcons.speaker_2_24_regular, color: p.emerald),
             tooltip: "উচ্চারণ শুনুন",
           ),
         ],
       ),
       body: SafeArea(
-        child: Column(
-          children: [
-            // Top letter title & counter
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 6, 20, 10),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "${item.transliterationBn} (${item.transliterationEn})",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
-                            color: p.ink,
+        child: ResponsiveCenter(
+          maxWidth: 680,
+          child: Column(
+            children: [
+              // Top letter title & counter
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 6, 20, 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "${item.transliterationBn} (${item.transliterationEn})",
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                              color: p.ink,
+                            ),
                           ),
-                        ),
-                        Text(
-                          "আঙুল দিয়ে দাগের ওপর হরফটি লিখুন",
-                          style: TextStyle(fontSize: 12, color: p.mutedInk),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: p.emeraldSoft,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      "${BanglaNumeralHelper.toBanglaDigits(_currentIndex + 1)} / ${BanglaNumeralHelper.toBanglaDigits(widget.items.length)}",
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 12.5,
-                        color: p.emerald,
+                          Text(
+                            "আঙুল দিয়ে দাগের ওপর হরফটি লিখুন · ডান থেকে বামে বা ওপর থেকে নিচে",
+                            style: TextStyle(fontSize: 12, color: p.mutedInk),
+                          ),
+                        ],
                       ),
                     ),
-                  ),
-                ],
+                    const Gap(8),
+                    InkWell(
+                      onTap: _openQuickJumpSheet,
+                      borderRadius: BorderRadius.circular(12),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: p.emeraldSoft,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: p.emerald.withValues(alpha: 0.35),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              "${BanglaNumeralHelper.toBanglaDigits(_currentIndex + 1)} / ${BanglaNumeralHelper.toBanglaDigits(widget.items.length)}",
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 12.5,
+                                color: p.emerald,
+                              ),
+                            ),
+                            const Gap(4),
+                            Icon(
+                              Icons.grid_view_rounded,
+                              size: 14,
+                              color: p.emerald,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
 
             // Tracing Parchment Canvas
             Expanded(
@@ -325,6 +476,7 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
               ),
             ),
           ],
+          ),
         ),
       ),
     );

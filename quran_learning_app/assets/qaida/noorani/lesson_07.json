@@ -49,11 +49,11 @@
       "arabicIndopak": "حَقَّ",
       "arabicUthmani": "حَقَّ",
       "transliterationEn": "Haqqa",
-      "transliterationBn": "হাক্ব-ক্বা (ক্বাফ তাশদীদ)",
+      "transliterationBn": "হাক্ব-ক্বা (ক্বফ তাশদীদ)",
       "tajweedTag": "normal_tashdid",
       "displayOrder": 4,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "হ পরিষ্কার করে মোটা ক্বাফে চেপে ধরুন"
+      "hintBn": "হ পরিষ্কার করে মোটা ক্বফে চেপে ধরুন"
     },
     {
       "itemId": "noorani_l07_i05",
@@ -97,7 +97,7 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 8,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "ক্বাফ ও র উভয়েই মোটা; দাল তাশদীদ স্পষ্ট"
+      "hintBn": "ক্বফ ও র উভয়েই মোটা; দাল তাশদীদ স্পষ্ট"
     },
     {
       "itemId": "noorani_l07_i09",
@@ -181,7 +181,7 @@
       "arabicIndopak": "اِذْ ظَّلَمْتُمْ",
       "arabicUthmani": "إِذ ظَّلَمْتُمْ",
       "transliterationEn": "Iz-zwalamtum",
-      "transliterationBn": "ইয্-যোয়ালামতুম্",
+      "transliterationBn": "ইয্-য্বলামতুম্",
       "tajweedTag": "normal_tashdid",
       "displayOrder": 16,
       "vowelCategory": "shamsiyyah_rule",
@@ -207,7 +207,7 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 18,
       "vowelCategory": "shamsiyyah_rule",
-      "hintBn": "জযমযুক্ত ক্বাফ বাদ দিয়ে সরাসরি লাম থেকে কাফ তাশদীদে মিলিয়ে পড়ুন"
+      "hintBn": "জযমযুক্ত ক্বফ বাদ দিয়ে সরাসরি লাম থেকে কাফ তাশদীদে মিলিয়ে পড়ুন"
     },
     {
       "itemId": "noorani_l07_i19",
@@ -225,7 +225,7 @@
       "arabicIndopak": "ظَنَّ",
       "arabicUthmani": "ظَنَّ",
       "transliterationEn": "Zanna",
-      "transliterationBn": "যোয়ান্না (ওয়াজিব গুন্নাহ)",
+      "transliterationBn": "য্বন্না (ওয়াজিব গুন্নাহ)",
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 20,
       "vowelCategory": "wajib_ghunnah",

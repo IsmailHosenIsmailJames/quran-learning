@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
 import { DatabaseSync } from 'node:sqlite';
 import app from '../dist/index.js';
 import { hashPasscode } from '../dist/auth.test.mjs';
@@ -118,6 +119,7 @@ async function setupTestEnv() {
     CDN_BASE_URL: 'https://pub-test.r2.dev',
     ENVIRONMENT: 'test',
     FIREBASE_PROJECT_ID: 'alquranwithaudio',
+    WEB_APP_URL: 'https://al-bayan-quran.albayan-quran.workers.dev',
   };
 
   // Bootstrap schema through DbRepository via initTables SQL equivalent:
@@ -132,7 +134,7 @@ async function setupTestEnv() {
     CREATE TABLE IF NOT EXISTS tajweed_rules (id TEXT PRIMARY KEY, category TEXT NOT NULL, title_bn TEXT NOT NULL, title_en TEXT NOT NULL, arabic_letters TEXT, summary_bn TEXT NOT NULL, summary_en TEXT, detailed_guide_bn TEXT, examples_json TEXT, related_lesson_id TEXT, color_hex TEXT, order_index INTEGER DEFAULT 100, audio_url TEXT, updated_by TEXT, updated_at INTEGER);
     CREATE TABLE IF NOT EXISTS auth_sessions (token_hash TEXT PRIMARY KEY, admin_id TEXT NOT NULL, email TEXT NOT NULL, role TEXT NOT NULL, expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS scholar_applications (id TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT NOT NULL, qualification TEXT, phone TEXT, bio TEXT, requested_role TEXT DEFAULT 'qari', status TEXT DEFAULT 'pending', reviewed_by TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
-    CREATE TABLE IF NOT EXISTS learner_progress (learner_id TEXT PRIMARY KEY, progress_json TEXT NOT NULL, streak_days INTEGER DEFAULT 0, total_xp INTEGER DEFAULT 0, last_practice_date TEXT, updated_at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS learner_progress (learner_id TEXT PRIMARY KEY, progress_json TEXT NOT NULL, streak_days INTEGER DEFAULT 0, total_xp INTEGER DEFAULT 0, last_practice_date TEXT, sync_key_hash TEXT, updated_at INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS audit_logs (id TEXT PRIMARY KEY, actor_email TEXT NOT NULL, actor_role TEXT NOT NULL, action TEXT NOT NULL, target_type TEXT NOT NULL, target_id TEXT NOT NULL, details_json TEXT, created_at INTEGER NOT NULL);
   `);
 
@@ -157,22 +159,83 @@ test('Healthcheck, /studio HTML, Makhraj #16 fix, and Tajweed rules endpoints wo
   assert.equal(health.status, 200);
   assert.equal(await health.text(), 'OK');
 
+  const landingHtml = await req(env, '/', {
+    headers: { Accept: 'text/html' },
+  });
+  assert.equal(landingHtml.status, 200);
+  assert.match(landingHtml.headers.get('content-type') || '', /text\/html/);
+  const landingBody = await landingHtml.text();
+  assert.match(landingBody, /আল-বায়ান/);
+  assert.match(landingBody, /\/studio/);
+  assert.match(landingBody, /https:\/\/al-bayan-quran\.albayan-quran\.workers\.dev/);
+  const landingScript = landingBody.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(landingScript);
+  new vm.Script(landingScript[1]);
+
+  const landingJson = await req(env, '/', {
+    headers: { Accept: 'application/json' },
+  });
+  assert.equal(landingJson.status, 200);
+  const landingData = await landingJson.json();
+  assert.equal(landingData.status, 'online');
+  assert.equal(landingData.studio_url, '/studio');
+  assert.equal(landingData.web_app_url, 'https://al-bayan-quran.albayan-quran.workers.dev');
+
+  const statusRes = await req(env, '/api/v1/status');
+  assert.equal(statusRes.status, 200);
+  const statusData = await statusRes.json();
+  assert.equal(statusData.status, 'online');
+  assert.equal(statusData.web_app_url, 'https://al-bayan-quran.albayan-quran.workers.dev');
+
   const studio = await req(env, '/studio');
   assert.equal(studio.status, 200);
   const html = await studio.text();
   assert.match(html, /Al-Bayan/);
+  assert.match(html, /#F7F3EA/);
+  assert.match(html, /#0F5A45/);
+  assert.match(html, /data-theme/);
+  assert.match(html, /actionModal/);
+  assert.match(html, /itemSearch/);
+  assert.doesNotMatch(html, /prompt\(/);
+  assert.doesNotMatch(html, /confirm\(/);
+  assert.doesNotMatch(html, /md\.ismailhosen/);
+  const studioScript = html.match(/<script>([\s\S]*?)<\/script>/);
+  assert.ok(studioScript);
+  new vm.Script(studioScript[1]);
 
   const makhrajRes = await req(env, '/api/v1/curriculum/makhraj-presets');
   assert.equal(makhrajRes.status, 200);
   const makhrajJson = await makhrajRes.json();
   assert.equal(makhrajJson.count, 17);
+  const m2 = makhrajJson.presets.find((p) => p.id === 2);
+  const m4 = makhrajJson.presets.find((p) => p.id === 4);
+  const m7 = makhrajJson.presets.find((p) => p.id === 7);
+  const m8 = makhrajJson.presets.find((p) => p.id === 8);
+  const m13 = makhrajJson.presets.find((p) => p.id === 13);
+  const m14 = makhrajJson.presets.find((p) => p.id === 14);
   const m16 = makhrajJson.presets.find((p) => p.id === 16);
+  assert.match(m2.titleBn, /হলকের শুরু/);
+  assert.match(m4.titleBn, /হলকের শেষ/);
+  assert.match(m4.guideBn, /খ \(خ\)/);
+  assert.doesNotMatch(m4.guideBn, /খা \(خ\)/);
+  assert.match(m7.guideBn, /জীম \(ج\)/);
+  assert.match(m8.guideBn, /দ্বোয়াদ \(ض\)/);
+  assert.match(m13.guideBn, /ছোয়াদ \(ص\)/);
+  assert.match(m14.guideBn, /যোয়া \(ظ\)/);
   assert.equal(m16.letters, 'ب, م, و');
 
   const tajweedRes = await req(env, '/api/v1/curriculum/tajweed-rules');
   assert.equal(tajweedRes.status, 200);
   const tajweedJson = await tajweedRes.json();
   assert.ok(tajweedJson.count >= 12);
+  assert.doesNotMatch(JSON.stringify(tajweedJson.rules), /খা \(خ\)/);
+
+  // Unauthenticated verify must not expose staff profile details
+  const verifyAnon = await req(env, '/api/v1/admin/verify?email=admin@example.com');
+  assert.equal(verifyAnon.status, 200);
+  const verifyAnonJson = await verifyAnon.json();
+  assert.equal(verifyAnonJson.isAdmin, true);
+  assert.equal(verifyAnonJson.user, undefined);
 });
 
 test('Auth login, invalid passcode rejection, and strict RBAC enforcement', async () => {
@@ -344,17 +407,57 @@ test('Track, Lesson, Bulk Items CMS and Learner Progress sync work end-to-end', 
   const lessonJson = await lessonRes.json();
   assert.equal(lessonJson.items.length, 1);
 
-  // Learner progress sync
-  const putProg = await req(env, '/api/v1/progress/student_test_01', {
+  // Learner progress sync requires X-Learner-Key or staff auth
+  const unauthPutProg = await req(env, '/api/v1/progress/student_test_01', {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ streakDays: 5, totalXp: 180, progress: {} }),
+  });
+  assert.equal(unauthPutProg.status, 401);
+
+  const learnerKey = 'secret_learner_sync_key_123456';
+  const putProg = await req(env, '/api/v1/progress/student_test_01', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', 'X-Learner-Key': learnerKey },
     body: JSON.stringify({ streakDays: 5, totalXp: 180, progress: { noorani_l01: { stars: 3 } } }),
   });
   assert.equal(putProg.status, 200);
 
-  const getProg = await req(env, '/api/v1/progress/student_test_01');
+  const wrongKeyGet = await req(env, '/api/v1/progress/student_test_01', {
+    headers: { 'X-Learner-Key': 'wrong_learner_sync_key_999999' },
+  });
+  assert.equal(wrongKeyGet.status, 403);
+
+  const getProg = await req(env, '/api/v1/progress/student_test_01', {
+    headers: { 'X-Learner-Key': learnerKey },
+  });
   assert.equal(getProg.status, 200);
   const progJson = await getProg.json();
   assert.equal(progJson.streakDays, 5);
   assert.equal(progJson.totalXp, 180);
+});
+
+test('Login rate-limiting triggers 429 after repeated failed attempts', async () => {
+  const { env } = await setupTestEnv();
+  const ipHeaders = {
+    'Content-Type': 'application/json',
+    'CF-Connecting-IP': '198.51.100.77',
+  };
+
+  for (let i = 0; i < 15; i++) {
+    const res = await req(env, '/api/v1/auth/login', {
+      method: 'POST',
+      headers: ipHeaders,
+      body: JSON.stringify({ email: 'ratelimit@example.com', passcode: 'badpass' }),
+    });
+    assert.equal(res.status, 401);
+  }
+
+  const throttled = await req(env, '/api/v1/auth/login', {
+    method: 'POST',
+    headers: ipHeaders,
+    body: JSON.stringify({ email: 'ratelimit@example.com', passcode: 'badpass' }),
+  });
+  assert.equal(throttled.status, 429);
+  assert.ok(throttled.headers.get('retry-after'));
 });

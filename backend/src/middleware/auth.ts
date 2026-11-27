@@ -4,6 +4,36 @@ import { AdminUser, AppVariables, Env, StaffRole } from '../types';
 
 const encoder = new TextEncoder();
 
+let cachedJwks: {
+  keys: Array<JsonWebKey & { kid?: string }>;
+  expiresAt: number;
+} | null = null;
+
+async function getFirebaseJwks(kid: string): Promise<(JsonWebKey & { kid?: string }) | undefined> {
+  const now = Date.now();
+  if (cachedJwks && now < cachedJwks.expiresAt) {
+    const hit = cachedJwks.keys.find((k) => k.kid === kid);
+    if (hit) return hit;
+  }
+
+  const jwksRes = await fetch(
+    'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'
+  );
+  if (!jwksRes.ok) return undefined;
+
+  const cacheControl = jwksRes.headers.get('cache-control') || '';
+  const maxAgeMatch = cacheControl.match(/max-age=(\d+)/i);
+  const maxAgeSec = maxAgeMatch ? Math.max(60, parseInt(maxAgeMatch[1], 10)) : 3600;
+
+  const jwks = (await jwksRes.json()) as { keys?: Array<JsonWebKey & { kid?: string }> };
+  const keys = jwks.keys || [];
+  cachedJwks = {
+    keys,
+    expiresAt: now + maxAgeSec * 1000,
+  };
+  return keys.find((k) => k.kid === kid);
+}
+
 export function toHex(bytes: Uint8Array): string {
   return Array.from(bytes)
     .map((b) => b.toString(16).padStart(2, '0'))
@@ -128,12 +158,7 @@ export async function verifyFirebaseIdToken(
     if (typeof payload.sub !== 'string' || !payload.sub) return null;
     if (typeof payload.email !== 'string' || !payload.email) return null;
 
-    const jwksRes = await fetch(
-      'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'
-    );
-    if (!jwksRes.ok) return null;
-    const jwks = (await jwksRes.json()) as { keys?: Array<JsonWebKey & { kid?: string }> };
-    const jwk = jwks.keys?.find((k) => k.kid === header.kid);
+    const jwk = await getFirebaseJwks(header.kid);
     if (!jwk) return null;
 
     const cryptoKey = await crypto.subtle.importKey(

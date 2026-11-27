@@ -91,7 +91,7 @@
       "arabicIndopak": "بُوْ",
       "arabicUthmani": "بُو",
       "transliterationEn": "Boo (Waaw Madd)",
-      "transliterationBn": "বু (ওয়াও মাদ)",
+      "transliterationBn": "বূ (ওয়াও মাদ)",
       "tajweedTag": "madd",
       "displayOrder": 6,
       "vowelCategory": "madd_letter",
@@ -106,7 +106,7 @@
       "arabicIndopak": "نُوْ",
       "arabicUthmani": "نُو",
       "transliterationEn": "Noo (Waaw Madd)",
-      "transliterationBn": "নু (ওয়াও মাদ)",
+      "transliterationBn": "নূ (ওয়াও মাদ)",
       "tajweedTag": "madd",
       "displayOrder": 7,
       "vowelCategory": "madd_letter",
@@ -121,7 +121,7 @@
       "arabicIndopak": "ثُوْ",
       "arabicUthmani": "ثُو",
       "transliterationEn": "Thoo (Waaw Madd)",
-      "transliterationBn": "ছু (ওয়াও মাদ)",
+      "transliterationBn": "ছূ (ওয়াও মাদ)",
       "tajweedTag": "madd",
       "displayOrder": 8,
       "vowelCategory": "madd_letter",
@@ -136,7 +136,7 @@
       "arabicIndopak": "خُوْ",
       "arabicUthmani": "خُو",
       "transliterationEn": "Khoo (Waaw Madd)",
-      "transliterationBn": "খু (ওয়াও মাদ)",
+      "transliterationBn": "খূ (ওয়াও মাদ)",
       "tajweedTag": "madd",
       "displayOrder": 9,
       "vowelCategory": "madd_letter",
@@ -144,14 +144,14 @@
         "خُ",
         "وْ"
       ],
-      "hintBn": "মোটা খা-এ পেশ + ওয়াও: ১ আলিফ মাদ"
+      "hintBn": "মোটা খ-এ পেশ + ওয়াও: ১ আলিফ মাদ"
     },
     {
       "itemId": "noorani_l05_i10",
       "arabicIndopak": "عُوْ",
       "arabicUthmani": "عُو",
       "transliterationEn": "'Oo (Waaw Madd)",
-      "transliterationBn": "'উ (ওয়াও মাদ)",
+      "transliterationBn": "'ঊ (ওয়াও মাদ)",
       "tajweedTag": "madd",
       "displayOrder": 10,
       "vowelCategory": "madd_letter",
@@ -166,7 +166,7 @@
       "arabicIndopak": "بِيْ",
       "arabicUthmani": "بِي",
       "transliterationEn": "Bee (Yaa Madd)",
-      "transliterationBn": "বি (ইয়া মাদ)",
+      "transliterationBn": "বী (ইয়া মাদ)",
       "tajweedTag": "madd",
       "displayOrder": 11,
       "vowelCategory": "madd_letter",
@@ -181,7 +181,7 @@
       "arabicIndopak": "نِيْ",
       "arabicUthmani": "نِي",
       "transliterationEn": "Nee (Yaa Madd)",
-      "transliterationBn": "নি (ইয়া মাদ)",
+      "transliterationBn": "নী (ইয়া মাদ)",
       "tajweedTag": "madd",
       "displayOrder": 12,
       "vowelCategory": "madd_letter",
@@ -196,7 +196,7 @@
       "arabicIndopak": "ثِيْ",
       "arabicUthmani": "ثِي",
       "transliterationEn": "Thee (Yaa Madd)",
-      "transliterationBn": "ছি (ইয়া মাদ)",
+      "transliterationBn": "ছী (ইয়া মাদ)",
       "tajweedTag": "madd",
       "displayOrder": 13,
       "vowelCategory": "madd_letter",
@@ -211,7 +211,7 @@
       "arabicIndopak": "صِيْ",
       "arabicUthmani": "صِي",
       "transliterationEn": "See (Yaa Madd)",
-      "transliterationBn": "ছ্বি (ইয়া মাদ)",
+      "transliterationBn": "ছ্বী (ইয়া মাদ)",
       "tajweedTag": "madd",
       "displayOrder": 14,
       "vowelCategory": "madd_letter",
@@ -451,7 +451,7 @@
       "arabicIndopak": "خَوْ خَيْ",
       "arabicUthmani": "خَوْ خَيْ",
       "transliterationEn": "Khaw / Khay (Leen)",
-      "transliterationBn": "খাও / খাই (লীন)",
+      "transliterationBn": "খও / খই (লীন)",
       "tajweedTag": "leen",
       "displayOrder": 30,
       "vowelCategory": "leen_letter",
@@ -459,7 +459,7 @@
         "خَوْ",
         "خَيْ"
       ],
-      "hintBn": "খা মোটা করে নরম সুরে তাড়াতাড়ি"
+      "hintBn": "খ মোটা করে নরম সুরে তাড়াতাড়ি"
     },
     {
       "itemId": "noorani_l05_i31",
@@ -654,7 +654,7 @@
       "breakdownComponents": [
         "خَيْ"
       ],
-      "hintBn": "খা মোটা করে ইয়া লীন নরম সুরে তাড়াতাড়ি"
+      "hintBn": "খ মোটা করে ইয়া লীন নরম সুরে তাড়াতাড়ি"
     },
     {
       "itemId": "noorani_l05_i44",

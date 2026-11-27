@@ -180,6 +180,7 @@ export class DbRepository {
         streak_days INTEGER DEFAULT 0,
         total_xp INTEGER DEFAULT 0,
         last_practice_date TEXT,
+        sync_key_hash TEXT,
         updated_at INTEGER NOT NULL
       );`,
       `CREATE TABLE IF NOT EXISTS audit_logs (
@@ -226,6 +227,7 @@ export class DbRepository {
       `ALTER TABLE lesson_custom_items ADD COLUMN tajweed_explanation_bn TEXT;`,
       `ALTER TABLE lesson_custom_items ADD COLUMN status TEXT DEFAULT 'published';`,
       `ALTER TABLE lesson_custom_items ADD COLUMN is_deleted INTEGER DEFAULT 0;`,
+      `ALTER TABLE learner_progress ADD COLUMN sync_key_hash TEXT;`,
     ];
 
     for (const sql of alterStatements) {
@@ -1451,6 +1453,7 @@ export class DbRepository {
     streakDays: number;
     totalXp: number;
     lastPracticeDate?: string;
+    syncKeyHash?: string;
     updatedAt: number;
   } | null> {
     const row = await this.db
@@ -1464,6 +1467,7 @@ export class DbRepository {
       streakDays: Number(row.streak_days ?? 0),
       totalXp: Number(row.total_xp ?? 0),
       lastPracticeDate: row.last_practice_date || undefined,
+      syncKeyHash: row.sync_key_hash || undefined,
       updatedAt: Number(row.updated_at ?? 0),
     };
   }
@@ -1474,18 +1478,20 @@ export class DbRepository {
     streakDays: number;
     totalXp: number;
     lastPracticeDate?: string;
+    syncKeyHash?: string;
   }): Promise<number> {
     const now = Date.now();
     await this.db
       .prepare(
         `INSERT INTO learner_progress (
-           learner_id, progress_json, streak_days, total_xp, last_practice_date, updated_at
-         ) VALUES (?, ?, ?, ?, ?, ?)
+           learner_id, progress_json, streak_days, total_xp, last_practice_date, sync_key_hash, updated_at
+         ) VALUES (?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(learner_id) DO UPDATE SET
            progress_json = excluded.progress_json,
            streak_days = excluded.streak_days,
            total_xp = excluded.total_xp,
            last_practice_date = excluded.last_practice_date,
+           sync_key_hash = COALESCE(learner_progress.sync_key_hash, excluded.sync_key_hash),
            updated_at = excluded.updated_at`
       )
       .bind(
@@ -1494,6 +1500,7 @@ export class DbRepository {
         input.streakDays,
         input.totalXp,
         input.lastPracticeDate || null,
+        input.syncKeyHash || null,
         now
       )
       .run();

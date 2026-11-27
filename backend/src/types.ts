@@ -4,6 +4,7 @@ export interface Env {
   CDN_BASE_URL: string;
   ENVIRONMENT: string;
   FIREBASE_PROJECT_ID?: string;
+  WEB_APP_URL?: string;
 }
 
 export type StaffRole = 'admin' | 'scholar' | 'qari' | 'reviewer';

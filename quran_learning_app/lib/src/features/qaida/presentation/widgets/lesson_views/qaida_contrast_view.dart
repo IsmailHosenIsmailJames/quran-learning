@@ -32,67 +32,81 @@ class _QaidaContrastViewState extends State<QaidaContrastView> {
     final baseItems = widget.config.visibleItems;
 
     final seen = <String>{};
-    final filters = <({String id, String label, Color? accent})>[
-      (
-        id: "all",
-        label: "সকল (${BanglaNumeralHelper.toBanglaDigits(baseItems.length)})",
-        accent: p.emerald,
-      ),
-    ];
     for (final item in baseItems) {
       final cat = item.vowelCategory;
-      if (cat != null && cat.isNotEmpty && seen.add(cat)) {
-        filters.add((
-          id: cat,
-          label: _categoryLabels[cat] ?? cat,
-          accent: p.emerald,
-        ));
+      if (cat != null && cat.isNotEmpty) {
+        seen.add(cat);
       }
     }
+    final filters = LessonFilterStrip.shouldShowCategories(baseItems, seen)
+        ? <({String id, String label, Color? accent})>[
+            (
+              id: "all",
+              label:
+                  "সকল (${BanglaNumeralHelper.toBanglaDigits(baseItems.length)})",
+              accent: p.emerald,
+            ),
+            for (final cat in seen)
+              (
+                id: cat,
+                label: _categoryLabels[cat] ?? cat,
+                accent: p.emerald,
+              ),
+          ]
+        : const <({String id, String label, Color? accent})>[];
 
-    final items = _selectedCategory == "all"
+    final effectiveCategory =
+        filters.any((f) => f.id == _selectedCategory) ? _selectedCategory : "all";
+    final items = effectiveCategory == "all"
         ? baseItems
-        : baseItems.where((i) => i.vowelCategory == _selectedCategory).toList();
+        : baseItems
+            .where((i) => i.vowelCategory == effectiveCategory)
+            .toList();
 
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-          child: MushafCard(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            backgroundColor: p.tajweedHeavy.withValues(alpha: 0.08),
-            accentColor: p.tajweedHeavy,
-            child: Row(
-              children: [
-                Icon(
-                  FluentIcons.warning_20_regular,
-                  size: 19,
-                  color: p.tajweedHeavy,
-                ),
-                const Gap(10),
-                Expanded(
-                  child: Text(
-                    "সতর্কতা: নিকটবর্তী মাখরাজের হরফের উচ্চারণ সতর্কতার সাথে পৃথক করুন।",
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      color: p.tajweedHeavy,
-                      height: 1.35,
+    return CustomScrollView(
+      slivers: [
+        ...widget.config.topSlivers,
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+            child: MushafCard(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              backgroundColor: p.tajweedHeavy.withValues(alpha: 0.08),
+              accentColor: p.tajweedHeavy,
+              child: Row(
+                children: [
+                  Icon(
+                    FluentIcons.warning_20_regular,
+                    size: 19,
+                    color: p.tajweedHeavy,
+                  ),
+                  const Gap(10),
+                  Expanded(
+                    child: Text(
+                      "সতর্কতা: নিকটবর্তী মাখরাজের হরফের উচ্চারণ সতর্কতার সাথে পৃথক করুন।",
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: p.tajweedHeavy,
+                        height: 1.35,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
-        LessonFilterStrip(
-          filters: filters,
-          selectedId: _selectedCategory,
-          onSelected: (id) => setState(() => _selectedCategory = id),
+        SliverToBoxAdapter(
+          child: LessonFilterStrip(
+            filters: filters,
+            selectedId: effectiveCategory,
+            onSelected: (id) => setState(() => _selectedCategory = id),
+          ),
         ),
-        Expanded(
-          child: ListView.separated(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
+          sliver: SliverList.separated(
             itemCount: items.length,
             separatorBuilder: (_, __) => const Gap(12),
             itemBuilder: (context, index) {

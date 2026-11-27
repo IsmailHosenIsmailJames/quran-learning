@@ -20,7 +20,7 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 1,
       "vowelCategory": "qalqalah",
-      "hintBn": "ক্বাফ (ق) ক্বলক্বলাহ: জিহ্বার গোড়া তালুতে লাগিয়ে মোটা ধাক্কায় প্রতিধ্বনি"
+      "hintBn": "ক্বফ (ق) ক্বলক্বলাহ: জিহ্বার গোড়া তালুতে লাগিয়ে মোটা ধাক্কায় প্রতিধ্বনি"
     },
     {
       "itemId": "noorani_l06_i02",
@@ -31,7 +31,7 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 2,
       "vowelCategory": "qalqalah",
-      "hintBn": "যেরসহ ক্বাফ ক্বলক্বলাহ: ইক্ব্-ধ্বনি প্রতিধ্বনিত করুন"
+      "hintBn": "যেরসহ ক্বফ ক্বলক্বলাহ: ইক্ব্-ধ্বনি প্রতিধ্বনিত করুন"
     },
     {
       "itemId": "noorani_l06_i03",
@@ -42,7 +42,7 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 3,
       "vowelCategory": "qalqalah",
-      "hintBn": "পেশসহ ক্বাফ ক্বলক্বলাহ: উক্ব্-ধ্বনি প্রতিধ্বনিত করুন"
+      "hintBn": "পেশসহ ক্বফ ক্বলক্বলাহ: উক্ব্-ধ্বনি প্রতিধ্বনিত করুন"
     },
     {
       "itemId": "noorani_l06_i04",
@@ -185,7 +185,7 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 16,
       "vowelCategory": "qalqalah",
-      "hintBn": "ক্বাফ সাকিনে সুগরা ক্বলক্বলাহ (আক্ব্-বালা)"
+      "hintBn": "ক্বফ সাকিনে সুগরা ক্বলক্বলাহ (আক্ব্-বালা)"
     },
     {
       "itemId": "noorani_l06_i17",
@@ -240,7 +240,7 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 21,
       "vowelCategory": "qalqalah",
-      "hintBn": "ক্বাফ মোটা, দাল সাকিনে ক্বলক্বলাহ, র বারিক"
+      "hintBn": "ক্বফ মোটা, দাল সাকিনে ক্বলক্বলাহ, র বারিক"
     },
     {
       "itemId": "noorani_l06_i22",
@@ -280,7 +280,7 @@
       "arabicIndopak": "اَنْ اِنْ اُنْ",
       "arabicUthmani": "أَنْ إِنْ أُنْ",
       "transliterationEn": "An / In / Un",
-      "transliterationBn": "আন্ / ইন্ / উন্ন",
+      "transliterationBn": "আন্ / ইন্ / উন্",
       "tajweedTag": "normal_jazm",
       "displayOrder": 25,
       "vowelCategory": "normal_jazm",

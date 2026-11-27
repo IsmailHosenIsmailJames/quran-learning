@@ -14,6 +14,12 @@ abstract class QaidaHostBridge {
   /// Current signed-in user's unique identifier.
   String? get currentUserId;
 
+  /// Current stored Cloudflare Studio session Bearer token, if signed in.
+  String? get cloudSessionToken;
+
+  /// Persists or clears the Cloudflare Studio session Bearer token.
+  Future<void> setCloudSessionToken(String? token);
+
   /// Retrieves the current Firebase Auth ID token for verified requests.
   Future<String?> getFirebaseIdToken([bool forceRefresh = false]);
 

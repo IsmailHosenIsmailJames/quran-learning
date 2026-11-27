@@ -1,31 +1,39 @@
 import { Hono } from 'hono';
 import { DbRepository } from '../db/queries';
-import { hashPasscode, requireRole } from '../middleware/auth';
+import { hashPasscode, optionalAuth, requireRole } from '../middleware/auth';
 import { AppVariables, Env, StaffRole } from '../types';
 
 export const adminRouter = new Hono<{ Bindings: Env; Variables: AppVariables }>();
 
 // GET /api/v1/admin/verify?email=...
-adminRouter.get('/verify', async (c) => {
+adminRouter.get('/verify', optionalAuth, async (c) => {
   const email = c.req.query('email');
   if (!email) {
     return c.json({ isAdmin: false, error: 'Email parameter required' }, 400);
   }
 
+  const normalizedEmail = email.trim().toLowerCase();
   const db = new DbRepository(c.env.DB);
-  const user = await db.getAdminUser(email);
+  const user = await db.getAdminUser(normalizedEmail);
+  const authUser = c.get('authUser');
+  const canViewProfile = Boolean(
+    authUser &&
+      (authUser.role === 'admin' || authUser.email.toLowerCase() === normalizedEmail)
+  );
 
   return c.json({
     isAdmin: Boolean(user && user.isActive),
-    user: user
+    ...(canViewProfile && user
       ? {
-          email: user.email,
-          name: user.name,
-          role: user.role,
-          qualification: user.qualification,
-          linkedReciterId: user.linkedReciterId,
+          user: {
+            email: user.email,
+            name: user.name,
+            role: user.role,
+            qualification: user.qualification,
+            linkedReciterId: user.linkedReciterId,
+          },
         }
-      : null,
+      : {}),
   });
 });
 

@@ -10,7 +10,7 @@ This backend runs on **Cloudflare Workers** with **Hono**, **Cloudflare R2** for
 - **Cloudflare R2 Bucket:** `quran-audio-r2` (Location: `APAC`, Standard Storage Class)
 - **Public Audio CDN Domain:** `https://pub-c7e31c0be2124376a054e24302b00a4b.r2.dev`
 - **Cloudflare D1 Database:** `quran-learning-db` (`091bbb7b-fa4e-4651-a547-6cb6b00a6d8c`)
-- **Primary Admin:** `md.ismailhosenismailjames@gmail.com`
+- **Primary Admin:** `admin@example.com`
 
 ---
 

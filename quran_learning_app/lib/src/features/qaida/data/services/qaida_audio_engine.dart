@@ -97,14 +97,32 @@ class QaidaAudioEngine {
     if (!_isDisposed) _activeItemIdController.add(itemId);
 
     try {
+      if (kIsWeb) {
+        if (audioUrl != null && audioUrl.isNotEmpty) {
+          await _player.stop();
+          await _player.setUrl(audioUrl);
+          await _player.setSpeed(temporarySpeed ?? _currentSpeed);
+          await _player.play();
+          return true;
+        }
+        _currentlyPlayingItemId = null;
+        if (!_isDisposed) _activeItemIdController.add(null);
+        return false;
+      }
+
       // 1. Check local teacher recording OR local disk cache first
-      File? localFile = await _cacheDataSource.resolvePlayableFile(
-        trackId: resolvedTrack,
-        lessonId: lessonId,
-        itemId: itemId,
-        version: version,
-        ext: ext,
-      );
+      File? localFile;
+      try {
+        localFile = await _cacheDataSource.resolvePlayableFile(
+          trackId: resolvedTrack,
+          lessonId: lessonId,
+          itemId: itemId,
+          version: version,
+          ext: ext,
+        );
+      } catch (e) {
+        debugPrint("Local audio lookup skipped ($itemId): $e");
+      }
 
       if (requestToken != _playRequestSeq || _isDisposed) return false;
 
@@ -217,29 +235,36 @@ class QaidaAudioEngine {
       if (!_isDisposed) _activeItemIdController.add(id);
 
       // Silently prefetch next 2 items in background
-      _prefetchAhead(
-        trackId: resolvedTrack,
-        lessonId: lessonId,
-        itemIds: itemIds,
-        startIndex: i + 1,
-        count: 2,
-        itemAudioUrls: itemAudioUrls,
-        itemVersions: itemVersions,
-      );
+      if (!kIsWeb) {
+        _prefetchAhead(
+          trackId: resolvedTrack,
+          lessonId: lessonId,
+          itemIds: itemIds,
+          startIndex: i + 1,
+          count: 2,
+          itemAudioUrls: itemAudioUrls,
+          itemVersions: itemVersions,
+        );
+      }
 
-      File? localFile = await _cacheDataSource.resolvePlayableFile(
-        trackId: resolvedTrack,
-        lessonId: lessonId,
-        itemId: id,
-        version: version,
-      );
+      File? localFile;
+      if (!kIsWeb) {
+        try {
+          localFile = await _cacheDataSource.resolvePlayableFile(
+            trackId: resolvedTrack,
+            lessonId: lessonId,
+            itemId: id,
+            version: version,
+          );
+        } catch (_) {}
+      }
 
       if (!_isSequencePlaying || seqToken != _playRequestSeq || _isDisposed) {
         break;
       }
 
       try {
-        if (localFile == null && url != null && url.isNotEmpty) {
+        if (!kIsWeb && localFile == null && url != null && url.isNotEmpty) {
           localFile = await _cacheDataSource.downloadAndCacheAudio(
             url: url,
             trackId: resolvedTrack,

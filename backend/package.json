@@ -1,14 +1,18 @@
 {
   "name": "quran-learning-backend",
   "version": "1.0.0",
+  "type": "module",
   "description": "Cloudflare Workers & R2 backend for Quran Learning & Hafiz Studio",
   "main": "src/index.ts",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "deploy:web": "wrangler deploy -c wrangler.web.jsonc",
     "cf-typegen": "wrangler types",
     "typecheck": "tsc --noEmit",
     "build": "esbuild src/index.ts --bundle --charset=utf8 --format=esm --outfile=dist/index.js && esbuild src/index.ts --bundle --minify --charset=utf8 --format=esm --outfile=dist/index.min.js",
+    "catalog:build": "node scripts/sync-bundled-catalog.mjs",
+    "catalog:sync": "node scripts/sync-bundled-catalog.mjs --upload",
     "test": "esbuild src/index.ts --bundle --charset=utf8 --format=esm --outfile=dist/index.js && esbuild src/middleware/auth.ts --bundle --charset=utf8 --format=esm --outfile=dist/auth.test.mjs && node --test tests/*.test.mjs"
   },
   "dependencies": {
@@ -17,6 +21,6 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20241230.0",
     "typescript": "^5.7.2",
-    "wrangler": "^3.99.0"
+    "wrangler": "^4.168.0"
   }
 }

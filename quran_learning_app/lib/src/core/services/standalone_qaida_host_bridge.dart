@@ -28,6 +28,13 @@ class StandaloneQaidaHostBridge implements QaidaHostBridge {
   String? get currentUserId => currentUserEmail ?? "local_teacher";
 
   @override
+  String? get cloudSessionToken => _progressHiveDs.getCloudSessionTokenSync();
+
+  @override
+  Future<void> setCloudSessionToken(String? token) =>
+      _progressHiveDs.setCloudSessionToken(token);
+
+  @override
   Future<String?> getFirebaseIdToken([bool forceRefresh = false]) async => null;
 
   @override

@@ -6,6 +6,7 @@ import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
 import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/lesson_views/lesson_view_callbacks.dart";
+import "package:quran_learning/src/features/qaida/presentation/widgets/lesson_views/qaida_adaptive_grid.dart";
 
 /// Unified authentic RTL Qaida page grid handling:
 /// - `alphabet_grid`
@@ -51,88 +52,124 @@ class _QaidaPageGridViewState extends State<QaidaPageGridView> {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final state = widget.config.state;
     final lessonType = widget.config.lesson.lessonType;
     final baseItems = widget.config.visibleItems;
+    final fontFamily = qaidaArabicFontFamily(state.scriptType);
 
     final filters = _buildFilters(lessonType, baseItems, p);
     final items = _applyFilter(lessonType, baseItems);
 
-    final width = MediaQuery.of(context).size.width;
-    final int columns = _resolveColumns(lessonType, width);
-    final double aspectRatio =
-        lessonType == "alphabet_grid" ? 0.82 : (columns == 2 ? 1.02 : 0.88);
-
-    return Column(
-      children: [
-        LessonFilterStrip(
-          filters: filters,
-          selectedId: _selectedFilter,
-          onSelected: (id) => setState(() => _selectedFilter = id),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          child: Row(
-            children: [
-              Icon(
-                FluentIcons.hand_draw_20_regular,
-                size: 14,
-                color: p.mutedInk,
-              ),
-              const Gap(6),
-              Expanded(
-                child: Text(
-                  widget.config.isStudioMode
-                      ? "স্টুডিও মোড: যেকোনো হরফে চাপ দিয়ে কণ্ঠ রেকর্ড করুন"
-                      : "শুনতে চাপুন • মাখরাজ, লেখা ও তুলনার জন্য চেপে ধরে রাখুন",
-                  style: TextStyle(fontSize: 11.5, color: p.mutedInk),
-                ),
-              ),
-            ],
+    return CustomScrollView(
+      slivers: [
+        ...widget.config.topSlivers,
+        SliverToBoxAdapter(
+          child: LessonFilterStrip(
+            filters: filters,
+            selectedId: _selectedFilter,
+            onSelected: (id) => setState(() => _selectedFilter = id),
           ),
         ),
-        Expanded(
-          child: items.isEmpty
-              ? Center(
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 2, 16, 4),
+            child: Row(
+              children: [
+                Icon(
+                  FluentIcons.hand_draw_20_regular,
+                  size: 14,
+                  color: p.mutedInk,
+                ),
+                const Gap(6),
+                Expanded(
                   child: Text(
-                    widget.config.showMissingOnly
-                        ? "এই অধ্যায়ে কোনো অডিও বাকি নেই!"
-                        : "কোনো আইটেম পাওয়া যায়নি",
-                    style: TextStyle(color: p.mutedInk),
-                  ),
-                )
-              : Directionality(
-                  textDirection: TextDirection.rtl,
-                  child: GridView.builder(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: columns,
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 10,
-                      childAspectRatio: aspectRatio,
-                    ),
-                    itemCount: items.length,
-                    itemBuilder: (context, index) {
-                      final item = items[index];
-                      return _MushafGridTile(
-                        item: item,
-                        lessonType: lessonType,
-                        selectedFilter: _selectedFilter,
-                        config: widget.config,
-                      );
-                    },
+                    widget.config.isStudioMode
+                        ? "স্টুডিও মোড: যেকোনো হরফে চাপ দিয়ে কণ্ঠ রেকর্ড করুন"
+                        : "শুনতে চাপুন • মাখরাজ, লেখা ও তুলনার জন্য চেপে ধরে রাখুন",
+                    style: TextStyle(fontSize: 11.5, color: p.mutedInk),
                   ),
                 ),
+              ],
+            ),
+          ),
         ),
+        if (items.isEmpty)
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Center(
+              child: Text(
+                widget.config.showMissingOnly
+                    ? "এই অধ্যায়ে কোনো অডিও বাকি নেই!"
+                    : "কোনো আইটেম পাওয়া যায়নি",
+                style: TextStyle(color: p.mutedInk),
+              ),
+            ),
+          )
+        else
+          SliverQaidaAdaptiveRows<QaidaItem>(
+            items: items,
+            maxColsResolver: (width) => _resolveMaxColumns(lessonType, width),
+            spanResolver: (item, availableWidth, maxCols, textScaler) {
+              final arabicText = _resolveItemArabicDisplay(
+                item,
+                state.scriptType,
+                lessonType,
+                _selectedFilter,
+              );
+              final labelText = _resolveItemBanglaLabel(
+                item,
+                lessonType,
+                _selectedFilter,
+              );
+              final arabicMeasureSize = lessonType == "alphabet_grid"
+                  ? 32.0
+                  : (arabicText.contains(" ") ? 26.0 : 28.0);
+
+              return QaidaAdaptiveLayoutEngine.resolveRequiredSpan(
+                availableWidth: availableWidth,
+                maxCols: maxCols,
+                crossAxisSpacing: 10,
+                tileHorizontalPadding: 20,
+                arabicText: arabicText,
+                arabicStyle: TextStyle(
+                  fontFamily: fontFamily,
+                  fontSize: arabicMeasureSize,
+                  height: state.scriptType == "indopak" ? 1.45 : 1.25,
+                ),
+                transliterationText:
+                    state.showTransliteration ? labelText : null,
+                transliterationStyle: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                ),
+                textScaler: textScaler,
+              );
+            },
+            itemBuilder: (
+              context,
+              item, {
+              required isFullWidth,
+              required span,
+              required gridUnits,
+            }) {
+              return _MushafGridTile(
+                item: item,
+                lessonType: lessonType,
+                selectedFilter: _selectedFilter,
+                config: widget.config,
+                isFullWidth: isFullWidth,
+              );
+            },
+          ),
       ],
     );
   }
 
-  int _resolveColumns(String lessonType, double width) {
+  int _resolveMaxColumns(String lessonType, double width) {
     if (lessonType == "alphabet_grid") {
-      return width > 900 ? 7 : (width > 600 ? 5 : widget.config.lesson.gridColumns);
-    }
-    if (lessonType == "vowel_drill") {
-      return width > 900 ? 5 : (width > 600 ? 3 : 2);
+      return width > 900
+          ? 7
+          : (width > 600 ? 5 : widget.config.lesson.gridColumns);
     }
     return width > 900 ? 5 : (width > 600 ? 4 : 3);
   }
@@ -179,13 +216,19 @@ class _QaidaPageGridViewState extends State<QaidaPageGridView> {
     final seen = <String>{};
     for (final item in baseItems) {
       final cat = item.vowelCategory;
-      if (cat != null && cat.isNotEmpty && seen.add(cat)) {
-        filters.add((
-          id: cat,
-          label: _categoryLabels[cat] ?? cat,
-          accent: tajweedColorForTag(cat, p),
-        ));
+      if (cat != null && cat.isNotEmpty) {
+        seen.add(cat);
       }
+    }
+    if (!LessonFilterStrip.shouldShowCategories(baseItems, seen)) {
+      return const [];
+    }
+    for (final cat in seen) {
+      filters.add((
+        id: cat,
+        label: _categoryLabels[cat] ?? cat,
+        accent: tajweedColorForTag(cat, p),
+      ));
     }
     return filters;
   }
@@ -226,12 +269,14 @@ class _MushafGridTile extends StatelessWidget {
   final String lessonType;
   final String selectedFilter;
   final LessonViewConfig config;
+  final bool isFullWidth;
 
   const _MushafGridTile({
     required this.item,
     required this.lessonType,
     required this.selectedFilter,
     required this.config,
+    this.isFullWidth = false,
   });
 
   @override
@@ -245,13 +290,44 @@ class _MushafGridTile extends StatelessWidget {
     final hasAudio = state.manifest[item.itemId]?.url != null;
     final studentMastery = config.studentMasteryFor(item);
 
-    final arabicText = _resolveArabicDisplay(item, state.scriptType);
-    final labelText = _resolveBanglaLabel(item);
+    final arabicText = _resolveItemArabicDisplay(
+      item,
+      state.scriptType,
+      lessonType,
+      selectedFilter,
+    );
+    final labelText = _resolveItemBanglaLabel(
+      item,
+      lessonType,
+      selectedFilter,
+    );
     final fontFamily = qaidaArabicFontFamily(state.scriptType);
 
-    final Color glyphColor = state.showTajweedColors && item.tajweedTag != "none"
-        ? tajweedColorForTag(item.tajweedTag, p)
-        : p.ink;
+    final bool isAlphabet = lessonType == "alphabet_grid";
+    final bool isHeavyLetter = isAlphabet && isHeavyArabicLetter(item.arabicIndopak);
+    final bool isQalqalahLetter =
+        isAlphabet && isQalqalahArabicLetter(item.arabicIndopak);
+    final bool isDualAlphabetTag =
+        state.showTajweedColors &&
+        isAlphabet &&
+        selectedFilter == "all" &&
+        isHeavyLetter &&
+        isQalqalahLetter;
+
+    final Color glyphColor;
+    if (!state.showTajweedColors) {
+      glyphColor = p.ink;
+    } else if (isAlphabet && selectedFilter == "heavy") {
+      glyphColor = p.tajweedHeavy;
+    } else if (isAlphabet && selectedFilter == "qalqalah") {
+      glyphColor = p.tajweedQalqalah;
+    } else if (isHeavyLetter) {
+      glyphColor = p.tajweedHeavy;
+    } else if (item.tajweedTag != "none") {
+      glyphColor = tajweedColorForTag(item.tajweedTag, p);
+    } else {
+      glyphColor = p.ink;
+    }
 
     return MushafCard(
       isActive: isActive,
@@ -261,13 +337,22 @@ class _MushafGridTile extends StatelessWidget {
           : isCompleted
               ? p.emeraldSoft.withValues(alpha: 0.25)
               : p.paper,
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+      padding: isFullWidth
+          ? const EdgeInsets.fromLTRB(16, 16, 16, 12)
+          : (isAlphabet
+              ? const EdgeInsets.fromLTRB(6, 10, 6, 8)
+              : const EdgeInsets.fromLTRB(8, 14, 8, 9)),
       onTap: () => config.isStudioMode
           ? config.onAdminRecordTap(item)
           : config.onItemTap(item),
       onLongPress: () => config.onItemLongPress(item),
-      child: Stack(
-        children: [
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight: isAlphabet ? 66 : 84,
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
           if (config.isStudioMode)
             Positioned(
               top: 0,
@@ -362,11 +447,29 @@ class _MushafGridTile extends StatelessWidget {
                 ),
               ),
             ),
-          Column(
-            children: [
-              Expanded(
-                child: Center(
-                  child: FittedBox(
+          if (isDualAlphabetTag)
+            Positioned(
+              bottom: 1,
+              right: 1,
+              child: Tooltip(
+                message: "মোটা ও ক্বলক্বলাহ উভয়ই",
+                child: Container(
+                  width: 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    color: p.tajweedQalqalah,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.only(top: isAlphabet ? 4 : 8),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
                       arabicText,
@@ -374,68 +477,77 @@ class _MushafGridTile extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontFamily: fontFamily,
-                        fontSize: lessonType == "vowel_drill" &&
-                                item.vowelCategory == "trio" &&
-                                selectedFilter == "all"
-                            ? 28
-                            : 38,
-                        height: state.scriptType == "indopak" ? 1.4 : 1.2,
+                        fontSize: isAlphabet ? 34 : 30,
+                        height: isAlphabet
+                            ? (state.scriptType == "indopak" ? 1.35 : 1.2)
+                            : (state.scriptType == "indopak" ? 1.45 : 1.25),
                         color: glyphColor,
                       ),
                     ),
                   ),
-                ),
+                  if (state.showTransliteration && labelText.isNotEmpty) ...[
+                    const Gap(5),
+                    Text(
+                      labelText,
+                      textDirection: TextDirection.ltr,
+                      maxLines: isFullWidth ? 3 : 2,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: isFullWidth ? 12.5 : 11.5,
+                        fontWeight: FontWeight.w600,
+                        color: p.mutedInk,
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
+                ],
               ),
-              if (state.showTransliteration) ...[
-                const Gap(3),
-                Text(
-                  labelText,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w600,
-                    color: p.mutedInk,
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
+}
 
-  String _resolveArabicDisplay(QaidaItem item, String scriptType) {
-    if (lessonType == "vowel_drill" && item.vowelCategory == "trio") {
-      final comps = item.breakdownComponents ?? const [];
-      if (selectedFilter == "fathah" && comps.isNotEmpty) return comps[0];
-      if (selectedFilter == "kasrah" && comps.length > 1) return comps[1];
-      if (selectedFilter == "dammah" && comps.length > 2) return comps[2];
-    }
-    return qaidaArabicText(item, scriptType);
+String _resolveItemArabicDisplay(
+  QaidaItem item,
+  String scriptType,
+  String lessonType,
+  String selectedFilter,
+) {
+  if (lessonType == "vowel_drill" && item.vowelCategory == "trio") {
+    final comps = item.breakdownComponents ?? const [];
+    if (selectedFilter == "fathah" && comps.isNotEmpty) return comps[0];
+    if (selectedFilter == "kasrah" && comps.length > 1) return comps[1];
+    if (selectedFilter == "dammah" && comps.length > 2) return comps[2];
   }
+  return qaidaArabicText(item, scriptType);
+}
 
-  String _resolveBanglaLabel(QaidaItem item) {
-    if (lessonType == "vowel_drill" && item.vowelCategory == "trio") {
-      final match = RegExp(r"\(([^)]+)\)").firstMatch(item.transliterationBn);
-      if (match != null) {
-        final parts = match
-            .group(1)!
-            .split(RegExp(r"\s*-\s*"))
-            .map((s) => s.trim())
-            .where((s) => s.isNotEmpty)
-            .toList();
-        if (parts.length >= 3) {
-          if (selectedFilter == "fathah") return parts[0];
-          if (selectedFilter == "kasrah") return parts[1];
-          if (selectedFilter == "dammah") return parts[2];
-        }
+String _resolveItemBanglaLabel(
+  QaidaItem item,
+  String lessonType,
+  String selectedFilter,
+) {
+  if (lessonType == "vowel_drill" && item.vowelCategory == "trio") {
+    final match = RegExp(r"\(([^)]+)\)").firstMatch(item.transliterationBn);
+    if (match != null) {
+      final parts = match
+          .group(1)!
+          .split(RegExp(r"\s*-\s*"))
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toList();
+      if (parts.length >= 3) {
+        if (selectedFilter == "fathah") return parts[0];
+        if (selectedFilter == "kasrah") return parts[1];
+        if (selectedFilter == "dammah") return parts[2];
       }
     }
-    return item.transliterationBn.isNotEmpty
-        ? item.transliterationBn
-        : item.transliterationEn;
   }
+  return item.transliterationBn.isNotEmpty
+      ? item.transliterationBn
+      : item.transliterationEn;
 }

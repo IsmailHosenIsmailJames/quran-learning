@@ -10,8 +10,11 @@
     "backend:dev": "npm --prefix backend run dev",
     "backend:deploy": "npm --prefix backend run deploy",
     "backend:typecheck": "npm --prefix backend run cf-typegen",
+    "backend:catalog:sync": "npm --prefix backend run catalog:sync",
     "app:analyze": "cd quran_learning_app && flutter analyze",
     "app:test": "cd quran_learning_app && flutter test",
-    "app:build-runner": "cd quran_learning_app && dart run build_runner build --delete-conflicting-outputs"
+    "app:build-runner": "cd quran_learning_app && dart run build_runner build --delete-conflicting-outputs",
+    "web:build": "cd quran_learning_app && flutter build web --release",
+    "web:deploy": "npm --prefix backend run deploy:web"
   }
 }

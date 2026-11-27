@@ -10,6 +10,7 @@ import { adminRouter } from './routes/admin';
 import { curriculumRouter } from './routes/curriculum';
 import { progressRouter } from './routes/progress';
 import { studioRouter } from './routes/studio';
+import { buildStatusPayload, renderLandingHtml } from './routes/landing';
 
 const app = new Hono<{ Bindings: Env; Variables: AppVariables }>();
 
@@ -35,6 +36,7 @@ app.use(
       'x-user-email',
       'x-submit-review',
       'x-content-type',
+      'X-Learner-Key',
     ],
     exposeHeaders: ['Content-Range', 'Accept-Ranges', 'ETag', 'Content-Length'],
     maxAge: 86400,
@@ -42,18 +44,17 @@ app.use(
 );
 
 // Healthcheck & Service Info
+app.get('/api/v1/status', (c) => c.json(buildStatusPayload(c.env)));
+
 app.get('/', (c) => {
-  return c.json({
-    service: 'Al-Bayan Quran Learning Audio, Curriculum & Scholar Studio Service',
-    version: '2.0.0',
-    status: 'online',
-    runtime: 'Cloudflare Workers (Edge)',
-    r2_storage: 'APAC (Standard)',
-    d1_database: 'quran-learning-db (Active)',
-    cdn_base_url: c.env.CDN_BASE_URL,
-    studio_url: '/studio',
-    timestamp: new Date().toISOString(),
-  });
+  const accept = c.req.header('accept') || '';
+  if (
+    c.req.query('format') === 'json' ||
+    (accept.includes('application/json') && !accept.includes('text/html'))
+  ) {
+    return c.json(buildStatusPayload(c.env));
+  }
+  return c.html(renderLandingHtml(c.env));
 });
 
 app.get('/health', (c) => c.text('OK', 200));
