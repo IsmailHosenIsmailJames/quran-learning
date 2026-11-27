@@ -1,5 +1,5 @@
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:quran_learning/src/core/di/injection.dart";
@@ -762,7 +762,7 @@ class _LessonCard extends StatelessWidget {
                             Text(
                               cacheStatus.isFullyCached
                                   ? "অফলাইন"
-                                  : "${BanglaNumeralHelper.toBanglaDigits(cacheStatus.cachedCount)}",
+                                  : BanglaNumeralHelper.toBanglaDigits(cacheStatus.cachedCount),
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w700,

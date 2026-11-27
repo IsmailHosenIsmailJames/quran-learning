@@ -1,5 +1,5 @@
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/app_preferences_cubit.dart";

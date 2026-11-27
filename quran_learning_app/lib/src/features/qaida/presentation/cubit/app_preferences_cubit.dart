@@ -1,4 +1,4 @@
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:injectable/injectable.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";

@@ -43,6 +43,8 @@ dependencies:
   flutter_animate: ^4.5.2
   fluttertoast: ^10.0.0
 
+  material_ui: any
+  cupertino_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

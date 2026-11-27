@@ -1,7 +1,9 @@
-import "package:flutter/material.dart";
+import "package:cupertino_ui/cupertino_ui.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:flutter_localizations/flutter_localizations.dart";
+import "package:flutter_localizations/flutter_localizations.dart"
+    show GlobalWidgetsLocalizations;
 import "package:hive_ce_flutter/hive_flutter.dart";
+import "package:material_ui/material_ui.dart";
 import "package:quran_learning/src/core/di/injection.dart";
 import "package:quran_learning/src/core/theme/app_theme.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";

@@ -1,4 +1,4 @@
-import "package:flutter/material.dart";
+import "package:material_ui/material_ui.dart";
 
 /// Authentic "Mushaf Modern" semantic palette for light (Warm Parchment)
 /// and dark (Tahajjud Obsidian-Emerald) modes.
