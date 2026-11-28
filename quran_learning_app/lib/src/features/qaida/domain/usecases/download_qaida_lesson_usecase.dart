@@ -24,14 +24,18 @@ class DownloadQaidaLessonUseCase {
   }
 
   Future<bool> isFullyDownloaded({
+    String reciterId = "default",
     required String lessonId,
     required List<String> itemIds,
     Map<String, int>? versions,
+    Map<String, String>? itemReciterIds,
   }) {
     return _repository.isLessonFullyDownloaded(
+      reciterId: reciterId,
       lessonId: lessonId,
       itemIds: itemIds,
       versions: versions,
+      itemReciterIds: itemReciterIds,
     );
   }
 }

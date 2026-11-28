@@ -1,11 +1,11 @@
 {
-    "name": "সহজ কুরআন শিক্ষা (কায়দা)",
-    "short_name": "কুরআন শিক্ষা",
+    "name": "Easy Quran Learning (Qaida)",
+    "short_name": "Quran Learning",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F7F3EA",
     "theme_color": "#0F5A45",
-    "description": "সহজ কুরআন শিক্ষা — নূরানী ও নাদিয়াতুল কায়দা, বিশুদ্ধ মাখরাজ ও তাজবীদ অনুশীলন।",
+    "description": "Easy Quran Learning — Noorani & Nadiatul Qaida, authentic Makhraj and Tajweed practice.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

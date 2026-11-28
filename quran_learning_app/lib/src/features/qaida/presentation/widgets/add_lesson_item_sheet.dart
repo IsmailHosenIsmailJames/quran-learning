@@ -6,6 +6,8 @@ import "package:gap/gap.dart";
 import "package:just_audio/just_audio.dart";
 import "package:path_provider/path_provider.dart";
 import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/makhraj_info.dart";
@@ -73,9 +75,9 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
   late TextEditingController _arabicUthmaniCtrl;
   late TextEditingController _transliterationBnCtrl;
   late TextEditingController _transliterationEnCtrl;
-  late TextEditingController _makhrajTitleBnCtrl;
-  late TextEditingController _makhrajGuideBnCtrl;
-  late TextEditingController _hintBnCtrl;
+  late TextEditingController _makhrajTitleCtrl;
+  late TextEditingController _makhrajGuideCtrl;
+  late TextEditingController _hintCtrl;
 
   String _selectedTajweedTag = "none";
   int _selectedMakhrajPresetId = 0;
@@ -92,24 +94,11 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
 
   final List<MakhrajPreset> _presets = MakhrajPreset.authentic17Presets;
 
-  final List<Map<String, String>> _tajweedOptions = const [
-    {"value": "none", "label": "সাধারণ হরফ / শব্দ"},
-    {"value": "heavy", "label": "মোটা বা ইস্তিলা হরফ"},
-    {"value": "qalqalah", "label": "ক্বলক্বলাহ"},
-    {"value": "ghunnah", "label": "গুন্নাহ"},
-    {"value": "wajib_ghunnah", "label": "ওয়াজিব গুন্নাহ (نّ, مّ)"},
-    {"value": "madd", "label": "মাদের হরফ (টেনে পড়া)"},
-    {"value": "ikhfa", "label": "ইখফা"},
-    {"value": "idgham", "label": "ইদগাম"},
-    {"value": "iqlab", "label": "ইক্বলাব"},
-    {"value": "meem_sakin", "label": "মীম সাকিন"},
-    {"value": "raa_rule", "label": "র-এর কায়েদা"},
-  ];
-
   @override
   void initState() {
     super.initState();
     final item = widget.existingItem;
+    final l10n = AppStrings.current;
 
     _arabicIndopakCtrl = TextEditingController(text: item?.arabicIndopak ?? "");
     _arabicUthmaniCtrl = TextEditingController(text: item?.arabicUthmani ?? "");
@@ -117,11 +106,15 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
         TextEditingController(text: item?.transliterationBn ?? "");
     _transliterationEnCtrl =
         TextEditingController(text: item?.transliterationEn ?? "");
-    _makhrajTitleBnCtrl =
-        TextEditingController(text: item?.makhraj?.titleBn ?? "");
-    _makhrajGuideBnCtrl =
-        TextEditingController(text: item?.makhraj?.guideBn ?? "");
-    _hintBnCtrl = TextEditingController(text: item?.hintBn ?? "");
+    _makhrajTitleCtrl = TextEditingController(
+      text: item?.makhraj?.localizedTitle(l10n) ?? "",
+    );
+    _makhrajGuideCtrl = TextEditingController(
+      text: item?.makhraj?.localizedGuide(l10n) ?? "",
+    );
+    _hintCtrl = TextEditingController(
+      text: item?.localizedHint(l10n) ?? "",
+    );
 
     _selectedTajweedTag = item?.tajweedTag ?? "none";
     _selectedZoneKey = item?.makhraj?.zoneKey ?? "lisan";
@@ -130,7 +123,9 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
       final match = _presets.indexWhere(
         (p) =>
             p.titleBn == item!.makhraj!.titleBn ||
-            p.guideBn == item.makhraj!.guideBn,
+            p.titleEn == item.makhraj!.titleEn ||
+            p.guideBn == item.makhraj!.guideBn ||
+            p.guideEn == item.makhraj!.guideEn,
       );
       _selectedMakhrajPresetId = match >= 0 ? _presets[match].id : -1;
     }
@@ -157,26 +152,27 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
     _arabicUthmaniCtrl.dispose();
     _transliterationBnCtrl.dispose();
     _transliterationEnCtrl.dispose();
-    _makhrajTitleBnCtrl.dispose();
-    _makhrajGuideBnCtrl.dispose();
-    _hintBnCtrl.dispose();
+    _makhrajTitleCtrl.dispose();
+    _makhrajGuideCtrl.dispose();
+    _hintCtrl.dispose();
     _recorder.dispose();
-    _player.dispose();
+    _player.dispose().catchError((_) {});
     super.dispose();
   }
 
   void _onPresetChanged(int? presetId) {
     if (presetId == null) return;
+    final l10n = context.l10n;
     setState(() {
       _selectedMakhrajPresetId = presetId;
       if (presetId > 0) {
         final preset = _presets.firstWhere((p) => p.id == presetId);
-        _makhrajTitleBnCtrl.text = preset.titleBn;
-        _makhrajGuideBnCtrl.text = preset.guideBn;
+        _makhrajTitleCtrl.text = preset.localizedTitle(l10n);
+        _makhrajGuideCtrl.text = preset.localizedGuide(l10n);
         _selectedZoneKey = preset.zoneKey;
       } else if (presetId == 0) {
-        _makhrajTitleBnCtrl.clear();
-        _makhrajGuideBnCtrl.clear();
+        _makhrajTitleCtrl.clear();
+        _makhrajGuideCtrl.clear();
       }
     });
   }
@@ -207,7 +203,7 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
         });
       } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("মাইক্রোফোন ব্যবহারের অনুমতি প্রয়োজন")),
+          SnackBar(content: Text(context.l10n.micPermissionNeeded)),
         );
       }
     }
@@ -226,6 +222,7 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
 
   Future<void> _saveItem() async {
     if (!_formKey.currentState!.validate()) return;
+    final l10n = context.l10n;
 
     final arabicIndopak = _arabicIndopakCtrl.text.trim();
     final arabicUthmani =
@@ -234,17 +231,42 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
             : arabicIndopak;
     final transliterationBn = _transliterationBnCtrl.text.trim();
     final transliterationEn = _transliterationEnCtrl.text.trim();
-    final hintBn =
-        _hintBnCtrl.text.trim().isNotEmpty ? _hintBnCtrl.text.trim() : null;
+    final hintInput =
+        _hintCtrl.text.trim().isNotEmpty ? _hintCtrl.text.trim() : null;
+    final hintBn = l10n.isBangla ? hintInput : widget.existingItem?.hintBn;
+    final hintEn = l10n.isBangla ? widget.existingItem?.hintEn : hintInput;
 
     MakhrajInfo? makhraj;
-    if (_makhrajTitleBnCtrl.text.trim().isNotEmpty &&
-        _makhrajGuideBnCtrl.text.trim().isNotEmpty) {
-      makhraj = MakhrajInfo(
-        zoneKey: _selectedZoneKey,
-        titleBn: _makhrajTitleBnCtrl.text.trim(),
-        guideBn: _makhrajGuideBnCtrl.text.trim(),
-      );
+    final titleText = _makhrajTitleCtrl.text.trim();
+    final guideText = _makhrajGuideCtrl.text.trim();
+    if (titleText.isNotEmpty && guideText.isNotEmpty) {
+      if (_selectedMakhrajPresetId > 0) {
+        final preset =
+            _presets.firstWhere((p) => p.id == _selectedMakhrajPresetId);
+        makhraj = MakhrajInfo(
+          zoneKey: _selectedZoneKey,
+          titleBn: l10n.isBangla ? titleText : preset.titleBn,
+          titleEn: l10n.isBangla ? preset.titleEn : titleText,
+          guideBn: l10n.isBangla ? guideText : preset.guideBn,
+          guideEn: l10n.isBangla ? preset.guideEn : guideText,
+        );
+      } else {
+        makhraj = MakhrajInfo(
+          zoneKey: _selectedZoneKey,
+          titleBn: l10n.isBangla
+              ? titleText
+              : (widget.existingItem?.makhraj?.titleBn ?? ""),
+          titleEn: l10n.isBangla
+              ? widget.existingItem?.makhraj?.titleEn
+              : titleText,
+          guideBn: l10n.isBangla
+              ? guideText
+              : (widget.existingItem?.makhraj?.guideBn ?? ""),
+          guideEn: l10n.isBangla
+              ? widget.existingItem?.makhraj?.guideEn
+              : guideText,
+        );
+      }
     }
 
     final String itemId = widget.existingItem?.itemId ??
@@ -266,6 +288,7 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
       tajweedTag: _selectedTajweedTag,
       makhraj: makhraj,
       hintBn: hintBn,
+      hintEn: hintEn,
       displayOrder: displayOrder,
       isCustom: true,
     );
@@ -294,8 +317,8 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
           SnackBar(
             content: Text(
               widget.existingItem != null
-                  ? "শব্দ ও মাখরাজ আপডেট হয়েছে"
-                  : "নতুন শব্দ স্থানীয়ভাবে যুক্ত হয়েছে",
+                  ? l10n.itemUpdated
+                  : l10n.itemSavedLocally,
             ),
           ),
         );
@@ -304,7 +327,7 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("সংরক্ষণ করতে সমস্যা হয়েছে: $e")),
+          SnackBar(content: Text(l10n.saveError("$e"))),
         );
       }
     } finally {
@@ -314,22 +337,26 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
 
   Future<void> _deleteItem() async {
     final p = context.palette;
+    final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text("শব্দটি মুছে ফেলতে চান?"),
+        title: Text(l10n.deleteItemTitle),
         content: Text(
-          "\"${widget.existingItem?.arabicIndopak}\" (${widget.existingItem?.transliterationBn}) এই পাঠ থেকে মুছে যাবে।",
+          l10n.deleteItemBody(
+            widget.existingItem?.arabicIndopak ?? "",
+            widget.existingItem?.localizedTransliteration(l10n) ?? "",
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text("বাতিল"),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
             style: FilledButton.styleFrom(backgroundColor: p.danger),
-            child: const Text("মুছে ফেলুন"),
+            child: Text(l10n.deleteBtn),
           ),
         ],
       ),
@@ -352,17 +379,22 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final isEdit = widget.existingItem != null;
+    final primaryTranslitCtrl =
+        l10n.isBangla ? _transliterationBnCtrl : _transliterationEnCtrl;
+    final secondaryTranslitCtrl =
+        l10n.isBangla ? _transliterationEnCtrl : _transliterationBnCtrl;
 
-    return Container(
-      constraints: BoxConstraints(
-        maxHeight: MediaQuery.of(context).size.height * 0.92,
-      ),
-      decoration: BoxDecoration(
-        color: p.paper,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      child: SafeArea(
+    return Material(
+      color: p.paper,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+      clipBehavior: Clip.antiAlias,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(context).size.height * 0.92,
+        ),
+        child: SafeArea(
         top: false,
         child: Column(
           children: [
@@ -402,8 +434,8 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
                       children: [
                         Text(
                           isEdit
-                              ? "শব্দ ও মাখরাজ সম্পাদনা"
-                              : "নতুন শব্দ ও মাখরাজ যোগ",
+                              ? l10n.editWordAndMakhraj
+                              : l10n.addWordAndMakhraj,
                           style: TextStyle(
                             fontWeight: FontWeight.w800,
                             fontSize: 16,
@@ -411,7 +443,7 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
                           ),
                         ),
                         Text(
-                          "${widget.lesson.titleBn} (পাঠ ${BanglaNumeralHelper.toBanglaDigits(widget.lesson.order.toString().padLeft(2, '0'))})",
+                          "${widget.lesson.localizedTitle(l10n)} (${l10n.lessonOptionLabel(widget.lesson.order, '').split(':').first.trim()})",
                           style: TextStyle(fontSize: 12, color: p.mutedInk),
                         ),
                       ],
@@ -447,37 +479,44 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
                       ),
                       child: Column(
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                "লাইভ প্রিভিউ",
-                                style: TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: p.emerald,
+                          SizedBox(
+                            width: double.infinity,
+                            child: Wrap(
+                              alignment: WrapAlignment.spaceBetween,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              spacing: 8,
+                              runSpacing: 6,
+                              children: [
+                                Text(
+                                  l10n.livePreview,
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: p.emerald,
+                                  ),
                                 ),
-                              ),
-                              Row(
-                                children: [
-                                  ChoiceChip(
-                                    label: const Text("ইন্দোপাক"),
-                                    selected: _previewScript == "indopak",
-                                    onSelected: (_) => setState(
-                                      () => _previewScript = "indopak",
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    ChoiceChip(
+                                      label: Text(l10n.indopakShort),
+                                      selected: _previewScript == "indopak",
+                                      onSelected: (_) => setState(
+                                        () => _previewScript = "indopak",
+                                      ),
                                     ),
-                                  ),
-                                  const Gap(6),
-                                  ChoiceChip(
-                                    label: const Text("উসমানী"),
-                                    selected: _previewScript == "uthmani",
-                                    onSelected: (_) => setState(
-                                      () => _previewScript = "uthmani",
+                                    const Gap(6),
+                                    ChoiceChip(
+                                      label: Text(l10n.uthmaniShort),
+                                      selected: _previewScript == "uthmani",
+                                      onSelected: (_) => setState(
+                                        () => _previewScript = "uthmani",
+                                      ),
                                     ),
-                                  ),
-                                ],
-                              ),
-                            ],
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
                           const Gap(10),
                           AnimatedBuilder(
@@ -513,11 +552,11 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
                           ),
                           const Gap(4),
                           AnimatedBuilder(
-                            animation: _transliterationBnCtrl,
+                            animation: primaryTranslitCtrl,
                             builder: (context, _) => Text(
-                              _transliterationBnCtrl.text.isNotEmpty
-                                  ? _transliterationBnCtrl.text
-                                  : "উচ্চারণ প্রিভিউ",
+                              primaryTranslitCtrl.text.isNotEmpty
+                                  ? primaryTranslitCtrl.text
+                                  : l10n.pronunciationPreview,
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
@@ -536,20 +575,20 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
                         fontFamily: "IndopakNastaleeq",
                         fontSize: 26,
                       ),
-                      decoration: const InputDecoration(
-                        labelText: "আরবি শব্দ / হরফ (ইন্দোপাক) *",
-                        hintText: "যেমন: بَ বা كِتَابٌ",
+                      decoration: InputDecoration(
+                        labelText: l10n.arabicWordIndoPakRequired,
+                        hintText: l10n.arabicWordHint,
                       ),
                       validator: (v) => (v == null || v.trim().isEmpty)
-                          ? "আরবি শব্দ বা হরফ লেখা বাধ্যতামূলক"
+                          ? l10n.arabicWordValidation
                           : null,
                     ),
                     CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
                       dense: true,
-                      title: const Text(
-                        "উসমানী স্ক্রিপ্ট আলাদাভাবে যুক্ত করুন",
-                        style: TextStyle(fontSize: 13),
+                      title: Text(
+                        l10n.addSeparateUthmani,
+                        style: const TextStyle(fontSize: 13),
                       ),
                       value: _separateUthmani,
                       onChanged: (v) =>
@@ -563,40 +602,45 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
                           fontFamily: "QPC_Hafs",
                           fontSize: 24,
                         ),
-                        decoration: const InputDecoration(
-                          labelText: "উসমানী স্ক্রিপ্ট",
+                        decoration: InputDecoration(
+                          labelText: l10n.uthmaniScript,
                         ),
                       ),
                       const Gap(10),
                     ],
                     TextFormField(
-                      controller: _transliterationBnCtrl,
-                      decoration: const InputDecoration(
-                        labelText: "বাংলা উচ্চারণ *",
-                        hintText: "যেমন: বা, কিতাবুন",
+                      controller: primaryTranslitCtrl,
+                      decoration: InputDecoration(
+                        labelText: l10n.pronunciationPrimaryRequired,
+                        hintText: l10n.pronunciationPrimaryHint,
                       ),
                       validator: (v) => (v == null || v.trim().isEmpty)
-                          ? "বাংলা উচ্চারণ লেখা বাধ্যতামূলক"
+                          ? l10n.pronunciationPrimaryValidation
                           : null,
                     ),
                     const Gap(12),
                     TextFormField(
-                      controller: _transliterationEnCtrl,
-                      decoration: const InputDecoration(
-                        labelText: "ইংরেজি উচ্চারণ (ঐচ্ছিক)",
-                        hintText: "যেমন: Ba, Kitabun",
+                      controller: secondaryTranslitCtrl,
+                      decoration: InputDecoration(
+                        labelText: l10n.pronunciationSecondaryOptional,
+                        hintText: l10n.pronunciationSecondaryHint,
                       ),
                     ),
                     const Gap(12),
                     DropdownButtonFormField<String>(
                       initialValue: _selectedTajweedTag,
-                      decoration:
-                          const InputDecoration(labelText: "তাজবীদ ক্যাটাগরি"),
-                      items: _tajweedOptions
+                      isExpanded: true,
+                      decoration: InputDecoration(
+                        labelText: l10n.tajweedCategoryLabel,
+                      ),
+                      items: l10n.tajweedCategoryOptions
                           .map(
                             (opt) => DropdownMenuItem<String>(
-                              value: opt["value"],
-                              child: Text(opt["label"]!),
+                              value: opt.value,
+                              child: Text(
+                                opt.label,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
                           )
                           .toList(),
@@ -608,33 +652,33 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
                     ),
                     const Gap(12),
                     TextFormField(
-                      controller: _hintBnCtrl,
-                      decoration: const InputDecoration(
-                        labelText: "শিক্ষার্থীদের জন্য নির্দেশনা (ঐচ্ছিক)",
+                      controller: _hintCtrl,
+                      decoration: InputDecoration(
+                        labelText: l10n.learnerGuidanceOptional,
                       ),
                     ),
                     const Gap(12),
                     DropdownButtonFormField<int>(
                       initialValue: _selectedMakhrajPresetId,
                       isExpanded: true,
-                      decoration: const InputDecoration(
-                        labelText: "মাখরাজ প্রিসেট (১৭টি)",
+                      decoration: InputDecoration(
+                        labelText: l10n.makhrajPreset17,
                       ),
                       items: [
-                        const DropdownMenuItem<int>(
+                        DropdownMenuItem<int>(
                           value: 0,
-                          child: Text("মাখরাজ প্রযোজ্য নয়"),
+                          child: Text(l10n.makhrajNotApplicable),
                         ),
                         if (_selectedMakhrajPresetId == -1)
-                          const DropdownMenuItem<int>(
+                          DropdownMenuItem<int>(
                             value: -1,
-                            child: Text("কাস্টম মাখরাজ"),
+                            child: Text(l10n.customMakhraj),
                           ),
                         ..._presets.map(
                           (preset) => DropdownMenuItem<int>(
                             value: preset.id,
                             child: Text(
-                              "${preset.titleBn} · ${preset.letters}",
+                              "${preset.localizedTitle(l10n)} · ${preset.letters}",
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -645,23 +689,25 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
                     if (_selectedMakhrajPresetId != 0) ...[
                       const Gap(10),
                       TextFormField(
-                        controller: _makhrajTitleBnCtrl,
-                        decoration:
-                            const InputDecoration(labelText: "মাখরাজের শিরোনাম *"),
+                        controller: _makhrajTitleCtrl,
+                        decoration: InputDecoration(
+                          labelText: l10n.makhrajTitleRequired,
+                        ),
                         validator: (v) => (_selectedMakhrajPresetId != 0 &&
                                 (v == null || v.trim().isEmpty))
-                            ? "মাখরাজের শিরোনাম প্রয়োজন"
+                            ? l10n.makhrajTitleValidation
                             : null,
                       ),
                       const Gap(10),
                       TextFormField(
-                        controller: _makhrajGuideBnCtrl,
+                        controller: _makhrajGuideCtrl,
                         maxLines: 3,
-                        decoration:
-                            const InputDecoration(labelText: "উচ্চারণের বিবরণ *"),
+                        decoration: InputDecoration(
+                          labelText: l10n.makhrajGuideRequired,
+                        ),
                         validator: (v) => (_selectedMakhrajPresetId != 0 &&
                                 (v == null || v.trim().isEmpty))
-                            ? "মাখরাজের বিবরণ প্রয়োজন"
+                            ? l10n.makhrajGuideValidation
                             : null,
                       ),
                     ],
@@ -686,8 +732,8 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
                               ),
                               label: Text(
                                 _isRecordingVoice
-                                    ? "রেকর্ডিং থামান"
-                                    : "কণ্ঠ রেকর্ড (অফলাইন)",
+                                    ? l10n.stopRecording
+                                    : l10n.recordVoiceOffline,
                               ),
                             ),
                           ),
@@ -710,7 +756,8 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
                     FilledButton.icon(
                       onPressed: _isSaving ? null : _saveItem,
                       icon: const Icon(FluentIcons.save_20_filled, size: 18),
-                      label: Text(_isSaving ? "সংরক্ষণ হচ্ছে..." : "সংরক্ষণ করুন"),
+                      label:
+                          Text(_isSaving ? l10n.savingDots : l10n.saveBtn),
                     ),
                   ],
                 ),
@@ -718,6 +765,7 @@ class _AddLessonItemSheetState extends State<AddLessonItemSheet> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

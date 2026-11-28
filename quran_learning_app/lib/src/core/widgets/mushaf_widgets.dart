@@ -1,6 +1,7 @@
 import "dart:math" as math;
 import "package:material_ui/material_ui.dart";
 import "package:flutter/services.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 
 /// Converts ASCII digits to Bengali numerals (`০`-`৯`).
@@ -154,7 +155,7 @@ class AyahMedallion extends StatelessWidget {
         ),
         child: Center(
           child: Text(
-            BanglaNumeralHelper.toBanglaDigits(number),
+            context.l10n.digits(number),
             style: TextStyle(
               fontSize: size * 0.34,
               fontWeight: FontWeight.w800,
@@ -271,6 +272,7 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final headerTheme = Theme.of(context).textTheme.titleMedium;
     return Padding(
       padding: padding,
       child: Row(
@@ -283,6 +285,8 @@ class SectionHeader extends StatelessWidget {
                 Text(
                   title,
                   style: TextStyle(
+                    fontFamily: headerTheme?.fontFamily,
+                    fontFamilyFallback: headerTheme?.fontFamilyFallback,
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
                     color: p.ink,

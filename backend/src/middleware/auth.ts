@@ -4,21 +4,29 @@ import { AdminUser, AppVariables, Env, StaffRole } from '../types';
 
 const encoder = new TextEncoder();
 
-let cachedJwks: {
+let cachedFirebaseJwks: {
   keys: Array<JsonWebKey & { kid?: string }>;
   expiresAt: number;
 } | null = null;
 
-async function getFirebaseJwks(kid: string): Promise<(JsonWebKey & { kid?: string }) | undefined> {
+let cachedGoogleJwks: {
+  keys: Array<JsonWebKey & { kid?: string }>;
+  expiresAt: number;
+} | null = null;
+
+async function fetchJwksKey(
+  url: string,
+  kid: string,
+  cacheSlot: 'firebase' | 'google'
+): Promise<(JsonWebKey & { kid?: string }) | undefined> {
   const now = Date.now();
-  if (cachedJwks && now < cachedJwks.expiresAt) {
-    const hit = cachedJwks.keys.find((k) => k.kid === kid);
+  const cached = cacheSlot === 'firebase' ? cachedFirebaseJwks : cachedGoogleJwks;
+  if (cached && now < cached.expiresAt) {
+    const hit = cached.keys.find((k) => k.kid === kid);
     if (hit) return hit;
   }
 
-  const jwksRes = await fetch(
-    'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'
-  );
+  const jwksRes = await fetch(url);
   if (!jwksRes.ok) return undefined;
 
   const cacheControl = jwksRes.headers.get('cache-control') || '';
@@ -27,11 +35,25 @@ async function getFirebaseJwks(kid: string): Promise<(JsonWebKey & { kid?: strin
 
   const jwks = (await jwksRes.json()) as { keys?: Array<JsonWebKey & { kid?: string }> };
   const keys = jwks.keys || [];
-  cachedJwks = {
-    keys,
-    expiresAt: now + maxAgeSec * 1000,
-  };
+  const nextCache = { keys, expiresAt: now + maxAgeSec * 1000 };
+  if (cacheSlot === 'firebase') {
+    cachedFirebaseJwks = nextCache;
+  } else {
+    cachedGoogleJwks = nextCache;
+  }
   return keys.find((k) => k.kid === kid);
+}
+
+async function getFirebaseJwks(kid: string): Promise<(JsonWebKey & { kid?: string }) | undefined> {
+  return fetchJwksKey(
+    'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com',
+    kid,
+    'firebase'
+  );
+}
+
+async function getGoogleJwks(kid: string): Promise<(JsonWebKey & { kid?: string }) | undefined> {
+  return fetchJwksKey('https://www.googleapis.com/oauth2/v3/certs', kid, 'google');
 }
 
 export function toHex(bytes: Uint8Array): string {
@@ -183,6 +205,70 @@ export async function verifyFirebaseIdToken(
       email: payload.email.toLowerCase(),
       uid: payload.sub,
       name: typeof payload.name === 'string' ? payload.name : undefined,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function verifyGoogleIdToken(
+  token: string,
+  allowedAudiences: string[] = []
+): Promise<{ email: string; uid: string; name?: string; picture?: string } | null> {
+  try {
+    const segments = token.split('.');
+    if (segments.length !== 3) return null;
+
+    const header = JSON.parse(new TextDecoder().decode(decodeBase64Url(segments[0])));
+    const payload = JSON.parse(new TextDecoder().decode(decodeBase64Url(segments[1])));
+
+    if (header.alg !== 'RS256' || !header.kid) return null;
+
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (
+      payload.iss !== 'https://accounts.google.com' &&
+      payload.iss !== 'accounts.google.com'
+    ) {
+      return null;
+    }
+    if (
+      allowedAudiences.length > 0 &&
+      typeof payload.aud === 'string' &&
+      !allowedAudiences.includes(payload.aud)
+    ) {
+      return null;
+    }
+    if (typeof payload.exp !== 'number' || payload.exp <= nowSec) return null;
+    if (typeof payload.sub !== 'string' || !payload.sub) return null;
+    if (typeof payload.email !== 'string' || !payload.email) return null;
+    if (payload.email_verified === false || payload.email_verified === 'false') return null;
+
+    const jwk = await getGoogleJwks(header.kid);
+    if (!jwk) return null;
+
+    const cryptoKey = await crypto.subtle.importKey(
+      'jwk',
+      jwk,
+      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+      false,
+      ['verify']
+    );
+
+    const signatureBytes = decodeBase64Url(segments[2]);
+    const signedInput = encoder.encode(`${segments[0]}.${segments[1]}`);
+    const isValid = await crypto.subtle.verify(
+      'RSASSA-PKCS1-v1_5',
+      cryptoKey,
+      signatureBytes as BufferSource,
+      signedInput
+    );
+    if (!isValid) return null;
+
+    return {
+      email: payload.email.toLowerCase(),
+      uid: payload.sub,
+      name: typeof payload.name === 'string' ? payload.name : undefined,
+      picture: typeof payload.picture === 'string' ? payload.picture : undefined,
     };
   } catch {
     return null;

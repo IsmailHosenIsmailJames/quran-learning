@@ -3,8 +3,11 @@ import "package:material_ui/material_ui.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_teacher_local_ds.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
@@ -14,6 +17,7 @@ import "package:quran_learning/src/features/qaida/presentation/cubit/app_prefere
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_admin_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_lesson_state.dart";
+import "package:quran_learning/src/features/qaida/presentation/screens/audio_teacher_selector_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/classroom_board_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/qaida_quiz_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/add_lesson_item_sheet.dart";
@@ -30,11 +34,15 @@ import "package:quran_learning/src/features/qaida/presentation/widgets/qaida_pla
 class QaidaLessonScreen extends StatelessWidget {
   final QaidaLesson lesson;
   final StudentProfile? teachingStudent;
+  final String? overrideReciterId;
+  final String? overrideReciterName;
 
   const QaidaLessonScreen({
     super.key,
     required this.lesson,
     this.teachingStudent,
+    this.overrideReciterId,
+    this.overrideReciterName,
   });
 
   @override
@@ -42,7 +50,12 @@ class QaidaLessonScreen extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (_) => getIt<QaidaLessonCubit>()..initLesson(lesson),
+          create: (_) => getIt<QaidaLessonCubit>()
+            ..initLesson(
+              lesson,
+              overrideReciterId: overrideReciterId,
+              overrideReciterName: overrideReciterName,
+            ),
         ),
         BlocProvider(
           create: (_) => getIt<QaidaAdminCubit>(),
@@ -93,20 +106,21 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
   Future<void> _saveSabakLog(QaidaLesson lesson) async {
     final s = _activeStudent;
     if (s == null) return;
+    final l10n = context.l10n;
 
     int rating = 5;
-    final notesCtrl = TextEditingController();
+    String notes = "";
     final saved = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          title: Text("${s.name} — সবক সংরক্ষণ"),
+          title: Text(l10n.saveSabakDialogTitle(s.name)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "পাঠ: ${lesson.titleBn}",
+                l10n.lessonLabel(lesson.localizedTitle(l10n)),
                 style: TextStyle(
                   fontSize: 13,
                   color: context.palette.mutedInk,
@@ -130,12 +144,12 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                 ),
               ),
               const Gap(8),
-              TextField(
-                controller: notesCtrl,
+              TextFormField(
                 maxLines: 3,
-                decoration: const InputDecoration(
-                  labelText: "উস্তাদের মন্তব্য / পরবর্তী লক্ষ্য",
-                  hintText: "যেমন: মাদের টান ভালো হয়েছে, ক্বলক্বলাহ চর্চা করবে",
+                onChanged: (v) => notes = v,
+                decoration: InputDecoration(
+                  labelText: l10n.teacherNotesNextGoal,
+                  hintText: l10n.teacherNotesHint,
                 ),
               ),
             ],
@@ -143,11 +157,11 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text("বাতিল"),
+              child: Text(l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.of(ctx).pop(true),
-              child: const Text("সংরক্ষণ করুন"),
+              child: Text(l10n.saveBtn),
             ),
           ],
         ),
@@ -160,8 +174,9 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
         studentId: s.id,
         lessonId: lesson.lessonId,
         lessonTitleBn: lesson.titleBn,
+        lessonTitleEn: lesson.titleEn,
         rating: rating,
-        notes: notesCtrl.text.trim(),
+        notes: notes.trim(),
         masteredCount: s.masteredItemIds
             .where((k) => k.startsWith("${lesson.lessonId}::"))
             .length,
@@ -173,16 +188,16 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
       await getIt<QaidaTeacherLocalDataSource>().addSabakLog(entry);
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("সবক সফলভাবে সংরক্ষিত হয়েছে")),
+          SnackBar(content: Text(l10n.sabakSavedSuccess)),
         );
       }
     }
-    notesCtrl.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final prefs = context.watch<AppPreferencesCubit>().state;
     final adminState = context.watch<QaidaAdminCubit>().state;
 
@@ -198,6 +213,10 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
         final cubit = context.read<QaidaLessonCubit>();
         final adminCubit = context.read<QaidaAdminCubit>();
         final effectiveStudio = prefs.isTeacherMode && adminState.isStudioMode;
+        final trackLabel = lesson.trackId == "nadiatul"
+            ? l10n.trackNadiatul
+            : l10n.trackNoorani;
+        final ruleSummary = lesson.localizedRuleSummary(l10n);
 
         return Scaffold(
           appBar: AppBar(
@@ -207,7 +226,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  lesson.titleBn,
+                  lesson.localizedTitle(l10n),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -217,7 +236,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                   ),
                 ),
                 Text(
-                  "পাঠ ${BanglaNumeralHelper.toBanglaDigits(lesson.order.toString().padLeft(2, '0'))} · ${lesson.trackId == 'nadiatul' ? 'নাদিয়াতুল কায়দা' : 'নূরানী কায়দা'}",
+                  l10n.lessonTrackSubtitle(lesson.order, trackLabel),
                   style: TextStyle(
                     fontSize: 11.5,
                     color: p.mutedInk,
@@ -244,8 +263,9 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                       ? FluentIcons.whiteboard_24_regular
                       : FluentIcons.full_screen_maximize_24_regular,
                 ),
-                tooltip:
-                    prefs.isTeacherMode ? "ক্লাসরুম বোর্ড" : "ফোকাস মোড",
+                tooltip: prefs.isTeacherMode
+                    ? l10n.classroomBoard
+                    : l10n.focusMode,
               ),
               if (prefs.isTeacherMode)
                 IconButton(
@@ -262,7 +282,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                         : FluentIcons.wrench_24_regular,
                     color: effectiveStudio ? p.gold : null,
                   ),
-                  tooltip: "উস্তাদ টুলস",
+                  tooltip: l10n.ustadTools,
                 )
               else if (state.isDownloading)
                 Padding(
@@ -289,13 +309,13 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                     color: state.isFullyDownloaded ? p.success : null,
                   ),
                   tooltip: state.isFullyDownloaded
-                      ? "অফলাইন অডিও প্রস্তুত"
-                      : "অধ্যায়ের অডিও ডাউনলোড",
+                      ? l10n.offlineAudioReady
+                      : l10n.downloadLessonAudio,
                 ),
               IconButton(
                 onPressed: () => _showDisplaySettingsSheet(context, cubit, state),
                 icon: const Icon(FluentIcons.text_font_size_24_regular),
-                tooltip: "পাঠ ও স্ক্রিপ্ট সেটিংস",
+                tooltip: l10n.lessonAndScriptSettings,
               ),
             ],
           ),
@@ -322,7 +342,9 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                   .then((_) => cubit.refreshProgress());
             },
           ),
-          floatingActionButton: effectiveStudio
+          floatingActionButton: effectiveStudio &&
+                  getIt<QaidaProgressHiveDataSource>().getActiveUserRoleSync() !=
+                      "teacher"
               ? FloatingActionButton.extended(
                   onPressed: () {
                     AddLessonItemSheet.show(
@@ -334,7 +356,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                   backgroundColor: p.gold,
                   foregroundColor: p.paper,
                   icon: const Icon(FluentIcons.add_circle_24_filled),
-                  label: const Text("নতুন শব্দ"),
+                  label: Text(l10n.newWord),
                 )
               : null,
           body: ResponsiveCenter(
@@ -361,7 +383,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                       const Gap(8),
                       Expanded(
                         child: Text(
-                          "শিক্ষার্থী: ${_activeStudent!.name}",
+                          l10n.studentLabel(_activeStudent!.name),
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 13,
@@ -378,12 +400,108 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                           ),
                           visualDensity: VisualDensity.compact,
                         ),
-                        child: const Text(
-                          "সবক সংরক্ষণ",
-                          style: TextStyle(fontSize: 12),
+                        child: Text(
+                          l10n.saveSabak,
+                          style: const TextStyle(fontSize: 12),
                         ),
                       ),
                     ],
+                  ),
+                ),
+              if (!prefs.isTeacherMode)
+                InkWell(
+                  onTap: () async {
+                    final result = await Navigator.of(context)
+                        .push<AudioTeacherSelectionResult>(
+                      MaterialPageRoute(
+                        builder: (_) => AudioTeacherSelectorScreen(
+                          trackId: lesson.trackId,
+                          lessonId: lesson.lessonId,
+                          lessonTitle: lesson.localizedTitle(l10n),
+                        ),
+                      ),
+                    );
+                    if (result != null && context.mounted) {
+                      final nextPrefs = context.read<AppPreferencesCubit>().state;
+                      final targetId = nextPrefs.effectiveReciterIdForLesson(
+                        lesson.lessonId,
+                      );
+                      await cubit.switchReciter(
+                        reciterId: targetId,
+                        isOverride: nextPrefs.lessonReciterOverrides
+                            .containsKey(lesson.lessonId),
+                        reciterMeta: result.reciter,
+                      );
+                    }
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: p.recessed.withValues(alpha: 0.7),
+                      border: Border(bottom: BorderSide(color: p.border)),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          FluentIcons.person_voice_20_filled,
+                          size: 17,
+                          color: p.emerald,
+                        ),
+                        const Gap(8),
+                        Expanded(
+                          child: Text(
+                            () {
+                              final meta = prefs.resolveReciterMeta(
+                                state.activeReciterId,
+                              );
+                              final teacherName = state.activeReciterId == "default"
+                                  ? l10n.officialDefaultQari
+                                  : (state.activeReciterName ??
+                                      meta?.displayName(
+                                        preferEnglish: !l10n.isBangla,
+                                      ) ??
+                                      state.activeReciterId);
+                              return "${l10n.audioTeacherPillPrefix}: $teacherName";
+                            }(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                              color: p.ink,
+                            ),
+                          ),
+                        ),
+                        if (state.isLessonReciterOverride)
+                          Container(
+                            margin: const EdgeInsets.only(right: 6),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 7,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: p.goldSoft,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              l10n.thisLessonOverrideBadge,
+                              style: TextStyle(
+                                fontSize: 10.5,
+                                fontWeight: FontWeight.w700,
+                                color: p.gold,
+                              ),
+                            ),
+                          ),
+                        Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          size: 18,
+                          color: p.mutedInk,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               if (effectiveStudio)
@@ -405,7 +523,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                       ),
                       const Gap(8),
                       Text(
-                        "অডিও স্টুডিও সক্রিয়",
+                        l10n.audioStudioActive,
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 12.5,
@@ -414,9 +532,9 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                       ),
                       const Spacer(),
                       FilterChip(
-                        label: const Text(
-                          "অডিও বাকি",
-                          style: TextStyle(fontSize: 11),
+                        label: Text(
+                          l10n.missingAudioFilter,
+                          style: const TextStyle(fontSize: 11),
                         ),
                         selected: adminState.showMissingOnly,
                         onSelected: (_) => adminCubit.toggleShowMissingOnly(),
@@ -434,8 +552,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                   isStudioMode: effectiveStudio,
                   showMissingOnly: adminState.showMissingOnly,
                   topSlivers: [
-                    if (lesson.ruleSummaryBn != null &&
-                        lesson.ruleSummaryBn!.isNotEmpty)
+                    if (ruleSummary != null && ruleSummary.isNotEmpty)
                       SliverToBoxAdapter(
                         child: InkWell(
                           onTap: () =>
@@ -462,7 +579,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                                 const Gap(8),
                                 Expanded(
                                   child: Text(
-                                    lesson.ruleSummaryBn!,
+                                    ruleSummary,
                                     maxLines: _ruleExpanded ? 10 : 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
@@ -580,6 +697,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
         child: BlocBuilder<QaidaLessonCubit, QaidaLessonState>(
           builder: (ctx, liveState) {
             final p = ctx.palette;
+            final l10n = ctx.l10n;
             return Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
               child: SafeArea(
@@ -589,7 +707,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      "পাঠ প্রদর্শনী সেটিংস",
+                      l10n.lessonDisplaySettings,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -601,7 +719,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                       children: [
                         Expanded(
                           child: ChoiceChip(
-                            label: const Center(child: Text("ইন্দোপাক হরফ")),
+                            label: Center(child: Text(l10n.indopakScript)),
                             selected: liveState.scriptType == "indopak",
                             onSelected: (_) {
                               cubit.setScript("indopak");
@@ -612,7 +730,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                         const Gap(10),
                         Expanded(
                           child: ChoiceChip(
-                            label: const Center(child: Text("উসমানী হরফ")),
+                            label: Center(child: Text(l10n.uthmaniScript)),
                             selected: liveState.scriptType == "uthmani",
                             onSelected: (_) {
                               cubit.setScript("uthmani");
@@ -625,7 +743,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                     const Gap(10),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text("বাংলা উচ্চারণ দেখান"),
+                      title: Text(l10n.showTransliteration),
                       value: liveState.showTransliteration,
                       onChanged: (v) {
                         cubit.toggleTransliteration();
@@ -634,7 +752,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                     ),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text("তাজবীদ রং চিহ্ন দেখান"),
+                      title: Text(l10n.showTajweedColors),
                       value: liveState.showTajweedColors,
                       onChanged: (v) {
                         cubit.toggleTajweedColors();
@@ -668,6 +786,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
         child: Builder(
           builder: (ctx) {
             final p = ctx.palette;
+            final l10n = ctx.l10n;
             final liveLessonState = ctx.watch<QaidaLessonCubit>().state;
             final liveAdminState = ctx.watch<QaidaAdminCubit>().state;
 
@@ -680,7 +799,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      "উস্তাদ টুলস",
+                      l10n.ustadTools,
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w800,
@@ -689,7 +808,7 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                     ),
                     const Gap(4),
                     Text(
-                      lesson.titleBn,
+                      lesson.localizedTitle(l10n),
                       style: TextStyle(fontSize: 12, color: p.mutedInk),
                     ),
                     const Gap(14),
@@ -710,48 +829,52 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                           color:
                               liveAdminState.isStudioMode ? p.gold : p.mutedInk,
                         ),
-                        title: const Text(
-                          "অডিও রেকর্ডিং স্টুডিও",
-                          style: TextStyle(
+                        title: Text(
+                          l10n.audioRecordingStudio,
+                          style: const TextStyle(
                             fontWeight: FontWeight.w700,
                             fontSize: 14,
                           ),
                         ),
-                        subtitle: const Text(
-                          "যেকোনো হরফে চাপ দিয়ে কণ্ঠ রেকর্ড করুন",
-                          style: TextStyle(fontSize: 11.5),
+                        subtitle: Text(
+                          l10n.tapLetterToRecord,
+                          style: const TextStyle(fontSize: 11.5),
                         ),
                         value: liveAdminState.isStudioMode,
                         onChanged: (_) => adminCubit.toggleStudioMode(),
                       ),
                     ),
                     const Gap(10),
-                    ListTile(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                        side: BorderSide(color: p.border),
-                      ),
-                      leading: Icon(
-                        FluentIcons.add_circle_24_regular,
-                        color: p.gold,
-                      ),
-                      title: const Text(
-                        "নতুন শব্দ ও মাখরাজ যোগ",
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 14,
+                    if (getIt<QaidaProgressHiveDataSource>()
+                            .getActiveUserRoleSync() !=
+                        "teacher") ...[
+                      ListTile(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          side: BorderSide(color: p.border),
                         ),
+                        leading: Icon(
+                          FluentIcons.add_circle_24_regular,
+                          color: p.gold,
+                        ),
+                        title: Text(
+                          l10n.addNewWordAndMakhraj,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                          ),
+                        ),
+                        onTap: () {
+                          Navigator.of(ctx).pop();
+                          AddLessonItemSheet.show(
+                            context: context,
+                            trackId: lesson.trackId,
+                            lesson: liveLessonState.lesson ?? lesson,
+                          );
+                        },
                       ),
-                      onTap: () {
-                        Navigator.of(ctx).pop();
-                        AddLessonItemSheet.show(
-                          context: context,
-                          trackId: lesson.trackId,
-                          lesson: liveLessonState.lesson ?? lesson,
-                        );
-                      },
-                    ),
-                    const Gap(10),
+                      const Gap(10),
+                    ],
                     ListTile(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
@@ -779,8 +902,8 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                             ),
                       title: Text(
                         liveLessonState.isFullyDownloaded
-                            ? "অফলাইন অডিও প্রস্তুত"
-                            : "অধ্যায়ের অডিও ডাউনলোড",
+                            ? l10n.offlineAudioReady
+                            : l10n.downloadLessonAudio,
                         style: const TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
@@ -802,9 +925,9 @@ class _QaidaLessonViewState extends State<_QaidaLessonView> {
                         FluentIcons.whiteboard_24_regular,
                         color: p.emerald,
                       ),
-                      title: const Text(
-                        "ক্লাসরুম বোর্ড খুলুন",
-                        style: TextStyle(
+                      title: Text(
+                        l10n.openClassroomBoard,
+                        style: const TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
                         ),

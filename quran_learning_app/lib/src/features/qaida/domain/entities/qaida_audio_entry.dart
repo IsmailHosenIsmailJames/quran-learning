@@ -9,6 +9,8 @@ abstract class QaidaAudioEntry with _$QaidaAudioEntry {
   const factory QaidaAudioEntry({
     required String storageKey,
     required String url,
+    @Default("default") String reciterId,
+    @Default(false) bool isFallback,
     @Default(1) int version,
     int? durationMs,
     String? uploadedBy,

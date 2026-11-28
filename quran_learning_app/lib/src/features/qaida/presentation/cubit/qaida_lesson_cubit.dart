@@ -9,6 +9,7 @@ import "package:quran_learning/src/features/qaida/data/services/qaida_audio_engi
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/qaida_reciter.dart";
 import "package:quran_learning/src/features/qaida/domain/repositories/i_qaida_repository.dart";
 import "package:quran_learning/src/features/qaida/domain/usecases/download_qaida_lesson_usecase.dart";
 import "package:quran_learning/src/features/qaida/domain/usecases/save_lesson_progress_usecase.dart";
@@ -63,7 +64,11 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
     });
   }
 
-  Future<void> initLesson(QaidaLesson lesson) async {
+  Future<void> initLesson(
+    QaidaLesson lesson, {
+    String? overrideReciterId,
+    String? overrideReciterName,
+  }) async {
     emit(state.copyWith(lesson: lesson, isLoading: true));
     await _hiveDs.setLastLessonId(lesson.trackId, lesson.lessonId);
 
@@ -98,11 +103,33 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
     final practiceCounts =
         await _hiveDs.getLessonPracticeCounts(effectiveLesson.lessonId);
 
+    final overrides = await _hiveDs.getLessonReciterOverrides();
+    final globalReciterId = await _hiveDs.getSelectedReciterId();
+    final isOverride =
+        overrideReciterId == null && overrides.containsKey(effectiveLesson.lessonId);
+    final activeReciterId = overrideReciterId ??
+        overrides[effectiveLesson.lessonId] ??
+        globalReciterId;
+    final joinedReciter = _hiveDs.getJoinedReciterByIdSync(activeReciterId);
+    final fallbackToDefault = await _hiveDs.getFallbackToDefaultAudio();
+    final isOwnerRecording =
+        _hiveDs.getLinkedReciterIdSync() == activeReciterId;
+    final authToken =
+        isOwnerRecording ? _hiveDs.getCloudSessionTokenSync() : null;
+
     final manifest = await _manifestDs.getLessonManifest(
       effectiveLesson.lessonId,
       trackId: effectiveLesson.trackId,
+      reciterId: activeReciterId,
+      joinCode: joinedReciter?.joinCode,
+      authToken: authToken,
+      fallbackToDefault: !isOwnerRecording && fallbackToDefault,
     );
-    final isFullyCached = await _checkDownloadStatus(effectiveLesson, manifest);
+    final isFullyCached = await _checkDownloadStatus(
+      effectiveLesson,
+      manifest,
+      reciterId: activeReciterId,
+    );
 
     emit(
       state.copyWith(
@@ -116,21 +143,47 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
         practiceCounts: practiceCounts,
         manifest: manifest,
         isFullyDownloaded: isFullyCached,
+        activeReciterId: activeReciterId,
+        isLessonReciterOverride: isOverride,
+        activeReciterName: overrideReciterName ?? joinedReciter?.name,
       ),
     );
 
     await _audioEngine.setSpeed(speed);
 
+    _subscribeManifest(
+      effectiveLesson,
+      reciterId: activeReciterId,
+      joinCode: joinedReciter?.joinCode,
+      authToken: authToken,
+      fallbackToDefault: !isOwnerRecording && fallbackToDefault,
+    );
+  }
+
+  void _subscribeManifest(
+    QaidaLesson lesson, {
+    required String reciterId,
+    String? joinCode,
+    String? authToken,
+    required bool fallbackToDefault,
+  }) {
     _manifestSub?.cancel();
     _manifestSub = _manifestDs
         .watchLessonManifest(
-      effectiveLesson.lessonId,
-      trackId: effectiveLesson.trackId,
+      lesson.lessonId,
+      trackId: lesson.trackId,
+      reciterId: reciterId,
+      joinCode: joinCode,
+      authToken: authToken,
+      fallbackToDefault: fallbackToDefault,
     )
         .listen((newManifest) async {
       if (!isClosed) {
-        final isDownloaded =
-            await _checkDownloadStatus(effectiveLesson, newManifest);
+        final isDownloaded = await _checkDownloadStatus(
+          lesson,
+          newManifest,
+          reciterId: reciterId,
+        );
         emit(
           state.copyWith(
             manifest: newManifest,
@@ -141,15 +194,81 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
     });
   }
 
-  Future<void> refreshManifest() async {
+  Future<void> switchReciter({
+    required String reciterId,
+    required bool isOverride,
+    QaidaReciter? reciterMeta,
+  }) async {
     final lesson = state.lesson;
     if (lesson == null) return;
+    await _audioEngine.stop();
+
+    final joinedReciter = reciterMeta ?? _hiveDs.getJoinedReciterByIdSync(reciterId);
+    final fallbackToDefault = await _hiveDs.getFallbackToDefaultAudio();
+    final isOwnerRecording = _hiveDs.getLinkedReciterIdSync() == reciterId;
+    final authToken =
+        isOwnerRecording ? _hiveDs.getCloudSessionTokenSync() : null;
+
     final manifest = await _manifestDs.getLessonManifest(
       lesson.lessonId,
       trackId: lesson.trackId,
+      reciterId: reciterId,
+      joinCode: joinedReciter?.joinCode,
+      authToken: authToken,
+      fallbackToDefault: !isOwnerRecording && fallbackToDefault,
       forceRefresh: true,
     );
-    final isDownloaded = await _checkDownloadStatus(lesson, manifest);
+    final isDownloaded = await _checkDownloadStatus(
+      lesson,
+      manifest,
+      reciterId: reciterId,
+    );
+
+    if (!isClosed) {
+      emit(
+        state.copyWith(
+          activeReciterId: reciterId,
+          isLessonReciterOverride: isOverride,
+          activeReciterName: joinedReciter?.name,
+          manifest: manifest,
+          isFullyDownloaded: isDownloaded,
+        ),
+      );
+    }
+
+    _subscribeManifest(
+      lesson,
+      reciterId: reciterId,
+      joinCode: joinedReciter?.joinCode,
+      authToken: authToken,
+      fallbackToDefault: !isOwnerRecording && fallbackToDefault,
+    );
+  }
+
+  Future<void> refreshManifest() async {
+    final lesson = state.lesson;
+    if (lesson == null) return;
+    final reciterId = state.activeReciterId;
+    final joinedReciter = _hiveDs.getJoinedReciterByIdSync(reciterId);
+    final fallbackToDefault = await _hiveDs.getFallbackToDefaultAudio();
+    final isOwnerRecording = _hiveDs.getLinkedReciterIdSync() == reciterId;
+    final authToken =
+        isOwnerRecording ? _hiveDs.getCloudSessionTokenSync() : null;
+
+    final manifest = await _manifestDs.getLessonManifest(
+      lesson.lessonId,
+      trackId: lesson.trackId,
+      reciterId: reciterId,
+      joinCode: joinedReciter?.joinCode,
+      authToken: authToken,
+      fallbackToDefault: !isOwnerRecording && fallbackToDefault,
+      forceRefresh: true,
+    );
+    final isDownloaded = await _checkDownloadStatus(
+      lesson,
+      manifest,
+      reciterId: reciterId,
+    );
     if (!isClosed) {
       emit(
         state.copyWith(
@@ -225,14 +344,20 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
 
   Future<bool> _checkDownloadStatus(
     QaidaLesson lesson,
-    Map<String, QaidaAudioEntry> manifest,
-  ) {
+    Map<String, QaidaAudioEntry> manifest, {
+    String? reciterId,
+  }) {
     final itemIds = lesson.items.map((i) => i.itemId).toList();
     final versions = {for (final e in manifest.entries) e.key: e.value.version};
+    final itemReciterIds = {
+      for (final e in manifest.entries) e.key: e.value.reciterId,
+    };
     return _downloadQaidaLessonUseCase.isFullyDownloaded(
+      reciterId: reciterId ?? state.activeReciterId,
       lessonId: lesson.lessonId,
       itemIds: itemIds,
       versions: versions,
+      itemReciterIds: itemReciterIds,
     );
   }
 
@@ -272,6 +397,7 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
     });
 
     return _audioEngine.playItem(
+      reciterId: entry?.reciterId ?? state.activeReciterId,
       trackId: lesson.trackId,
       lessonId: lesson.lessonId,
       itemId: item.itemId,
@@ -298,13 +424,20 @@ class QaidaLessonCubit extends Cubit<QaidaLessonState> {
         for (final item in items)
           item.itemId: state.manifest[item.itemId]?.version ?? 1,
       };
+      final itemReciterIds = {
+        for (final item in items)
+          item.itemId:
+              state.manifest[item.itemId]?.reciterId ?? state.activeReciterId,
+      };
 
       _audioEngine.playLessonSequence(
+        defaultReciterId: state.activeReciterId,
         trackId: lesson.trackId,
         lessonId: lesson.lessonId,
         itemIds: itemIds,
         itemAudioUrls: itemAudioUrls,
         itemVersions: itemVersions,
+        itemReciterIds: itemReciterIds,
         onItemStarted: (_) {},
         onSequenceCompleted: () {
           if (!isClosed) {

@@ -24,7 +24,8 @@
         "ل",
         "ا"
       ],
-      "hintBn": "লামের মাথার সাথে আলিফ"
+      "hintBn": "লামের মাথার সাথে আলিফ",
+      "hintEn": "Head of Laam joined with Alif"
     },
     {
       "itemId": "noorani_l04_i02",
@@ -39,7 +40,8 @@
         "ب",
         "ا"
       ],
-      "hintBn": "নিচে ১ নুকতা বা + আলিফ"
+      "hintBn": "নিচে ১ নুকতা বা + আলিফ",
+      "hintEn": "Baa with 1 dot below + Alif"
     },
     {
       "itemId": "noorani_l04_i03",
@@ -54,7 +56,8 @@
         "ن",
         "ا"
       ],
-      "hintBn": "উপরে ১ নুকতা নূন + আলিফ"
+      "hintBn": "উপরে ১ নুকতা নূন + আলিফ",
+      "hintEn": "Noon with 1 dot above + Alif"
     },
     {
       "itemId": "noorani_l04_i04",
@@ -69,7 +72,8 @@
         "ي",
         "ا"
       ],
-      "hintBn": "নিচে ২ নুকতা ইয়া + আলিফ"
+      "hintBn": "নিচে ২ নুকতা ইয়া + আলিফ",
+      "hintEn": "Yaa with 2 dots below + Alif"
     },
     {
       "itemId": "noorani_l04_i05",
@@ -84,7 +88,8 @@
         "ت",
         "ا"
       ],
-      "hintBn": "উপরে ২ নুকতা তা + আলিফ"
+      "hintBn": "উপরে ২ নুকতা তা + আলিফ",
+      "hintEn": "Taa with 2 dots above + Alif"
     },
     {
       "itemId": "noorani_l04_i06",
@@ -99,7 +104,8 @@
         "ث",
         "ا"
       ],
-      "hintBn": "উপরে ৩ নুকতা ছা + আলিফ"
+      "hintBn": "উপরে ৩ নুকতা ছা + আলিফ",
+      "hintEn": "Thaa with 3 dots above + Alif"
     },
     {
       "itemId": "noorani_l04_i07",
@@ -114,7 +120,8 @@
         "ج",
         "ا"
       ],
-      "hintBn": "নিচে ১ নুকতা জীমের মাথা + আলিফ"
+      "hintBn": "নিচে ১ নুকতা জীমের মাথা + আলিফ",
+      "hintEn": "Head of Jeem with 1 dot below + Alif"
     },
     {
       "itemId": "noorani_l04_i08",
@@ -129,7 +136,8 @@
         "ح",
         "ا"
       ],
-      "hintBn": "নুকতাহীন হা-এর মাথা + আলিফ"
+      "hintBn": "নুকতাহীন হা-এর মাথা + আলিফ",
+      "hintEn": "Dotless head of Haa + Alif"
     },
     {
       "itemId": "noorani_l04_i09",
@@ -144,7 +152,8 @@
         "خ",
         "ا"
       ],
-      "hintBn": "উপরে ১ নুকতা মোটা খ-এর মাথা + আলিফ"
+      "hintBn": "উপরে ১ নুকতা মোটা খ-এর মাথা + আলিফ",
+      "hintEn": "Heavy head of Khaa with 1 dot above + Alif"
     },
     {
       "itemId": "noorani_l04_i10",
@@ -159,7 +168,8 @@
         "س",
         "ا"
       ],
-      "hintBn": "সীন-এর ৩ দাঁতের মাথা + আলিফ"
+      "hintBn": "সীন-এর ৩ দাঁতের মাথা + আলিফ",
+      "hintEn": "3-tooth head of Seen + Alif"
     },
     {
       "itemId": "noorani_l04_i11",
@@ -174,7 +184,8 @@
         "ص",
         "ا"
       ],
-      "hintBn": "ছোয়াদের গোল মাথা + আলিফ"
+      "hintBn": "ছোয়াদের গোল মাথা + আলিফ",
+      "hintEn": "Rounded head of Saad + Alif"
     },
     {
       "itemId": "noorani_l04_i12",
@@ -189,7 +200,8 @@
         "ط",
         "ا"
       ],
-      "hintBn": "ত্বোয়ার মাথা + আলিফ"
+      "hintBn": "ত্বোয়ার মাথা + আলিফ",
+      "hintEn": "Head of Twaa + Alif"
     },
     {
       "itemId": "noorani_l04_i13",
@@ -204,7 +216,8 @@
         "ع",
         "ا"
       ],
-      "hintBn": "আইনের বাঁকা মাথা + আলিফ"
+      "hintBn": "আইনের বাঁকা মাথা + আলিফ",
+      "hintEn": "Curved head of Ayn + Alif"
     },
     {
       "itemId": "noorani_l04_i14",
@@ -219,7 +232,8 @@
         "ك",
         "ا"
       ],
-      "hintBn": "কাফের বাঁকা মাথা + আলিফ"
+      "hintBn": "কাফের বাঁকা মাথা + আলিফ",
+      "hintEn": "Curved head of Kaaf + Alif"
     },
     {
       "itemId": "noorani_l04_i15",
@@ -234,7 +248,8 @@
         "ب",
         "و"
       ],
-      "hintBn": "এক দাঁতের নিচে ১ নুকতা বা + ওয়াও"
+      "hintBn": "এক দাঁতের নিচে ১ নুকতা বা + ওয়াও",
+      "hintEn": "One tooth with 1 dot below (Baa) + Waaw"
     },
     {
       "itemId": "noorani_l04_i16",
@@ -249,7 +264,8 @@
         "ج",
         "و"
       ],
-      "hintBn": "জীমের মাথা + ওয়াও"
+      "hintBn": "জীমের মাথা + ওয়াও",
+      "hintEn": "Head of Jeem + Waaw"
     },
     {
       "itemId": "noorani_l04_i17",
@@ -264,7 +280,8 @@
         "س",
         "و"
       ],
-      "hintBn": "সীনের ৩ দাঁত + ওয়াও"
+      "hintBn": "সীনের ৩ দাঁত + ওয়াও",
+      "hintEn": "3 teeth of Seen + Waaw"
     },
     {
       "itemId": "noorani_l04_i18",
@@ -279,7 +296,8 @@
         "ص",
         "و"
       ],
-      "hintBn": "ছোয়াদের মাথা + ওয়াও"
+      "hintBn": "ছোয়াদের মাথা + ওয়াও",
+      "hintEn": "Head of Saad + Waaw"
     },
     {
       "itemId": "noorani_l04_i19",
@@ -294,7 +312,8 @@
         "ف",
         "و"
       ],
-      "hintBn": "উপরে ১ নুকতা ফা + ওয়াও"
+      "hintBn": "উপরে ১ নুকতা ফা + ওয়াও",
+      "hintEn": "Faa with 1 dot above + Waaw"
     },
     {
       "itemId": "noorani_l04_i20",
@@ -309,7 +328,8 @@
         "ق",
         "و"
       ],
-      "hintBn": "উপরে ২ নুকতা ক্বফ + ওয়াও"
+      "hintBn": "উপরে ২ নুকতা ক্বফ + ওয়াও",
+      "hintEn": "Qaaf with 2 dots above + Waaw"
     },
     {
       "itemId": "noorani_l04_i21",
@@ -324,7 +344,8 @@
         "ب",
         "ي"
       ],
-      "hintBn": "বা + খাঁটি ইয়া"
+      "hintBn": "বা + খাঁটি ইয়া",
+      "hintEn": "Baa + pure Yaa"
     },
     {
       "itemId": "noorani_l04_i22",
@@ -339,7 +360,8 @@
         "ح",
         "ي"
       ],
-      "hintBn": "নুকতাহীন হা + ইয়া"
+      "hintBn": "নুকতাহীন হা + ইয়া",
+      "hintEn": "Dotless Haa + Yaa"
     },
     {
       "itemId": "noorani_l04_i23",
@@ -354,7 +376,8 @@
         "س",
         "ي"
       ],
-      "hintBn": "সীন + ইয়া"
+      "hintBn": "সীন + ইয়া",
+      "hintEn": "Seen + Yaa"
     },
     {
       "itemId": "noorani_l04_i24",
@@ -369,7 +392,8 @@
         "ع",
         "ي"
       ],
-      "hintBn": "আইনের মাথা + ইয়া"
+      "hintBn": "আইনের মাথা + ইয়া",
+      "hintEn": "Head of Ayn + Yaa"
     },
     {
       "itemId": "noorani_l04_i25",
@@ -384,7 +408,8 @@
         "ك",
         "ي"
       ],
-      "hintBn": "কাফের মাথা + ইয়া"
+      "hintBn": "কাফের মাথা + ইয়া",
+      "hintEn": "Head of Kaaf + Yaa"
     },
     {
       "itemId": "noorani_l04_i26",
@@ -399,7 +424,8 @@
         "ه",
         "ي"
       ],
-      "hintBn": "গোল হা-এর মাথা + ইয়া"
+      "hintBn": "গোল হা-এর মাথা + ইয়া",
+      "hintEn": "Head of round Haa + Yaa"
     },
     {
       "itemId": "noorani_l04_i27",
@@ -415,7 +441,8 @@
         "ن",
         "ن"
       ],
-      "hintBn": "নিচে ১ নুকতা বা, উপরে ১ নুকতা নূন, শেষে গোল নূন"
+      "hintBn": "নিচে ১ নুকতা বা, উপরে ১ নুকতা নূন, শেষে গোল নূন",
+      "hintEn": "Baa (1 dot below), Noon (1 dot above), ending with round Noon"
     },
     {
       "itemId": "noorani_l04_i28",
@@ -431,7 +458,8 @@
         "ي",
         "ن"
       ],
-      "hintBn": "উপরে ২ নুকতা তা, নিচে ২ নুকতা ইয়া, শেষে নূন"
+      "hintBn": "উপরে ২ নুকতা তা, নিচে ২ নুকতা ইয়া, শেষে নূন",
+      "hintEn": "Taa (2 dots above), Yaa (2 dots below), ending with Noon"
     },
     {
       "itemId": "noorani_l04_i29",
@@ -447,7 +475,8 @@
         "ت",
         "ن"
       ],
-      "hintBn": "নিচে ২ নুকতা ইয়া, উপরে ২ নুকতা তা, শেষে নূন"
+      "hintBn": "নিচে ২ নুকতা ইয়া, উপরে ২ নুকতা তা, শেষে নূন",
+      "hintEn": "Yaa (2 dots below), Taa (2 dots above), ending with Noon"
     },
     {
       "itemId": "noorani_l04_i30",
@@ -463,7 +492,8 @@
         "ث",
         "ن"
       ],
-      "hintBn": "উপরে ৩ নুকতা ছা, ছা, শেষে নূন"
+      "hintBn": "উপরে ৩ নুকতা ছা, ছা, শেষে নূন",
+      "hintEn": "Thaa (3 dots above), Thaa, ending with Noon"
     },
     {
       "itemId": "noorani_l04_i31",
@@ -479,7 +509,8 @@
         "ج",
         "ج"
       ],
-      "hintBn": "নুকতাহীন হা + নিচে ১ নুকতা জীম + জীম"
+      "hintBn": "নুকতাহীন হা + নিচে ১ নুকতা জীম + জীম",
+      "hintEn": "Dotless Haa + Jeem (1 dot below) + Jeem"
     },
     {
       "itemId": "noorani_l04_i32",
@@ -495,7 +526,8 @@
         "ح",
         "ت"
       ],
-      "hintBn": "তা + নুকতাহীন হা + তা"
+      "hintBn": "তা + নুকতাহীন হা + তা",
+      "hintEn": "Taa + dotless Haa + Taa"
     },
     {
       "itemId": "noorani_l04_i33",
@@ -511,7 +543,8 @@
         "ج",
         "د"
       ],
-      "hintBn": "ইয়া + জীম + দাল"
+      "hintBn": "ইয়া + জীম + দাল",
+      "hintEn": "Yaa + Jeem + Daal"
     },
     {
       "itemId": "noorani_l04_i34",
@@ -527,7 +560,8 @@
         "ح",
         "ث"
       ],
-      "hintBn": "বা + হা + ছা"
+      "hintBn": "বা + হা + ছা",
+      "hintEn": "Baa + Haa + Thaa"
     },
     {
       "itemId": "noorani_l04_i35",
@@ -543,7 +577,8 @@
         "ح",
         "ب"
       ],
-      "hintBn": "ইয়া + হা + বা"
+      "hintBn": "ইয়া + হা + বা",
+      "hintEn": "Yaa + Haa + Baa"
     },
     {
       "itemId": "noorani_l04_i36",
@@ -559,7 +594,8 @@
         "ه",
         "م"
       ],
-      "hintBn": "বা + মধ্যের হা + মীম"
+      "hintBn": "বা + মধ্যের হা + মীম",
+      "hintEn": "Baa + medial Haa + Meem"
     },
     {
       "itemId": "noorani_l04_i37",
@@ -576,7 +612,8 @@
         "ي",
         "ف"
       ],
-      "hintBn": "লাম + ত্বোয়া + ইয়া + ফা"
+      "hintBn": "লাম + ত্বোয়া + ইয়া + ফা",
+      "hintEn": "Laam + Twaa + Yaa + Faa"
     },
     {
       "itemId": "noorani_l04_i38",
@@ -592,7 +629,8 @@
         "ل",
         "م"
       ],
-      "hintBn": "ক্বফ + লাম + মীম"
+      "hintBn": "ক্বফ + লাম + মীম",
+      "hintEn": "Qaaf + Laam + Meem"
     },
     {
       "itemId": "noorani_l04_i39",
@@ -608,7 +646,8 @@
         "ف",
         "س"
       ],
-      "hintBn": "নূন + ফা + সীন"
+      "hintBn": "নূন + ফা + সীন",
+      "hintEn": "Noon + Faa + Seen"
     },
     {
       "itemId": "noorani_l04_i40",
@@ -624,7 +663,8 @@
         "س",
         "ب"
       ],
-      "hintBn": "কাফ + সীন + বা"
+      "hintBn": "কাফ + সীন + বা",
+      "hintEn": "Kaaf + Seen + Baa"
     },
     {
       "itemId": "noorani_l04_i41",
@@ -641,7 +681,8 @@
         "ل",
         "ك"
       ],
-      "hintBn": "লাম + মধ্যের আইন + লাম + শেষের কাফ"
+      "hintBn": "লাম + মধ্যের আইন + লাম + শেষের কাফ",
+      "hintEn": "Laam + medial Ayn + Laam + final Kaaf"
     },
     {
       "itemId": "noorani_l04_i42",
@@ -658,7 +699,8 @@
         "ل",
         "ن"
       ],
-      "hintBn": "জীম + মধ্যের আইন + লাম + নূন"
+      "hintBn": "জীম + মধ্যের আইন + লাম + নূন",
+      "hintEn": "Jeem + medial Ayn + Laam + Noon"
     },
     {
       "itemId": "noorani_l04_i43",
@@ -675,7 +717,8 @@
         "م",
         "ت"
       ],
-      "hintBn": "নূন + আইন + মীম + তা"
+      "hintBn": "নূন + আইন + মীম + তা",
+      "hintEn": "Noon + Ayn + Meem + Taa"
     },
     {
       "itemId": "noorani_l04_i44",
@@ -693,7 +736,8 @@
         "ح",
         "ن"
       ],
-      "hintBn": "মীম + মীম + তা + হা + নূন"
+      "hintBn": "মীম + মীম + তা + হা + নূন",
+      "hintEn": "Meem + Meem + Taa + Haa + Noon"
     },
     {
       "itemId": "noorani_l04_i45",
@@ -711,7 +755,8 @@
         "ل",
         "ب"
       ],
-      "hintBn": "ইয়া + নূন + ক্বফ + লাম + বা"
+      "hintBn": "ইয়া + নূন + ক্বফ + লাম + বা",
+      "hintEn": "Yaa + Noon + Qaaf + Laam + Baa"
     },
     {
       "itemId": "noorani_l04_i46",
@@ -729,7 +774,8 @@
         "ف",
         "ى"
       ],
-      "hintBn": "মীম + ছোয়াদ + ত্বোয়া + ফা + ইয়া"
+      "hintBn": "মীম + ছোয়াদ + ত্বোয়া + ফা + ইয়া",
+      "hintEn": "Meem + Saad + Twaa + Faa + Yaa"
     },
     {
       "itemId": "noorani_l04_i47",
@@ -748,7 +794,8 @@
         "ف",
         "ر"
       ],
-      "hintBn": "৬টি যুক্ত হরফ মাথা ও নুকতা দেখে চিনুন"
+      "hintBn": "৬টি যুক্ত হরফ মাথা ও নুকতা দেখে চিনুন",
+      "hintEn": "Identify the 6 joined letters by their heads and dots (Nuqtah)"
     },
     {
       "itemId": "noorani_l04_i48",
@@ -769,7 +816,8 @@
         "ه",
         "م"
       ],
-      "hintBn": "৮ হরফের যুক্তাক্ষর — ডান থেকে প্রতিটি হরফ পৃথক করে পড়ুন"
+      "hintBn": "৮ হরফের যুক্তাক্ষর — ডান থেকে প্রতিটি হরফ পৃথক করে পড়ুন",
+      "hintEn": "8-letter joined form — identify and read each letter separately from right to left"
     }
   ]
 }

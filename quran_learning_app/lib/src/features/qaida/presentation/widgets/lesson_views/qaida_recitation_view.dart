@@ -1,6 +1,8 @@
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:material_ui/material_ui.dart";
 import "package:gap/gap.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
@@ -19,28 +21,10 @@ class QaidaRecitationView extends StatefulWidget {
 class _QaidaRecitationViewState extends State<QaidaRecitationView> {
   String _selectedCategory = "all";
 
-  static const Map<String, String> _categoryLabels = {
-    "salah_dua": "সালাতের দু'আ",
-    "tashahhud_darood": "তাশাহহুদ ও দরূদ",
-    "dua_masura_qunoot": "মা'ছূরাহ ও কুনূত",
-    "fatihah": "সূরা আল-ফাতিহা",
-    "naas": "সূরা আন-নাস",
-    "falaq": "সূরা আল-ফালাক্ব",
-    "ikhlas": "সূরা আল-ইখলাস",
-    "lahab": "সূরা আল-লাহাব",
-    "nasr": "সূরা আন-নাসর",
-    "kafirun": "সূরা আল-কাফিরূন",
-    "kawsar": "সূরা আল-কাওছার",
-    "maun": "সূরা আল-মা'ঊন",
-    "quraish": "সূরা কুরাইশ",
-    "feel": "সূরা আল-ফীল",
-    "verse_waqf": "আয়াত ও ওয়াকফ",
-    "dua_quranic": "কুরআনী দু'আ",
-  };
-
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final state = widget.config.state;
     final arabicFont = qaidaArabicFontFamily(state.scriptType);
     final baseItems = widget.config.visibleItems;
@@ -56,14 +40,13 @@ class _QaidaRecitationViewState extends State<QaidaRecitationView> {
         ? <({String id, String label, Color? accent})>[
             (
               id: "all",
-              label:
-                  "সকল (${BanglaNumeralHelper.toBanglaDigits(baseItems.length)})",
+              label: l10n.allCount(baseItems.length),
               accent: p.emerald,
             ),
             for (final cat in seen)
               (
                 id: cat,
-                label: _categoryLabels[cat] ?? cat,
+                label: l10n.lessonCategoryLabel(cat),
                 accent: p.emerald,
               ),
           ]
@@ -93,8 +76,8 @@ class _QaidaRecitationViewState extends State<QaidaRecitationView> {
             child: Center(
               child: Text(
                 widget.config.showMissingOnly
-                    ? "এই ফিল্টারে কোনো অডিও বাকি নেই!"
-                    : "কোনো আয়াত পাওয়া যায়নি",
+                    ? l10n.noMissingAudioInFilter
+                    : l10n.noAyahsFound,
                 style: TextStyle(color: p.mutedInk),
               ),
             ),
@@ -110,8 +93,10 @@ class _QaidaRecitationViewState extends State<QaidaRecitationView> {
                     final isActive = state.activePlayingItemId == item.itemId;
                     final hasAudio = state.manifest[item.itemId]?.url != null;
                     final catLabel = item.vowelCategory != null
-                        ? _categoryLabels[item.vowelCategory]
+                        ? l10n.lessonCategoryLabel(item.vowelCategory!)
                         : null;
+                    final translit = item.localizedTransliteration(l10n);
+                    final hint = item.localizedHint(l10n);
 
                     return MushafCard(
                       isActive: isActive,
@@ -161,7 +146,9 @@ class _QaidaRecitationViewState extends State<QaidaRecitationView> {
                                       ),
                                       const Gap(4),
                                       Text(
-                                        hasAudio ? "অডিও প্রস্তুত" : "রেকর্ড নেই",
+                                        hasAudio
+                                            ? l10n.audioReady
+                                            : l10n.noRecording,
                                         style: TextStyle(
                                           fontSize: 10.5,
                                           fontWeight: FontWeight.w700,
@@ -194,10 +181,11 @@ class _QaidaRecitationViewState extends State<QaidaRecitationView> {
                               color: isActive ? p.emerald : p.ink,
                             ),
                           ),
-                          if (state.showTransliteration) ...[
+                          if (state.showTransliteration &&
+                              translit.isNotEmpty) ...[
                             const Gap(10),
                             Text(
-                              item.transliterationBn,
+                              translit,
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
@@ -206,8 +194,7 @@ class _QaidaRecitationViewState extends State<QaidaRecitationView> {
                               ),
                             ),
                           ],
-                          if (item.hintBn != null &&
-                              item.hintBn!.isNotEmpty) ...[
+                          if (hint != null && hint.isNotEmpty) ...[
                             const Gap(6),
                             Container(
                               padding: const EdgeInsets.symmetric(
@@ -219,7 +206,7 @@ class _QaidaRecitationViewState extends State<QaidaRecitationView> {
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
-                                item.hintBn!,
+                                hint,
                                 style: TextStyle(
                                   fontSize: 11.5,
                                   height: 1.35,

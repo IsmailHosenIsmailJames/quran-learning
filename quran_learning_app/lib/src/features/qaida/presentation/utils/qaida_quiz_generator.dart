@@ -1,5 +1,7 @@
 import "dart:math";
 
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
@@ -50,60 +52,61 @@ class QaidaQuizGenerator {
     "ي",
   ];
 
-  static const Map<String, String> _ruleLabelsBn = {
-    "izhar": "ইযহার (স্পষ্ট উচ্চারণ)",
-    "izhar_mutlaq": "ইযহারে মুতলাক্ব",
-    "idgham": "ইদগাম (মিলিয়ে পড়া)",
-    "idgham_ghunnah": "ইদগাম বাগুন্নাহ",
-    "idgham_no_ghunnah": "ইদগাম বেলাগুন্নাহ",
-    "iqlab": "ইক্বলাব (মীমে রূপান্তর)",
-    "ikhfa": "ইখফা (গোপন গুন্নাহ)",
-    "ikhfa_shafawi": "ইখফায়ে শাফাবী",
-    "idgham_shafawi": "ইদগামে শাফাবী",
-    "izhar_shafawi": "ইযহারে শাফাবী",
-    "qalqalah": "ক্বলক্বলাহ (প্রতিধ্বনি)",
-    "heavy": "মোটা হরফ (ইস্তিলা)",
-    "ghunnah": "গুন্নাহ (নাসিকা ধ্বনি)",
-    "wajib_ghunnah": "ওয়াজিব গুন্নাহ",
-    "madd_1": "১ আলিফ মাদ",
-    "madd_3": "৩ আলিফ মাদ",
-    "madd_4": "৪ আলিফ মাদ",
-    "1_alif": "১ আলিফ মাদ",
-    "3_alif": "৩ আলিফ মাদ",
-    "4_alif": "৪ আলিফ মাদ",
-    "madd_letter": "মাদের হরফ",
-    "khara_harakat": "খাড়া হরকত",
-    "leen_letter": "লীনের হরফ",
-    "pur": "‘র’ পুর (মোটা)",
-    "bareeq": "‘র’ বারিক (চিকন)",
-    "lam_allah_pur": "আল্লাহ শব্দের লাম (মোটা)",
-    "lam_allah_bareeq": "আল্লাহ শব্দের লাম (চিকন)",
-    "shamsiyyah_rule": "শামসিয়্যাহ নিয়ম",
-    "fathah": "যবর ( َ )",
-    "kasrah": "যের ( ِ )",
-    "dammah": "পেশ ( ُ )",
-    "fathatain": "দুই যবর ( ً )",
-    "kasratain": "দুই যের ( ٍ )",
-    "dammatain": "দুই পেশ ( ٌ )",
-    "normal_jazm": "সাকিন / জযম ( ْ )",
-    "normal_tashdid": "তাশদীদ ( ّ )",
-    "imalah": "ইমালাহ",
-    "muqattaat": "হরুফে মুকাত্তাআত",
-    "sukoon_transform": "সুকূন রূপান্তর (ওয়াকফ)",
-    "taa_to_haa": "গোল-তা ‘হ্’ সাকিন",
-    "two_fathah_stretch": "দুই যবরে ১-আলিফ ওয়াকফ",
-    "symbol": "কুরআনী ওয়াকফ সংকেত",
-    "rasmul_khat": "রসমুল খত (লিখনরীতি)",
+  static const Set<String> _knownRuleKeys = {
+    "izhar",
+    "izhar_mutlaq",
+    "idgham",
+    "idgham_ghunnah",
+    "idgham_no_ghunnah",
+    "iqlab",
+    "ikhfa",
+    "ikhfa_shafawi",
+    "idgham_shafawi",
+    "izhar_shafawi",
+    "qalqalah",
+    "heavy",
+    "ghunnah",
+    "wajib_ghunnah",
+    "madd_1",
+    "madd_3",
+    "madd_4",
+    "1_alif",
+    "3_alif",
+    "4_alif",
+    "madd_letter",
+    "khara_harakat",
+    "leen_letter",
+    "pur",
+    "bareeq",
+    "lam_allah_pur",
+    "lam_allah_bareeq",
+    "shamsiyyah_rule",
+    "fathah",
+    "kasrah",
+    "dammah",
+    "fathatain",
+    "kasratain",
+    "dammatain",
+    "normal_jazm",
+    "normal_tashdid",
+    "imalah",
+    "muqattaat",
+    "sukoon_transform",
+    "taa_to_haa",
+    "two_fathah_stretch",
+    "symbol",
+    "rasmul_khat",
   };
 
-  static String? ruleLabelForItem(QaidaItem item) {
+  static String? ruleLabelForItem(QaidaItem item, {AppStrings? l10n}) {
+    final s = l10n ?? AppStrings.current;
     if (item.tajweedTag != "none" &&
-        _ruleLabelsBn.containsKey(item.tajweedTag)) {
-      return _ruleLabelsBn[item.tajweedTag];
+        _knownRuleKeys.contains(item.tajweedTag)) {
+      return s.tajweedRuleLabel(item.tajweedTag);
     }
     if (item.vowelCategory != null &&
-        _ruleLabelsBn.containsKey(item.vowelCategory)) {
-      return _ruleLabelsBn[item.vowelCategory];
+        _knownRuleKeys.contains(item.vowelCategory)) {
+      return s.tajweedRuleLabel(item.vowelCategory!);
     }
     return null;
   }
@@ -227,21 +230,25 @@ class QaidaQuizGenerator {
     return result;
   }
 
-  /// Concise Bangla Micro-Ustad explanation displayed after answering.
-  static String buildExplanation(QaidaItem item) {
+  /// Concise Micro-Ustad explanation displayed after answering.
+  static String buildExplanation(QaidaItem item, {AppStrings? l10n}) {
+    final s = l10n ?? AppStrings.current;
     final parts = <String>[];
-    if (item.transliterationBn.isNotEmpty) {
-      parts.add("উচ্চারণ: ${item.transliterationBn}");
+    final translit = item.localizedTransliteration(s);
+    if (translit.isNotEmpty) {
+      parts.add(s.expPronunciation(translit));
     }
-    final rule = ruleLabelForItem(item);
+    final rule = ruleLabelForItem(item, l10n: s);
     if (rule != null) {
-      parts.add("নিয়ম: $rule");
+      parts.add(s.expRule(rule));
     }
-    if (item.makhraj != null && item.makhraj!.titleBn.isNotEmpty) {
-      parts.add("মাখরাজ: ${item.makhraj!.titleBn}");
+    final makhrajTitle = item.makhraj?.localizedTitle(s) ?? "";
+    if (makhrajTitle.isNotEmpty) {
+      parts.add(s.expMakhraj(makhrajTitle));
     }
-    if (item.hintBn != null && item.hintBn!.trim().isNotEmpty) {
-      parts.add(item.hintBn!.trim());
+    final hint = item.localizedHint(s);
+    if (hint != null && hint.trim().isNotEmpty) {
+      parts.add(hint.trim());
     }
     return parts.join(" • ");
   }
@@ -254,8 +261,10 @@ class QaidaQuizGenerator {
     Set<String> priorWeakIds = const {},
     Set<String> priorMasteredIds = const {},
     bool isRetryRound = false,
+    AppStrings? l10n,
     Random? random,
   }) {
+    final s = l10n ?? AppStrings.current;
     final rng = random ?? Random();
     List<QaidaItem> eligibleItems = List<QaidaItem>.from(targetPool);
 
@@ -293,6 +302,7 @@ class QaidaQuizGenerator {
             allItems: eligibleItems,
             manifest: manifest,
             preferAudio: true,
+            l10n: s,
             rng: rng,
           );
           if (matchQ != null) {
@@ -306,6 +316,7 @@ class QaidaQuizGenerator {
             target: t,
             allItems: eligibleItems,
             manifest: manifest,
+            l10n: s,
             rng: rng,
           );
           if (audioOptsQ != null) {
@@ -318,8 +329,9 @@ class QaidaQuizGenerator {
             target: t,
             allItems: eligibleItems,
             manifest: manifest,
-            useRuleClaim: _distinctRuleCount(lesson.items) >= 2,
+            useRuleClaim: _distinctRuleCount(lesson.items, s) >= 2,
             preferAudio: true,
+            l10n: s,
             rng: rng,
           );
           if (tfQ != null) {
@@ -333,6 +345,7 @@ class QaidaQuizGenerator {
             allItems: lesson.items,
             manifest: manifest,
             isAudioPrompt: true,
+            l10n: s,
             rng: rng,
           ),
         );
@@ -347,6 +360,7 @@ class QaidaQuizGenerator {
               target: t,
               allItems: lesson.items,
               manifest: manifest,
+              l10n: s,
               rng: rng,
             ),
           )
@@ -362,7 +376,8 @@ class QaidaQuizGenerator {
             target: t,
             allItems: lesson.items,
             manifest: manifest,
-            preferRule: _distinctRuleCount(lesson.items) >= 3,
+            preferRule: _distinctRuleCount(lesson.items, s) >= 3,
+            l10n: s,
             rng: rng,
           );
           if (meaningQ != null) {
@@ -376,6 +391,7 @@ class QaidaQuizGenerator {
             allItems: lesson.items,
             manifest: manifest,
             isAudioPrompt: false,
+            l10n: s,
             rng: rng,
           ),
         );
@@ -384,7 +400,7 @@ class QaidaQuizGenerator {
     }
 
     // Smart Mix (default)
-    final distinctRuleCount = _distinctRuleCount(lesson.items);
+    final distinctRuleCount = _distinctRuleCount(lesson.items, s);
     final hasAnyAudio = eligibleItems.any((i) => manifest.containsKey(i.itemId));
     final result = <QaidaQuizQuestion>[];
     bool addedMatchPairs = false;
@@ -401,6 +417,7 @@ class QaidaQuizGenerator {
           allItems: eligibleItems,
           manifest: manifest,
           preferAudio: hasAnyAudio,
+          l10n: s,
           rng: rng,
         );
         if (matchQ != null) {
@@ -421,6 +438,7 @@ class QaidaQuizGenerator {
             target: t,
             allItems: lesson.items,
             manifest: manifest,
+            l10n: s,
             rng: rng,
           ),
         );
@@ -433,6 +451,7 @@ class QaidaQuizGenerator {
           target: t,
           allItems: lesson.items,
           manifest: manifest,
+          l10n: s,
           rng: rng,
         );
         if (audioOptsQ != null) {
@@ -448,6 +467,7 @@ class QaidaQuizGenerator {
           allItems: lesson.items,
           manifest: manifest,
           preferRule: distinctRuleCount >= 3,
+          l10n: s,
           rng: rng,
         );
         if (meaningQ != null) {
@@ -464,6 +484,7 @@ class QaidaQuizGenerator {
           manifest: manifest,
           useRuleClaim: distinctRuleCount >= 2,
           preferAudio: hasAnyAudio,
+          l10n: s,
           rng: rng,
         );
         if (tfQ != null) {
@@ -481,6 +502,7 @@ class QaidaQuizGenerator {
           allItems: lesson.items,
           manifest: manifest,
           isAudioPrompt: useAudio,
+          l10n: s,
           rng: rng,
         ),
       );
@@ -489,10 +511,10 @@ class QaidaQuizGenerator {
     return result;
   }
 
-  static int _distinctRuleCount(List<QaidaItem> items) {
+  static int _distinctRuleCount(List<QaidaItem> items, AppStrings l10n) {
     final labels = <String>{};
     for (final item in items) {
-      final label = ruleLabelForItem(item);
+      final label = ruleLabelForItem(item, l10n: l10n);
       if (label != null) labels.add(label);
     }
     return labels.length;
@@ -503,6 +525,7 @@ class QaidaQuizGenerator {
     required List<QaidaItem> allItems,
     required Map<String, QaidaAudioEntry> manifest,
     required bool isAudioPrompt,
+    required AppStrings l10n,
     required Random rng,
   }) {
     final distractors = pickSmartDistractors(
@@ -517,13 +540,13 @@ class QaidaQuizGenerator {
       targetItem: target,
       format: QaidaQuestionFormat.pickArabic,
       prompt: isAudioPrompt
-          ? "উচ্চারণটি শুনে সঠিক হরফ বা শব্দ নির্বাচন করুন"
-          : "নিচের কোনটি '${target.transliterationBn}' উচ্চারণের সঠিক রূপ?",
+          ? l10n.quizPromptPickArabicAudio
+          : l10n.quizPromptPickArabicVisual(target.localizedTransliteration(l10n)),
       audioUrl: manifest[target.itemId]?.url,
       options: options,
       correctItemId: target.itemId,
       isAudioPrompt: isAudioPrompt,
-      explanationBn: buildExplanation(target),
+      explanationBn: buildExplanation(target, l10n: l10n),
     );
   }
 
@@ -531,6 +554,7 @@ class QaidaQuizGenerator {
     required QaidaItem target,
     required List<QaidaItem> allItems,
     required Map<String, QaidaAudioEntry> manifest,
+    required AppStrings l10n,
     required Random rng,
   }) {
     final distractors = pickSmartDistractors(
@@ -538,7 +562,7 @@ class QaidaQuizGenerator {
       allItems: allItems.where((i) => i.makhraj != null).toList(),
       count: 3,
       uniqueLabelOnly: true,
-      labelExtractor: (i) => i.makhraj?.titleBn ?? "",
+      labelExtractor: (i) => i.makhraj?.localizedTitle(l10n) ?? "",
       random: rng,
     );
     final options = [target, ...distractors]..shuffle(rng);
@@ -546,15 +570,19 @@ class QaidaQuizGenerator {
     return QaidaQuizQuestion(
       targetItem: target,
       format: QaidaQuestionFormat.pickMeaningOrRule,
-      prompt: "এই হরফটির সঠিক মাখরাজ (উচ্চারণের স্থান) কোনটি?",
+      prompt: l10n.quizPromptMakhraj,
       audioUrl: manifest[target.itemId]?.url,
       options: options,
       optionLabels: options
-          .map((o) => o.makhraj?.titleBn ?? o.transliterationBn)
+          .map(
+            (o) =>
+                o.makhraj?.localizedTitle(l10n) ??
+                o.localizedTransliteration(l10n),
+          )
           .toList(),
       correctItemId: target.itemId,
       optionsShowMakhraj: true,
-      explanationBn: buildExplanation(target),
+      explanationBn: buildExplanation(target, l10n: l10n),
     );
   }
 
@@ -563,15 +591,16 @@ class QaidaQuizGenerator {
     required List<QaidaItem> allItems,
     required Map<String, QaidaAudioEntry> manifest,
     required bool preferRule,
+    required AppStrings l10n,
     required Random rng,
   }) {
-    if (preferRule && ruleLabelForItem(target) != null) {
+    if (preferRule && ruleLabelForItem(target, l10n: l10n) != null) {
       final distractors = pickSmartDistractors(
         target: target,
         allItems: allItems,
         count: 3,
         uniqueLabelOnly: true,
-        labelExtractor: (i) => ruleLabelForItem(i) ?? "",
+        labelExtractor: (i) => ruleLabelForItem(i, l10n: l10n) ?? "",
         random: rng,
       );
       if (distractors.length >= 2) {
@@ -579,24 +608,29 @@ class QaidaQuizGenerator {
         return QaidaQuizQuestion(
           targetItem: target,
           format: QaidaQuestionFormat.pickMeaningOrRule,
-          prompt: "এই অংশটিতে কোন তাজবীদ বা নিয়মটি প্রযোজ্য?",
+          prompt: l10n.quizPromptTajweedRule,
           audioUrl: manifest[target.itemId]?.url,
           options: options,
-          optionLabels:
-              options.map((o) => ruleLabelForItem(o) ?? o.transliterationBn).toList(),
+          optionLabels: options
+              .map(
+                (o) =>
+                    ruleLabelForItem(o, l10n: l10n) ??
+                    o.localizedTransliteration(l10n),
+              )
+              .toList(),
           correctItemId: target.itemId,
-          explanationBn: buildExplanation(target),
+          explanationBn: buildExplanation(target, l10n: l10n),
         );
       }
     }
 
-    if (target.transliterationBn.isEmpty) return null;
+    if (target.localizedTransliteration(l10n).isEmpty) return null;
     final distractors = pickSmartDistractors(
       target: target,
       allItems: allItems,
       count: 3,
       uniqueLabelOnly: true,
-      labelExtractor: (i) => i.transliterationBn.trim(),
+      labelExtractor: (i) => i.localizedTransliteration(l10n).trim(),
       random: rng,
     );
     if (distractors.length < 2) return null;
@@ -605,12 +639,13 @@ class QaidaQuizGenerator {
     return QaidaQuizQuestion(
       targetItem: target,
       format: QaidaQuestionFormat.pickMeaningOrRule,
-      prompt: "এই আরবি অংশটির সঠিক উচ্চারণ কোনটি?",
+      prompt: l10n.quizPromptPronunciation,
       audioUrl: manifest[target.itemId]?.url,
       options: options,
-      optionLabels: options.map((o) => o.transliterationBn).toList(),
+      optionLabels:
+          options.map((o) => o.localizedTransliteration(l10n)).toList(),
       correctItemId: target.itemId,
-      explanationBn: buildExplanation(target),
+      explanationBn: buildExplanation(target, l10n: l10n),
     );
   }
 
@@ -618,6 +653,7 @@ class QaidaQuizGenerator {
     required QaidaItem target,
     required List<QaidaItem> allItems,
     required Map<String, QaidaAudioEntry> manifest,
+    required AppStrings l10n,
     required Random rng,
   }) {
     final expected = List<String>.from(target.breakdownComponents ?? const []);
@@ -645,13 +681,13 @@ class QaidaQuizGenerator {
     return QaidaQuizQuestion(
       targetItem: target,
       format: QaidaQuestionFormat.assembleLetters,
-      prompt: "যুক্ত শব্দটি ডান-থেকে-বামে কোন হরফগুলো দিয়ে গঠিত? ক্রমানুসারে ট্যাপ করুন",
+      prompt: l10n.quizPromptAssemble,
       audioUrl: manifest[target.itemId]?.url,
       options: const [],
       correctItemId: target.itemId,
       expectedSequence: expected,
       assemblyBank: bank,
-      explanationBn: buildExplanation(target),
+      explanationBn: buildExplanation(target, l10n: l10n),
     );
   }
 
@@ -659,6 +695,7 @@ class QaidaQuizGenerator {
     required QaidaItem target,
     required List<QaidaItem> allItems,
     required Map<String, QaidaAudioEntry> manifest,
+    required AppStrings l10n,
     required Random rng,
   }) {
     if (!manifest.containsKey(target.itemId)) return null;
@@ -676,11 +713,11 @@ class QaidaQuizGenerator {
     return QaidaQuizQuestion(
       targetItem: target,
       format: QaidaQuestionFormat.pickAudio,
-      prompt: "কোন কণ্ঠটি উপরের আরবিটির সঠিক উচ্চারণ? শুনে নির্বাচন করুন",
+      prompt: l10n.quizPromptPickAudio,
       audioUrl: manifest[target.itemId]?.url,
       options: options,
       correctItemId: target.itemId,
-      explanationBn: buildExplanation(target),
+      explanationBn: buildExplanation(target, l10n: l10n),
     );
   }
 
@@ -690,6 +727,7 @@ class QaidaQuizGenerator {
     required Map<String, QaidaAudioEntry> manifest,
     required bool useRuleClaim,
     bool preferAudio = false,
+    required AppStrings l10n,
     required Random rng,
   }) {
     final isTrueClaim = rng.nextBool();
@@ -706,53 +744,58 @@ class QaidaQuizGenerator {
           return QaidaQuizQuestion(
             targetItem: target,
             format: QaidaQuestionFormat.trueFalse,
-            prompt: "কণ্ঠটি শুনে বলুন — এটি কি উপরের আরবিটির সঠিক উচ্চারণ?",
+            prompt: l10n.quizPromptAudioTF,
             audioUrl: manifest[target.itemId]?.url,
             promptAudioItemId: target.itemId,
             promptAudioItem: target,
             options: const [],
             correctItemId: target.itemId,
             isAudioPrompt: true,
-            trueFalseClaimText: "শোনা কণ্ঠটি কি উপরের আরবির সাথে মিলেছে?",
+            trueFalseClaimText: l10n.quizClaimAudioMatch,
             trueFalseClaimIsTrue: true,
-            explanationBn:
-                "সঠিক কণ্ঠই শোনানো হয়েছে (${target.arabicIndopak}) • ${buildExplanation(target)}",
+            explanationBn: l10n.quizExplanationAudioTrue(
+              target.arabicIndopak,
+              buildExplanation(target, l10n: l10n),
+            ),
           );
         } else {
           final wrongItem = audioDistractors.first;
           return QaidaQuizQuestion(
             targetItem: target,
             format: QaidaQuestionFormat.trueFalse,
-            prompt: "কণ্ঠটি শুনে বলুন — এটি কি উপরের আরবিটির সঠিক উচ্চারণ?",
+            prompt: l10n.quizPromptAudioTF,
             audioUrl: manifest[wrongItem.itemId]?.url,
             promptAudioItemId: wrongItem.itemId,
             promptAudioItem: wrongItem,
             options: const [],
             correctItemId: target.itemId,
             isAudioPrompt: true,
-            trueFalseClaimText: "শোনা কণ্ঠটি কি উপরের আরবির সাথে মিলেছে?",
+            trueFalseClaimText: l10n.quizClaimAudioMatch,
             trueFalseClaimIsTrue: false,
-            explanationBn:
-                "শোনানো হয়েছিল '${wrongItem.transliterationBn}' (${wrongItem.arabicIndopak}) • ${buildExplanation(target)}",
+            explanationBn: l10n.quizExplanationAudioFalse(
+              wrongItem.localizedTransliteration(l10n),
+              wrongItem.arabicIndopak,
+              buildExplanation(target, l10n: l10n),
+            ),
           );
         }
       }
     }
 
-    final targetRule = ruleLabelForItem(target);
+    final targetRule = ruleLabelForItem(target, l10n: l10n);
 
     if (useRuleClaim && targetRule != null) {
       if (isTrueClaim) {
         return QaidaQuizQuestion(
           targetItem: target,
           format: QaidaQuestionFormat.trueFalse,
-          prompt: "দাবিটি যাচাই করুন — সঠিক নাকি ভুল?",
+          prompt: l10n.quizPromptVerifyClaim,
           audioUrl: manifest[target.itemId]?.url,
           options: const [],
           correctItemId: target.itemId,
-          trueFalseClaimText: "এতে '$targetRule' নিয়ম প্রযোজ্য।",
+          trueFalseClaimText: l10n.quizClaimRuleApplies(targetRule),
           trueFalseClaimIsTrue: true,
-          explanationBn: buildExplanation(target),
+          explanationBn: buildExplanation(target, l10n: l10n),
         );
       } else {
         final falseCandidate = pickSmartDistractors(
@@ -760,38 +803,40 @@ class QaidaQuizGenerator {
           allItems: allItems,
           count: 1,
           uniqueLabelOnly: true,
-          labelExtractor: (i) => ruleLabelForItem(i) ?? "",
+          labelExtractor: (i) => ruleLabelForItem(i, l10n: l10n) ?? "",
           random: rng,
         );
         if (falseCandidate.isNotEmpty) {
-          final wrongRule = ruleLabelForItem(falseCandidate.first)!;
+          final wrongRule =
+              ruleLabelForItem(falseCandidate.first, l10n: l10n)!;
           return QaidaQuizQuestion(
             targetItem: target,
             format: QaidaQuestionFormat.trueFalse,
-            prompt: "দাবিটি যাচাই করুন — সঠিক নাকি ভুল?",
+            prompt: l10n.quizPromptVerifyClaim,
             audioUrl: manifest[target.itemId]?.url,
             options: const [],
             correctItemId: target.itemId,
-            trueFalseClaimText: "এতে '$wrongRule' নিয়ম প্রযোজ্য।",
+            trueFalseClaimText: l10n.quizClaimRuleApplies(wrongRule),
             trueFalseClaimIsTrue: false,
-            explanationBn: buildExplanation(target),
+            explanationBn: buildExplanation(target, l10n: l10n),
           );
         }
       }
     }
 
-    if (target.transliterationBn.isEmpty) return null;
+    final targetTranslit = target.localizedTransliteration(l10n);
+    if (targetTranslit.isEmpty) return null;
     if (isTrueClaim) {
       return QaidaQuizQuestion(
         targetItem: target,
         format: QaidaQuestionFormat.trueFalse,
-        prompt: "উচ্চারণটি যাচাই করুন — সঠিক নাকি ভুল?",
+        prompt: l10n.quizPromptVerifyPron,
         audioUrl: manifest[target.itemId]?.url,
         options: const [],
         correctItemId: target.itemId,
-        trueFalseClaimText: "এর উচ্চারণ হলো: '${target.transliterationBn}'",
+        trueFalseClaimText: l10n.quizClaimPronIs(targetTranslit),
         trueFalseClaimIsTrue: true,
-        explanationBn: buildExplanation(target),
+        explanationBn: buildExplanation(target, l10n: l10n),
       );
     }
 
@@ -800,7 +845,7 @@ class QaidaQuizGenerator {
       allItems: allItems,
       count: 1,
       uniqueLabelOnly: true,
-      labelExtractor: (i) => i.transliterationBn.trim(),
+      labelExtractor: (i) => i.localizedTransliteration(l10n).trim(),
       random: rng,
     );
     if (falseCandidates.isEmpty) return null;
@@ -808,14 +853,15 @@ class QaidaQuizGenerator {
     return QaidaQuizQuestion(
       targetItem: target,
       format: QaidaQuestionFormat.trueFalse,
-      prompt: "উচ্চারণটি যাচাই করুন — সঠিক নাকি ভুল?",
+      prompt: l10n.quizPromptVerifyPron,
       audioUrl: manifest[target.itemId]?.url,
       options: const [],
       correctItemId: target.itemId,
-      trueFalseClaimText:
-          "এর উচ্চারণ হলো: '${falseCandidates.first.transliterationBn}'",
+      trueFalseClaimText: l10n.quizClaimPronIs(
+        falseCandidates.first.localizedTransliteration(l10n),
+      ),
       trueFalseClaimIsTrue: false,
-      explanationBn: buildExplanation(target),
+      explanationBn: buildExplanation(target, l10n: l10n),
     );
   }
 
@@ -824,6 +870,7 @@ class QaidaQuizGenerator {
     required List<QaidaItem> allItems,
     required Map<String, QaidaAudioEntry> manifest,
     required bool preferAudio,
+    required AppStrings l10n,
     required Random rng,
   }) {
     if (preferAudio) {
@@ -845,13 +892,13 @@ class QaidaQuizGenerator {
           return QaidaQuizQuestion(
             targetItem: effectiveSeed,
             format: QaidaQuestionFormat.matchPairs,
-            prompt: "বামের কণ্ঠগুলো শুনে ডানের সঠিক আরবির সাথে মিলিয়ে নিন",
+            prompt: l10n.quizPromptMatchAudio,
             options: group,
             correctItemId: effectiveSeed.itemId,
             matchRightItems: right,
             matchLeftItems: left,
             matchUseAudio: true,
-            explanationBn: "সবগুলো কণ্ঠ শুনে আরবির সাথে সফলভাবে মেলানো হয়েছে!",
+            explanationBn: l10n.quizExpMatchAudioDone,
           );
         }
       }
@@ -862,10 +909,11 @@ class QaidaQuizGenerator {
       allItems: allItems,
       count: 3,
       uniqueLabelOnly: true,
-      labelExtractor: (i) => i.transliterationBn.trim(),
+      labelExtractor: (i) => i.localizedTransliteration(l10n).trim(),
       random: rng,
     );
-    if (seed.transliterationBn.trim().isEmpty || distractors.length < 3) {
+    if (seed.localizedTransliteration(l10n).trim().isEmpty ||
+        distractors.length < 3) {
       return null;
     }
 
@@ -876,13 +924,13 @@ class QaidaQuizGenerator {
     return QaidaQuizQuestion(
       targetItem: seed,
       format: QaidaQuestionFormat.matchPairs,
-      prompt: "ডানের আরবিগুলোর সাথে বামের সঠিক উচ্চারণ মিলিয়ে নিন",
+      prompt: l10n.quizPromptMatchPairs,
       options: group,
       correctItemId: seed.itemId,
       matchRightItems: right,
       matchLeftItems: left,
       matchUseAudio: false,
-      explanationBn: "সবগুলো জোড়া মিলিয়ে রিভিশন সম্পন্ন হয়েছে!",
+      explanationBn: l10n.quizExpMatchPairsDone,
     );
   }
 }

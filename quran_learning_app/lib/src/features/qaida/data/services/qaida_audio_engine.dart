@@ -74,6 +74,7 @@ class QaidaAudioEngine {
   // ─── Single Item Playback (Cache-First, Single-Flight) ──────────────────
 
   Future<bool> playItem({
+    String reciterId = "default",
     String? trackId,
     required String lessonId,
     required String itemId,
@@ -114,6 +115,8 @@ class QaidaAudioEngine {
       File? localFile;
       try {
         localFile = await _cacheDataSource.resolvePlayableFile(
+          reciterId: reciterId,
+          preferLocalRecording: reciterId == "default",
           trackId: resolvedTrack,
           lessonId: lessonId,
           itemId: itemId,
@@ -140,6 +143,7 @@ class QaidaAudioEngine {
           localFile = await _cacheDataSource
               .downloadAndCacheAudio(
                 url: audioUrl,
+                reciterId: reciterId,
                 trackId: resolvedTrack,
                 lessonId: lessonId,
                 itemId: itemId,
@@ -205,11 +209,13 @@ class QaidaAudioEngine {
   // ─── Sequence Auto-Play with Lookahead Prefetch ─────────────────────────
 
   Future<void> playLessonSequence({
+    String defaultReciterId = "default",
     String? trackId,
     required String lessonId,
     required List<String> itemIds,
     required Map<String, String?> itemAudioUrls,
     Map<String, int>? itemVersions,
+    Map<String, String>? itemReciterIds,
     void Function(String currentItemId)? onItemStarted,
     void Function()? onSequenceCompleted,
   }) async {
@@ -229,6 +235,7 @@ class QaidaAudioEngine {
       final id = itemIds[i];
       final url = itemAudioUrls[id];
       final version = itemVersions?[id] ?? 1;
+      final reciterId = itemReciterIds?[id] ?? defaultReciterId;
 
       onItemStarted?.call(id);
       _currentlyPlayingItemId = id;
@@ -237,6 +244,7 @@ class QaidaAudioEngine {
       // Silently prefetch next 2 items in background
       if (!kIsWeb) {
         _prefetchAhead(
+          defaultReciterId: defaultReciterId,
           trackId: resolvedTrack,
           lessonId: lessonId,
           itemIds: itemIds,
@@ -244,6 +252,7 @@ class QaidaAudioEngine {
           count: 2,
           itemAudioUrls: itemAudioUrls,
           itemVersions: itemVersions,
+          itemReciterIds: itemReciterIds,
         );
       }
 
@@ -251,6 +260,8 @@ class QaidaAudioEngine {
       if (!kIsWeb) {
         try {
           localFile = await _cacheDataSource.resolvePlayableFile(
+            reciterId: reciterId,
+            preferLocalRecording: reciterId == "default",
             trackId: resolvedTrack,
             lessonId: lessonId,
             itemId: id,
@@ -267,6 +278,7 @@ class QaidaAudioEngine {
         if (!kIsWeb && localFile == null && url != null && url.isNotEmpty) {
           localFile = await _cacheDataSource.downloadAndCacheAudio(
             url: url,
+            reciterId: reciterId,
             trackId: resolvedTrack,
             lessonId: lessonId,
             itemId: id,
@@ -315,6 +327,7 @@ class QaidaAudioEngine {
   }
 
   void _prefetchAhead({
+    required String defaultReciterId,
     required String trackId,
     required String lessonId,
     required List<String> itemIds,
@@ -322,6 +335,7 @@ class QaidaAudioEngine {
     required int count,
     required Map<String, String?> itemAudioUrls,
     Map<String, int>? itemVersions,
+    Map<String, String>? itemReciterIds,
   }) {
     final end = (startIndex + count).clamp(0, itemIds.length);
     for (int j = startIndex; j < end; j++) {
@@ -329,9 +343,11 @@ class QaidaAudioEngine {
       final nextUrl = itemAudioUrls[nextId];
       if (nextUrl != null && nextUrl.isNotEmpty) {
         final nextVer = itemVersions?[nextId] ?? 1;
+        final nextReciter = itemReciterIds?[nextId] ?? defaultReciterId;
         _cacheDataSource
             .downloadAndCacheAudio(
               url: nextUrl,
+              reciterId: nextReciter,
               trackId: trackId,
               lessonId: lessonId,
               itemId: nextId,

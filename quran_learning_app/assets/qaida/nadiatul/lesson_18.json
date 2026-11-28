@@ -20,7 +20,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 1,
       "vowelCategory": "verse_waqf",
-      "hintBn": "লীনের হরফ ও ক্বফ (ق) ওয়াকফ চিহ্নে থামার অভ্যাস করুন"
+      "hintBn": "লীনের হরফ ও ক্বফ (ق) ওয়াকফ চিহ্নে থামার অভ্যাস করুন",
+      "hintEn": "Practice the letters of Leen and pausing at the Qaf (ق) Waqf sign"
     },
     {
       "itemId": "nadiatul_l18_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 2,
       "vowelCategory": "verse_waqf",
-      "hintBn": "মীম তাশদীদে ওয়াজিব গুন্নাহ, উভয় মীম সাকিনে ইযহার এবং শেষে ৩ আলিফ মাদ্দে আরেযী"
+      "hintBn": "মীম তাশদীদে ওয়াজিব গুন্নাহ, উভয় মীম সাকিনে ইযহার এবং শেষে ৩ আলিফ মাদ্দে আরেযী",
+      "hintEn": "Wajib Ghunnah on Meem Tashdid, Izhar on both Meem Sakin letters, and 3-Alif Madd al-'Arid at the end"
     },
     {
       "itemId": "nadiatul_l18_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 3,
       "vowelCategory": "verse_waqf",
-      "hintBn": "মির্-রব্বিহিম্ ইদগাম বেলা-গুন্নাহ, গোল তা-তে ওয়াকফে হ্ সাকিন"
+      "hintBn": "মির্-রব্বিহিম্ ইদগাম বেলা-গুন্নাহ, গোল তা-তে ওয়াকফে হ্ সাকিন",
+      "hintEn": "'Mir-Rabbihim' has Idgham bila-Ghunnah; when stopping on round Ta (ة), pronounce it as Ha Sakin"
     },
     {
       "itemId": "nadiatul_l18_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 4,
       "vowelCategory": "verse_waqf",
-      "hintBn": "ছোয়াদ ও ত্বোয়া মোটা, ইদগাম বা-গুন্নাহ ও শেষে ৩ আলিফ"
+      "hintBn": "ছোয়াদ ও ত্বোয়া মোটা, ইদগাম বা-গুন্নাহ ও শেষে ৩ আলিফ",
+      "hintEn": "Heavy Sad and Taa (ط), Idgham bi-Ghunnah, and 3 Alif at the end"
     },
     {
       "itemId": "nadiatul_l18_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 5,
       "vowelCategory": "verse_waqf",
-      "hintBn": "নূন-ক্বফে মোটা ইখফা, ৩ আলিফ মুনফাসিল ও শেষে মাদ্দে এওয়াজ"
+      "hintBn": "নূন-ক্বফে মোটা ইখফা, ৩ আলিফ মুনফাসিল ও শেষে মাদ্দে এওয়াজ",
+      "hintEn": "Heavy Ikhfa between Noon and Qaf, 3-Alif Munfasil, and Madd al-'Iwad at the end"
     },
     {
       "itemId": "nadiatul_l18_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 6,
       "vowelCategory": "verse_waqf",
-      "hintBn": "ওয়াজিব গুন্নাহ, ইখফায়ে শাফাবী ও ইদগাম বেলা-গুন্নাহ"
+      "hintBn": "ওয়াজিব গুন্নাহ, ইখফায়ে শাফাবী ও ইদগাম বেলা-গুন্নাহ",
+      "hintEn": "Wajib Ghunnah, Ikhfa Shafawi, and Idgham bila-Ghunnah"
     },
     {
       "itemId": "nadiatul_l18_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 7,
       "vowelCategory": "verse_waqf",
-      "hintBn": "ইদগাম বা-গুন্নাহ, ইযহার, ইখফা এবং শেষে র বারিক (ইয়া সাকিনের পর ওয়াকফ)"
+      "hintBn": "ইদগাম বা-গুন্নাহ, ইযহার, ইখফা এবং শেষে র বারিক (ইয়া সাকিনের পর ওয়াকফ)",
+      "hintEn": "Idgham bi-Ghunnah, Izhar, Ikhfa, and light (Bareeq) Raa at the end (Waqf after Ya Sakin)"
     },
     {
       "itemId": "nadiatul_l18_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 8,
       "vowelCategory": "verse_waqf",
-      "hintBn": "যোয়া-র আগে মোটা ইখফা, খ-ক্বফ মোটা ও তা সাকিন"
+      "hintBn": "যোয়া-র আগে মোটা ইখফা, খ-ক্বফ মোটা ও তা সাকিন",
+      "hintEn": "Heavy Ikhfa before Zaa (ظ), heavy Kha and Qaf, and Ta Sakin"
     },
     {
       "itemId": "nadiatul_l18_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 9,
       "vowelCategory": "verse_waqf",
-      "hintBn": "মীমে ওয়াজিব গুন্নাহ ও শেষে দাল সাকিনে ক্বলক্বলাহ"
+      "hintBn": "মীমে ওয়াজিব গুন্নাহ ও শেষে দাল সাকিনে ক্বলক্বলাহ",
+      "hintEn": "Wajib Ghunnah on Meem, and Qalqalah on Dal Sakin at the end"
     },
     {
       "itemId": "nadiatul_l18_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 10,
       "vowelCategory": "verse_waqf",
-      "hintBn": "আল্লাহর লাম পুর ও শেষে ৩ আলিফ মাদ্দে আরেযী (পৃষ্ঠা ২২-২৩)"
+      "hintBn": "আল্লাহর লাম পুর ও শেষে ৩ আলিফ মাদ্দে আরেযী (পৃষ্ঠা ২২-২৩)",
+      "hintEn": "Heavy (Pur) Lam in Allah and 3-Alif Madd al-'Arid at the end (Pages 22-23)"
     },
     {
       "itemId": "nadiatul_l18_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 11,
       "vowelCategory": "verse_waqf",
-      "hintBn": "পৃষ্ঠা ২৩: হামযাহ মাদ্দে বদল ১ আলিফ, ওয়াও উল্টা পেশ ১ আলিফ ও মাদ্দে এওয়াজ"
+      "hintBn": "পৃষ্ঠা ২৩: হামযাহ মাদ্দে বদল ১ আলিফ, ওয়াও উল্টা পেশ ১ আলিফ ও মাদ্দে এওয়াজ",
+      "hintEn": "Page 23: 1-Alif Madd al-Badal on Hamza, 1-Alif inverted Dammah on Waw, and Madd al-'Iwad"
     },
     {
       "itemId": "nadiatul_l18_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 12,
       "vowelCategory": "verse_waqf",
-      "hintBn": "দাল তাশদীদ, আল্লাহর লাম পুর, ইদগামে শাফাবী, ইদগাম বা-গুন্নাহ ও জীমে ক্বলক্বলাহ"
+      "hintBn": "দাল তাশদীদ, আল্লাহর লাম পুর, ইদগামে শাফাবী, ইদগাম বা-গুন্নাহ ও জীমে ক্বলক্বলাহ",
+      "hintEn": "Dal Tashdid, heavy (Pur) Lam in Allah, Idgham Shafawi, Idgham bi-Ghunnah, and Qalqalah on Jeem"
     },
     {
       "itemId": "nadiatul_l18_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 13,
       "vowelCategory": "verse_waqf",
-      "hintBn": "উভয় র পুর, আলিফ-হামযাহ ওয়াসলি বাদ দিয়ে শীন সীন সাকিন"
+      "hintBn": "উভয় র পুর, আলিফ-হামযাহ ওয়াসলি বাদ দিয়ে শীন সীন সাকিন",
+      "hintEn": "Both Raa letters are heavy (Pur); skip Hamzatul-Wasl and connect Sheen directly to Seen Sakin"
     },
     {
       "itemId": "nadiatul_l18_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 14,
       "vowelCategory": "verse_waqf",
-      "hintBn": "৪ আলিফ মুত্তাসিল, নূনে ওয়াজিব গুন্নাহ ও শেষে ৩ আলিফ"
+      "hintBn": "৪ আলিফ মুত্তাসিল, নূনে ওয়াজিব গুন্নাহ ও শেষে ৩ আলিফ",
+      "hintEn": "4-Alif Madd al-Muttasil, Wajib Ghunnah on Noon, and 3 Alif at the end"
     },
     {
       "itemId": "nadiatul_l18_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 15,
       "vowelCategory": "verse_waqf",
-      "hintBn": "৩ আলিফ মুনফাসিল, ইখফা, ৪ আলিফ মুত্তাসিল ও আল্লাহর লাম পুর"
+      "hintBn": "৩ আলিফ মুনফাসিল, ইখফা, ৪ আলিফ মুত্তাসিল ও আল্লাহর লাম পুর",
+      "hintEn": "3-Alif Munfasil, Ikhfa, 4-Alif Muttasil, and heavy (Pur) Lam in Allah"
     },
     {
       "itemId": "nadiatul_l18_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 16,
       "vowelCategory": "verse_waqf",
-      "hintBn": "আল্লাহর লাম পুর ও শেষে ৩ আলিফ মাদ্দে আরেযী"
+      "hintBn": "আল্লাহর লাম পুর ও শেষে ৩ আলিফ মাদ্দে আরেযী",
+      "hintEn": "Heavy (Pur) Lam in Allah and 3-Alif Madd al-'Arid at the end"
     },
     {
       "itemId": "nadiatul_l18_i17",
@@ -196,7 +212,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 17,
       "vowelCategory": "verse_waqf",
-      "hintBn": "ক্বিফ-এ ফা সাকিন, নাজাও ও ক্বও লীন, যোয়া মোটা"
+      "hintBn": "ক্বিফ-এ ফা সাকিন, নাজাও ও ক্বও লীন, যোয়া মোটা",
+      "hintEn": "Fa Sakin on 'Takhaf', Waw Leen in 'Najaw' and 'Qaw', and heavy Zaa (ظ)"
     },
     {
       "itemId": "nadiatul_l18_i18",
@@ -207,7 +224,8 @@
       "tajweedTag": "verse_waqf",
       "displayOrder": 18,
       "vowelCategory": "verse_waqf",
-      "hintBn": "বা সাকিনে ক্বলক্বলাহ, 'আন্হা ইযহার স্পষ্ট ও শেষে ১ আলিফ মাদ্দে এওয়াজ"
+      "hintBn": "বা সাকিনে ক্বলক্বলাহ, 'আন্হা ইযহার স্পষ্ট ও শেষে ১ আলিফ মাদ্দে এওয়াজ",
+      "hintEn": "Qalqalah on Ba Sakin, clear Izhar in ''Anhaa', and 1-Alif Madd al-'Iwad at the end"
     },
     {
       "itemId": "nadiatul_l18_i19",
@@ -218,7 +236,8 @@
       "tajweedTag": "dua_quranic",
       "displayOrder": 19,
       "vowelCategory": "dua_quranic",
-      "hintBn": "পৃষ্ঠা ২৪: নাব্তিশুল ও কুব্রা-য় বা ক্বলক্বলাহ, ইন্না ওয়াজিব গুন্নাহ ও মুংতা ইখফা"
+      "hintBn": "পৃষ্ঠা ২৪: নাব্তিশুল ও কুব্রা-য় বা ক্বলক্বলাহ, ইন্না ওয়াজিব গুন্নাহ ও মুংতা ইখফা",
+      "hintEn": "Page 24: Qalqalah on Ba in 'Nabtishul' and 'Kubraa', Wajib Ghunnah in 'Innaa', and Ikhfa in 'Munta'"
     },
     {
       "itemId": "nadiatul_l18_i20",
@@ -229,7 +248,8 @@
       "tajweedTag": "dua_quranic",
       "displayOrder": 20,
       "vowelCategory": "dua_quranic",
-      "hintBn": "ওয়াজিব গুন্নাহ, মীম সাকিন ইযহার ও শেষে ৩ আলিফ মাদ"
+      "hintBn": "ওয়াজিব গুন্নাহ, মীম সাকিন ইযহার ও শেষে ৩ আলিফ মাদ",
+      "hintEn": "Wajib Ghunnah, Izhar on Meem Sakin, and 3-Alif Madd at the end"
     },
     {
       "itemId": "nadiatul_l18_i21",
@@ -240,7 +260,8 @@
       "tajweedTag": "dua_quranic",
       "displayOrder": 21,
       "vowelCategory": "dua_quranic",
-      "hintBn": "৪ আলিফ মুত্তাসিল, ৩ আলিফ মুনফাসিল, ৪ আলিফ মুত্তাসিল, ইদগাম বা-গুন্নাহ ও ক্বলক্বলাহ"
+      "hintBn": "৪ আলিফ মুত্তাসিল, ৩ আলিফ মুনফাসিল, ৪ আলিফ মুত্তাসিল, ইদগাম বা-গুন্নাহ ও ক্বলক্বলাহ",
+      "hintEn": "4-Alif Muttasil, 3-Alif Munfasil, 4-Alif Muttasil, Idgham bi-Ghunnah, and Qalqalah"
     },
     {
       "itemId": "nadiatul_l18_i22",
@@ -251,7 +272,8 @@
       "tajweedTag": "dua_quranic",
       "displayOrder": 22,
       "vowelCategory": "dua_quranic",
-      "hintBn": "দাল ও ক্বফ ক্বলক্বলাহ, ৩ আলিফ মুনফাসিল, ইদগাম বা-গুন্নাহ ও বেলা-গুন্নাহ — জ্ঞান বৃদ্ধির দু'আ"
+      "hintBn": "দাল ও ক্বফ ক্বলক্বলাহ, ৩ আলিফ মুনফাসিল, ইদগাম বা-গুন্নাহ ও বেলা-গুন্নাহ — জ্ঞান বৃদ্ধির দু'আ",
+      "hintEn": "Qalqalah on Dal and Qaf, 3-Alif Munfasil, Idgham bi-Ghunnah and bila-Ghunnah — Supplication for knowledge and ease ('My Lord, expand for me my breast, ease for me my task, and untie the knot from my tongue so they may understand my speech')"
     },
     {
       "itemId": "nadiatul_l18_i23",
@@ -262,7 +284,8 @@
       "tajweedTag": "dua_quranic",
       "displayOrder": 23,
       "vowelCategory": "dua_quranic",
-      "hintBn": "লামে ইদগামে বেলা-গুন্নাহ, উভয় র আরজী ও যবর হওয়ায় পুর এবং শেষে মাদ্দে এওয়াজ"
+      "hintBn": "লামে ইদগামে বেলা-গুন্নাহ, উভয় র আরজী ও যবর হওয়ায় পুর এবং শেষে মাদ্দে এওয়াজ",
+      "hintEn": "Idgham bila-Ghunnah into Lam; both Raa letters are heavy (Pur) due to temporary vowel/Fathah, ending with Madd al-'Iwad — Supplication for parents ('And say: My Lord, have mercy upon them as they raised me when I was small')"
     },
     {
       "itemId": "nadiatul_l18_i24",
@@ -273,7 +296,8 @@
       "tajweedTag": "dua_quranic",
       "displayOrder": 24,
       "vowelCategory": "dua_quranic",
-      "hintBn": "কবুলিয়াত ও তাওবার দু'আ (সূরা বাকারা ১২৭-১২৮): ওয়াজিব গুন্নাহ, ইখফা ও বা-তে ক্বলক্বলাহ"
+      "hintBn": "কবুলিয়াত ও তাওবার দু'আ (সূরা বাকারা ১২৭-১২৮): ওয়াজিব গুন্নাহ, ইখফা ও বা-তে ক্বলক্বলাহ",
+      "hintEn": "Supplication for acceptance and repentance (Surah Al-Baqarah 2:127-128 — 'Our Lord, accept from us; indeed You are the All-Hearing, All-Knowing. And accept our repentance; indeed You are the Accepter of Repentance, Most Merciful'): Wajib Ghunnah, Ikhfa, and Qalqalah on Ba"
     }
   ]
 }

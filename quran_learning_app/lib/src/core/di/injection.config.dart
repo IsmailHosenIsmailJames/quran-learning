@@ -34,6 +34,8 @@ import 'package:quran_learning/src/features/qaida/data/repositories/qaida_admin_
     as _i986;
 import 'package:quran_learning/src/features/qaida/data/repositories/qaida_repository_impl.dart'
     as _i368;
+import 'package:quran_learning/src/features/qaida/data/services/google_teacher_auth_service.dart'
+    as _i956;
 import 'package:quran_learning/src/features/qaida/data/services/qaida_audio_engine.dart'
     as _i301;
 import 'package:quran_learning/src/features/qaida/data/services/quiz_sound_effects_service.dart'
@@ -98,12 +100,15 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i803.QaidaHostBridge>(() =>
         _i855.StandaloneQaidaHostBridge(
             gh<_i215.QaidaProgressHiveDataSource>()));
-    gh.lazySingleton<_i820.IQaidaAudioUploader>(
-        () => _i888.CloudflareR2AudioUploader(gh<_i803.QaidaHostBridge>()));
     gh.lazySingleton<_i301.QaidaAudioEngine>(() => _i301.QaidaAudioEngine(
           gh<_i803.QaidaHostBridge>(),
           gh<_i539.QaidaAudioCacheDataSource>(),
         ));
+    gh.lazySingleton<_i820.IQaidaAudioUploader>(
+        () => _i888.CloudflareR2AudioUploader(
+              gh<_i803.QaidaHostBridge>(),
+              gh<_i215.QaidaProgressHiveDataSource>(),
+            ));
     gh.lazySingleton<_i826.IQaidaRepository>(() => _i368.QaidaRepositoryImpl(
           gh<_i518.QaidaCurriculumLocalDataSource>(),
           gh<_i242.QaidaCurriculumRemoteDataSource>(),
@@ -136,6 +141,12 @@ extension GetItInjectableX on _i174.GetIt {
           gh<_i215.QaidaProgressHiveDataSource>(),
           gh<_i394.QuizSoundEffectsService>(),
         ));
+    gh.lazySingleton<_i956.GoogleTeacherAuthService>(
+        () => _i956.GoogleTeacherAuthService(
+              gh<_i760.QaidaManifestRemoteDataSource>(),
+              gh<_i215.QaidaProgressHiveDataSource>(),
+              gh<_i803.QaidaHostBridge>(),
+            ));
     gh.factory<_i295.QaidaLessonCubit>(() => _i295.QaidaLessonCubit(
           gh<_i826.IQaidaRepository>(),
           gh<_i301.QaidaAudioEngine>(),

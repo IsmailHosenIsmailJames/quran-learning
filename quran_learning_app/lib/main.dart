@@ -5,6 +5,7 @@ import "package:flutter_localizations/flutter_localizations.dart"
 import "package:hive_ce_flutter/hive_flutter.dart";
 import "package:material_ui/material_ui.dart";
 import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
 import "package:quran_learning/src/core/theme/app_theme.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_teacher_local_ds.dart";
@@ -38,19 +39,21 @@ class QuranLearningApp extends StatelessWidget {
       child: BlocBuilder<AppPreferencesCubit, AppPreferencesState>(
         builder: (context, prefs) {
           return MaterialApp(
-            title: "সহজ কুরআন শিক্ষা (কায়দা)",
+            onGenerateTitle: (ctx) => ctx.l10n.appTitle,
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.lightTheme,
-            darkTheme: AppTheme.darkTheme,
+            locale: prefs.locale,
+            theme: AppTheme.light(isBangla: prefs.isBangla),
+            darkTheme: AppTheme.dark(isBangla: prefs.isBangla),
             themeMode: prefs.themeMode,
             localizationsDelegates: const [
+              AppStrings.delegate,
               GlobalMaterialLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
             supportedLocales: const [
-              Locale("bn", "BD"),
               Locale("en", "US"),
+              Locale("bn", "BD"),
             ],
             home: const AppShellScreen(),
           );

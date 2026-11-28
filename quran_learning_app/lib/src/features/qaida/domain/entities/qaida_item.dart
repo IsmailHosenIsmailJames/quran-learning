@@ -33,6 +33,7 @@ abstract class QaidaItem with _$QaidaItem {
     List<String>? breakdownComponents,
     String? vowelCategory,
     String? hintBn,
+    String? hintEn,
     required int displayOrder,
     @Default(false) bool isCustom,
   }) = _QaidaItem;

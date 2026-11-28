@@ -20,7 +20,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 1,
       "vowelCategory": "word_practice",
-      "hintBn": "র পুর, হা-এ ইয়া মাদ ১ আলিফ, ক্বফ দুই যের"
+      "hintBn": "র পুর, হা-এ ইয়া মাদ ১ আলিফ, ক্বফ দুই যের",
+      "hintEn": "Heavy (Pur) Raa, 1-Alif Ya Madd on Haa (ح), and double Kasrah on Qaf"
     },
     {
       "itemId": "nadiatul_l11_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 2,
       "vowelCategory": "word_practice",
-      "hintBn": "আইন দ্রুত, যোয়া মোটা ইয়া মাদ ১ আলিফ"
+      "hintBn": "আইন দ্রুত, যোয়া মোটা ইয়া মাদ ১ আলিফ",
+      "hintEn": "Read 'Ayn quickly, heavy Zaa (ظ) with 1-Alif Ya Madd"
     },
     {
       "itemId": "nadiatul_l11_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 3,
       "vowelCategory": "word_practice",
-      "hintBn": "আলিফ-হামযাহ দ্রুত, মীমে ইয়া মাদ ১ আলিফ"
+      "hintBn": "আলিফ-হামযাহ দ্রুত, মীমে ইয়া মাদ ১ আলিফ",
+      "hintEn": "Read Alif-Hamza quickly, and 1-Alif Ya Madd on Meem"
     },
     {
       "itemId": "nadiatul_l11_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 4,
       "vowelCategory": "word_practice",
-      "hintBn": "শীন-হা দ্রুত, ওয়াও মাদ ১ আলিফ"
+      "hintBn": "শীন-হা দ্রুত, ওয়াও মাদ ১ আলিফ",
+      "hintEn": "Read Sheen-Ha quickly, and 1-Alif Waw Madd on Ha"
     },
     {
       "itemId": "nadiatul_l11_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 5,
       "vowelCategory": "word_practice",
-      "hintBn": "র পুর, সীন ওয়াও মাদ ১ আলিফ"
+      "hintBn": "র পুর, সীন ওয়াও মাদ ১ আলিফ",
+      "hintEn": "Heavy (Pur) Raa and 1-Alif Waw Madd on Seen"
     },
     {
       "itemId": "nadiatul_l11_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 6,
       "vowelCategory": "word_practice",
-      "hintBn": "খ মোটা, বা-এ ইয়া মাদ ১ আলিফ"
+      "hintBn": "খ মোটা, বা-এ ইয়া মাদ ১ আলিফ",
+      "hintEn": "Heavy Kha and 1-Alif Ya Madd on Ba"
     },
     {
       "itemId": "nadiatul_l11_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 7,
       "vowelCategory": "word_practice",
-      "hintBn": "মীম দ্রুত, জীমে ইয়া মাদ ১ আলিফ"
+      "hintBn": "মীম দ্রুত, জীমে ইয়া মাদ ১ আলিফ",
+      "hintEn": "Read Meem quickly, and 1-Alif Ya Madd on Jeem"
     },
     {
       "itemId": "nadiatul_l11_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 8,
       "vowelCategory": "normal_jazm",
-      "hintBn": "র পুর, আইন সাকিন স্পষ্ট ও নূনে আলিফ মাদ"
+      "hintBn": "র পুর, আইন সাকিন স্পষ্ট ও নূনে আলিফ মাদ",
+      "hintEn": "Heavy (Pur) Raa, clear 'Ayn Sakin, and Alif Madd on Noon"
     },
     {
       "itemId": "nadiatul_l11_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 9,
       "vowelCategory": "normal_jazm",
-      "hintBn": "দ্বোয়াদ মোটা, আইন সাকিন ও নূনে আলিফ মাদ"
+      "hintBn": "দ্বোয়াদ মোটা, আইন সাকিন ও নূনে আলিফ মাদ",
+      "hintEn": "Heavy Dad (ض), clear 'Ayn Sakin, and Alif Madd on Noon"
     },
     {
       "itemId": "nadiatul_l11_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 10,
       "vowelCategory": "qalqalah",
-      "hintBn": "খ মোটা, ক্বফ সাকিনে ক্বলক্বলাহ ও নূনে ১ আলিফ মাদ"
+      "hintBn": "খ মোটা, ক্বফ সাকিনে ক্বলক্বলাহ ও নূনে ১ আলিফ মাদ",
+      "hintEn": "Heavy Kha, Qalqalah on Qaf Sakin, and 1-Alif Madd on Noon"
     },
     {
       "itemId": "nadiatul_l11_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 11,
       "vowelCategory": "normal_jazm",
-      "hintBn": "নূন সাকিনে ইখফা, লাম সাকিন স্পষ্ট ও নূনে ১ আলিফ মাদ"
+      "hintBn": "নূন সাকিনে ইখফা, লাম সাকিন স্পষ্ট ও নূনে ১ আলিফ মাদ",
+      "hintEn": "Ikhfa on Noon Sakin, clear Lam Sakin, and 1-Alif Madd on Noon"
     },
     {
       "itemId": "nadiatul_l11_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 12,
       "vowelCategory": "normal_jazm",
-      "hintBn": "হা-শীন-র দ্রুত ও তা সাকিনে হালকা বাতাস"
+      "hintBn": "হা-শীন-র দ্রুত ও তা সাকিনে হালকা বাতাস",
+      "hintEn": "Read Haa-Sheen-Raa quickly, and light breath (Hams) on Ta Sakin"
     },
     {
       "itemId": "nadiatul_l11_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 13,
       "vowelCategory": "normal_jazm",
-      "hintBn": "র যবরে পুর ও তা সাকিন স্পষ্ট"
+      "hintBn": "র যবরে পুর ও তা সাকিন স্পষ্ট",
+      "hintEn": "Raa is heavy (Pur) with Fathah, and Ta Sakin is clear"
     },
     {
       "itemId": "nadiatul_l11_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 14,
       "vowelCategory": "normal_jazm",
-      "hintBn": "ত্বোয়া মোটা ও তা সাকিন পাতলা"
+      "hintBn": "ত্বোয়া মোটা ও তা সাকিন পাতলা",
+      "hintEn": "Heavy Taa (ط) and light, clear Ta Sakin"
     },
     {
       "itemId": "nadiatul_l11_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 15,
       "vowelCategory": "normal_jazm",
-      "hintBn": "ছোয়াদ মোটা ও তা সাকিন স্পষ্ট"
+      "hintBn": "ছোয়াদ মোটা ও তা সাকিন স্পষ্ট",
+      "hintEn": "Heavy Sad and clear Ta Sakin"
     },
     {
       "itemId": "nadiatul_l11_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 16,
       "vowelCategory": "normal_jazm",
-      "hintBn": "ছা নরম, ক্বফ মোটা ও তা সাকিন"
+      "hintBn": "ছা নরম, ক্বফ মোটা ও তা সাকিন",
+      "hintEn": "Soft Tha, heavy Qaf, and clear Ta Sakin"
     },
     {
       "itemId": "nadiatul_l11_i17",
@@ -196,7 +212,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 17,
       "vowelCategory": "word_practice",
-      "hintBn": "ক্বামারিয়্যাহ লাম সাকিন স্পষ্ট + হামযাহ ও ইয়ায় ১ আলিফ মাদ"
+      "hintBn": "ক্বামারিয়্যাহ লাম সাকিন স্পষ্ট + হামযাহ ও ইয়ায় ১ আলিফ মাদ",
+      "hintEn": "Clear Qamariyyah Lam Sakin plus 1-Alif Madd on Hamza and Ya"
     },
     {
       "itemId": "nadiatul_l11_i18",
@@ -207,7 +224,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 18,
       "vowelCategory": "word_practice",
-      "hintBn": "লাম সাকিন স্পষ্ট ও গাইন মোটা"
+      "hintBn": "লাম সাকিন স্পষ্ট ও গাইন মোটা",
+      "hintEn": "Clear Lam Sakin and heavy Ghayn"
     },
     {
       "itemId": "nadiatul_l11_i19",
@@ -218,7 +236,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 19,
       "vowelCategory": "word_practice",
-      "hintBn": "লাম সাকিন স্পষ্ট ও ক্বফ মোটা"
+      "hintBn": "লাম সাকিন স্পষ্ট ও ক্বফ মোটা",
+      "hintEn": "Clear Lam Sakin and heavy Qaf"
     },
     {
       "itemId": "nadiatul_l11_i20",
@@ -229,7 +248,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 20,
       "vowelCategory": "word_practice",
-      "hintBn": "লাম সাকিন স্পষ্ট ও যোয়া মোটা"
+      "hintBn": "লাম সাকিন স্পষ্ট ও যোয়া মোটা",
+      "hintEn": "Clear Lam Sakin and heavy Zaa (ظ)"
     },
     {
       "itemId": "nadiatul_l11_i21",
@@ -240,7 +260,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 21,
       "vowelCategory": "word_practice",
-      "hintBn": "লাম সাকিন ও খাড়া যবর ১ আলিফ"
+      "hintBn": "লাম সাকিন ও খাড়া যবর ১ আলিফ",
+      "hintEn": "Clear Lam Sakin and 1-Alif standing Fathah"
     },
     {
       "itemId": "nadiatul_l11_i22",
@@ -251,7 +272,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 22,
       "vowelCategory": "word_practice",
-      "hintBn": "আইন সাকিন স্পষ্ট ও মীম ওয়াও মাদ ১ আলিফ"
+      "hintBn": "আইন সাকিন স্পষ্ট ও মীম ওয়াও মাদ ১ আলিফ",
+      "hintEn": "Clear 'Ayn Sakin and 1-Alif Waw Madd on Meem"
     },
     {
       "itemId": "nadiatul_l11_i23",
@@ -262,7 +284,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 23,
       "vowelCategory": "word_practice",
-      "hintBn": "শীন সাকিন ও হা ওয়াও মাদ ১ আলিফ"
+      "hintBn": "শীন সাকিন ও হা ওয়াও মাদ ১ আলিফ",
+      "hintEn": "Sheen Sakin and 1-Alif Waw Madd on Ha"
     },
     {
       "itemId": "nadiatul_l11_i24",
@@ -273,7 +296,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 24,
       "vowelCategory": "qalqalah",
-      "hintBn": "বা সাকিনে ক্বলক্বলাহ, ছোয়াদ মোটা ও র ওয়াও মাদ"
+      "hintBn": "বা সাকিনে ক্বলক্বলাহ, ছোয়াদ মোটা ও র ওয়াও মাদ",
+      "hintEn": "Qalqalah on Ba Sakin, heavy Sad, and Waw Madd on Raa"
     },
     {
       "itemId": "nadiatul_l11_i25",
@@ -284,7 +308,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 25,
       "vowelCategory": "normal_jazm",
-      "hintBn": "আলিফ বাদ লাম সাকিন, তা সাকিনে বাতাস ও শেষে হা পেশ"
+      "hintBn": "আলিফ বাদ লাম সাকিন, তা সাকিনে বাতাস ও শেষে হা পেশ",
+      "hintEn": "Skip Alif into Lam Sakin, light breath on Ta Sakin, and Dammah on Haa at the end"
     },
     {
       "itemId": "nadiatul_l11_i26",
@@ -295,7 +320,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 26,
       "vowelCategory": "normal_jazm",
-      "hintBn": "মীম-লাম সাকিনের মাঝে আলিফ বাদ, ক্বফ আলিফ ১ আলিফ মাদ"
+      "hintBn": "মীম-লাম সাকিনের মাঝে আলিফ বাদ, ক্বফ আলিফ ১ আলিফ মাদ",
+      "hintEn": "Skip the Alif between Meem and Lam Sakin; 1-Alif Alif Madd on Qaf"
     },
     {
       "itemId": "nadiatul_l11_i27",
@@ -306,7 +332,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 27,
       "vowelCategory": "word_practice",
-      "hintBn": "লাম সাকিন, আইন সাকিন ও র খাড়া যবর"
+      "hintBn": "লাম সাকিন, আইন সাকিন ও র খাড়া যবর",
+      "hintEn": "Lam Sakin, 'Ayn Sakin, and standing Fathah on Raa"
     },
     {
       "itemId": "nadiatul_l11_i28",
@@ -317,7 +344,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 28,
       "vowelCategory": "word_practice",
-      "hintBn": "উভয় স্থানে হামযায়ে ওয়াসলি বাদ দিয়ে লাম সাকিন ও ১ আলিফ মাদ"
+      "hintBn": "উভয় স্থানে হামযায়ে ওয়াসলি বাদ দিয়ে লাম সাকিন ও ১ আলিফ মাদ",
+      "hintEn": "Skip Hamzatul-Wasl in both places, pronounce Lam Sakin clearly, and 1-Alif Madd"
     }
   ]
 }

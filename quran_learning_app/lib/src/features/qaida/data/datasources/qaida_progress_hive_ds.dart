@@ -1,9 +1,11 @@
 import "package:hive_ce_flutter/hive_flutter.dart";
 import "package:injectable/injectable.dart";
+import "package:quran_learning/src/core/l10n/region_language_detector.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/learning_stats.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/makhraj_info.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson_progress.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/qaida_reciter.dart";
 
 @lazySingleton
 class QaidaProgressHiveDataSource {
@@ -17,6 +19,17 @@ class QaidaProgressHiveDataSource {
 
   static const String activeQariEmailKey = "active_qari_email";
   static const String cloudSessionTokenKey = "cloud_session_token";
+  static const String linkedReciterIdKey = "linked_reciter_id";
+  static const String activeUserRoleKey = "active_user_role";
+  static const String activeTeacherJoinCodeKey = "active_teacher_join_code";
+  static const String activeTeacherNameKey = "active_teacher_name";
+  static const String confirmedTeacherEmailsKey = "confirmed_teacher_emails";
+  static const String selectedReciterIdKey = "selected_reciter_id";
+  static const String lessonReciterOverridesKey = "lesson_reciter_overrides";
+  static const String joinedRecitersKey = "joined_reciters";
+  static const String fallbackToDefaultAudioKey = "fallback_to_default_audio";
+  static const String appLanguageKey = "app_language";
+  static const String hasSelectedLanguageKey = "has_selected_language";
 
   Box get _progressBox => Hive.box(progressBoxName);
   Box get _settingsBox => Hive.box(settingsBoxName);
@@ -324,18 +337,26 @@ class QaidaProgressHiveDataSource {
     MakhrajInfo? makhraj;
     final titleBn = row["makhrajTitleBn"] as String?;
     final guideBn = row["makhrajGuideBn"] as String?;
+    final titleEn = row["makhrajTitleEn"] as String?;
+    final guideEn = row["makhrajGuideEn"] as String?;
     final zoneKey = row["makhrajZoneKey"] as String? ?? "lisan";
 
-    if (titleBn != null &&
+    final hasBnMakhraj = titleBn != null &&
         titleBn.trim().isNotEmpty &&
         guideBn != null &&
-        guideBn.trim().isNotEmpty) {
+        guideBn.trim().isNotEmpty;
+    final hasEnMakhraj = titleEn != null &&
+        titleEn.trim().isNotEmpty &&
+        guideEn != null &&
+        guideEn.trim().isNotEmpty;
+
+    if (hasBnMakhraj || hasEnMakhraj) {
       makhraj = MakhrajInfo(
         zoneKey: zoneKey,
-        titleBn: titleBn,
-        titleEn: row["makhrajTitleEn"] as String?,
-        guideBn: guideBn,
-        guideEn: row["makhrajGuideEn"] as String?,
+        titleBn: titleBn ?? "",
+        titleEn: titleEn,
+        guideBn: guideBn ?? "",
+        guideEn: guideEn,
       );
     }
 
@@ -349,6 +370,7 @@ class QaidaProgressHiveDataSource {
       tajweedTag: (row["tajweedTag"] ?? "none").toString(),
       makhraj: makhraj,
       hintBn: row["hintBn"] as String?,
+      hintEn: row["hintEn"] as String?,
       displayOrder: (row["displayOrder"] as num?)?.toInt() ?? 999,
       isCustom: true,
     );
@@ -367,6 +389,7 @@ class QaidaProgressHiveDataSource {
         "makhrajGuideBn": item.makhraj?.guideBn,
         "makhrajGuideEn": item.makhraj?.guideEn,
         "hintBn": item.hintBn,
+        "hintEn": item.hintEn,
         "displayOrder": item.displayOrder,
       };
 
@@ -502,6 +525,30 @@ class QaidaProgressHiveDataSource {
     await _settingsBox.put("quiz_sfx_muted", muted);
   }
 
+  Future<String> getAppLanguage({String? defaultLanguage}) async {
+    await ensureBoxesOpen();
+    final val = _settingsBox.get(appLanguageKey) as String?;
+    if (val == "bn" || val == "en") return val!;
+    return defaultLanguage ?? RegionLanguageDetector.detectDefaultLanguageCode();
+  }
+
+  Future<void> setAppLanguage(String languageCode) async {
+    await ensureBoxesOpen();
+    final normalized = languageCode == "bn" ? "bn" : "en";
+    await _settingsBox.put(appLanguageKey, normalized);
+  }
+
+  Future<bool> getHasSelectedLanguage() async {
+    await ensureBoxesOpen();
+    return _settingsBox.get(hasSelectedLanguageKey, defaultValue: false)
+        as bool;
+  }
+
+  Future<void> setHasSelectedLanguage(bool selected) async {
+    await ensureBoxesOpen();
+    await _settingsBox.put(hasSelectedLanguageKey, selected);
+  }
+
   Future<String?> getLastLessonId(String trackId) async {
     await ensureBoxesOpen();
     final raw = _settingsBox.get("last_lesson_id_by_track");
@@ -559,5 +606,213 @@ class QaidaProgressHiveDataSource {
     } else {
       await _settingsBox.put(cloudSessionTokenKey, token.trim());
     }
+  }
+
+  // ─── Multi-Teacher Audio Preferences & Teacher Workspace Session ────────
+
+  String? getLinkedReciterIdSync() {
+    if (!Hive.isBoxOpen(settingsBoxName)) return null;
+    final val = _settingsBox.get(linkedReciterIdKey) as String?;
+    if (val == null || val.trim().isEmpty) return null;
+    return val.trim();
+  }
+
+  Future<void> setLinkedReciterId(String? reciterId) async {
+    await ensureBoxesOpen();
+    if (reciterId == null || reciterId.trim().isEmpty) {
+      await _settingsBox.delete(linkedReciterIdKey);
+    } else {
+      await _settingsBox.put(linkedReciterIdKey, reciterId.trim());
+    }
+  }
+
+  String? getActiveUserRoleSync() {
+    if (!Hive.isBoxOpen(settingsBoxName)) return null;
+    final val = _settingsBox.get(activeUserRoleKey) as String?;
+    if (val == null || val.trim().isEmpty) return null;
+    return val.trim();
+  }
+
+  Future<void> setActiveUserRole(String? role) async {
+    await ensureBoxesOpen();
+    if (role == null || role.trim().isEmpty) {
+      await _settingsBox.delete(activeUserRoleKey);
+    } else {
+      await _settingsBox.put(activeUserRoleKey, role.trim());
+    }
+  }
+
+  String? getActiveTeacherJoinCodeSync() {
+    if (!Hive.isBoxOpen(settingsBoxName)) return null;
+    final val = _settingsBox.get(activeTeacherJoinCodeKey) as String?;
+    if (val == null || val.trim().isEmpty) return null;
+    return val.trim();
+  }
+
+  Future<void> setActiveTeacherJoinCode(String? code) async {
+    await ensureBoxesOpen();
+    if (code == null || code.trim().isEmpty) {
+      await _settingsBox.delete(activeTeacherJoinCodeKey);
+    } else {
+      await _settingsBox.put(activeTeacherJoinCodeKey, code.trim());
+    }
+  }
+
+  String? getActiveTeacherNameSync() {
+    if (!Hive.isBoxOpen(settingsBoxName)) return null;
+    final val = _settingsBox.get(activeTeacherNameKey) as String?;
+    if (val == null || val.trim().isEmpty) return null;
+    return val.trim();
+  }
+
+  Future<void> setActiveTeacherName(String? name) async {
+    await ensureBoxesOpen();
+    if (name == null || name.trim().isEmpty) {
+      await _settingsBox.delete(activeTeacherNameKey);
+    } else {
+      await _settingsBox.put(activeTeacherNameKey, name.trim());
+    }
+  }
+
+  bool hasConfirmedTeacherNameSync(String email) {
+    if (!Hive.isBoxOpen(settingsBoxName)) return false;
+    final clean = email.trim().toLowerCase();
+    if (clean.isEmpty) return false;
+    final raw = _settingsBox.get(confirmedTeacherEmailsKey);
+    if (raw is List) {
+      return raw.map((e) => e.toString().trim().toLowerCase()).contains(clean);
+    }
+    return false;
+  }
+
+  Future<void> markTeacherNameConfirmed(String email) async {
+    await ensureBoxesOpen();
+    final clean = email.trim().toLowerCase();
+    if (clean.isEmpty) return;
+    final raw = _settingsBox.get(confirmedTeacherEmailsKey);
+    final list = raw is List
+        ? raw.map((e) => e.toString().trim().toLowerCase()).toSet()
+        : <String>{};
+    list.add(clean);
+    await _settingsBox.put(confirmedTeacherEmailsKey, list.toList());
+  }
+
+  String getSelectedReciterIdSync() {
+    if (!Hive.isBoxOpen(settingsBoxName)) return "default";
+    final val = _settingsBox.get(selectedReciterIdKey) as String?;
+    if (val == null || val.trim().isEmpty) return "default";
+    return val.trim();
+  }
+
+  Future<String> getSelectedReciterId() async {
+    await ensureBoxesOpen();
+    return getSelectedReciterIdSync();
+  }
+
+  Future<void> setSelectedReciterId(String reciterId) async {
+    await ensureBoxesOpen();
+    final clean = reciterId.trim().isEmpty ? "default" : reciterId.trim();
+    await _settingsBox.put(selectedReciterIdKey, clean);
+  }
+
+  Map<String, String> getLessonReciterOverridesSync() {
+    if (!Hive.isBoxOpen(settingsBoxName)) return {};
+    final raw = _settingsBox.get(lessonReciterOverridesKey);
+    if (raw is Map) {
+      return raw.map((k, v) => MapEntry(k.toString(), v.toString()));
+    }
+    return {};
+  }
+
+  Future<Map<String, String>> getLessonReciterOverrides() async {
+    await ensureBoxesOpen();
+    return getLessonReciterOverridesSync();
+  }
+
+  Future<void> setLessonReciterOverride(
+    String lessonId,
+    String? reciterId,
+  ) async {
+    await ensureBoxesOpen();
+    final map = Map<String, String>.from(getLessonReciterOverridesSync());
+    if (reciterId == null || reciterId.trim().isEmpty) {
+      map.remove(lessonId);
+    } else {
+      map[lessonId] = reciterId.trim();
+    }
+    await _settingsBox.put(lessonReciterOverridesKey, map);
+  }
+
+  String getEffectiveReciterIdForLessonSync(String lessonId) {
+    final overrides = getLessonReciterOverridesSync();
+    return overrides[lessonId] ?? getSelectedReciterIdSync();
+  }
+
+  List<QaidaReciter> getJoinedRecitersSync() {
+    if (!Hive.isBoxOpen(settingsBoxName)) return [];
+    final raw = _settingsBox.get(joinedRecitersKey);
+    if (raw is List) {
+      final list = <QaidaReciter>[];
+      for (final item in raw) {
+        if (item is Map) {
+          try {
+            list.add(QaidaReciter.fromJson(Map<String, dynamic>.from(item)));
+          } catch (_) {}
+        }
+      }
+      return list;
+    }
+    return [];
+  }
+
+  Future<List<QaidaReciter>> getJoinedReciters() async {
+    await ensureBoxesOpen();
+    return getJoinedRecitersSync();
+  }
+
+  QaidaReciter? getJoinedReciterByIdSync(String reciterId) {
+    for (final r in getJoinedRecitersSync()) {
+      if (r.id == reciterId) return r;
+    }
+    return null;
+  }
+
+  Future<List<QaidaReciter>> saveJoinedReciter(QaidaReciter reciter) async {
+    await ensureBoxesOpen();
+    final list = List<QaidaReciter>.from(getJoinedRecitersSync());
+    final idx = list.indexWhere((r) => r.id == reciter.id);
+    if (idx >= 0) {
+      list[idx] = reciter;
+    } else {
+      list.insert(0, reciter);
+    }
+    await _settingsBox.put(
+      joinedRecitersKey,
+      list.map((r) => r.toJson()).toList(),
+    );
+    return list;
+  }
+
+  Future<List<QaidaReciter>> removeJoinedReciter(String reciterId) async {
+    await ensureBoxesOpen();
+    final list = getJoinedRecitersSync()
+        .where((r) => r.id != reciterId)
+        .toList();
+    await _settingsBox.put(
+      joinedRecitersKey,
+      list.map((r) => r.toJson()).toList(),
+    );
+    return list;
+  }
+
+  Future<bool> getFallbackToDefaultAudio() async {
+    await ensureBoxesOpen();
+    return _settingsBox.get(fallbackToDefaultAudioKey, defaultValue: true)
+        as bool;
+  }
+
+  Future<void> setFallbackToDefaultAudio(bool enabled) async {
+    await ensureBoxesOpen();
+    await _settingsBox.put(fallbackToDefaultAudioKey, enabled);
   }
 }

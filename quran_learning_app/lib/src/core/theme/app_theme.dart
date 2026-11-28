@@ -6,21 +6,42 @@ class AppTheme {
   static const Color secondaryEmerald = Color(0xFF1B6B63);
   static const Color accentGold = Color(0xFFA67C2E);
 
-  static ThemeData lightTheme = _buildTheme(
-    brightness: Brightness.light,
-    palette: AppPalette.light,
-  );
+  static const String englishUiFont = "PlusJakartaSans";
+  static const String englishReadingFont = "Lexend";
+  static const String banglaFont = "HindSiliguri";
+  static const String banglaFallbackFont = "NotoSansBengali";
 
-  static ThemeData darkTheme = _buildTheme(
-    brightness: Brightness.dark,
-    palette: AppPalette.dark,
-  );
+  static ThemeData get lightTheme => light();
+
+  static ThemeData get darkTheme => dark();
+
+  static ThemeData light({bool isBangla = false}) => _buildTheme(
+        brightness: Brightness.light,
+        palette: AppPalette.light,
+        isBangla: isBangla,
+      );
+
+  static ThemeData dark({bool isBangla = false}) => _buildTheme(
+        brightness: Brightness.dark,
+        palette: AppPalette.dark,
+        isBangla: isBangla,
+      );
 
   static ThemeData _buildTheme({
     required Brightness brightness,
     required AppPalette palette,
+    bool isBangla = false,
   }) {
     final bool isDark = brightness == Brightness.dark;
+    final String uiFont = isBangla ? banglaFont : englishUiFont;
+    final String readingFont = isBangla ? banglaFont : englishReadingFont;
+    final List<String> fallback = isBangla
+        ? const [banglaFallbackFont, englishUiFont]
+        : const [banglaFont, banglaFallbackFont];
+    final bodyStyleOverride = TextStyle(
+      fontFamily: readingFont,
+      fontFamilyFallback: fallback,
+    );
     final colorScheme = ColorScheme(
       brightness: brightness,
       primary: palette.emerald,
@@ -46,7 +67,13 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
-      fontFamily: "NotoSansBengali",
+      fontFamily: uiFont,
+      fontFamilyFallback: fallback,
+      textTheme: TextTheme(
+        bodyLarge: bodyStyleOverride,
+        bodyMedium: bodyStyleOverride,
+        bodySmall: bodyStyleOverride,
+      ),
       colorScheme: colorScheme,
       scaffoldBackgroundColor: palette.canvas,
       cardColor: palette.paper,
@@ -61,6 +88,8 @@ class AppTheme {
         foregroundColor: palette.ink,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: TextStyle(
+          fontFamily: uiFont,
+          fontFamilyFallback: fallback,
           color: palette.ink,
           fontSize: 18,
           fontWeight: FontWeight.w700,
@@ -86,6 +115,8 @@ class AppTheme {
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return TextStyle(
+            fontFamily: uiFont,
+            fontFamilyFallback: fallback,
             fontSize: 11.5,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
             color: selected ? palette.emerald : palette.mutedInk,
@@ -108,7 +139,9 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(
+          textStyle: TextStyle(
+            fontFamily: uiFont,
+            fontFamilyFallback: fallback,
             fontWeight: FontWeight.w700,
             fontSize: 14,
           ),
@@ -122,7 +155,9 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
-          textStyle: const TextStyle(
+          textStyle: TextStyle(
+            fontFamily: uiFont,
+            fontFamilyFallback: fallback,
             fontWeight: FontWeight.w600,
             fontSize: 13.5,
           ),
@@ -136,6 +171,8 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
         ),
         labelStyle: TextStyle(
+          fontFamily: uiFont,
+          fontFamilyFallback: fallback,
           color: palette.ink,
           fontSize: 12.5,
           fontWeight: FontWeight.w600,
@@ -171,6 +208,8 @@ class AppTheme {
         behavior: SnackBarBehavior.floating,
         backgroundColor: palette.ink,
         contentTextStyle: TextStyle(
+          fontFamily: readingFont,
+          fontFamilyFallback: fallback,
           color: palette.paper,
           fontWeight: FontWeight.w600,
           fontSize: 13,

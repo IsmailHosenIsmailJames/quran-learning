@@ -2,6 +2,7 @@ import "dart:async";
 
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:injectable/injectable.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
 import "package:quran_learning/src/features/qaida/data/services/qaida_audio_engine.dart";
 import "package:quran_learning/src/features/qaida/data/services/quiz_sound_effects_service.dart";
@@ -67,6 +68,7 @@ class QaidaQuizCubit extends Cubit<QaidaQuizState> {
       priorWeakIds: savedProgress?.weakItemIds.toSet() ?? const {},
       priorMasteredIds: savedProgress?.completedItemIds.toSet() ?? const {},
       isRetryRound: isRetryRound,
+      l10n: AppStrings.current,
     );
 
     emit(

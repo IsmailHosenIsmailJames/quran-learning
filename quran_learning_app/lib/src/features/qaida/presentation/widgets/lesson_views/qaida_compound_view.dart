@@ -1,6 +1,8 @@
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:material_ui/material_ui.dart";
 import "package:gap/gap.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
@@ -21,18 +23,10 @@ class _QaidaCompoundViewState extends State<QaidaCompoundView> {
   bool _isDeconstructMode = true;
   String _selectedCategory = "all";
 
-  static const Map<String, String> _categoryLabels = {
-    "alif_join": "আলিফ যুক্ত",
-    "waw_yaa_join": "ওয়াও ও ইয়া যুক্ত",
-    "letter_heads": "হরফের মাথা",
-    "two_letter": "২ হরফ",
-    "three_letter": "৩ হরফ",
-    "multi_letter": "বহু হরফ",
-  };
-
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final state = widget.config.state;
     final arabicFont = qaidaArabicFontFamily(state.scriptType);
     final baseItems = widget.config.visibleItems;
@@ -49,14 +43,13 @@ class _QaidaCompoundViewState extends State<QaidaCompoundView> {
         ? <({String id, String label, Color? accent})>[
             (
               id: "all",
-              label:
-                  "সকল (${BanglaNumeralHelper.toBanglaDigits(baseItems.length)})",
+              label: l10n.allCount(baseItems.length),
               accent: p.emerald,
             ),
             for (final cat in seen)
               (
                 id: cat,
-                label: _categoryLabels[cat] ?? cat,
+                label: l10n.lessonCategoryLabel(cat),
                 accent: p.emerald,
               ),
           ]
@@ -88,7 +81,7 @@ class _QaidaCompoundViewState extends State<QaidaCompoundView> {
                       size: 16,
                       color: _isDeconstructMode ? p.emerald : p.mutedInk,
                     ),
-                    label: const Text("বিশ্লেষণ"),
+                    label: Text(l10n.deconstructChip),
                     selected: _isDeconstructMode,
                     onSelected: (v) => setState(() => _isDeconstructMode = v),
                     showCheckmark: false,
@@ -107,8 +100,8 @@ class _QaidaCompoundViewState extends State<QaidaCompoundView> {
             child: Center(
               child: Text(
                 widget.config.showMissingOnly
-                    ? "এই অধ্যায়ে কোনো অডিও বাকি নেই!"
-                    : "কোনো আইটেম পাওয়া যায়নি",
+                    ? l10n.noMissingAudioInLesson
+                    : l10n.noItemsFound,
                 style: TextStyle(color: p.mutedInk),
               ),
             ),
@@ -118,6 +111,7 @@ class _QaidaCompoundViewState extends State<QaidaCompoundView> {
             items: items,
             maxColsResolver: (w) => w > 900 ? 5 : (w > 600 ? 4 : 3),
             spanResolver: (item, availableWidth, maxCols, textScaler) {
+              final translit = item.localizedTransliteration(l10n);
               return QaidaAdaptiveLayoutEngine.resolveRequiredSpan(
                 availableWidth: availableWidth,
                 maxCols: maxCols,
@@ -130,7 +124,7 @@ class _QaidaCompoundViewState extends State<QaidaCompoundView> {
                   height: 1.35,
                 ),
                 transliterationText:
-                    state.showTransliteration ? item.transliterationBn : null,
+                    state.showTransliteration ? translit : null,
                 transliterationStyle: const TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w600,
@@ -246,10 +240,10 @@ class _QaidaCompoundViewState extends State<QaidaCompoundView> {
                               ),
                             ],
                             if (state.showTransliteration &&
-                                item.transliterationBn.isNotEmpty) ...[
+                                item.localizedTransliteration(l10n).isNotEmpty) ...[
                               const Gap(5),
                               Text(
-                                item.transliterationBn,
+                                item.localizedTransliteration(l10n),
                                 textDirection: TextDirection.ltr,
                                 maxLines: isFullWidth ? 3 : 2,
                                 overflow: TextOverflow.ellipsis,

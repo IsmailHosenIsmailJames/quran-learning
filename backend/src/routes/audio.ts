@@ -1,9 +1,13 @@
 import { Context, Hono } from 'hono';
+import { getBuiltinLessonSpec, isBuiltinCurriculumItem } from '../data/builtinCurriculum';
 import { DbRepository } from '../db/queries';
 import { requireRole } from '../middleware/auth';
 import { AppVariables, Env } from '../types';
 
 export const audioRouter = new Hono<{ Bindings: Env; Variables: AppVariables }>();
+
+const PRIVATE_TEACHER_QUOTA_BYTES = 75 * 1024 * 1024;
+const VERIFIED_TEACHER_QUOTA_BYTES = 200 * 1024 * 1024;
 
 const ALLOWED_EXTENSIONS: Record<string, string> = {
   'audio/mp4': 'm4a',
@@ -35,22 +39,39 @@ audioRouter.get('/pending', requireRole('admin', 'scholar', 'reviewer'), async (
 });
 
 // PUT /api/v1/audio/upload
-audioRouter.put('/upload', requireRole('admin', 'scholar', 'qari'), async (c) => {
+audioRouter.put('/upload', requireRole('admin', 'scholar', 'qari', 'teacher'), async (c) => {
   const authUser = c.get('authUser')!;
   const trackId = (c.req.header('x-track-id') || c.req.query('trackId') || '').trim();
   const lessonId = (c.req.header('x-lesson-id') || c.req.query('lessonId') || '').trim();
   const itemId = (c.req.header('x-item-id') || c.req.query('itemId') || '').trim();
-  const reciterId = (
-    c.req.header('x-reciter-id') ||
-    c.req.query('reciterId') ||
-    authUser.linkedReciterId ||
-    'default'
-  ).trim();
+  const requestedReciterId = (c.req.header('x-reciter-id') || c.req.query('reciterId') || '').trim();
+  const isTeacherRole = authUser.role === 'teacher';
+  const isScopedQari =
+    authUser.role === 'qari' &&
+    Boolean(authUser.linkedReciterId && authUser.linkedReciterId !== 'default');
+
+  if (isTeacherRole || isScopedQari) {
+    if (!authUser.linkedReciterId) {
+      return c.json({ success: false, error: 'Teacher reciter profile is not linked.' }, 403);
+    }
+    if (requestedReciterId && requestedReciterId !== authUser.linkedReciterId) {
+      return c.json(
+        { success: false, error: 'You can only upload audio for your own teacher profile.' },
+        403
+      );
+    }
+  }
+
+  const reciterId =
+    isTeacherRole || isScopedQari
+      ? authUser.linkedReciterId!
+      : requestedReciterId || authUser.linkedReciterId || 'default';
   const durationMs = parseInt(
     c.req.header('x-duration-ms') || c.req.query('durationMs') || '0',
     10
   ) || 0;
-  const submitForReview = (c.req.header('x-submit-review') || '').toLowerCase() === 'true';
+  const submitForReview =
+    !isTeacherRole && (c.req.header('x-submit-review') || '').toLowerCase() === 'true';
 
   if (!trackId || !lessonId || !itemId) {
     return c.json(
@@ -59,6 +80,16 @@ audioRouter.put('/upload', requireRole('admin', 'scholar', 'qari'), async (c) =>
         error: 'Missing required parameters: trackId, lessonId, and itemId are mandatory.',
       },
       400
+    );
+  }
+
+  if (isTeacherRole && !isBuiltinCurriculumItem(trackId, lessonId, itemId)) {
+    return c.json(
+      {
+        success: false,
+        error: 'Teachers can only record audio for built-in Noorani and Nadiatul curriculum items.',
+      },
+      403
     );
   }
 
@@ -107,9 +138,32 @@ audioRouter.put('/upload', requireRole('admin', 'scholar', 'qari'), async (c) =>
 
   const db = new DbRepository(c.env.DB);
   const existingReciter = await db.getReciterById(reciterId);
+  if ((isTeacherRole || isScopedQari) && !existingReciter) {
+    return c.json({ success: false, error: 'Linked reciter profile not found.' }, 403);
+  }
+  if (existingReciter?.visibility === 'suspended') {
+    return c.json({ success: false, error: 'Suspended accounts cannot upload audio.' }, 403);
+  }
   const effectiveReciterId = existingReciter ? reciterId : 'default';
 
   const existing = await db.getAudioEntry(trackId, lessonId, itemId, effectiveReciterId);
+  if (isTeacherRole) {
+    const usedBytes = await db.getReciterStorageBytes(effectiveReciterId);
+    const quota =
+      existingReciter?.visibility === 'public_verified'
+        ? VERIFIED_TEACHER_QUOTA_BYTES
+        : PRIVATE_TEACHER_QUOTA_BYTES;
+    const deltaBytes = arrayBuffer.byteLength - (existing?.fileBytes ?? 0);
+    if (usedBytes + deltaBytes > quota) {
+      return c.json(
+        {
+          success: false,
+          error: `Teacher storage quota exceeded (${Math.round(quota / (1024 * 1024))} MB max).`,
+        },
+        413
+      );
+    }
+  }
   const nextVersion = (existing?.version ?? 0) + 1;
   const storageKey = `tracks/${trackId}/lessons/${lessonId}/${itemId}_${effectiveReciterId}_v${nextVersion}.${ext}`;
 
@@ -164,6 +218,10 @@ audioRouter.put('/upload', requireRole('admin', 'scholar', 'qari'), async (c) =>
 
   if (itemId === '__lesson_intro__' && status === 'published') {
     await db.updateLessonIntroAudio(trackId, lessonId, publicUrl, storageKey);
+  }
+
+  if (isTeacherRole && status === 'published') {
+    await db.markPublicationNeedsRecheck(effectiveReciterId, trackId, lessonId);
   }
 
   await db.logAudit({
@@ -253,10 +311,18 @@ audioRouter.patch(
 );
 
 // DELETE /api/v1/audio/:trackId/:lessonId/:itemId
-audioRouter.delete('/:trackId/:lessonId/:itemId', requireRole('admin', 'scholar', 'qari'), async (c) => {
+audioRouter.delete('/:trackId/:lessonId/:itemId', requireRole('admin', 'scholar', 'qari', 'teacher'), async (c) => {
   const authUser = c.get('authUser')!;
   const { trackId, lessonId, itemId } = c.req.param();
-  const reciterId = (c.req.query('reciterId') || 'default').trim();
+  const isTeacherRole = authUser.role === 'teacher';
+  const requestedReciterId = (c.req.query('reciterId') || '').trim();
+  const reciterId = isTeacherRole
+    ? authUser.linkedReciterId || 'default'
+    : requestedReciterId || 'default';
+
+  if (isTeacherRole && requestedReciterId && requestedReciterId !== authUser.linkedReciterId) {
+    return c.json({ success: false, error: 'Teachers can only delete their own recordings.' }, 403);
+  }
 
   const db = new DbRepository(c.env.DB);
   const existing = await db.getAudioEntry(trackId, lessonId, itemId, reciterId);
@@ -265,11 +331,12 @@ audioRouter.delete('/:trackId/:lessonId/:itemId', requireRole('admin', 'scholar'
   }
 
   if (
-    authUser.role === 'qari' &&
-    existing.uploadedBy?.toLowerCase() !== authUser.email.toLowerCase()
+    (authUser.role === 'qari' || authUser.role === 'teacher') &&
+    existing.uploadedBy?.toLowerCase() !== authUser.email.toLowerCase() &&
+    existing.reciterId !== authUser.linkedReciterId
   ) {
     return c.json(
-      { success: false, error: 'Qaris can only delete their own recordings.' },
+      { success: false, error: 'Teachers can only delete their own recordings.' },
       403
     );
   }
@@ -281,6 +348,12 @@ audioRouter.delete('/:trackId/:lessonId/:itemId', requireRole('admin', 'scholar'
   }
 
   await db.deleteAudioEntry(trackId, lessonId, itemId, reciterId);
+  if (isTeacherRole) {
+    const spec = getBuiltinLessonSpec(trackId, lessonId);
+    if (spec) {
+      await db.handleTeacherAudioDeleted(reciterId, trackId, lessonId, spec.totalItems);
+    }
+  }
   await db.logAudit({
     actorEmail: authUser.email,
     actorRole: authUser.role,

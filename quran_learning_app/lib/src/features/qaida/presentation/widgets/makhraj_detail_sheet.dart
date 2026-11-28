@@ -6,6 +6,8 @@ import "package:gap/gap.dart";
 import "package:just_audio/just_audio.dart";
 import "package:path_provider/path_provider.dart";
 import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
@@ -134,8 +136,8 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
         SnackBar(
           content: Text(
             next
-                ? "বুকমার্কে সংরক্ষিত হয়েছে"
-                : "বুকমার্ক থেকে সরানো হয়েছে",
+                ? context.l10n.savedToBookmarks
+                : context.l10n.removedFromBookmarks,
           ),
           duration: const Duration(seconds: 1),
         ),
@@ -150,7 +152,7 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
     _qariItemSub?.cancel();
     _qariPlayingSub?.cancel();
     _recorder.dispose();
-    _userPlayer.dispose();
+    _userPlayer.dispose().catchError((_) {});
     super.dispose();
   }
 
@@ -183,7 +185,7 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
         }
       } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("মাইক্রোফোন ব্যবহারের অনুমতি প্রয়োজন")),
+          SnackBar(content: Text(context.l10n.micPermissionNeeded)),
         );
       }
     }
@@ -269,6 +271,7 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final isTeacherMode =
         context.watch<AppPreferencesCubit>().state.isTeacherMode;
 
@@ -276,6 +279,8 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
     final fontFamily = qaidaArabicFontFamily(widget.scriptType);
     final makhraj = widget.item.makhraj;
     final forms = widget.item.forms;
+    final primaryTranslit = widget.item.localizedTransliteration(l10n);
+    final hint = widget.item.localizedHint(l10n);
 
     return Container(
       constraints: BoxConstraints(
@@ -340,16 +345,15 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          widget.item.transliterationBn.isNotEmpty
-                              ? widget.item.transliterationBn
-                              : widget.item.transliterationEn,
+                          primaryTranslit,
                           style: TextStyle(
                             fontSize: 19,
                             fontWeight: FontWeight.w800,
                             color: p.ink,
                           ),
                         ),
-                        if (widget.item.transliterationEn.isNotEmpty) ...[
+                        if (l10n.isBangla &&
+                            widget.item.transliterationEn.isNotEmpty) ...[
                           const Gap(2),
                           Text(
                             widget.item.transliterationEn,
@@ -362,7 +366,8 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                         if (widget.item.tajweedTag != "none") ...[
                           const Gap(6),
                           TajweedRulePill(
-                            label: widget.item.tajweedTag.toUpperCase(),
+                            label:
+                                l10n.tajweedTagPillLabel(widget.item.tajweedTag),
                             color:
                                 tajweedColorForTag(widget.item.tajweedTag, p),
                           ),
@@ -381,7 +386,7 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                                 : FluentIcons.bookmark_24_regular,
                             color: _isBookmarked ? p.gold : p.mutedInk,
                           ),
-                          tooltip: "বুকমার্ক",
+                          tooltip: l10n.bookmarkTooltip,
                         ),
                     ],
                   ),
@@ -400,7 +405,7 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                         FluentIcons.speaker_2_20_filled,
                         size: 18,
                       ),
-                      label: const Text("উচ্চারণ শুনুন"),
+                      label: Text(l10n.listenPronunciation),
                     ),
                   ),
                   if (widget.onPlaySlowAudio != null) ...[
@@ -411,7 +416,7 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                         FluentIcons.top_speed_20_regular,
                         size: 17,
                       ),
-                      label: const Text("ধীরে (০.৭x)"),
+                      label: Text(l10n.slowSpeed),
                     ),
                   ],
                   const Gap(8),
@@ -445,7 +450,9 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
               const Gap(16),
 
               // Makhraj Articulation Card
-              if (makhraj != null) ...[
+              if (makhraj != null &&
+                  (makhraj.localizedTitle(l10n).isNotEmpty ||
+                      makhraj.localizedGuide(l10n).isNotEmpty)) ...[
                 MushafCard(
                   backgroundColor: p.recessed.withValues(alpha: 0.55),
                   padding: const EdgeInsets.all(14),
@@ -462,7 +469,7 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                           const Gap(8),
                           Expanded(
                             child: Text(
-                              makhraj.titleBn,
+                              makhraj.localizedTitle(l10n),
                               style: TextStyle(
                                 fontSize: 14.5,
                                 fontWeight: FontWeight.w800,
@@ -472,7 +479,8 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                           ),
                         ],
                       ),
-                      if (makhraj.titleEn != null &&
+                      if (l10n.isBangla &&
+                          makhraj.titleEn != null &&
                           makhraj.titleEn!.isNotEmpty) ...[
                         const Gap(2),
                         Text(
@@ -482,14 +490,15 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                       ],
                       const Gap(8),
                       Text(
-                        makhraj.guideBn,
+                        makhraj.localizedGuide(l10n),
                         style: TextStyle(
                           fontSize: 13.5,
                           height: 1.5,
                           color: p.ink,
                         ),
                       ),
-                      if (makhraj.guideEn != null &&
+                      if (l10n.isBangla &&
+                          makhraj.guideEn != null &&
                           makhraj.guideEn!.isNotEmpty) ...[
                         const Gap(6),
                         Text(
@@ -508,8 +517,7 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
               ],
 
               // Hint Card if present
-              if (widget.item.hintBn != null &&
-                  widget.item.hintBn!.isNotEmpty) ...[
+              if (hint != null && hint.isNotEmpty) ...[
                 MushafCard(
                   backgroundColor: p.goldSoft.withValues(alpha: 0.65),
                   accentColor: p.gold,
@@ -525,7 +533,7 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                       const Gap(8),
                       Expanded(
                         child: Text(
-                          widget.item.hintBn!,
+                          hint,
                           style: TextStyle(
                             fontSize: 12.5,
                             height: 1.4,
@@ -556,7 +564,7 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                         const Gap(8),
                         Expanded(
                           child: Text(
-                            "নিজের উচ্চারণ রেকর্ড ও তুলনা",
+                            l10n.recordAndCompareTitle,
                             style: TextStyle(
                               fontWeight: FontWeight.w700,
                               fontSize: 13.5,
@@ -583,7 +591,7 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                                   ),
                                   const Gap(4),
                                   Text(
-                                    "পুনরায় রেকর্ড",
+                                    l10n.reRecord,
                                     style: TextStyle(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.w700,
@@ -604,10 +612,10 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                             icon: _isPlayingQariVoice
                                 ? FluentIcons.speaker_2_24_filled
                                 : FluentIcons.speaker_2_20_regular,
-                            label: "ক্বারীর কণ্ঠ",
+                            label: l10n.qariVoice,
                             subtitle: _isPlayingQariVoice
-                                ? "চলছে..."
-                                : "শুনুন",
+                                ? l10n.playing
+                                : l10n.listen,
                             accentColor: p.emerald,
                             isActive: _isPlayingQariVoice,
                             onTap: _playQariVoice,
@@ -620,10 +628,10 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                                   icon: _isPlayingUserVoice
                                       ? Icons.pause_rounded
                                       : Icons.play_arrow_rounded,
-                                  label: "আমার কণ্ঠ",
+                                  label: l10n.myVoice,
                                   subtitle: _isPlayingUserVoice
-                                      ? "চলছে..."
-                                      : "শুনুন",
+                                      ? l10n.playing
+                                      : l10n.listen,
                                   accentColor: p.gold,
                                   isActive: _isPlayingUserVoice,
                                   onTap: _playUserRecording,
@@ -633,11 +641,11 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                                       ? Icons.stop_rounded
                                       : Icons.fiber_manual_record_rounded,
                                   label: _isRecording
-                                      ? "রেকর্ডিং থামান"
-                                      : "নিজে বলুন",
+                                      ? l10n.stopRecording
+                                      : l10n.speakYourself,
                                   subtitle: _isRecording
-                                      ? "রেকর্ড হচ্ছে..."
-                                      : "রেকর্ড করুন",
+                                      ? l10n.recordingDots
+                                      : l10n.recordLabel,
                                   accentColor:
                                       _isRecording ? p.danger : p.gold,
                                   isActive: _isRecording,
@@ -665,8 +673,8 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                         ),
                         label: Text(
                           _isComparePlaying
-                              ? "তুলনা থামান"
-                              : "পরপর শুনুন (ক্বারী → আমি)",
+                              ? l10n.stopComparison
+                              : l10n.playSequentially,
                           style: const TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
@@ -685,7 +693,7 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                       forms.finalForm != null)) ...[
                 const Gap(16),
                 Text(
-                  "হরফের রূপভেদ (আকৃতি)",
+                  l10n.letterFormsTitle,
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
@@ -698,25 +706,25 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                   child: Row(
                     children: [
                       _FormTile(
-                        label: "একক",
+                        label: l10n.formIsolated,
                         character: forms.isolated ?? arabicText,
                         fontFamily: fontFamily,
                       ),
                       const Gap(8),
                       _FormTile(
-                        label: "শুরুতে",
+                        label: l10n.formInitial,
                         character: forms.initial ?? "-",
                         fontFamily: fontFamily,
                       ),
                       const Gap(8),
                       _FormTile(
-                        label: "মাঝে",
+                        label: l10n.formMedial,
                         character: forms.medial ?? "-",
                         fontFamily: fontFamily,
                       ),
                       const Gap(8),
                       _FormTile(
-                        label: "শেষে",
+                        label: l10n.formFinal,
                         character: forms.finalForm ?? "-",
                         fontFamily: fontFamily,
                       ),
@@ -745,8 +753,8 @@ class _MakhrajDetailSheetState extends State<MakhrajDetailSheet> {
                   ),
                   label: Text(
                     widget.item.isCustom
-                        ? "উস্তাদ সম্পাদনা (শব্দ, মাখরাজ ও অডিও)"
-                        : "উস্তাদ নোট / কাস্টম সংস্করণ তৈরি করুন",
+                        ? l10n.teacherEditCustom
+                        : l10n.teacherCreateCustom,
                   ),
                 ),
               ],

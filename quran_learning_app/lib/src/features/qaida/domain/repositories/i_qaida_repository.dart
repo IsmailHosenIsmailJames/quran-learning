@@ -95,9 +95,11 @@ abstract class IQaidaRepository {
 
   /// Checks if all audio for a lesson is downloaded locally.
   Future<bool> isLessonFullyDownloaded({
+    String reciterId = "default",
     required String lessonId,
     required List<String> itemIds,
     Map<String, int>? versions,
+    Map<String, String>? itemReciterIds,
   });
 
   /// Downloads all available audio files for a lesson into local storage.

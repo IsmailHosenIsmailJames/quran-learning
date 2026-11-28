@@ -20,7 +20,8 @@
       "tajweedTag": "ikhfa_shafawi",
       "displayOrder": 1,
       "vowelCategory": "ikhfa_shafawi",
-      "hintBn": "মীম সাকিনের পর বা (ب) আসায় ঠোঁট নরমভাবে মিলিয়ে ১ আলিফ গুন্নাহ করুন"
+      "hintBn": "মীম সাকিনের পর বা (ب) আসায় ঠোঁট নরমভাবে মিলিয়ে ১ আলিফ গুন্নাহ করুন",
+      "hintEn": "Meem Sakinah followed by Baa (ب): touch the lips lightly together and apply 1 Alif Ghunnah."
     },
     {
       "itemId": "noorani_l10_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "ikhfa_shafawi",
       "displayOrder": 2,
       "vowelCategory": "ikhfa_shafawi",
-      "hintBn": "মীম সাকিনের পর বা: ১ আলিফ ইখফায়ে শাফাবী গুন্নাহ"
+      "hintBn": "মীম সাকিনের পর বা: ১ আলিফ ইখফায়ে শাফাবী গুন্নাহ",
+      "hintEn": "Meem Sakinah followed by Baa: 1 Alif Ikhfa Shafawi Ghunnah."
     },
     {
       "itemId": "noorani_l10_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "ikhfa_shafawi",
       "displayOrder": 3,
       "vowelCategory": "ikhfa_shafawi",
-      "hintBn": "মীম সাকিনের পর বা: নাকের বাঁশিতে গুন্নাহ"
+      "hintBn": "মীম সাকিনের পর বা: নাকের বাঁশিতে গুন্নাহ",
+      "hintEn": "Meem Sakinah followed by Baa: nasal Ghunnah."
     },
     {
       "itemId": "noorani_l10_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "ikhfa_shafawi",
       "displayOrder": 4,
       "vowelCategory": "ikhfa_shafawi",
-      "hintBn": "মীম সাকিনে ইখফায়ে শাফাবী ও গাইন মোটা"
+      "hintBn": "মীম সাকিনে ইখফায়ে শাফাবী ও গাইন মোটা",
+      "hintEn": "Ikhfa Shafawi on Meem Sakinah, and heavy Ghayn."
     },
     {
       "itemId": "noorani_l10_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "ikhfa_shafawi",
       "displayOrder": 5,
       "vowelCategory": "ikhfa_shafawi",
-      "hintBn": "মীম সাকিনের পর বা-তে গুন্নাহ ও হামযায় ঝটকা"
+      "hintBn": "মীম সাকিনের পর বা-তে গুন্নাহ ও হামযায় ঝটকা",
+      "hintEn": "Ghunnah on Meem Sakinah before Baa, and a sharp glottal stop (jerk) on Hamzah."
     },
     {
       "itemId": "noorani_l10_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "ikhfa_shafawi",
       "displayOrder": 6,
       "vowelCategory": "ikhfa_shafawi",
-      "hintBn": "ইখফায়ে শাফাবী গুন্নাহ ও যের-এর কারণে আল্লাহর লাম বারিক"
+      "hintBn": "ইখফায়ে শাফাবী গুন্নাহ ও যের-এর কারণে আল্লাহর লাম বারিক",
+      "hintEn": "Ikhfa Shafawi Ghunnah, and the Laam of Allah is light (Bareeq) because of the preceding Kasrah."
     },
     {
       "itemId": "noorani_l10_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "idgham_shafawi",
       "displayOrder": 7,
       "vowelCategory": "idgham_shafawi",
-      "hintBn": "মীম সাকিনের পর দ্বিতীয় মীমে তাশদীদ দিয়ে ১ আলিফ গুন্নাহসহ মিলিয়ে পড়ুন"
+      "hintBn": "মীম সাকিনের পর দ্বিতীয় মীমে তাশদীদ দিয়ে ১ আলিফ গুন্নাহসহ মিলিয়ে পড়ুন",
+      "hintEn": "Meem Sakinah followed by a second Meem: merge with Tashdeed and 1 Alif Ghunnah."
     },
     {
       "itemId": "noorani_l10_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "idgham_shafawi",
       "displayOrder": 8,
       "vowelCategory": "idgham_shafawi",
-      "hintBn": "ইদগামে শাফাবী গুন্নাহ ও মিন্-খওফে ইযহার স্পষ্ট"
+      "hintBn": "ইদগামে শাফাবী গুন্নাহ ও মিন্-খওফে ইযহার স্পষ্ট",
+      "hintEn": "Idgham Shafawi Ghunnah, and clear Izhar in \"min khawf\"."
     },
     {
       "itemId": "noorani_l10_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "idgham_shafawi",
       "displayOrder": 9,
       "vowelCategory": "idgham_shafawi",
-      "hintBn": "উভয় মীম একত্রে মিলিয়ে ১ আলিফ গুন্নাহ করুন"
+      "hintBn": "উভয় মীম একত্রে মিলিয়ে ১ আলিফ গুন্নাহ করুন",
+      "hintEn": "Merge both Meems together with 1 Alif Ghunnah."
     },
     {
       "itemId": "noorani_l10_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "idgham_shafawi",
       "displayOrder": 10,
       "vowelCategory": "idgham_shafawi",
-      "hintBn": "ইদগামে শাফাবী: ঠোঁট মিলিয়ে ১ আলিফ গুন্নাহ"
+      "hintBn": "ইদগামে শাফাবী: ঠোঁট মিলিয়ে ১ আলিফ গুন্নাহ",
+      "hintEn": "Idgham Shafawi: press the lips together with 1 Alif Ghunnah."
     },
     {
       "itemId": "noorani_l10_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "idgham_shafawi",
       "displayOrder": 11,
       "vowelCategory": "idgham_shafawi",
-      "hintBn": "ইদগামে শাফাবী গুন্নাহ ও র সাকিন পুর"
+      "hintBn": "ইদগামে শাফাবী গুন্নাহ ও র সাকিন পুর",
+      "hintEn": "Idgham Shafawi Ghunnah, and Raa Sakin is heavy (Pur)."
     },
     {
       "itemId": "noorani_l10_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "idgham_shafawi",
       "displayOrder": 12,
       "vowelCategory": "idgham_shafawi",
-      "hintBn": "মীম তাশদীদে ১ আলিফ গুন্নাহ"
+      "hintBn": "মীম তাশদীদে ১ আলিফ গুন্নাহ",
+      "hintEn": "1 Alif Ghunnah on Meem with Tashdeed."
     },
     {
       "itemId": "noorani_l10_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "izhar_shafawi",
       "displayOrder": 13,
       "vowelCategory": "izhar_shafawi",
-      "hintBn": "ব ও ম ব্যতীত ২৬ হরফ আসলে গুন্নাহ ছাড়া স্পষ্ট পড়াকে ইযহারে শাফাবী বলে"
+      "hintBn": "ব ও ম ব্যতীত ২৬ হরফ আসলে গুন্নাহ ছাড়া স্পষ্ট পড়াকে ইযহারে শাফাবী বলে",
+      "hintEn": "Izhar Shafawi: When any of the 26 letters other than Baa and Meem follows Meem Sakinah, pronounce it clearly without Ghunnah."
     },
     {
       "itemId": "noorani_l10_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "izhar_shafawi",
       "displayOrder": 14,
       "vowelCategory": "izhar_shafawi",
-      "hintBn": "মীম সাকিনের পর তা: গুন্নাহ ছাড়া স্পষ্ট"
+      "hintBn": "মীম সাকিনের পর তা: গুন্নাহ ছাড়া স্পষ্ট",
+      "hintEn": "Meem Sakinah followed by Taa: pronounce clearly without Ghunnah."
     },
     {
       "itemId": "noorani_l10_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "izhar_shafawi",
       "displayOrder": 15,
       "vowelCategory": "izhar_shafawi",
-      "hintBn": "মীম সাকিন স্পষ্ট ও জীমে ক্বলক্বলাহ"
+      "hintBn": "মীম সাকিন স্পষ্ট ও জীমে ক্বলক্বলাহ",
+      "hintEn": "Clear Meem Sakinah, and Qalqalah on Jeem."
     },
     {
       "itemId": "noorani_l10_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "izhar_shafawi",
       "displayOrder": 16,
       "vowelCategory": "izhar_shafawi",
-      "hintBn": "বিশেষ সতর্কতা: মীম সাকিনের বামে ফা (ف) থাকলে খাসভাবে মীম স্পষ্ট করে দ্রুত ঠোঁট আলাদা করুন"
+      "hintBn": "বিশেষ সতর্কতা: মীম সাকিনের বামে ফা (ف) থাকলে খাসভাবে মীম স্পষ্ট করে দ্রুত ঠোঁট আলাদা করুন",
+      "hintEn": "Special caution: When Faa (ف) follows Meem Sakinah, take extra care to pronounce Meem clearly and separate the lips quickly."
     },
     {
       "itemId": "noorani_l10_i17",
@@ -196,7 +212,8 @@
       "tajweedTag": "izhar_shafawi",
       "displayOrder": 17,
       "vowelCategory": "izhar_shafawi",
-      "hintBn": "বিশেষ সতর্কতা: মীম সাকিনের বামে ওয়াও (و) থাকলে যেন গুন্নাহ না হয়ে যায়"
+      "hintBn": "বিশেষ সতর্কতা: মীম সাকিনের বামে ওয়াও (و) থাকলে যেন গুন্নাহ না হয়ে যায়",
+      "hintEn": "Special caution: When Waw (و) follows Meem Sakinah, be careful not to slip into Ghunnah."
     },
     {
       "itemId": "noorani_l10_i18",
@@ -207,7 +224,8 @@
       "tajweedTag": "izhar_shafawi",
       "displayOrder": 18,
       "vowelCategory": "izhar_shafawi",
-      "hintBn": "মীম সাকিনের পর দাল: গুন্নাহ ছাড়া স্পষ্ট"
+      "hintBn": "মীম সাকিনের পর দাল: গুন্নাহ ছাড়া স্পষ্ট",
+      "hintEn": "Meem Sakinah followed by Daal: pronounce clearly without Ghunnah."
     }
   ]
 }

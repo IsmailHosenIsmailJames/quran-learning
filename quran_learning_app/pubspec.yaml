@@ -45,6 +45,7 @@ dependencies:
 
   material_ui: any
   cupertino_ui: any
+  google_sign_in: ^7.2.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -65,6 +66,38 @@ flutter:
     - assets/images/
 
   fonts:
+    - family: HindSiliguri
+      fonts:
+        - asset: assets/fonts/Bengali/HindSiliguri-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Bengali/HindSiliguri-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Bengali/HindSiliguri-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Bengali/HindSiliguri-Bold.ttf
+          weight: 700
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/Latin/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Latin/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Latin/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Latin/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Latin/PlusJakartaSans-ExtraBold.ttf
+          weight: 800
+    - family: Lexend
+      fonts:
+        - asset: assets/fonts/Latin/Lexend-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Latin/Lexend-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Latin/Lexend-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Latin/Lexend-Bold.ttf
+          weight: 700
     - family: NotoSansBengali
       fonts:
         - asset: assets/fonts/Bengali/NotoSansBengali-Regular.ttf

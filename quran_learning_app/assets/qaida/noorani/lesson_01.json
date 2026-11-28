@@ -32,7 +32,8 @@
         "final": "ـا"
       },
       "displayOrder": 1,
-      "hintBn": "লেখার ১ নং দল (৪ হরফ: ا م ط ظ) • মুখের খালি জায়গা ও স্বাভাবিক বাতাসে আলিফ উচ্চারিত হয়।"
+      "hintBn": "লেখার ১ নং দল (৪ হরফ: ا م ط ظ) • মুখের খালি জায়গা ও স্বাভাবিক বাতাসে আলিফ উচ্চারিত হয়।",
+      "hintEn": "Writing Group 1 (4 letters: ا م ط ظ) • Alif is pronounced from the empty space of the mouth with natural breath."
     },
     {
       "itemId": "noorani_l01_i02",
@@ -55,7 +56,8 @@
         "final": "ـب"
       },
       "displayOrder": 2,
-      "hintBn": "লেখার ২ নং দল (৫ হরফ: ب ت ث ف ك) • দুই ঠোঁটের ভিজা অংশ মিলিয়ে উচ্চারণ • জযমে ক্বলক্বলাহ হয়।"
+      "hintBn": "লেখার ২ নং দল (৫ হরফ: ب ت ث ف ك) • দুই ঠোঁটের ভিজা অংশ মিলিয়ে উচ্চারণ • জযমে ক্বলক্বলাহ হয়।",
+      "hintEn": "Writing Group 2 (5 letters: ب ت ث ف ك) • Pronounced by pressing the wet inner part of both lips together • Takes Qalqalah with Jazm (Sukoon)."
     },
     {
       "itemId": "noorani_l01_i03",
@@ -78,7 +80,8 @@
         "final": "ـت"
       },
       "displayOrder": 3,
-      "hintBn": "লেখার ২ নং দল (৫ হরফ) • পাতলা ও নরম তা • নামের পার্থক্য: ت (তা) বনাম ط (ত্বোয়া)।"
+      "hintBn": "লেখার ২ নং দল (৫ হরফ) • পাতলা ও নরম তা • নামের পার্থক্য: ت (তা) বনাম ط (ত্বোয়া)।",
+      "hintEn": "Writing Group 2 (5 letters) • Light and soft Taa • Name distinction: ت (Taa) vs. ط (Twaa)."
     },
     {
       "itemId": "noorani_l01_i04",
@@ -101,7 +104,8 @@
         "final": "ـث"
       },
       "displayOrder": 4,
-      "hintBn": "লেখার ২ নং দল (৫ হরফ) • উপরে ৩ নুকতা • জিহ্বার আগা ও উপরের দুই দাঁতের আগা থেকে নরম উচ্চারণ।"
+      "hintBn": "লেখার ২ নং দল (৫ হরফ) • উপরে ৩ নুকতা • জিহ্বার আগা ও উপরের দুই দাঁতের আগা থেকে নরম উচ্চারণ।",
+      "hintEn": "Writing Group 2 (5 letters) • 3 dots (Nuqtah) above • Soft pronunciation from the tip of the tongue and the edges of the upper front teeth."
     },
     {
       "itemId": "noorani_l01_i05",
@@ -124,7 +128,8 @@
         "final": "ـج"
       },
       "displayOrder": 5,
-      "hintBn": "লেখার ৩ নং দল (৩ হরফ: ح خ ج) • পেটে ১ নুকতা • জযমে ক্বলক্বলাহ হয়।"
+      "hintBn": "লেখার ৩ নং দল (৩ হরফ: ح خ ج) • পেটে ১ নুকতা • জযমে ক্বলক্বলাহ হয়।",
+      "hintEn": "Writing Group 3 (3 letters: ح خ ج) • 1 dot (Nuqtah) inside • Takes Qalqalah with Jazm (Sukoon)."
     },
     {
       "itemId": "noorani_l01_i06",
@@ -147,7 +152,8 @@
         "final": "ـح"
       },
       "displayOrder": 6,
-      "hintBn": "লেখার ৩ নং দল (৩ হরফ) • নুকতা ছাড়া পরিষ্কার হা • নামের পার্থক্য: ح (হা) বনাম ه (গোল হা)।"
+      "hintBn": "লেখার ৩ নং দল (৩ হরফ) • নুকতা ছাড়া পরিষ্কার হা • নামের পার্থক্য: ح (হা) বনাম ه (গোল হা)।",
+      "hintEn": "Writing Group 3 (3 letters) • Clear Haa with no dots • Name distinction: ح (throat Haa) vs. ه (round chest Haa)."
     },
     {
       "itemId": "noorani_l01_i07",
@@ -170,7 +176,8 @@
         "final": "ـخ"
       },
       "displayOrder": 7,
-      "hintBn": "লেখার ৩ নং দল (৩ হরফ) • মোটা হরফ ৭টির একটি • হলকের শেষ (মুখের দিক) থেকে ভারী ও খসখসে উচ্চারণ।"
+      "hintBn": "লেখার ৩ নং দল (৩ হরফ) • মোটা হরফ ৭টির একটি • হলকের শেষ (মুখের দিক) থেকে ভারী ও খসখসে উচ্চারণ।",
+      "hintEn": "Writing Group 3 (3 letters) • One of the 7 heavy letters • Heavy, raspy pronunciation from the upper throat (mouth side)."
     },
     {
       "itemId": "noorani_l01_i08",
@@ -193,7 +200,8 @@
         "final": "ـد"
       },
       "displayOrder": 8,
-      "hintBn": "লেখার ৪ নং দল (৫ হরফ: ر ز و د ذ) • নুকতা ছাড়া দাল • জযমে ক্বলক্বলাহ হয়।"
+      "hintBn": "লেখার ৪ নং দল (৫ হরফ: ر ز و د ذ) • নুকতা ছাড়া দাল • জযমে ক্বলক্বলাহ হয়।",
+      "hintEn": "Writing Group 4 (5 letters: ر ز و د ذ) • Daal with no dots • Takes Qalqalah with Jazm (Sukoon)."
     },
     {
       "itemId": "noorani_l01_i09",
@@ -216,7 +224,8 @@
         "final": "ـذ"
       },
       "displayOrder": 9,
-      "hintBn": "লেখার ৪ নং দল (৫ হরফ) • উপরে ১ নুকতা • জিহ্বার আগা দাঁতের আগায় লাগিয়ে নরম যাল।"
+      "hintBn": "লেখার ৪ নং দল (৫ হরফ) • উপরে ১ নুকতা • জিহ্বার আগা দাঁতের আগায় লাগিয়ে নরম যাল।",
+      "hintEn": "Writing Group 4 (5 letters) • 1 dot (Nuqtah) above • Soft Zhaal with the tip of the tongue touching the edges of the upper front teeth."
     },
     {
       "itemId": "noorani_l01_i10",
@@ -239,7 +248,8 @@
         "final": "ـر"
       },
       "displayOrder": 10,
-      "hintBn": "লেখার ৪ নং দল (৫ হরফ) • যবর-পেশে পুর (মোটা), যের-এ বারিক (চিকন)।"
+      "hintBn": "লেখার ৪ নং দল (৫ হরফ) • যবর-পেশে পুর (মোটা), যের-এ বারিক (চিকন)।",
+      "hintEn": "Writing Group 4 (5 letters) • Heavy (Tafkheem) with Fathah or Dammah, light (Tarqeeq) with Kasrah."
     },
     {
       "itemId": "noorani_l01_i11",
@@ -262,7 +272,8 @@
         "final": "ـز"
       },
       "displayOrder": 11,
-      "hintBn": "লেখার ৪ নং দল (৫ হরফ) • জিহ্বার আগা নিচের দাঁতের পেটে লাগিয়ে তীক্ষ্ণ শিস ধ্বনি।"
+      "hintBn": "লেখার ৪ নং দল (৫ হরফ) • জিহ্বার আগা নিচের দাঁতের পেটে লাগিয়ে তীক্ষ্ণ শিস ধ্বনি।",
+      "hintEn": "Writing Group 4 (5 letters) • Sharp whistling sound with the tip of the tongue against the inner face of the lower front teeth."
     },
     {
       "itemId": "noorani_l01_i12",
@@ -285,7 +296,8 @@
         "final": "ـس"
       },
       "displayOrder": 12,
-      "hintBn": "লেখার ৫ নং দল (৪ হরফ: س ش ص ض) • পাতলা শিস • নামের পার্থক্য: س (সীন) বনাম ش (শীন)।"
+      "hintBn": "লেখার ৫ নং দল (৪ হরফ: س ش ص ض) • পাতলা শিস • নামের পার্থক্য: س (সীন) বনাম ش (শীন)।",
+      "hintEn": "Writing Group 5 (4 letters: س ش ص ض) • Light whistling sound • Name distinction: س (Seen) vs. ش (Sheen)."
     },
     {
       "itemId": "noorani_l01_i13",
@@ -308,7 +320,8 @@
         "final": "ـش"
       },
       "displayOrder": 13,
-      "hintBn": "লেখার ৫ নং দল (৪ হরফ) • জিহ্বার মধ্যভাগ থেকে বাতাস ছড়িয়ে শীন • নামের পার্থক্য: س বনাম ش।"
+      "hintBn": "লেখার ৫ নং দল (৪ হরফ) • জিহ্বার মধ্যভাগ থেকে বাতাস ছড়িয়ে শীন • নামের পার্থক্য: س বনাম ش।",
+      "hintEn": "Writing Group 5 (4 letters) • Sheen with breath spread from the middle of the tongue • Name distinction: س (Seen) vs. ش (Sheen)."
     },
     {
       "itemId": "noorani_l01_i14",
@@ -331,7 +344,8 @@
         "final": "ـص"
       },
       "displayOrder": 14,
-      "hintBn": "লেখার ৫ নং দল (৪ হরফ) • মোটা হরফ ৭টির একটি • পুরু শিস ধ্বনিসহ ছোয়াদ।"
+      "hintBn": "লেখার ৫ নং দল (৪ হরফ) • মোটা হরফ ৭টির একটি • পুরু শিস ধ্বনিসহ ছোয়াদ।",
+      "hintEn": "Writing Group 5 (4 letters) • One of the 7 heavy letters • Saad with a thick, heavy whistling sound."
     },
     {
       "itemId": "noorani_l01_i15",
@@ -354,7 +368,8 @@
         "final": "ـض"
       },
       "displayOrder": 15,
-      "hintBn": "লেখার ৫ নং দল (৪ হরফ) • মোটা হরফ ৭টির একটি • জিহ্বার গোড়ার কিনারা ও মাড়ির দাঁত।"
+      "hintBn": "লেখার ৫ নং দল (৪ হরফ) • মোটা হরফ ৭টির একটি • জিহ্বার গোড়ার কিনারা ও মাড়ির দাঁত।",
+      "hintEn": "Writing Group 5 (4 letters) • One of the 7 heavy letters • Side of the back of the tongue against the upper molars."
     },
     {
       "itemId": "noorani_l01_i16",
@@ -377,7 +392,8 @@
         "final": "ـط"
       },
       "displayOrder": 16,
-      "hintBn": "লেখার ১ নং দল (৪ হরফ: ا م ط ظ) • মোটা হরফ ও ক্বলক্বলাহ • নামের পার্থক্য: ت (তা) বনাম ط (ত্বোয়া)।"
+      "hintBn": "লেখার ১ নং দল (৪ হরফ: ا م ط ظ) • মোটা হরফ ও ক্বলক্বলাহ • নামের পার্থক্য: ت (তা) বনাম ط (ত্বোয়া)।",
+      "hintEn": "Writing Group 1 (4 letters: ا م ط ظ) • Heavy letter and Qalqalah • Name distinction: ت (Taa) vs. ط (Twaa)."
     },
     {
       "itemId": "noorani_l01_i17",
@@ -400,7 +416,8 @@
         "final": "ـظ"
       },
       "displayOrder": 17,
-      "hintBn": "লেখার ১ নং দল (৪ হরফ) • মোটা হরফ ৭টির একটি • জিহ্বার আগা ও দাঁতের আগায় ভারী যোয়া।"
+      "hintBn": "লেখার ১ নং দল (৪ হরফ) • মোটা হরফ ৭টির একটি • জিহ্বার আগা ও দাঁতের আগায় ভারী যোয়া।",
+      "hintEn": "Writing Group 1 (4 letters) • One of the 7 heavy letters • Heavy Zhaa with the tip of the tongue at the edges of the upper front teeth."
     },
     {
       "itemId": "noorani_l01_i18",
@@ -423,7 +440,8 @@
         "final": "ـع"
       },
       "displayOrder": 18,
-      "hintBn": "লেখার ৭ নং দল (৩ হরফ: ء ع غ) • হলকের মধ্যভাগ চেপে গভীর আইন উচ্চারিত হয়।"
+      "hintBn": "লেখার ৭ নং দল (৩ হরফ: ء ع غ) • হলকের মধ্যভাগ চেপে গভীর আইন উচ্চারিত হয়।",
+      "hintEn": "Writing Group 7 (3 letters: ء ع غ) • Deep Ain pronounced by squeezing the middle of the throat."
     },
     {
       "itemId": "noorani_l01_i19",
@@ -446,7 +464,8 @@
         "final": "ـغ"
       },
       "displayOrder": 19,
-      "hintBn": "লেখার ৭ নং দল (৩ হরফ) • মোটা হরফ ৭টির একটি • হলকের শেষ ভাগ (মুখের দিক) থেকে গাইন।"
+      "hintBn": "লেখার ৭ নং দল (৩ হরফ) • মোটা হরফ ৭টির একটি • হলকের শেষ ভাগ (মুখের দিক) থেকে গাইন।",
+      "hintEn": "Writing Group 7 (3 letters) • One of the 7 heavy letters • Ghain from the upper part of the throat (mouth side)."
     },
     {
       "itemId": "noorani_l01_i20",
@@ -469,7 +488,8 @@
         "final": "ـف"
       },
       "displayOrder": 20,
-      "hintBn": "লেখার ২ নং দল (৫ হরফ) • নিচের ঠোঁটের পেট ও উপরের দুই দাঁতের আগা থেকে ফা।"
+      "hintBn": "লেখার ২ নং দল (৫ হরফ) • নিচের ঠোঁটের পেট ও উপরের দুই দাঁতের আগা থেকে ফা।",
+      "hintEn": "Writing Group 2 (5 letters) • Faa from the inner lower lip touching the edges of the upper two front teeth."
     },
     {
       "itemId": "noorani_l01_i21",
@@ -492,7 +512,8 @@
         "final": "ـق"
       },
       "displayOrder": 21,
-      "hintBn": "লেখার ৬ নং দল (৩ হরফ: ن ق ل) • মোটা হরফ ও ক্বলক্বলাহ • নামের পার্থক্য: ك (কাফ) বনাম ق (ক্বফ)।"
+      "hintBn": "লেখার ৬ নং দল (৩ হরফ: ن ق ل) • মোটা হরফ ও ক্বলক্বলাহ • নামের পার্থক্য: ك (কাফ) বনাম ق (ক্বফ)।",
+      "hintEn": "Writing Group 6 (3 letters: ن ق ل) • Heavy letter and Qalqalah • Name distinction: ك (Kaaf) vs. ق (Qaaf)."
     },
     {
       "itemId": "noorani_l01_i22",
@@ -515,7 +536,8 @@
         "final": "ـك"
       },
       "displayOrder": 22,
-      "hintBn": "লেখার ২ নং দল (৫ হরফ) • পাতলা কাফ • নামের পার্থক্য: ك (কাফ) বনাম ق (ক্বফ)।"
+      "hintBn": "লেখার ২ নং দল (৫ হরফ) • পাতলা কাফ • নামের পার্থক্য: ك (কাফ) বনাম ق (ক্বফ)।",
+      "hintEn": "Writing Group 2 (5 letters) • Light Kaaf • Name distinction: ك (Kaaf) vs. ق (Qaaf)."
     },
     {
       "itemId": "noorani_l01_i23",
@@ -538,7 +560,8 @@
         "final": "ـل"
       },
       "displayOrder": 23,
-      "hintBn": "লেখার ৬ নং দল (৩ হরফ) • জিহ্বার আগার কিনারা সামনের উপরের দাঁতের মাড়িতে লাগিয়ে লাম।"
+      "hintBn": "লেখার ৬ নং দল (৩ হরফ) • জিহ্বার আগার কিনারা সামনের উপরের দাঁতের মাড়িতে লাগিয়ে লাম।",
+      "hintEn": "Writing Group 6 (3 letters) • Laam with the front edge of the tongue touching the gums of the upper front teeth."
     },
     {
       "itemId": "noorani_l01_i24",
@@ -561,7 +584,8 @@
         "final": "ـم"
       },
       "displayOrder": 24,
-      "hintBn": "লেখার ১ নং দল (৪ হরফ) • দুই ঠোঁটের শুকনো অংশ মিলিয়ে মীম • তাশদীদে ওয়াজিব গুন্নাহ হয়।"
+      "hintBn": "লেখার ১ নং দল (৪ হরফ) • দুই ঠোঁটের শুকনো অংশ মিলিয়ে মীম • তাশদীদে ওয়াজিব গুন্নাহ হয়।",
+      "hintEn": "Writing Group 1 (4 letters) • Meem by pressing the dry part of both lips together • Takes Wajib Ghunnah with Tashdid."
     },
     {
       "itemId": "noorani_l01_i25",
@@ -584,7 +608,8 @@
         "final": "ـن"
       },
       "displayOrder": 25,
-      "hintBn": "লেখার ৬ নং দল (৩ হরফ) • জিহ্বার আগা উপরের তালুতে লাগিয়ে নূন • তাশদীদে ওয়াজিব গুন্নাহ হয়।"
+      "hintBn": "লেখার ৬ নং দল (৩ হরফ) • জিহ্বার আগা উপরের তালুতে লাগিয়ে নূন • তাশদীদে ওয়াজিব গুন্নাহ হয়।",
+      "hintEn": "Writing Group 6 (3 letters) • Noon with the tip of the tongue touching the upper gums/palate • Takes Wajib Ghunnah with Tashdid."
     },
     {
       "itemId": "noorani_l01_i26",
@@ -607,7 +632,8 @@
         "final": "ـو"
       },
       "displayOrder": 26,
-      "hintBn": "লেখার ৪ নং দল (৫ হরফ) • দুই ঠোঁট গোল করে ওয়াও উচ্চারিত হয়।"
+      "hintBn": "লেখার ৪ নং দল (৫ হরফ) • দুই ঠোঁট গোল করে ওয়াও উচ্চারিত হয়।",
+      "hintEn": "Writing Group 4 (5 letters) • Waaw is pronounced by rounding both lips."
     },
     {
       "itemId": "noorani_l01_i27",
@@ -630,7 +656,8 @@
         "final": "ـه"
       },
       "displayOrder": 27,
-      "hintBn": "লেখার ৮ নং দল (২ হরফ: ه ي) • হলকের শুরু (বুকের দিক) থেকে গোল হা • নামের পার্থক্য: ه বনাম ح।"
+      "hintBn": "লেখার ৮ নং দল (২ হরফ: ه ي) • হলকের শুরু (বুকের দিক) থেকে গোল হা • নামের পার্থক্য: ه বনাম ح।",
+      "hintEn": "Writing Group 8 (2 letters: ه ي) • Round Haa from the lower throat (chest side) • Name distinction: ه (chest Haa) vs. ح (throat Haa)."
     },
     {
       "itemId": "noorani_l01_i28",
@@ -653,7 +680,8 @@
         "final": "ـء"
       },
       "displayOrder": 28,
-      "hintBn": "লেখার ৭ নং দল (৩ হরফ) • হলকের শুরু থেকে ঝটকাসহ হামযাহ (ء)। আলিফে হরকত বা জযম হলে হামযাহ হয়।"
+      "hintBn": "লেখার ৭ নং দল (৩ হরফ) • হলকের শুরু থেকে ঝটকাসহ হামযাহ (ء)। আলিফে হরকত বা জযম হলে হামযাহ হয়।",
+      "hintEn": "Writing Group 7 (3 letters) • Hamzah (ء) with a crisp glottal stop from the lower throat. When Alif carries a Harakat or Jazm, it becomes Hamzah."
     },
     {
       "itemId": "noorani_l01_i29",
@@ -676,7 +704,8 @@
         "final": "ـي"
       },
       "displayOrder": 29,
-      "hintBn": "লেখার ৮ নং দল (২ হরফ: ه ي) • জিহ্বার মধ্যভাগ উপরের তালুর সাথে লাগিয়ে ইয়া।"
+      "hintBn": "লেখার ৮ নং দল (২ হরফ: ه ي) • জিহ্বার মধ্যভাগ উপরের তালুর সাথে লাগিয়ে ইয়া।",
+      "hintEn": "Writing Group 8 (2 letters: ه ي) • Yaa by pressing the middle of the tongue against the upper palate."
     }
   ]
 }

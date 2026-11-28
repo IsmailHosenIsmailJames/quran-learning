@@ -4,10 +4,20 @@ export interface Env {
   CDN_BASE_URL: string;
   ENVIRONMENT: string;
   FIREBASE_PROJECT_ID?: string;
+  GOOGLE_OAUTH_CLIENT_IDS?: string;
   WEB_APP_URL?: string;
 }
 
-export type StaffRole = 'admin' | 'scholar' | 'qari' | 'reviewer';
+export type StaffRole = 'admin' | 'scholar' | 'qari' | 'reviewer' | 'teacher';
+
+export type ReciterVisibility = 'private' | 'pending_public' | 'public_verified' | 'suspended';
+
+export type LessonPublicationStatus =
+  | 'private'
+  | 'pending_review'
+  | 'approved'
+  | 'rejected'
+  | 'suspended';
 
 export interface AppVariables {
   authUser?: AdminUser;
@@ -34,6 +44,21 @@ export interface AudioEntry {
   updatedAt: number;
 }
 
+export interface ReciterApprovedLesson {
+  trackId: string;
+  lessonId: string;
+  itemCount: number;
+}
+
+export interface ReciterRecordedLesson {
+  trackId: string;
+  lessonId: string;
+  itemCount: number;
+  requiredItemCount: number;
+  status: LessonPublicationStatus;
+  reviewNotes?: string;
+}
+
 export interface Reciter {
   id: string;
   name: string;
@@ -44,10 +69,65 @@ export interface Reciter {
   bio?: string;
   qualification?: string;
   avatarUrl?: string;
+  ownerEmail?: string;
+  visibility: ReciterVisibility;
+  joinCode?: string;
+  language?: string;
+  country?: string;
+  gender?: string;
+  sampleAudioUrl?: string;
   isActive: boolean;
   isDefault?: boolean;
   recordingCount?: number;
+  approvedLessonCount?: number;
+  approvedLessons?: ReciterApprovedLesson[];
+  recordedLessons?: ReciterRecordedLesson[];
+  storageBytesUsed?: number;
   createdAt: number;
+  updatedAt?: number;
+}
+
+export interface ReciterLessonPublication {
+  id: string;
+  reciterId: string;
+  reciterName?: string;
+  reciterTitle?: string;
+  reciterQualification?: string;
+  reciterLanguage?: string;
+  reciterCountry?: string;
+  reciterBio?: string;
+  trackId: string;
+  lessonId: string;
+  status: LessonPublicationStatus;
+  itemCount: number;
+  requiredItemCount: number;
+  needsRecheck: boolean;
+  submittedAt?: number;
+  reviewedBy?: string;
+  reviewedAt?: number;
+  reviewNotes?: string;
+  updatedAt: number;
+  sampleClips?: Array<{
+    itemId: string;
+    url: string;
+    durationMs: number;
+  }>;
+}
+
+export interface ContentReport {
+  id: string;
+  reciterId: string;
+  reciterName?: string;
+  trackId?: string;
+  lessonId?: string;
+  itemId?: string;
+  reason: string;
+  details?: string;
+  reporterHint?: string;
+  status: 'open' | 'dismissed' | 'action_taken';
+  reviewedBy?: string;
+  createdAt: number;
+  updatedAt: number;
 }
 
 export interface AdminUser {

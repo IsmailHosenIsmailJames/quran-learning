@@ -4,6 +4,8 @@ import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_teacher_local_ds.dart";
@@ -97,14 +99,16 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
   Future<void> _finishSabak() async {
     final s = _student;
     if (s == null) return;
+    final l10n = context.l10n;
     await getIt<QaidaTeacherLocalDataSource>().addSabakLog(
       SabakEntry(
         id: "sabak_${DateTime.now().millisecondsSinceEpoch}",
         studentId: s.id,
         lessonId: widget.lesson.lessonId,
         lessonTitleBn: widget.lesson.titleBn,
+        lessonTitleEn: widget.lesson.titleEn,
         rating: 5,
-        notes: "ক্লাসরুম বোর্ড থেকে সবক সম্পন্ন",
+        notes: l10n.classroomBoardSabakNote,
         masteredCount: s.masteredItemIds
             .where((k) => k.startsWith("${widget.lesson.lessonId}::"))
             .length,
@@ -116,7 +120,7 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
     );
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("সবক রেকর্ড সংরক্ষিত হয়েছে")),
+        SnackBar(content: Text(l10n.sabakRecordSaved)),
       );
       Navigator.of(context).pop();
     }
@@ -125,14 +129,17 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
+    final lessonTitle = widget.lesson.localizedTitle(l10n);
     if (widget.lesson.items.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text(widget.lesson.titleBn)),
-        body: const Center(child: Text("কোনো আইটেম পাওয়া যায়নি")),
+        appBar: AppBar(title: Text(lessonTitle)),
+        body: Center(child: Text(l10n.noItemsFound)),
       );
     }
 
     final item = widget.lesson.items[_currentIndex];
+    final localizedHint = item.localizedHint(l10n);
     final bgColor = _chalkboardMode ? const Color(0xFF10241D) : p.canvas;
     final boardCardColor =
         _chalkboardMode ? const Color(0xFF163128) : p.paper;
@@ -154,8 +161,8 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
           children: [
             Text(
               _student != null
-                  ? "${_student!.name} · ${widget.lesson.titleBn}"
-                  : widget.lesson.titleBn,
+                  ? "${_student!.name} · $lessonTitle"
+                  : lessonTitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -165,7 +172,7 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
               ),
             ),
             Text(
-              "${BanglaNumeralHelper.toBanglaDigits(_currentIndex + 1)} / ${BanglaNumeralHelper.toBanglaDigits(widget.lesson.items.length)}",
+              "${l10n.digits(_currentIndex + 1)} / ${l10n.digits(widget.lesson.items.length)}",
               style: TextStyle(fontSize: 11.5, color: mutedFg),
             ),
           ],
@@ -180,7 +187,7 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
                   : FluentIcons.text_font_size_24_regular,
               color: _showTransliteration ? accent : mutedFg,
             ),
-            tooltip: "উচ্চারণ টগল",
+            tooltip: l10n.togglePronunciation,
           ),
           IconButton(
             onPressed: () {
@@ -197,7 +204,7 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
                   : FluentIcons.board_24_regular,
               color: fgColor,
             ),
-            tooltip: _chalkboardMode ? "কাগজ বোর্ড" : "ব্ল্যাকবোর্ড মোড",
+            tooltip: _chalkboardMode ? l10n.paperBoard : l10n.chalkboardMode,
           ),
           TextButton(
             onPressed: () {
@@ -207,7 +214,7 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
               });
             },
             child: Text(
-              _scriptType == "indopak" ? "ইন্দোপাক" : "উসমানী",
+              _scriptType == "indopak" ? l10n.indopakShort : l10n.uthmaniShort,
               style: TextStyle(
                 color: accent,
                 fontWeight: FontWeight.w800,
@@ -305,7 +312,9 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
                             if (_showTransliteration) ...[
                               const Gap(14),
                               Text(
-                                "${item.transliterationBn}  ·  ${item.transliterationEn}",
+                                l10n.isBangla
+                                    ? "${item.transliterationBn}  ·  ${item.transliterationEn}"
+                                    : item.transliterationEn,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 20,
@@ -314,11 +323,11 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
                                 ),
                               ),
                             ],
-                            if (item.hintBn != null &&
-                                item.hintBn!.isNotEmpty) ...[
+                            if (localizedHint != null &&
+                                localizedHint.isNotEmpty) ...[
                               const Gap(8),
                               Text(
-                                item.hintBn!,
+                                localizedHint,
                                 textAlign: TextAlign.center,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
@@ -395,7 +404,7 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
                           ),
                         ),
                         icon: const Icon(Icons.check_rounded, size: 17),
-                        label: const Text("পারে"),
+                        label: Text(l10n.canRead),
                       ),
                     ),
                     const Gap(8),
@@ -412,13 +421,13 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
                           ),
                         ),
                         icon: const Icon(Icons.refresh_rounded, size: 17),
-                        label: const Text("পুনরাবৃত্তি"),
+                        label: Text(l10n.needsRepeat),
                       ),
                     ),
                     const Gap(8),
                     FilledButton(
                       onPressed: _finishSabak,
-                      child: const Text("সবক শেষ"),
+                      child: Text(l10n.finishSabak),
                     ),
                   ],
                 ),
@@ -432,7 +441,7 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
                   IconButton.filledTonal(
                     onPressed: () => _playItem(item),
                     icon: const Icon(FluentIcons.speaker_2_24_filled),
-                    tooltip: "শুনুন",
+                    tooltip: l10n.listen,
                   ),
                   const Gap(6),
                   ChoiceChip(
@@ -441,7 +450,7 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
                       size: 16,
                       color: _penActive ? accent : mutedFg,
                     ),
-                    label: const Text("কলম"),
+                    label: Text(l10n.penTool),
                     selected: _penActive,
                     onSelected: (v) => setState(() => _penActive = v),
                   ),
@@ -453,7 +462,7 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
                         FluentIcons.eraser_20_regular,
                         color: fgColor,
                       ),
-                      tooltip: "দাগ মুছুন",
+                      tooltip: l10n.eraseMarks,
                     ),
                   ],
                   const Spacer(),
@@ -482,12 +491,12 @@ class _ClassroomBoardScreenState extends State<ClassroomBoardScreen> {
                         vertical: 10,
                       ),
                     ),
-                    child: const Row(
+                    child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text("পরবর্তী"),
-                        Gap(4),
-                        Icon(Icons.chevron_right_rounded, size: 18),
+                        Text(l10n.next),
+                        const Gap(4),
+                        const Icon(Icons.chevron_right_rounded, size: 18),
                       ],
                     ),
                   ),

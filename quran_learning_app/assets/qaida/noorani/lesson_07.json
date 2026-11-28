@@ -20,7 +20,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 1,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "১ম বার জযমের মতো চেপে (আব্), ২য় বার নিজ হরকতে ছেড়ে (বা)"
+      "hintBn": "১ম বার জযমের মতো চেপে (আব্), ২য় বার নিজ হরকতে ছেড়ে (বা)",
+      "hintEn": "First press firmly like Jazm (ab-), then release with its own vowel (-ba)"
     },
     {
       "itemId": "noorani_l07_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 2,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "র মোটা করে বা-তে চেপে যের পড়ুন (রব্-বি)"
+      "hintBn": "র মোটা করে বা-তে চেপে যের পড়ুন (রব্-বি)",
+      "hintEn": "Make Raa heavy and press firmly on Baa with Kasrah (Rab-bi)"
     },
     {
       "itemId": "noorani_l07_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 3,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "তাশদীদে ওয়াকফ করলে ক্বলক্বলাহ আরও স্পষ্ট হয়"
+      "hintBn": "তাশদীদে ওয়াকফ করলে ক্বলক্বলাহ আরও স্পষ্ট হয়",
+      "hintEn": "When stopping (Waqf) on a Tashdid letter, Qalqalah becomes even clearer"
     },
     {
       "itemId": "noorani_l07_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 4,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "হ পরিষ্কার করে মোটা ক্বফে চেপে ধরুন"
+      "hintBn": "হ পরিষ্কার করে মোটা ক্বফে চেপে ধরুন",
+      "hintEn": "Pronounce Haa clearly and press firmly on the heavy Qaaf"
     },
     {
       "itemId": "noorani_l07_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 5,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "তা-বা চেপে ধরে বা-তা সাকিন পড়ুন"
+      "hintBn": "তা-বা চেপে ধরে বা-তা সাকিন পড়ুন",
+      "hintEn": "Press firmly on Taa-Baa, then read Baa-Taa Sakinah"
     },
     {
       "itemId": "noorani_l07_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 6,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "বা তাশদীদ স্পষ্ট করে শেষে হলকের হা পড়ুন"
+      "hintBn": "বা তাশদীদ স্পষ্ট করে শেষে হলকের হা পড়ুন",
+      "hintEn": "Pronounce the Baa Tashdid clearly and finish with the throat Haa"
     },
     {
       "itemId": "noorani_l07_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 7,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "আইন চেপে দাল তাশদীদ স্পষ্ট করুন"
+      "hintBn": "আইন চেপে দাল তাশদীদ স্পষ্ট করুন",
+      "hintEn": "Squeeze Ayn and articulate the Daal Tashdid clearly"
     },
     {
       "itemId": "noorani_l07_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 8,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "ক্বফ ও র উভয়েই মোটা; দাল তাশদীদ স্পষ্ট"
+      "hintBn": "ক্বফ ও র উভয়েই মোটা; দাল তাশদীদ স্পষ্ট",
+      "hintEn": "Both Qaaf and Raa are heavy; Daal Tashdid is articulated clearly"
     },
     {
       "itemId": "noorani_l07_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 9,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "বা তাশদীদে যের ও হলকের মধ্যখান থেকে হা পেশ"
+      "hintBn": "বা তাশদীদে যের ও হলকের মধ্যখান থেকে হা পেশ",
+      "hintEn": "Kasrah on Baa Tashdid and Dammah on Haa from the middle throat"
     },
     {
       "itemId": "noorani_l07_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 10,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "নরম যাল-এ তাশদীদ চেপে পড়ুন"
+      "hintBn": "নরম যাল-এ তাশদীদ চেপে পড়ুন",
+      "hintEn": "Press firmly on the soft Dhaal with Tashdid"
     },
     {
       "itemId": "noorani_l07_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 11,
       "vowelCategory": "shamsiyyah_rule",
-      "hintBn": "তাশদীদের ডানে হরকতছাড়া আলিফ-লাম পড়া যায় না: সরাসরি ওয়াও + ছোয়াদ"
+      "hintBn": "তাশদীদের ডানে হরকতছাড়া আলিফ-লাম পড়া যায় না: সরাসরি ওয়াও + ছোয়াদ",
+      "hintEn": "Unvoweled Alif-Laam before a Tashdid is skipped: connect Waaw directly to Saad"
     },
     {
       "itemId": "noorani_l07_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 12,
       "vowelCategory": "shamsiyyah_rule",
-      "hintBn": "আলিফ-লাম বাদ দিয়ে ওয়াওকে শীন তাশদীদের সাথে মিলিয়ে পড়ুন"
+      "hintBn": "আলিফ-লাম বাদ দিয়ে ওয়াওকে শীন তাশদীদের সাথে মিলিয়ে পড়ুন",
+      "hintEn": "Skip Alif-Laam and connect Waaw directly into Sheen Tashdid"
     },
     {
       "itemId": "noorani_l07_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 13,
       "vowelCategory": "shamsiyyah_rule",
-      "hintBn": "আলিফ-লাম বাদ, ওয়াও + তা তাশদীদ ও ১ আলিফ ইয়া মাদ"
+      "hintBn": "আলিফ-লাম বাদ, ওয়াও + তা তাশদীদ ও ১ আলিফ ইয়া মাদ",
+      "hintEn": "Skip Alif-Laam, connect Waaw + Taa Tashdid, and 1-Alif Yaa Madd"
     },
     {
       "itemId": "noorani_l07_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 14,
       "vowelCategory": "shamsiyyah_rule",
-      "hintBn": "দুই তাশদীদের মাঝে খালি আলিফ পড়া যায় না"
+      "hintBn": "দুই তাশদীদের মাঝে খালি আলিফ পড়া যায় না",
+      "hintEn": "The silent Alif between the two Tashdids is not pronounced"
     },
     {
       "itemId": "noorani_l07_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 15,
       "vowelCategory": "shamsiyyah_rule",
-      "hintBn": "তাশদীদের ডানে জযমযুক্ত হরফ (ذْ) পড়া যায় না: সরাসরি ইয়া-যাল"
+      "hintBn": "তাশদীদের ডানে জযমযুক্ত হরফ (ذْ) পড়া যায় না: সরাসরি ইয়া-যাল",
+      "hintEn": "The letter with Jazm (ذْ) before Tashdid is assimilated and not read separately: connect directly into Dhaal Tashdid"
     },
     {
       "itemId": "noorani_l07_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 16,
       "vowelCategory": "shamsiyyah_rule",
-      "hintBn": "জযমওয়ালা যাল বাদ দিয়ে সরাসরি মোটা যোয়া তাশদীদে মিলিয়ে পড়ুন"
+      "hintBn": "জযমওয়ালা যাল বাদ দিয়ে সরাসরি মোটা যোয়া তাশদীদে মিলিয়ে পড়ুন",
+      "hintEn": "Skip the Dhaal with Jazm and merge directly into heavy Zwaa Tashdid"
     },
     {
       "itemId": "noorani_l07_i17",
@@ -196,7 +212,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 17,
       "vowelCategory": "shamsiyyah_rule",
-      "hintBn": "তাশদীদের ডানে জযমওয়ালা ত্বোয়া-র সাথে তা মিলিয়ে চাপ দিন"
+      "hintBn": "তাশদীদের ডানে জযমওয়ালা ত্বোয়া-র সাথে তা মিলিয়ে চাপ দিন",
+      "hintEn": "Merge the Twaa with Jazm before Tashdid directly into Taa and press firmly"
     },
     {
       "itemId": "noorani_l07_i18",
@@ -207,7 +224,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 18,
       "vowelCategory": "shamsiyyah_rule",
-      "hintBn": "জযমযুক্ত ক্বফ বাদ দিয়ে সরাসরি লাম থেকে কাফ তাশদীদে মিলিয়ে পড়ুন"
+      "hintBn": "জযমযুক্ত ক্বফ বাদ দিয়ে সরাসরি লাম থেকে কাফ তাশদীদে মিলিয়ে পড়ুন",
+      "hintEn": "Assimilate Qaaf with Jazm and connect directly from Laam into Kaaf Tashdid"
     },
     {
       "itemId": "noorani_l07_i19",
@@ -218,7 +236,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 19,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "হরকতের বামে নূনে তাশদীদ: নাকের বাঁশি থেকে ১ আলিফ গুন্নাহ ওয়াজিব"
+      "hintBn": "হরকতের বামে নূনে তাশদীদ: নাকের বাঁশি থেকে ১ আলিফ গুন্নাহ ওয়াজিব",
+      "hintEn": "Noon with Tashdid after a Harakat: 1-Alif Wajib Ghunnah (nasalization) is obligatory"
     },
     {
       "itemId": "noorani_l07_i20",
@@ -229,7 +248,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 20,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "যোয়া মোটা করে নূন তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ"
+      "hintBn": "যোয়া মোটা করে নূন তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ",
+      "hintEn": "Make Zwaa heavy, followed by 1-Alif Wajib Ghunnah on Noon Tashdid"
     },
     {
       "itemId": "noorani_l07_i21",
@@ -240,7 +260,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 21,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "কাফ পেশের পর নূন তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ"
+      "hintBn": "কাফ পেশের পর নূন তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ",
+      "hintEn": "Dammah on Kaaf followed by 1-Alif Wajib Ghunnah on Noon Tashdid"
     },
     {
       "itemId": "noorani_l07_i22",
@@ -251,7 +272,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 22,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "মীম তাশদীদে দুই ঠোঁট মিলিয়ে নাকের বাঁশিতে ১ আলিফ গুন্নাহ"
+      "hintBn": "মীম তাশদীদে দুই ঠোঁট মিলিয়ে নাকের বাঁশিতে ১ আলিফ গুন্নাহ",
+      "hintEn": "On Meem Tashdid, close both lips and hold a 1-Alif nasal Ghunnah"
     },
     {
       "itemId": "noorani_l07_i23",
@@ -262,7 +284,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 23,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "আইন চেপে মীম তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ"
+      "hintBn": "আইন চেপে মীম তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ",
+      "hintEn": "Squeeze Ayn, followed by 1-Alif Wajib Ghunnah on Meem Tashdid"
     },
     {
       "itemId": "noorani_l07_i24",
@@ -273,7 +296,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 24,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "মীম তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ"
+      "hintBn": "মীম তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ",
+      "hintEn": "1-Alif Wajib Ghunnah on Meem Tashdid"
     },
     {
       "itemId": "noorani_l07_i25",
@@ -284,7 +308,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 25,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "নূনে ওয়াজিব গুন্নাহ এবং জীম সাকিনে ক্বলক্বলাহ"
+      "hintBn": "নূনে ওয়াজিব গুন্নাহ এবং জীম সাকিনে ক্বলক্বলাহ",
+      "hintEn": "Wajib Ghunnah on Noon and Qalqalah on Jeem Sakinah"
     },
     {
       "itemId": "noorani_l07_i26",
@@ -295,7 +320,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 26,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "যা-তে সাধারণ তাশদীদ, মীমে ১ আলিফ ওয়াজিব গুন্নাহ"
+      "hintBn": "যা-তে সাধারণ তাশদীদ, মীমে ১ আলিফ ওয়াজিব গুন্নাহ",
+      "hintEn": "Regular Tashdid on Zaa, and 1-Alif Wajib Ghunnah on Meem"
     },
     {
       "itemId": "noorani_l07_i27",
@@ -306,7 +332,8 @@
       "tajweedTag": "lam_allah_pur",
       "displayOrder": 27,
       "vowelCategory": "lam_allah_pur",
-      "hintBn": "আল্লাহ শব্দের ডানে যবর: তাই লাম পুর (মোটা) করে পড়তে হবে"
+      "hintBn": "আল্লাহ শব্দের ডানে যবর: তাই লাম পুর (মোটা) করে পড়তে হবে",
+      "hintEn": "Fathah before the word Allah: pronounce its Laam heavy (Tafkheem)"
     },
     {
       "itemId": "noorani_l07_i28",
@@ -317,7 +344,8 @@
       "tajweedTag": "lam_allah_pur",
       "displayOrder": 28,
       "vowelCategory": "lam_allah_pur",
-      "hintBn": "আল্লাহ শব্দের ডানে পেশ: তাই লাম পুর (মোটা) হবে"
+      "hintBn": "আল্লাহ শব্দের ডানে পেশ: তাই লাম পুর (মোটা) হবে",
+      "hintEn": "Dammah before the word Allah: pronounce its Laam heavy (Tafkheem)"
     },
     {
       "itemId": "noorani_l07_i29",
@@ -328,7 +356,8 @@
       "tajweedTag": "lam_allah_pur",
       "displayOrder": 29,
       "vowelCategory": "lam_allah_pur",
-      "hintBn": "মীমে যবর থাকায় আল্লাহ শব্দের লাম পুর (মোটা) হবে"
+      "hintBn": "মীমে যবর থাকায় আল্লাহ শব্দের লাম পুর (মোটা) হবে",
+      "hintEn": "Because Meem has Fathah, the Laam in the word Allah is pronounced heavy (Tafkheem)"
     },
     {
       "itemId": "noorani_l07_i30",
@@ -339,7 +368,8 @@
       "tajweedTag": "lam_allah_pur",
       "displayOrder": 30,
       "vowelCategory": "lam_allah_pur",
-      "hintBn": "ওয়াও-এ যবর থাকায় আল্লাহ শব্দের লাম পুর (মোটা) হবে"
+      "hintBn": "ওয়াও-এ যবর থাকায় আল্লাহ শব্দের লাম পুর (মোটা) হবে",
+      "hintEn": "Because Waaw has Fathah, the Laam in the word Allah is pronounced heavy (Tafkheem)"
     },
     {
       "itemId": "noorani_l07_i31",
@@ -350,7 +380,8 @@
       "tajweedTag": "lam_allah_bareeq",
       "displayOrder": 31,
       "vowelCategory": "lam_allah_bareeq",
-      "hintBn": "আল্লাহ শব্দের ডানে যের: তাই লাম বারিক (চিকন) করে পড়তে হবে"
+      "hintBn": "আল্লাহ শব্দের ডানে যের: তাই লাম বারিক (চিকন) করে পড়তে হবে",
+      "hintEn": "Kasrah before the word Allah: pronounce its Laam light (Tarqeeq)"
     },
     {
       "itemId": "noorani_l07_i32",
@@ -361,7 +392,8 @@
       "tajweedTag": "lam_allah_bareeq",
       "displayOrder": 32,
       "vowelCategory": "lam_allah_bareeq",
-      "hintBn": "লামে যের আসায় আল্লাহ শব্দের লাম বারিক (পাতলা) হবে"
+      "hintBn": "লামে যের আসায় আল্লাহ শব্দের লাম বারিক (পাতলা) হবে",
+      "hintEn": "Because Laam has Kasrah, the Laam in the word Allah is pronounced light (Tarqeeq)"
     },
     {
       "itemId": "noorani_l07_i33",
@@ -372,7 +404,8 @@
       "tajweedTag": "lam_allah_bareeq",
       "displayOrder": 33,
       "vowelCategory": "lam_allah_bareeq",
-      "hintBn": "বা-এ যের আসায় আল্লাহ শব্দের লাম বারিক হবে"
+      "hintBn": "বা-এ যের আসায় আল্লাহ শব্দের লাম বারিক হবে",
+      "hintEn": "Because Baa has Kasrah, the Laam in the word Allah is pronounced light (Tarqeeq)"
     },
     {
       "itemId": "noorani_l07_i34",
@@ -383,7 +416,8 @@
       "tajweedTag": "lam_allah_bareeq",
       "displayOrder": 34,
       "vowelCategory": "lam_allah_bareeq",
-      "hintBn": "নূনে যের আসায় আল্লাহ শব্দের লাম বারিক হবে"
+      "hintBn": "নূনে যের আসায় আল্লাহ শব্দের লাম বারিক হবে",
+      "hintEn": "Because Noon has Kasrah, the Laam in the word Allah is pronounced light (Tarqeeq)"
     }
   ]
 }

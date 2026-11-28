@@ -1,5 +1,6 @@
 import "dart:io";
 import "package:injectable/injectable.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_audio_cache_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_manifest_remote_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
@@ -44,7 +45,7 @@ class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
     required File audioFile,
   }) async {
     if (!await audioFile.exists()) {
-      throw Exception("রেকর্ডিং ফাইল পাওয়া যায়নি।");
+      throw Exception(AppStrings.current.errRecordingFileMissing);
     }
 
     final savedFile = await _audioCacheDs.saveLocalRecording(
@@ -88,18 +89,18 @@ class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
     void Function(double progress)? onProgress,
   }) async {
     if (!await audioFile.exists()) {
-      throw Exception("নির্বাচিত অডিও ফাইল পাওয়া যায়নি।");
+      throw Exception(AppStrings.current.errSelectedAudioMissing);
     }
 
     final fileBytes = await audioFile.length();
     if (fileBytes > 10 * 1024 * 1024) {
-      throw Exception("অডিও ফাইল ১০ মেগাবাইটের বেশি হতে পারবে না।");
+      throw Exception(AppStrings.current.errFileTooLarge10Mb);
     }
 
     final ext = audioFile.path.split(".").last.toLowerCase();
     const validExtensions = ["m4a", "mp3", "wav", "ogg", "aac"];
     if (!validExtensions.contains(ext)) {
-      throw Exception("অসমর্থিত ফরম্যাট .$ext");
+      throw Exception(AppStrings.current.errUnsupportedFormat(ext));
     }
 
     String contentType = "audio/mp4";
@@ -111,10 +112,14 @@ class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
       contentType = "audio/ogg";
     }
 
+    final reciterId = _hiveDs.getLinkedReciterIdSync() ?? "default";
+    final authToken = _hostBridge.cloudSessionToken;
     final existingEntry = await _manifestRemoteDs.getItemAudioEntry(
       lessonId,
       itemId,
       trackId: trackId,
+      reciterId: reciterId,
+      authToken: authToken,
     );
     final int nextVersion = (existingEntry?.version ?? 0) + 1;
     final String storageKey = "$trackId/$lessonId/${itemId}_v$nextVersion.$ext";
@@ -128,6 +133,7 @@ class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
 
     // Seed local disk cache immediately so the uploaded audio plays offline at once
     await _audioCacheDs.seedCacheFromFile(
+      reciterId: reciterId,
       trackId: trackId,
       lessonId: lessonId,
       itemId: itemId,
@@ -139,6 +145,7 @@ class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
     final entry = QaidaAudioEntry(
       storageKey: result.storageKey,
       url: result.url,
+      reciterId: reciterId,
       version: nextVersion,
       durationMs: result.durationMs,
       uploadedBy: _hostBridge.currentUserEmail,
@@ -149,6 +156,7 @@ class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
       trackId: trackId,
       lessonId: lessonId,
       itemId: itemId,
+      reciterId: reciterId,
       entry: entry,
     );
 
@@ -161,12 +169,16 @@ class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
     int total = 0;
     int uploaded = 0;
     final Map<String, int> lessonCounts = {};
+    final reciterId = _hiveDs.getLinkedReciterIdSync() ?? "default";
+    final authToken = _hostBridge.cloudSessionToken;
 
     for (final lesson in lessons) {
       total += lesson.items.length;
       final manifest = await _manifestRemoteDs.getLessonManifest(
         lesson.lessonId,
         trackId: lesson.trackId,
+        reciterId: reciterId,
+        authToken: authToken,
       );
       final localRecs = await _hiveDs.getLocalRecordingsForLesson(
         trackId: lesson.trackId,
@@ -174,7 +186,8 @@ class QaidaAdminRepositoryImpl implements IQaidaAdminRepository {
       );
 
       final count = lesson.items.where((i) {
-        return manifest.containsKey(i.itemId) || localRecs.containsKey(i.itemId);
+        return manifest.containsKey(i.itemId) ||
+            (reciterId == "default" && localRecs.containsKey(i.itemId));
       }).length;
       lessonCounts[lesson.lessonId] = count;
       uploaded += count;

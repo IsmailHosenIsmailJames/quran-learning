@@ -182,12 +182,20 @@ class QaidaHomeCubit extends Cubit<QaidaHomeState> {
   ) async {
     if (kIsWeb) return const {};
     try {
+      final fallback = await _hiveDs.getFallbackToDefaultAudio();
       final futures = lessons.map((lesson) async {
+        final reciterId =
+            _hiveDs.getEffectiveReciterIdForLessonSync(lesson.lessonId);
+        final joined = _hiveDs.getJoinedReciterByIdSync(reciterId);
         final manifest = await _manifestDs.getLessonManifest(
           lesson.lessonId,
           trackId: lesson.trackId,
+          reciterId: reciterId,
+          joinCode: joined?.joinCode,
+          fallbackToDefault: fallback,
         );
         final status = await _cacheDs.getLessonCacheStatus(
+          reciterId: reciterId,
           trackId: lesson.trackId,
           lessonId: lesson.lessonId,
           itemIds: lesson.items.map((i) => i.itemId).toList(),

@@ -2,6 +2,8 @@ import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:material_ui/material_ui.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
@@ -89,10 +91,12 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final item = widget.allItems[_currentIndex];
     final liveAudio = widget.manifest[item.itemId];
     final currentAudioUrl = liveAudio?.url;
     final currentVersion = liveAudio?.version ?? 0;
+    final hint = item.localizedHint(l10n);
 
     return Container(
       decoration: BoxDecoration(
@@ -150,7 +154,7 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "উস্তাদ ও ক্বারী ভয়েস স্টুডিও",
+                          l10n.ustadQariVoiceStudio,
                           style: TextStyle(
                             fontWeight: FontWeight.w800,
                             fontSize: 15,
@@ -158,7 +162,11 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                           ),
                         ),
                         Text(
-                          "আইটেম ${BanglaNumeralHelper.toBanglaDigits(_currentIndex + 1)}/${BanglaNumeralHelper.toBanglaDigits(widget.allItems.length)} · ${item.itemId}",
+                          l10n.itemCounterId(
+                            _currentIndex + 1,
+                            widget.allItems.length,
+                            item.itemId,
+                          ),
                           style: TextStyle(fontSize: 11.5, color: p.mutedInk),
                         ),
                       ],
@@ -168,14 +176,14 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                     onPressed:
                         _currentIndex > 0 ? () => _goToPrevious(cubit) : null,
                     icon: const Icon(Icons.arrow_back_ios_rounded, size: 16),
-                    tooltip: "পূর্ববর্তী",
+                    tooltip: l10n.previous,
                   ),
                   IconButton(
                     onPressed: _currentIndex < widget.allItems.length - 1
                         ? () => _goToNext(cubit)
                         : null,
                     icon: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
-                    tooltip: "পরবর্তী",
+                    tooltip: l10n.next,
                   ),
                 ],
               ),
@@ -199,17 +207,19 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                     ),
                     const Gap(6),
                     Text(
-                      "${item.transliterationBn} · ${item.transliterationEn}",
+                      l10n.isBangla
+                          ? "${item.transliterationBn} · ${item.transliterationEn}"
+                          : item.transliterationEn,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: p.emerald,
                       ),
                     ),
-                    if (item.hintBn != null && item.hintBn!.isNotEmpty) ...[
+                    if (hint != null && hint.isNotEmpty) ...[
                       const Gap(6),
                       Text(
-                        item.hintBn!,
+                        hint,
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 11.5, color: p.mutedInk),
                       ),
@@ -244,9 +254,9 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                       child: Text(
                         currentAudioUrl != null
                             ? (currentAudioUrl.startsWith("file://")
-                                ? "অফলাইন লোকাল রেকর্ডিং সংরক্ষিত আছে"
-                                : "অডিও প্রস্তুত আছে (v$currentVersion)")
-                            : "এখনো কোনো অডিও রেকর্ড করা হয়নি",
+                                ? l10n.offlineLocalRecSaved
+                                : l10n.audioReadyVersion(currentVersion))
+                            : l10n.noAudioRecordedYet,
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -270,7 +280,9 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                   child: Column(
                     children: [
                       Text(
-                        "ভয়েস রেকর্ড হচ্ছে... 00:${state.recordingDuration.toString().padLeft(2, '0')}",
+                        l10n.recordingTimer(
+                          state.recordingDuration.toString().padLeft(2, '0'),
+                        ),
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 15,
@@ -284,7 +296,7 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                           OutlinedButton.icon(
                             onPressed: cubit.cancelRecording,
                             icon: const Icon(Icons.close_rounded, size: 17),
-                            label: const Text("বাতিল"),
+                            label: Text(l10n.cancel),
                           ),
                           const Gap(12),
                           FilledButton.icon(
@@ -293,7 +305,7 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                               backgroundColor: p.danger,
                             ),
                             icon: const Icon(Icons.stop_rounded, size: 18),
-                            label: const Text("রেকর্ডিং সম্পন্ন"),
+                            label: Text(l10n.recordingComplete),
                           ),
                         ],
                       ),
@@ -332,7 +344,9 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                               ),
                             ),
                             Text(
-                              "প্রস্তুত · ${(file.lengthSync() / 1024).toStringAsFixed(1)} KB",
+                              l10n.readyFileSize(
+                                (file.lengthSync() / 1024).toStringAsFixed(1),
+                              ),
                               style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
@@ -346,7 +360,7 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                         onPressed:
                             state.isUploading ? null : cubit.clearSelectedFile,
                         icon: const Icon(Icons.refresh_rounded, size: 20),
-                        tooltip: "পুনরায় রেকর্ড",
+                        tooltip: l10n.reRecord,
                       ),
                     ],
                   ),
@@ -363,7 +377,7 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                           backgroundColor: p.danger,
                         ),
                         icon: const Icon(FluentIcons.mic_24_filled, size: 19),
-                        label: const Text("এখনই রেকর্ড করুন"),
+                        label: Text(l10n.recordNow),
                       ),
                     ),
                     const Gap(8),
@@ -376,7 +390,7 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                           FluentIcons.folder_open_20_regular,
                           size: 18,
                         ),
-                        label: const Text("ফাইল"),
+                        label: Text(l10n.fileBtn),
                       ),
                     ),
                   ],
@@ -414,7 +428,7 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                     ),
                     const Gap(6),
                     Text(
-                      "সংরক্ষণ হচ্ছে... ${(state.uploadProgress * 100).toInt()}%",
+                      l10n.savingPercent((state.uploadProgress * 100).toInt()),
                       style: TextStyle(fontSize: 12, color: p.mutedInk),
                     ),
                   ],
@@ -435,7 +449,7 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                           FluentIcons.save_20_filled,
                           size: 18,
                         ),
-                        label: const Text("অফলাইনে সেভ"),
+                        label: Text(l10n.saveOffline),
                       ),
                     ),
                     const Gap(8),
@@ -452,7 +466,7 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                           FluentIcons.cloud_arrow_up_20_regular,
                           size: 18,
                         ),
-                        label: const Text("ক্লাউডে আপলোড"),
+                        label: Text(l10n.uploadToCloud),
                       ),
                     ),
                   ],
@@ -465,14 +479,14 @@ class _AdminAudioUploadSheetState extends State<AdminAudioUploadSheet> {
                     onPressed:
                         _currentIndex > 0 ? () => _goToPrevious(cubit) : null,
                     icon: const Icon(Icons.chevron_left_rounded),
-                    label: const Text("পূর্ববর্তী হরফ"),
+                    label: Text(l10n.prevItem),
                   ),
                   TextButton.icon(
                     onPressed: _currentIndex < widget.allItems.length - 1
                         ? () => _goToNext(cubit)
                         : null,
                     icon: const Icon(Icons.chevron_right_rounded),
-                    label: const Text("পরবর্তী হরফ"),
+                    label: Text(l10n.nextItem),
                   ),
                 ],
               ),

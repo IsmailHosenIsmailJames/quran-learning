@@ -3,6 +3,8 @@ import "package:material_ui/material_ui.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
@@ -10,6 +12,7 @@ import "package:quran_learning/src/features/qaida/domain/entities/qaida_track.da
 import "package:quran_learning/src/features/qaida/presentation/cubit/app_preferences_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_home_cubit.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/qaida_home_state.dart";
+import "package:quran_learning/src/features/qaida/presentation/screens/audio_teacher_selector_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/qaida_lesson_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/qaida_quiz_screen.dart";
 
@@ -31,6 +34,7 @@ class _QaidaHomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final prefs = context.watch<AppPreferencesCubit>().state;
 
     return Scaffold(
@@ -57,7 +61,7 @@ class _QaidaHomeView extends StatelessWidget {
                       ),
                       const Gap(12),
                       Text(
-                        "পাঠ্যসূচী লোড করতে সমস্যা হয়েছে",
+                        l10n.curriculumLoadError,
                         style: TextStyle(
                           fontWeight: FontWeight.w700,
                           fontSize: 16,
@@ -68,7 +72,7 @@ class _QaidaHomeView extends StatelessWidget {
                       FilledButton(
                         onPressed: () =>
                             context.read<QaidaHomeCubit>().loadHomeData(),
-                        child: const Text("আবার চেষ্টা করুন"),
+                        child: Text(l10n.retry),
                       ),
                     ],
                   ),
@@ -88,7 +92,9 @@ class _QaidaHomeView extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           _EditorialHeader(isTeacherMode: prefs.isTeacherMode),
-                          const Gap(14),
+                          const Gap(10),
+                          _ActiveQariQuickChip(),
+                          const Gap(12),
                           _TrackSegmentedSwitcher(state: state),
                           const Gap(16),
                           _ContinueHeroCard(
@@ -112,7 +118,8 @@ class _QaidaHomeView extends StatelessWidget {
   }
 
   List<Widget> _buildStageSlivers(BuildContext context, QaidaHomeState state) {
-    final stages = _groupLessonsByStage(state.selectedTrackId, state.lessons);
+    final l10n = context.l10n;
+    final stages = _groupLessonsByStage(l10n, state.selectedTrackId, state.lessons);
     final List<Widget> slivers = [];
 
     for (final stage in stages) {
@@ -123,7 +130,7 @@ class _QaidaHomeView extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  stage.titleBn,
+                  stage.title,
                   style: TextStyle(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w800,
@@ -139,7 +146,7 @@ class _QaidaHomeView extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
-                    "${BanglaNumeralHelper.toBanglaDigits(stage.lessons.length)}টি পাঠ",
+                    l10n.lessonsCountBadge(stage.lessons.length),
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -174,6 +181,7 @@ class _QaidaHomeView extends StatelessWidget {
   }
 
   List<_LessonStage> _groupLessonsByStage(
+    AppStrings l10n,
     String trackId,
     List<QaidaLesson> lessons,
   ) {
@@ -182,19 +190,19 @@ class _QaidaHomeView extends StatelessWidget {
     if (trackId == "nadiatul") {
       return [
         _LessonStage(
-          "পর্যায় ১ · হরফ ও মুরাক্কাব পরিচিতি",
+          l10n.nadiatulStage1,
           lessons.where((l) => l.order <= 4).toList(),
         ),
         _LessonStage(
-          "পর্যায় ২ · হরকত, তানবীন ও মাদ",
+          l10n.nadiatulStage2,
           lessons.where((l) => l.order >= 5 && l.order <= 10).toList(),
         ),
         _LessonStage(
-          "পর্যায় ৩ · তাশদীদ ও তাজবীদের কায়দা",
+          l10n.nadiatulStage3,
           lessons.where((l) => l.order >= 11 && l.order <= 15).toList(),
         ),
         _LessonStage(
-          "পর্যায় ৪ · রসমুল খত ও পূর্ণ তিলাওয়াত",
+          l10n.nadiatulStage4,
           lessons.where((l) => l.order >= 16).toList(),
         ),
       ].where((s) => s.lessons.isNotEmpty).toList();
@@ -202,19 +210,19 @@ class _QaidaHomeView extends StatelessWidget {
 
     return [
       _LessonStage(
-        "পর্যায় ১ · হরফ, হরকত ও মুরাক্কাব",
+        l10n.nooraniStage1,
         lessons.where((l) => l.order <= 4).toList(),
       ),
       _LessonStage(
-        "পর্যায় ২ · মাদ, জযম ও তাশদীদ",
+        l10n.nooraniStage2,
         lessons.where((l) => l.order >= 5 && l.order <= 7).toList(),
       ),
       _LessonStage(
-        "পর্যায় ৩ · তাজবীদের মূল কায়দাসমূহ",
+        l10n.nooraniStage3,
         lessons.where((l) => l.order >= 8 && l.order <= 12).toList(),
       ),
       _LessonStage(
-        "পর্যায় ৪ · সালাতের দু'আ ও সূরা তিলাওয়াত",
+        l10n.nooraniStage4,
         lessons.where((l) => l.order >= 13).toList(),
       ),
     ].where((s) => s.lessons.isNotEmpty).toList();
@@ -222,10 +230,73 @@ class _QaidaHomeView extends StatelessWidget {
 }
 
 class _LessonStage {
-  final String titleBn;
+  final String title;
   final List<QaidaLesson> lessons;
 
-  _LessonStage(this.titleBn, this.lessons);
+  _LessonStage(this.title, this.lessons);
+}
+
+class _ActiveQariQuickChip extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final l10n = context.l10n;
+    final prefs = context.watch<AppPreferencesCubit>().state;
+    final meta = prefs.resolveReciterMeta(prefs.selectedReciterId);
+    final teacherName = prefs.selectedReciterId == "default"
+        ? l10n.officialDefaultQari
+        : (meta?.displayName(preferEnglish: !l10n.isBangla) ??
+            prefs.selectedReciterId);
+
+    return InkWell(
+      onTap: () async {
+        await Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const AudioTeacherSelectorScreen(),
+          ),
+        );
+        if (context.mounted) {
+          context.read<QaidaHomeCubit>().refreshProgress();
+        }
+      },
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: p.paper,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: p.border),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              FluentIcons.person_voice_20_filled,
+              size: 16,
+              color: p.emerald,
+            ),
+            const Gap(8),
+            Expanded(
+              child: Text(
+                "${l10n.audioTeacherPillPrefix}: $teacherName",
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: p.ink,
+                ),
+              ),
+            ),
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 18,
+              color: p.mutedInk,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _EditorialHeader extends StatelessWidget {
@@ -236,14 +307,25 @@ class _EditorialHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     return Row(
       children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(11),
+          child: Image.asset(
+            "assets/images/app_icon.png",
+            width: 40,
+            height: 40,
+            fit: BoxFit.cover,
+          ),
+        ),
+        const Gap(10),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "সহজ কুরআন শিক্ষা",
+                l10n.homeTitle,
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -253,7 +335,7 @@ class _EditorialHeader extends StatelessWidget {
               ),
               const Gap(2),
               Text(
-                "নূরানী ও নাদিয়াতুল কায়দা · সম্পূর্ণ অফলাইন পাঠ্যক্রম",
+                l10n.homeSubtitle,
                 style: TextStyle(
                   fontSize: 12,
                   color: p.mutedInk,
@@ -288,7 +370,7 @@ class _EditorialHeader extends StatelessWidget {
                 ),
                 const Gap(6),
                 Text(
-                  isTeacherMode ? "উস্তাদ" : "শিক্ষার্থী",
+                  isTeacherMode ? l10n.roleTeacher : l10n.roleLearner,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -312,6 +394,7 @@ class _TrackSegmentedSwitcher extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     if (state.tracks.isEmpty) return const SizedBox.shrink();
 
     return Container(
@@ -324,8 +407,6 @@ class _TrackSegmentedSwitcher extends StatelessWidget {
       child: Row(
         children: state.tracks.map((track) {
           final isSelected = track.trackId == state.selectedTrackId;
-          final countText =
-              BanglaNumeralHelper.toBanglaDigits(track.totalLessons);
           return Expanded(
             child: InkWell(
               onTap: () =>
@@ -345,7 +426,7 @@ class _TrackSegmentedSwitcher extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      track.titleBn.isNotEmpty ? track.titleBn : track.titleEn,
+                      track.localizedTitle(l10n),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -357,7 +438,7 @@ class _TrackSegmentedSwitcher extends StatelessWidget {
                     ),
                     const Gap(1),
                     Text(
-                      "$countTextটি অধ্যায়",
+                      l10n.chaptersCountBadge(track.totalLessons),
                       style: TextStyle(
                         fontSize: 10.5,
                         color: isSelected ? p.gold : p.mutedInk,
@@ -387,6 +468,7 @@ class _ContinueHeroCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final activeTrack = state.tracks.firstWhere(
       (t) => t.trackId == state.selectedTrackId,
       orElse: () => const QaidaTrack(
@@ -395,6 +477,7 @@ class _ContinueHeroCard extends StatelessWidget {
         titleEn: "Noorani Qaida",
       ),
     );
+    final activeTrackTitle = activeTrack.localizedTitle(l10n);
 
     final continueLesson = state.lessons.isEmpty
         ? null
@@ -443,8 +526,8 @@ class _ContinueHeroCard extends StatelessWidget {
                             ),
                             child: Text(
                               isTeacherMode
-                                  ? "উস্তাদ পাঠদান প্যানেল"
-                                  : "${activeTrack.titleBn} · ধারাবাহিক চর্চা",
+                                  ? l10n.teacherPanelBadge
+                                  : l10n.trackContinueBadge(activeTrackTitle),
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 11,
@@ -455,8 +538,11 @@ class _ContinueHeroCard extends StatelessWidget {
                           const Gap(10),
                           Text(
                             continueLesson != null
-                                ? "পাঠ ${BanglaNumeralHelper.toBanglaDigits(continueLesson.order.toString().padLeft(2, '0'))}: ${continueLesson.titleBn}"
-                                : activeTrack.titleBn,
+                                ? l10n.lessonNumberedTitle(
+                                    continueLesson.order,
+                                    continueLesson.localizedTitle(l10n),
+                                  )
+                                : activeTrackTitle,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -487,7 +573,7 @@ class _ContinueHeroCard extends StatelessWidget {
                           ),
                           Center(
                             child: Text(
-                              "${BanglaNumeralHelper.toBanglaDigits(percentInt)}%",
+                              "${l10n.digits(percentInt)}%",
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 14,
@@ -507,13 +593,14 @@ class _ContinueHeroCard extends StatelessWidget {
                   children: [
                     _HeroMiniStat(
                       icon: Icons.local_fire_department_rounded,
-                      label:
-                          "${BanglaNumeralHelper.toBanglaDigits(state.stats.streakDays)} দিন ধারাবাহিক",
+                      label: l10n.streakDays(state.stats.streakDays),
                     ),
                     _HeroMiniStat(
                       icon: FluentIcons.checkmark_starburst_20_filled,
-                      label:
-                          "সম্পন্ন ${BanglaNumeralHelper.toBanglaDigits(state.overallCompletedItems)}/${BanglaNumeralHelper.toBanglaDigits(state.overallTotalItems)}",
+                      label: l10n.completedItemsRatio(
+                        state.overallCompletedItems,
+                        state.overallTotalItems,
+                      ),
                     ),
                   ],
                 ),
@@ -552,7 +639,9 @@ class _ContinueHeroCard extends StatelessWidget {
                         ),
                         icon: const Icon(FluentIcons.play_20_filled, size: 17),
                         label: Text(
-                          isTeacherMode ? "সবক খুলুন" : "পড়া চালিয়ে যান",
+                          isTeacherMode
+                              ? l10n.openSabak
+                              : l10n.continueLearning,
                           style: const TextStyle(
                             fontWeight: FontWeight.w800,
                             fontSize: 13,
@@ -580,7 +669,7 @@ class _ContinueHeroCard extends StatelessWidget {
                           size: 16,
                         ),
                         label: Text(
-                          "পুনরাবৃত্তি (${BanglaNumeralHelper.toBanglaDigits(state.weakItemsTotal)})",
+                          l10n.revisionCount(state.weakItemsTotal),
                           style: const TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
@@ -662,6 +751,7 @@ class _LessonCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final progress = state.progressMap[lesson.lessonId];
     final cacheStatus = state.cacheStatusMap[lesson.lessonId];
     final totalCount = lesson.items.length;
@@ -672,7 +762,7 @@ class _LessonCard extends StatelessWidget {
         totalCount > 0 ? (practicedCount / totalCount).clamp(0.0, 1.0) : 0.0;
 
     final isSurah = lesson.lessonType == "surah_recitation";
-    final countStr = BanglaNumeralHelper.toBanglaDigits(totalCount);
+    final subtitle = lesson.localizedSubtitle(l10n);
 
     return MushafCard(
       onTap: () {
@@ -703,18 +793,17 @@ class _LessonCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  lesson.titleBn,
+                  lesson.localizedTitle(l10n),
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: p.ink,
                   ),
                 ),
-                if (lesson.subtitleBn != null &&
-                    lesson.subtitleBn!.isNotEmpty) ...[
+                if (subtitle != null && subtitle.isNotEmpty) ...[
                   const Gap(3),
                   Text(
-                    lesson.subtitleBn!,
+                    subtitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -727,7 +816,9 @@ class _LessonCard extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      isSurah ? "$countStrটি আয়াত/দু'আ" : "$countStrটি হরফ/শব্দ",
+                      isSurah
+                          ? l10n.ayahDuaCount(totalCount)
+                          : l10n.letterWordCount(totalCount),
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -762,8 +853,8 @@ class _LessonCard extends StatelessWidget {
                             const Gap(3),
                             Text(
                               cacheStatus.isFullyCached
-                                  ? "অফলাইন"
-                                  : BanglaNumeralHelper.toBanglaDigits(cacheStatus.cachedCount),
+                                  ? l10n.offlineBadge
+                                  : l10n.digits(cacheStatus.cachedCount),
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w700,

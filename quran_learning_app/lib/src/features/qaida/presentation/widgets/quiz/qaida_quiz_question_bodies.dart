@@ -3,6 +3,8 @@ import "package:material_ui/material_ui.dart";
 import "package:flutter/services.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
@@ -228,7 +230,7 @@ class _ArabicOptionCard extends StatelessWidget {
                         shape: BoxShape.circle,
                       ),
                       child: Text(
-                        BanglaNumeralHelper.toBanglaDigits(index + 1),
+                        context.l10n.digits(index + 1),
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
@@ -276,9 +278,11 @@ class QuizLabelOptionsList extends StatelessWidget {
           Builder(
             builder: (context) {
               final option = question.options[idx];
+              final l10n = context.l10n;
               final label = idx < question.optionLabels.length
                   ? question.optionLabels[idx]
-                  : (option.makhraj?.titleBn ?? option.transliterationBn);
+                  : (option.makhraj?.localizedTitle(l10n) ??
+                      option.localizedTransliteration(l10n));
               final isSelected = state.selectedItemId == option.itemId;
               final isAnswered = state.isAnswered;
               final isCorrect = option.itemId == question.correctItemId;
@@ -436,9 +440,9 @@ class QuizTrueFalseBody extends StatelessWidget {
         const Gap(14),
         Row(
           children: [
-            buildChoiceButton(value: true, label: "সঠিক"),
+            buildChoiceButton(value: true, label: context.l10n.trueLabel),
             const Gap(12),
-            buildChoiceButton(value: false, label: "ভুল"),
+            buildChoiceButton(value: false, label: context.l10n.falseLabel),
           ],
         ),
       ],
@@ -477,7 +481,7 @@ class QuizAssembleLettersBody extends StatelessWidget {
           child: Column(
             children: [
               Text(
-                "ডান থেকে বামে আপনার সাজানো হরফ:",
+                context.l10n.yourAssembledLetters,
                 style: TextStyle(
                   fontSize: 12,
                   color: p.mutedInk,
@@ -546,7 +550,7 @@ class QuizAssembleLettersBody extends StatelessWidget {
               if (state.isAnswered && !state.lastAnswerCorrect) ...[
                 const Gap(12),
                 Text(
-                  "সঠিক ক্রম (ডান → বাম):",
+                  context.l10n.correctOrderRtl,
                   style: TextStyle(
                     fontSize: 11.5,
                     color: p.success,
@@ -643,14 +647,14 @@ class QuizAssembleLettersBody extends StatelessWidget {
                 onPressed: state.assembledIndices.isEmpty
                     ? null
                     : cubit.clearAssembly,
-                child: const Text("মুছুন"),
+                child: Text(context.l10n.clearBtn),
               ),
               const Gap(10),
               Expanded(
                 child: FilledButton.icon(
                   onPressed: canSubmit ? cubit.submitAssembly : null,
                   icon: const Icon(FluentIcons.checkmark_20_filled),
-                  label: const Text("যাচাই করুন"),
+                  label: Text(context.l10n.verifyBtn),
                 ),
               ),
             ],
@@ -744,7 +748,7 @@ class QuizMatchPairsBody extends StatelessWidget {
                                     ),
                                     const Gap(6),
                                     Text(
-                                      "কণ্ঠ ${BanglaNumeralHelper.toBanglaDigits(i + 1)}",
+                                      context.l10n.voiceNum(i + 1),
                                       style: TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w700,
@@ -757,8 +761,8 @@ class QuizMatchPairsBody extends StatelessWidget {
                                 )
                               : Text(
                                   isMatched && question.matchUseAudio
-                                      ? "✓ ${leftItem.transliterationBn}"
-                                      : leftItem.transliterationBn,
+                                      ? "✓ ${leftItem.localizedTransliteration(context.l10n)}"
+                                      : leftItem.localizedTransliteration(context.l10n),
                                   textDirection: TextDirection.ltr,
                                   textAlign: TextAlign.center,
                                   maxLines: 2,
@@ -915,7 +919,7 @@ class QuizAudioOptionsBody extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "কণ্ঠ ${BanglaNumeralHelper.toBanglaDigits(idx + 1)}",
+                            context.l10n.voiceNum(idx + 1),
                             style: TextStyle(
                               fontSize: 14.5,
                               fontWeight: FontWeight.w800,
@@ -924,8 +928,8 @@ class QuizAudioOptionsBody extends StatelessWidget {
                           ),
                           Text(
                             isAnswered
-                                ? "${qaidaArabicText(option, scriptType)} · ${option.transliterationBn}"
-                                : "শুনতে চাপুন",
+                                ? "${qaidaArabicText(option, scriptType)} · ${option.localizedTransliteration(context.l10n)}"
+                                : context.l10n.tapToListen,
                             textDirection: TextDirection.ltr,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -959,9 +963,9 @@ class QuizAudioOptionsBody extends StatelessWidget {
                           ),
                           visualDensity: VisualDensity.compact,
                         ),
-                        child: const Text(
-                          "নির্বাচন",
-                          style: TextStyle(
+                        child: Text(
+                          context.l10n.selectBtn,
+                          style: const TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
                           ),
@@ -1007,7 +1011,7 @@ class _IndexBadge extends StatelessWidget {
         border: Border.all(color: p.border),
       ),
       child: Text(
-        BanglaNumeralHelper.toBanglaDigits(index + 1),
+        context.l10n.digits(index + 1),
         style: TextStyle(
           fontSize: 11.5,
           fontWeight: FontWeight.w700,

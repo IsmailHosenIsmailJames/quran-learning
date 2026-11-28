@@ -24,6 +24,9 @@ abstract class QaidaLessonState with _$QaidaLessonState {
     @Default(false) bool isFullyDownloaded,
     @Default(false) bool isDownloading,
     @Default(0.0) double downloadProgress,
+    @Default("default") String activeReciterId,
+    @Default(false) bool isLessonReciterOverride,
+    String? activeReciterName,
     String? errorMessage,
   }) = _QaidaLessonState;
 }

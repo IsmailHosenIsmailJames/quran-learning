@@ -119,6 +119,7 @@ async function setupTestEnv() {
     CDN_BASE_URL: 'https://pub-test.r2.dev',
     ENVIRONMENT: 'test',
     FIREBASE_PROJECT_ID: 'alquranwithaudio',
+    GOOGLE_OAUTH_CLIENT_IDS: 'test-google-client-id.apps.googleusercontent.com',
     WEB_APP_URL: 'https://al-bayan-quran.albayan-quran.workers.dev',
   };
 
@@ -129,7 +130,9 @@ async function setupTestEnv() {
     CREATE TABLE IF NOT EXISTS lessons (id TEXT PRIMARY KEY, track_id TEXT NOT NULL, lesson_id TEXT NOT NULL, order_index INTEGER NOT NULL, title_bn TEXT NOT NULL, title_en TEXT NOT NULL, subtitle_bn TEXT, subtitle_en TEXT, rule_summary_bn TEXT, rule_summary_en TEXT, detailed_guide_bn TEXT, scholar_notes_bn TEXT, lesson_type TEXT DEFAULT 'alphabet_grid', grid_columns INTEGER DEFAULT 4, intro_audio_url TEXT, intro_audio_key TEXT, status TEXT DEFAULT 'published', is_custom INTEGER DEFAULT 1, created_by TEXT, reviewed_by TEXT, created_at INTEGER, updated_at INTEGER);
     CREATE TABLE IF NOT EXISTS lesson_custom_items (id TEXT PRIMARY KEY, track_id TEXT NOT NULL, lesson_id TEXT NOT NULL, item_id TEXT NOT NULL, arabic_indopak TEXT NOT NULL, arabic_uthmani TEXT NOT NULL, transliteration_bn TEXT NOT NULL, transliteration_en TEXT, tajweed_tag TEXT DEFAULT 'none', vowel_category TEXT, breakdown_components_json TEXT, forms_json TEXT, tajweed_explanation_bn TEXT, makhraj_zone_key TEXT, makhraj_title_bn TEXT, makhraj_title_en TEXT, makhraj_guide_bn TEXT, makhraj_guide_en TEXT, hint_bn TEXT, display_order INTEGER DEFAULT 999, status TEXT DEFAULT 'published', is_deleted INTEGER DEFAULT 0, created_by TEXT, created_at INTEGER, updated_at INTEGER);
     CREATE TABLE IF NOT EXISTS audio_entries (id TEXT PRIMARY KEY, track_id TEXT NOT NULL, lesson_id TEXT NOT NULL, item_id TEXT NOT NULL, reciter_id TEXT NOT NULL DEFAULT 'default', storage_key TEXT NOT NULL, url TEXT NOT NULL, version INTEGER DEFAULT 1, duration_ms INTEGER DEFAULT 0, file_bytes INTEGER DEFAULT 0, content_type TEXT DEFAULT 'audio/mp4', status TEXT DEFAULT 'published', uploaded_by TEXT, reviewed_by TEXT, review_notes TEXT, waveform_json TEXT, created_at INTEGER, updated_at INTEGER);
-    CREATE TABLE IF NOT EXISTS reciters (id TEXT PRIMARY KEY, name TEXT NOT NULL, name_en TEXT, title TEXT, style TEXT DEFAULT 'teacher', qiraat TEXT DEFAULT 'Hafs an Asim', bio TEXT, qualification TEXT, avatar_url TEXT, is_active INTEGER DEFAULT 1, is_default INTEGER DEFAULT 0, created_at INTEGER);
+    CREATE TABLE IF NOT EXISTS reciters (id TEXT PRIMARY KEY, name TEXT NOT NULL, name_en TEXT, title TEXT, style TEXT DEFAULT 'teacher', qiraat TEXT DEFAULT 'Hafs an Asim', bio TEXT, qualification TEXT, avatar_url TEXT, owner_email TEXT, owner_uid TEXT, visibility TEXT DEFAULT 'private', join_code TEXT, language TEXT DEFAULT 'bn', country TEXT, gender TEXT, sample_audio_url TEXT, storage_bytes_used INTEGER DEFAULT 0, is_active INTEGER DEFAULT 1, is_default INTEGER DEFAULT 0, created_at INTEGER, updated_at INTEGER);
+    CREATE TABLE IF NOT EXISTS reciter_lesson_publications (id TEXT PRIMARY KEY, reciter_id TEXT NOT NULL, track_id TEXT NOT NULL, lesson_id TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'private', item_count INTEGER DEFAULT 0, required_item_count INTEGER DEFAULT 0, needs_recheck INTEGER DEFAULT 0, submitted_at INTEGER, reviewed_by TEXT, reviewed_at INTEGER, review_notes TEXT, updated_at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS content_reports (id TEXT PRIMARY KEY, reciter_id TEXT NOT NULL, track_id TEXT, lesson_id TEXT, item_id TEXT, reason TEXT NOT NULL, details TEXT, reporter_hint TEXT, status TEXT DEFAULT 'open', reviewed_by TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS admins (id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, name TEXT, role TEXT DEFAULT 'qari', passcode_hash TEXT, qualification TEXT, linked_reciter_id TEXT DEFAULT 'default', is_active INTEGER DEFAULT 1, created_at INTEGER, updated_at INTEGER);
     CREATE TABLE IF NOT EXISTS tajweed_rules (id TEXT PRIMARY KEY, category TEXT NOT NULL, title_bn TEXT NOT NULL, title_en TEXT NOT NULL, arabic_letters TEXT, summary_bn TEXT NOT NULL, summary_en TEXT, detailed_guide_bn TEXT, examples_json TEXT, related_lesson_id TEXT, color_hex TEXT, order_index INTEGER DEFAULT 100, audio_url TEXT, updated_by TEXT, updated_at INTEGER);
     CREATE TABLE IF NOT EXISTS auth_sessions (token_hash TEXT PRIMARY KEY, admin_id TEXT NOT NULL, email TEXT NOT NULL, role TEXT NOT NULL, expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL);
@@ -141,7 +144,7 @@ async function setupTestEnv() {
   const adminPassHash = await hashPasscode('AdminTest123');
   const qariPassHash = await hashPasscode('QariTest123');
   const now = Date.now();
-  sqlite.prepare(`INSERT INTO reciters (id, name, style, is_active, is_default, created_at) VALUES ('default', 'Default Qari', 'teacher', 1, 1, ?)`).run(now);
+  sqlite.prepare(`INSERT INTO reciters (id, name, style, visibility, is_active, is_default, created_at) VALUES ('default', 'Default Qari', 'teacher', 'public_verified', 1, 1, ?)`).run(now);
   sqlite.prepare(`INSERT INTO admins (id, email, name, role, passcode_hash, linked_reciter_id, is_active, created_at) VALUES ('admin_1', 'admin@example.com', 'Master Admin', 'admin', ?, 'default', 1, ?)`).run(adminPassHash, now);
   sqlite.prepare(`INSERT INTO admins (id, email, name, role, passcode_hash, linked_reciter_id, is_active, created_at) VALUES ('qari_1', 'qari@example.com', 'Ustad Qari', 'qari', ?, 'default', 1, ?)`).run(qariPassHash, now);
 
@@ -460,4 +463,262 @@ test('Login rate-limiting triggers 429 after repeated failed attempts', async ()
   });
   assert.equal(throttled.status, 429);
   assert.ok(throttled.headers.get('retry-after'));
+});
+
+function toBase64Url(input) {
+  const buf = typeof input === 'string' ? Buffer.from(input, 'utf8') : Buffer.from(input);
+  return buf.toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+async function createSignedGoogleJwt(claims) {
+  const keyPair = await crypto.subtle.generateKey(
+    {
+      name: 'RSASSA-PKCS1-v1_5',
+      modulusLength: 2048,
+      publicExponent: new Uint8Array([1, 0, 1]),
+      hash: 'SHA-256',
+    },
+    true,
+    ['sign', 'verify']
+  );
+  const publicJwk = await crypto.subtle.exportKey('jwk', keyPair.publicKey);
+  const kid = `test-kid-${crypto.randomUUID().slice(0, 6)}`;
+  const header = toBase64Url(JSON.stringify({ alg: 'RS256', typ: 'JWT', kid }));
+  const payload = toBase64Url(JSON.stringify(claims));
+  const signingInput = new TextEncoder().encode(`${header}.${payload}`);
+  const signature = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', keyPair.privateKey, signingInput);
+  const jwt = `${header}.${payload}.${toBase64Url(signature)}`;
+  return { jwt, jwk: { ...publicJwk, kid, alg: 'RS256', use: 'sig' } };
+}
+
+test('Global Teacher self-onboarding, join code privacy, full-lesson public verification, and UGC reports', async () => {
+  const { env } = await setupTestEnv();
+  const { jwt, jwk } = await createSignedGoogleJwt({
+    iss: 'https://accounts.google.com',
+    aud: 'test-google-client-id.apps.googleusercontent.com',
+    sub: 'google-uid-teacher-1',
+    email: 'ustad.global@gmail.com',
+    email_verified: true,
+    name: 'Ustad Tariq',
+    exp: Math.floor(Date.now() / 1000) + 3600,
+  });
+
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    if (String(url).startsWith('https://www.googleapis.com/oauth2/v3/certs')) {
+      return new Response(JSON.stringify({ keys: [jwk] }), {
+        status: 200,
+        headers: { 'content-type': 'application/json', 'cache-control': 'max-age=3600' },
+      });
+    }
+    return origFetch(url, opts);
+  };
+
+  try {
+    // 1. Google Sign-In provisions private teacher with join code
+    const authRes = await req(env, '/api/v1/auth/teacher-google', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken: jwt }),
+    });
+    assert.equal(authRes.status, 200);
+    const authData = await authRes.json();
+    assert.equal(authData.user.role, 'teacher');
+    assert.equal(authData.reciter.visibility, 'private');
+    assert.match(authData.reciter.joinCode, /^USTAD-/);
+
+    const teacherToken = authData.token;
+    const teacherReciterId = authData.reciter.id;
+    const initialJoinCode = authData.reciter.joinCode;
+
+    // 2. Teacher CANNOT upload to 'default' or non-builtin items, and CANNOT edit curriculum
+    const hijackRes = await req(env, '/api/v1/audio/upload', {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${teacherToken}`,
+        'Content-Type': 'audio/mp4',
+        'x-track-id': 'noorani',
+        'x-lesson-id': 'noorani_l01',
+        'x-item-id': 'noorani_l01_i01',
+        'x-reciter-id': 'default',
+      },
+      body: new Uint8Array([1, 2, 3]),
+    });
+    assert.equal(hijackRes.status, 403);
+
+    const nonBuiltinRes = await req(env, '/api/v1/audio/upload', {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${teacherToken}`,
+        'Content-Type': 'audio/mp4',
+        'x-track-id': 'ampara',
+        'x-lesson-id': 'ampara_l01',
+        'x-item-id': 'ampara_i01',
+      },
+      body: new Uint8Array([1, 2, 3]),
+    });
+    assert.equal(nonBuiltinRes.status, 403);
+
+    const curriculumEditRes = await req(env, '/api/v1/curriculum/noorani/noorani_l01/items', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${teacherToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ arabicIndopak: 'ق', transliterationBn: 'ক্বফ' }),
+    });
+    assert.equal(curriculumEditRes.status, 403);
+
+    // 3. Upload 1 item (noorani_l01_i01) to teacher's own workspace -> partial lesson cannot be submitted public
+    const upOne = await req(env, '/api/v1/audio/upload', {
+      method: 'PUT',
+      headers: {
+        Authorization: `Bearer ${teacherToken}`,
+        'Content-Type': 'audio/mp4',
+        'x-track-id': 'noorani',
+        'x-lesson-id': 'noorani_l01',
+        'x-item-id': 'noorani_l01_i01',
+      },
+      body: new Uint8Array([10, 20, 30, 40]),
+    });
+    assert.equal(upOne.status, 201);
+
+    const partialSubmit = await req(env, '/api/v1/teacher/lessons/noorani/noorani_l01/submit-public', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${teacherToken}` },
+    });
+    assert.equal(partialSubmit.status, 400);
+    const partialJson = await partialSubmit.json();
+    assert.equal(partialJson.missingCount, 28);
+
+    // 4. Private manifest privacy: anonymous blocked (403), student with joinCode allowed (200)
+    const anonMan = await req(env, `/api/v1/manifest/noorani/noorani_l01?reciterId=${teacherReciterId}`);
+    assert.equal(anonMan.status, 403);
+
+    const joinRes = await req(env, `/api/v1/reciters/join/${initialJoinCode}`);
+    assert.equal(joinRes.status, 200);
+    const joinData = await joinRes.json();
+    assert.equal(joinData.reciter.id, teacherReciterId);
+
+    const studentMan = await req(
+      env,
+      `/api/v1/manifest/noorani/noorani_l01?reciterId=${teacherReciterId}&joinCode=${initialJoinCode}`
+    );
+    assert.equal(studentMan.status, 200);
+    const studentManJson = await studentMan.json();
+    assert.ok(studentManJson.entries.noorani_l01_i01);
+
+    // Rotate join code invalidates old code
+    const rotRes = await req(env, '/api/v1/teacher/rotate-join-code', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${teacherToken}` },
+    });
+    assert.equal(rotRes.status, 200);
+    const { joinCode: newJoinCode } = await rotRes.json();
+    assert.notEqual(newJoinCode, initialJoinCode);
+
+    const oldCodeMan = await req(
+      env,
+      `/api/v1/manifest/noorani/noorani_l01?reciterId=${teacherReciterId}&joinCode=${initialJoinCode}`
+    );
+    assert.equal(oldCodeMan.status, 403);
+
+    // 5. Complete all 29 items of noorani_l01 & submit for public verification
+    for (let i = 2; i <= 29; i++) {
+      const itemId = `noorani_l01_i${String(i).padStart(2, '0')}`;
+      const res = await req(env, '/api/v1/audio/upload', {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${teacherToken}`,
+          'Content-Type': 'audio/mp4',
+          'x-track-id': 'noorani',
+          'x-lesson-id': 'noorani_l01',
+          'x-item-id': itemId,
+        },
+        body: new Uint8Array([1, 2, 3, i]),
+      });
+      assert.equal(res.status, 201);
+    }
+
+    const fullSubmit = await req(env, '/api/v1/teacher/lessons/noorani/noorani_l01/submit-public', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${teacherToken}` },
+    });
+    assert.equal(fullSubmit.status, 200);
+
+    // Before approval, teacher is NOT in public directory
+    const pubBefore = await req(env, '/api/v1/reciters?lessonId=noorani_l01');
+    const pubBeforeJson = await pubBefore.json();
+    assert.ok(!pubBeforeJson.reciters.some((r) => r.id === teacherReciterId));
+
+    // 6. Admin approves the lesson submission
+    const adminLogin = await req(env, '/api/v1/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'admin@example.com', passcode: 'AdminTest123' }),
+    });
+    const { token: adminToken } = await adminLogin.json();
+
+    const pendingPubs = await req(env, '/api/v1/admin/publications/pending', {
+      headers: { Authorization: `Bearer ${adminToken}` },
+    });
+    assert.equal(pendingPubs.status, 200);
+    const pendingPubsJson = await pendingPubs.json();
+    assert.equal(pendingPubsJson.publications.length, 1);
+    assert.ok(pendingPubsJson.publications[0].sampleClips.length > 0);
+
+    const approveRes = await req(
+      env,
+      `/api/v1/admin/publications/${teacherReciterId}/noorani/noorani_l01/review`,
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${adminToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ decision: 'approved' }),
+      }
+    );
+    assert.equal(approveRes.status, 200);
+
+    // Now teacher appears in public directory for noorani_l01 WITHOUT joinCode or ownerEmail
+    const pubAfter = await req(env, '/api/v1/reciters?lessonId=noorani_l01');
+    const pubAfterJson = await pubAfter.json();
+    const foundPublic = pubAfterJson.reciters.find((r) => r.id === teacherReciterId);
+    assert.ok(foundPublic);
+    assert.equal(foundPublic.joinCode, undefined);
+    assert.equal(foundPublic.ownerEmail, undefined);
+    assert.equal(foundPublic.approvedLessonCount, 1);
+
+    // Lesson noorani_l01 manifest is now publicly accessible without joinCode; noorani_l02 still 403
+    const publicMan = await req(env, `/api/v1/manifest/noorani/noorani_l01?reciterId=${teacherReciterId}`);
+    assert.equal(publicMan.status, 200);
+    const privateL2Man = await req(env, `/api/v1/manifest/noorani/noorani_l02?reciterId=${teacherReciterId}`);
+    assert.equal(privateL2Man.status, 403);
+
+    // 7. UGC Report & Admin Suspension removes teacher from public directory
+    const repRes = await req(env, '/api/v1/reciters/reports', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        reciterId: teacherReciterId,
+        trackId: 'noorani',
+        lessonId: 'noorani_l01',
+        itemId: 'noorani_l01_i01',
+        reason: 'Incorrect pronunciation',
+      }),
+    });
+    assert.equal(repRes.status, 201);
+    const { report } = await repRes.json();
+
+    const resolveRes = await req(env, `/api/v1/admin/reports/${report.id}`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${adminToken}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'action_taken', suspendReciter: true }),
+    });
+    assert.equal(resolveRes.status, 200);
+
+    const pubAfterSuspend = await req(env, '/api/v1/reciters');
+    const pubAfterSuspendJson = await pubAfterSuspend.json();
+    assert.ok(!pubAfterSuspendJson.reciters.some((r) => r.id === teacherReciterId));
+
+    const manAfterSuspend = await req(env, `/api/v1/manifest/noorani/noorani_l01?reciterId=${teacherReciterId}`);
+    assert.equal(manAfterSuspend.status, 404);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });

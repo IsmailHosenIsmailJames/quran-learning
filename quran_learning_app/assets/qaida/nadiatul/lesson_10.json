@@ -20,7 +20,8 @@
       "tajweedTag": "madd",
       "displayOrder": 1,
       "vowelCategory": "madd_letter",
-      "hintBn": "পৃষ্ঠা ১১: হরকত দ্রুত এবং মাদের হরফে ১ আলিফ টান — পার্থক্য খেয়াল করুন"
+      "hintBn": "পৃষ্ঠা ১১: হরকত দ্রুত এবং মাদের হরফে ১ আলিফ টান — পার্থক্য খেয়াল করুন",
+      "hintEn": "Page 11: Read short vowels (Harakah) quickly and stretch Madd letters for 1 Alif — notice the difference"
     },
     {
       "itemId": "nadiatul_l10_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "madd",
       "displayOrder": 2,
       "vowelCategory": "madd_letter",
-      "hintBn": "জীম হরকত তাড়াতাড়ি ও মাদ ১ আলিফ"
+      "hintBn": "জীম হরকত তাড়াতাড়ি ও মাদ ১ আলিফ",
+      "hintEn": "Jeem: read short vowels briskly and Madd for 1 Alif"
     },
     {
       "itemId": "nadiatul_l10_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "madd",
       "displayOrder": 3,
       "vowelCategory": "madd_letter",
-      "hintBn": "দাল হরকত দ্রুত ও মাদের হরফে ১ আলিফ টান"
+      "hintBn": "দাল হরকত দ্রুত ও মাদের হরফে ১ আলিফ টান",
+      "hintEn": "Dal: read short vowels quickly and stretch Madd letters for 1 Alif"
     },
     {
       "itemId": "nadiatul_l10_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "madd",
       "displayOrder": 4,
       "vowelCategory": "madd_letter",
-      "hintBn": "যবর-পেশে র পুর এবং যের-এ বারিক"
+      "hintBn": "যবর-পেশে র পুর এবং যের-এ বারিক",
+      "hintEn": "Raa is heavy (Pur) with Fathah or Dammah, and light (Bareeq) with Kasrah"
     },
     {
       "itemId": "nadiatul_l10_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "madd",
       "displayOrder": 5,
       "vowelCategory": "madd_letter",
-      "hintBn": "সীন হরকত ও ১ আলিফ মাদ তুলনা"
+      "hintBn": "সীন হরকত ও ১ আলিফ মাদ তুলনা",
+      "hintEn": "Seen: comparison between short vowels and 1-Alif Madd"
     },
     {
       "itemId": "nadiatul_l10_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "madd",
       "displayOrder": 6,
       "vowelCategory": "madd_letter",
-      "hintBn": "মোটা ছোয়াদ ও ১ আলিফ মাদ"
+      "hintBn": "মোটা ছোয়াদ ও ১ আলিফ মাদ",
+      "hintEn": "Heavy Sad with short vowels and 1-Alif Madd"
     },
     {
       "itemId": "nadiatul_l10_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "madd",
       "displayOrder": 7,
       "vowelCategory": "madd_letter",
-      "hintBn": "মোটা যোয়া হরকত ও ১ আলিফ মাদ"
+      "hintBn": "মোটা যোয়া হরকত ও ১ আলিফ মাদ",
+      "hintEn": "Heavy Zaa (ظ) with short vowels and 1-Alif Madd"
     },
     {
       "itemId": "nadiatul_l10_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "madd",
       "displayOrder": 8,
       "vowelCategory": "madd_letter",
-      "hintBn": "হলক চেপে আইন হরকত ও ১ আলিফ মাদ"
+      "hintBn": "হলক চেপে আইন হরকত ও ১ আলিফ মাদ",
+      "hintEn": "'Ayn from the middle of the throat with short vowels and 1-Alif Madd"
     },
     {
       "itemId": "nadiatul_l10_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "madd",
       "displayOrder": 9,
       "vowelCategory": "madd_letter",
-      "hintBn": "ফা হরকত ও ১ আলিফ মাদ"
+      "hintBn": "ফা হরকত ও ১ আলিফ মাদ",
+      "hintEn": "Fa with short vowels and 1-Alif Madd"
     },
     {
       "itemId": "nadiatul_l10_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "madd",
       "displayOrder": 10,
       "vowelCategory": "madd_letter",
-      "hintBn": "লাম হরকত ও ১ আলিফ মাদ"
+      "hintBn": "লাম হরকত ও ১ আলিফ মাদ",
+      "hintEn": "Lam with short vowels and 1-Alif Madd"
     },
     {
       "itemId": "nadiatul_l10_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "madd",
       "displayOrder": 11,
       "vowelCategory": "madd_letter",
-      "hintBn": "ওয়াও হরকত ও ১ আলিফ মাদ"
+      "hintBn": "ওয়াও হরকত ও ১ আলিফ মাদ",
+      "hintEn": "Waw with short vowels and 1-Alif Madd"
     },
     {
       "itemId": "nadiatul_l10_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "madd",
       "displayOrder": 12,
       "vowelCategory": "madd_letter",
-      "hintBn": "পৃষ্ঠা ১২: ইয়া ও হামযাহ মাদের তুলনা"
+      "hintBn": "পৃষ্ঠা ১২: ইয়া ও হামযাহ মাদের তুলনা",
+      "hintEn": "Page 12: Comparison of Madd on Ya and Hamza"
     },
     {
       "itemId": "nadiatul_l10_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "madd",
       "displayOrder": 13,
       "vowelCategory": "khara_harakat",
-      "hintBn": "পৃষ্ঠা ১৩: বা দ্রুত, লা খাড়া যবর (১ আলিফ মাদ)"
+      "hintBn": "পৃষ্ঠা ১৩: বা দ্রুত, লা খাড়া যবর (১ আলিফ মাদ)",
+      "hintEn": "Page 13: Read Ba quickly, and 'Laa' with standing Fathah (1-Alif Madd)"
     },
     {
       "itemId": "nadiatul_l10_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "madd",
       "displayOrder": 14,
       "vowelCategory": "khara_harakat",
-      "hintBn": "আইন দ্রুত, লা খাড়া যবর ১ আলিফ"
+      "hintBn": "আইন দ্রুত, লা খাড়া যবর ১ আলিফ",
+      "hintEn": "Read 'Ayn quickly, and 'Laa' with standing Fathah for 1 Alif"
     },
     {
       "itemId": "nadiatul_l10_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "madd",
       "displayOrder": 15,
       "vowelCategory": "khara_harakat",
-      "hintBn": "কাফ-ফা দ্রুত, শেষে ১ আলিফ খাড়া যবর"
+      "hintBn": "কাফ-ফা দ্রুত, শেষে ১ আলিফ খাড়া যবর",
+      "hintEn": "Read Kaf-Fa quickly, ending with 1-Alif standing Fathah"
     },
     {
       "itemId": "nadiatul_l10_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "madd",
       "displayOrder": 16,
       "vowelCategory": "khara_harakat",
-      "hintBn": "সীন-এ খাড়া যবর ১ আলিফ মাদ"
+      "hintBn": "সীন-এ খাড়া যবর ১ আলিফ মাদ",
+      "hintEn": "Standing Fathah on Seen (1-Alif Madd)"
     },
     {
       "itemId": "nadiatul_l10_i17",
@@ -196,7 +212,8 @@
       "tajweedTag": "madd",
       "displayOrder": 17,
       "vowelCategory": "khara_harakat",
-      "hintBn": "আইন-এ খাড়া যবর ১ আলিফ মাদ"
+      "hintBn": "আইন-এ খাড়া যবর ১ আলিফ মাদ",
+      "hintEn": "Standing Fathah on 'Ayn (1-Alif Madd)"
     },
     {
       "itemId": "nadiatul_l10_i18",
@@ -207,7 +224,8 @@
       "tajweedTag": "madd",
       "displayOrder": 18,
       "vowelCategory": "khara_harakat",
-      "hintBn": "র পুর করে খাড়া যবর ১ আলিফ"
+      "hintBn": "র পুর করে খাড়া যবর ১ আলিফ",
+      "hintEn": "Make Raa heavy (Pur) with 1-Alif standing Fathah"
     },
     {
       "itemId": "nadiatul_l10_i19",
@@ -218,7 +236,8 @@
       "tajweedTag": "madd",
       "displayOrder": 19,
       "vowelCategory": "khara_harakat",
-      "hintBn": "লাম-এ খাড়া যবর ১ আলিফ"
+      "hintBn": "লাম-এ খাড়া যবর ১ আলিফ",
+      "hintEn": "Standing Fathah on Lam for 1 Alif"
     },
     {
       "itemId": "nadiatul_l10_i20",
@@ -229,7 +248,8 @@
       "tajweedTag": "madd",
       "displayOrder": 20,
       "vowelCategory": "khara_harakat",
-      "hintBn": "বা দ্রুত, হা-এ খাড়া যের ১ আলিফ টেনে পড়ুন"
+      "hintBn": "বা দ্রুত, হা-এ খাড়া যের ১ আলিফ টেনে পড়ুন",
+      "hintEn": "Read Ba quickly, and stretch standing Kasrah on Ha for 1 Alif"
     },
     {
       "itemId": "nadiatul_l10_i21",
@@ -240,7 +260,8 @@
       "tajweedTag": "madd",
       "displayOrder": 21,
       "vowelCategory": "khara_harakat",
-      "hintBn": "লাম দ্রুত, হা-এ উল্টা পেশ ১ আলিফ টেনে পড়ুন"
+      "hintBn": "লাম দ্রুত, হা-এ উল্টা পেশ ১ আলিফ টেনে পড়ুন",
+      "hintEn": "Read Lam quickly, and stretch inverted Dammah on Ha for 1 Alif"
     },
     {
       "itemId": "nadiatul_l10_i22",
@@ -251,7 +272,8 @@
       "tajweedTag": "madd",
       "displayOrder": 22,
       "vowelCategory": "khara_harakat",
-      "hintBn": "যালে খাড়া যবর ১ আলিফ, লিকা দ্রুত"
+      "hintBn": "যালে খাড়া যবর ১ আলিফ, লিকা দ্রুত",
+      "hintEn": "Standing Fathah on Dhal for 1 Alif; read 'lika' quickly"
     },
     {
       "itemId": "nadiatul_l10_i23",
@@ -262,7 +284,8 @@
       "tajweedTag": "madd",
       "displayOrder": 23,
       "vowelCategory": "khara_harakat",
-      "hintBn": "আইনে ইয়া মাদ ১ আলিফ ও সীনে খাড়া যবর ১ আলিফ"
+      "hintBn": "আইনে ইয়া মাদ ১ আলিফ ও সীনে খাড়া যবর ১ আলিফ",
+      "hintEn": "1-Alif Ya Madd on 'Ayn and 1-Alif standing Fathah on Seen"
     },
     {
       "itemId": "nadiatul_l10_i24",
@@ -273,7 +296,8 @@
       "tajweedTag": "madd",
       "displayOrder": 24,
       "vowelCategory": "khara_harakat",
-      "hintBn": "মীমে ওয়াও মাদ ১ আলিফ ও সীনে খাড়া যবর ১ আলিফ"
+      "hintBn": "মীমে ওয়াও মাদ ১ আলিফ ও সীনে খাড়া যবর ১ আলিফ",
+      "hintEn": "1-Alif Waw Madd on Meem and 1-Alif standing Fathah on Seen"
     },
     {
       "itemId": "nadiatul_l10_i25",
@@ -284,7 +308,8 @@
       "tajweedTag": "leen",
       "displayOrder": 25,
       "vowelCategory": "leen_letter",
-      "hintBn": "পৃষ্ঠা ১৩: ক্বফ মোটা করে ওয়াও লীন নরম সুরে তাড়াতাড়ি পড়ুন"
+      "hintBn": "পৃষ্ঠা ১৩: ক্বফ মোটা করে ওয়াও লীন নরম সুরে তাড়াতাড়ি পড়ুন",
+      "hintEn": "Page 13: Pronounce Qaf heavily and read Waw Leen softly and quickly"
     },
     {
       "itemId": "nadiatul_l10_i26",
@@ -295,7 +320,8 @@
       "tajweedTag": "leen",
       "displayOrder": 26,
       "vowelCategory": "leen_letter",
-      "hintBn": "যবরের পর ইয়া সাকিন লীন — তাড়াতাড়ি পড়ুন"
+      "hintBn": "যবরের পর ইয়া সাকিন লীন — তাড়াতাড়ি পড়ুন",
+      "hintEn": "Ya Sakin after Fathah (Leen) — read quickly without stretching"
     },
     {
       "itemId": "nadiatul_l10_i27",
@@ -306,7 +332,8 @@
       "tajweedTag": "leen",
       "displayOrder": 27,
       "vowelCategory": "leen_letter",
-      "hintBn": "হলক থেকে আইন + ইয়া লীন নরম সুরে তাড়াতাড়ি"
+      "hintBn": "হলক থেকে আইন + ইয়া লীন নরম সুরে তাড়াতাড়ি",
+      "hintEn": "'Ayn from the throat with Ya Leen, read softly and quickly"
     },
     {
       "itemId": "nadiatul_l10_i28",
@@ -317,7 +344,8 @@
       "tajweedTag": "leen",
       "displayOrder": 28,
       "vowelCategory": "leen_letter",
-      "hintBn": "খ মোটা ও ইয়া লীন তাড়াতাড়ি"
+      "hintBn": "খ মোটা ও ইয়া লীন তাড়াতাড়ি",
+      "hintEn": "Heavy Kha with Ya Leen read quickly"
     },
     {
       "itemId": "nadiatul_l10_i29",
@@ -328,7 +356,8 @@
       "tajweedTag": "leen",
       "displayOrder": 29,
       "vowelCategory": "leen_letter",
-      "hintBn": "খ মোটা করে ওয়াও লীন তাড়াতাড়ি ও ফা দুই যবর"
+      "hintBn": "খ মোটা করে ওয়াও লীন তাড়াতাড়ি ও ফা দুই যবর",
+      "hintEn": "Pronounce Kha heavily, read Waw Leen quickly, and double Fathah on Fa"
     },
     {
       "itemId": "nadiatul_l10_i30",
@@ -339,7 +368,8 @@
       "tajweedTag": "leen",
       "displayOrder": 30,
       "vowelCategory": "leen_letter",
-      "hintBn": "ত্বোয়া মোটা করে ইয়া লীন তাড়াতাড়ি ও র দুই যবর"
+      "hintBn": "ত্বোয়া মোটা করে ইয়া লীন তাড়াতাড়ি ও র দুই যবর",
+      "hintEn": "Pronounce Taa (ط) heavily, read Ya Leen quickly, and double Fathah on Raa"
     },
     {
       "itemId": "nadiatul_l10_i31",
@@ -350,7 +380,8 @@
       "tajweedTag": "madd",
       "displayOrder": 31,
       "vowelCategory": "word_practice",
-      "hintBn": "পৃষ্ঠা ১৩ অনুশীলন: তা আলিফ মাদ ১ আলিফ ও বা দুই যবর"
+      "hintBn": "পৃষ্ঠা ১৩ অনুশীলন: তা আলিফ মাদ ১ আলিফ ও বা দুই যবর",
+      "hintEn": "Page 13 practice: 1-Alif Alif Madd on Ta and double Fathah on Ba"
     },
     {
       "itemId": "nadiatul_l10_i32",
@@ -361,7 +392,8 @@
       "tajweedTag": "madd",
       "displayOrder": 32,
       "vowelCategory": "word_practice",
-      "hintBn": "হামযায় খাড়া যবর/মাদ্দে বদল ১ আলিফ"
+      "hintBn": "হামযায় খাড়া যবর/মাদ্দে বদল ১ আলিফ",
+      "hintEn": "Standing Fathah / Madd al-Badal for 1 Alif on Hamza"
     },
     {
       "itemId": "nadiatul_l10_i33",
@@ -372,7 +404,8 @@
       "tajweedTag": "madd",
       "displayOrder": 33,
       "vowelCategory": "word_practice",
-      "hintBn": "জীমে ক্বলক্বলাহ ও র যের-এ বারিক + ইয়া মাদ ১ আলিফ"
+      "hintBn": "জীমে ক্বলক্বলাহ ও র যের-এ বারিক + ইয়া মাদ ১ আলিফ",
+      "hintEn": "Qalqalah on Jeem; Raa is light (Bareeq) with Kasrah plus 1-Alif Ya Madd"
     },
     {
       "itemId": "nadiatul_l10_i34",
@@ -383,7 +416,8 @@
       "tajweedTag": "madd",
       "displayOrder": 34,
       "vowelCategory": "word_practice",
-      "hintBn": "র বারিক ও ইয়া মাদ ১ আলিফ"
+      "hintBn": "র বারিক ও ইয়া মাদ ১ আলিফ",
+      "hintEn": "Light (Bareeq) Raa and 1-Alif Ya Madd"
     },
     {
       "itemId": "nadiatul_l10_i35",
@@ -394,7 +428,8 @@
       "tajweedTag": "madd",
       "displayOrder": 35,
       "vowelCategory": "word_practice",
-      "hintBn": "হা সাকিন স্পষ্ট ও দাল-এ ইয়া মাদ ১ আলিফ"
+      "hintBn": "হা সাকিন স্পষ্ট ও দাল-এ ইয়া মাদ ১ আলিফ",
+      "hintEn": "Clear Ha Sakin and 1-Alif Ya Madd on Dal"
     },
     {
       "itemId": "nadiatul_l10_i36",
@@ -405,7 +440,8 @@
       "tajweedTag": "madd",
       "displayOrder": 36,
       "vowelCategory": "word_practice",
-      "hintBn": "দাল ক্বলক্বলাহ ও আইন ওয়াও মাদ ১ আলিফ (শেষে খালি আলিফ পড়া যাবে না)"
+      "hintBn": "দাল ক্বলক্বলাহ ও আইন ওয়াও মাদ ১ আলিফ (শেষে খালি আলিফ পড়া যাবে না)",
+      "hintEn": "Qalqalah on Dal and 1-Alif Waw Madd on 'Ayn (do not pronounce the silent Alif at the end)"
     },
     {
       "itemId": "nadiatul_l10_i37",
@@ -416,7 +452,8 @@
       "tajweedTag": "madd",
       "displayOrder": 37,
       "vowelCategory": "word_practice",
-      "hintBn": "তা সাকিন স্পষ্ট ও লাম ওয়াও মাদ ১ আলিফ"
+      "hintBn": "তা সাকিন স্পষ্ট ও লাম ওয়াও মাদ ১ আলিফ",
+      "hintEn": "Clear Ta Sakin and 1-Alif Waw Madd on Lam"
     },
     {
       "itemId": "nadiatul_l10_i38",
@@ -427,7 +464,8 @@
       "tajweedTag": "madd",
       "displayOrder": 38,
       "vowelCategory": "word_practice",
-      "hintBn": "খ ও ছোয়াদ মোটা + ওয়াও মাদ ১ আলিফ"
+      "hintBn": "খ ও ছোয়াদ মোটা + ওয়াও মাদ ১ আলিফ",
+      "hintEn": "Heavy Kha and Sad plus 1-Alif Waw Madd"
     },
     {
       "itemId": "nadiatul_l10_i39",
@@ -438,7 +476,8 @@
       "tajweedTag": "madd",
       "displayOrder": 39,
       "vowelCategory": "word_practice",
-      "hintBn": "ছোয়াদ মোটা, ইয়া মাদ ১ আলিফ ও র পুর"
+      "hintBn": "ছোয়াদ মোটা, ইয়া মাদ ১ আলিফ ও র পুর",
+      "hintEn": "Heavy Sad, 1-Alif Ya Madd, and heavy (Pur) Raa"
     },
     {
       "itemId": "nadiatul_l10_i40",
@@ -449,7 +488,8 @@
       "tajweedTag": "madd",
       "displayOrder": 40,
       "vowelCategory": "word_practice",
-      "hintBn": "র বারিক + ইয়া মাদ ১ আলিফ"
+      "hintBn": "র বারিক + ইয়া মাদ ১ আলিফ",
+      "hintEn": "Light (Bareeq) Raa plus 1-Alif Ya Madd"
     },
     {
       "itemId": "nadiatul_l10_i41",
@@ -460,7 +500,8 @@
       "tajweedTag": "madd",
       "displayOrder": 41,
       "vowelCategory": "word_practice",
-      "hintBn": "খ মোটা + বা-এ ইয়া মাদ ১ আলিফ"
+      "hintBn": "খ মোটা + বা-এ ইয়া মাদ ১ আলিফ",
+      "hintEn": "Heavy Kha plus 1-Alif Ya Madd on Ba"
     },
     {
       "itemId": "nadiatul_l10_i42",
@@ -471,7 +512,8 @@
       "tajweedTag": "madd",
       "displayOrder": 42,
       "vowelCategory": "word_practice",
-      "hintBn": "আইন দ্রুত + লামে ইয়া মাদ ১ আলিফ"
+      "hintBn": "আইন দ্রুত + লামে ইয়া মাদ ১ আলিফ",
+      "hintEn": "Read 'Ayn quickly plus 1-Alif Ya Madd on Lam"
     }
   ]
 }

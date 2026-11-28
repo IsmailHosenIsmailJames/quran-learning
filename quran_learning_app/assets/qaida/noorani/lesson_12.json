@@ -24,7 +24,8 @@
         "اَلْعٰلَمِيْنَ",
         "اَلْعٰلَمِيْنْ"
       ],
-      "hintBn": "১ যবর, ১ যের, ১ পেশ, ২ যের ও ২ পেশে ওয়াকফ করলে শেষ হরফ সাকিন হয়ে যায়"
+      "hintBn": "১ যবর, ১ যের, ১ পেশ, ২ যের ও ২ পেশে ওয়াকফ করলে শেষ হরফ সাকিন হয়ে যায়",
+      "hintEn": "When stopping (Waqf) on 1 Fathah, 1 Kasrah, 1 Dammah, 2 Kasrahs, or 2 Dammahs, the final letter becomes Sakin."
     },
     {
       "itemId": "noorani_l12_i02",
@@ -39,7 +40,8 @@
         "كِتَابٌ",
         "كِتَابْ"
       ],
-      "hintBn": "ওয়াকফে দুই পেশ বাদ হয়ে বা সাকিন এবং ক্বলক্বলাহ হবে"
+      "hintBn": "ওয়াকফে দুই পেশ বাদ হয়ে বা সাকিন এবং ক্বলক্বলাহ হবে",
+      "hintEn": "On Waqf, the two Dammahs are dropped so Baa becomes Sakin with Qalqalah."
     },
     {
       "itemId": "noorani_l12_i03",
@@ -54,7 +56,8 @@
         "مَآءٍ",
         "مَآءْ"
       ],
-      "hintBn": "ওয়াকফে দুই যের বাদ হয়ে হামযাহ সাকিন (ঝটকা) হবে"
+      "hintBn": "ওয়াকফে দুই যের বাদ হয়ে হামযাহ সাকিন (ঝটকা) হবে",
+      "hintEn": "On Waqf, the two Kasrahs are dropped so Hamzah becomes Sakin (sharp stop)."
     },
     {
       "itemId": "noorani_l12_i04",
@@ -69,7 +72,8 @@
         "لَيَالٍ عَشْرٍ",
         "لَيَالٍ عَشْرْ"
       ],
-      "hintBn": "র-এর দুই যের বাদ হয়ে র সাকিন (যবরের কারণে পুর)"
+      "hintBn": "র-এর দুই যের বাদ হয়ে র সাকিন (যবরের কারণে পুর)",
+      "hintEn": "The two Kasrahs on Raa are dropped to make Raa Sakin (heavy/Pur due to the preceding Fathah)."
     },
     {
       "itemId": "noorani_l12_i05",
@@ -84,7 +88,8 @@
         "اَلْقَارِعَةُ",
         "اَلْقَارِعَهْ"
       ],
-      "hintBn": "গোল ‘তা’ (ة)-তে ওয়াকফ করলে সবসময় ‘হ্’ (هْ) সাকিন করে পড়তে হয় (p. 33)"
+      "hintBn": "গোল ‘তা’ (ة)-তে ওয়াকফ করলে সবসময় ‘হ্’ (هْ) সাকিন করে পড়তে হয় (p. 33)",
+      "hintEn": "When stopping (Waqf) on a round Taa (ة), always change it into a Haa Sakin (هْ) sound (p. 33)."
     },
     {
       "itemId": "noorani_l12_i06",
@@ -99,7 +104,8 @@
         "مَا الْعَقَبَةُ",
         "مَا الْعَقَبَهْ"
       ],
-      "hintBn": "গোল তা হরকত যাই থাকুক ওয়াকফে হ্ সাকিনে রূপান্তর"
+      "hintBn": "গোল তা হরকত যাই থাকুক ওয়াকফে হ্ সাকিনে রূপান্তর",
+      "hintEn": "Regardless of its vowel, a round Taa (ة) turns into Haa Sakin on Waqf."
     },
     {
       "itemId": "noorani_l12_i07",
@@ -114,7 +120,8 @@
         "فَكُّ رَقَبَةٍ",
         "فَكُّ رَقَبَهْ"
       ],
-      "hintBn": "দুই যেরসহ গোল তা-ও ওয়াকফে হ্ সাকিন হয়"
+      "hintBn": "দুই যেরসহ গোল তা-ও ওয়াকফে হ্ সাকিন হয়",
+      "hintEn": "A round Taa with two Kasrahs also becomes Haa Sakin on Waqf."
     },
     {
       "itemId": "noorani_l12_i08",
@@ -129,7 +136,8 @@
         "جَنَّةٍ",
         "جَنَّهْ"
       ],
-      "hintBn": "নূন তাশদীদে ওয়াজিব গুন্নাহ ও শেষে গোল তা-তে হ্ সাকিন"
+      "hintBn": "নূন তাশদীদে ওয়াজিব গুন্নাহ ও শেষে গোল তা-তে হ্ সাকিন",
+      "hintEn": "Wajib Ghunnah on Noon with Tashdeed, and Haa Sakin on the final round Taa."
     },
     {
       "itemId": "noorani_l12_i09",
@@ -144,7 +152,8 @@
         "اَفْوَاجًا",
         "اَفْوَاجَا"
       ],
-      "hintBn": "দুই যবরের বামে ওয়াকফ করলে ১ যবর বাদ দিয়ে ১ আলিফ মাদ্দে এওয়াজ হয়"
+      "hintBn": "দুই যবরের বামে ওয়াকফ করলে ১ যবর বাদ দিয়ে ১ আলিফ মাদ্দে এওয়াজ হয়",
+      "hintEn": "When stopping (Waqf) on two Fathahs (Fathatain), drop one Fathah to make a 1 Alif Madd 'Iwad."
     },
     {
       "itemId": "noorani_l12_i10",
@@ -159,7 +168,8 @@
         "تَوَّابًا",
         "تَوَّابَا"
       ],
-      "hintBn": "দুই যবরে ওয়াকফে ১ আলিফ টেনে থামুন"
+      "hintBn": "দুই যবরে ওয়াকফে ১ আলিফ টেনে থামুন",
+      "hintEn": "On Waqf over two Fathahs, stretch for 1 Alif and stop."
     },
     {
       "itemId": "noorani_l12_i11",
@@ -174,7 +184,8 @@
         "كَرِيْمًا",
         "كَرِيْمَا"
       ],
-      "hintBn": "দুই যবরের উপর ওয়াকফ করলে ১ আলিফ মাদ"
+      "hintBn": "দুই যবরের উপর ওয়াকফ করলে ১ আলিফ মাদ",
+      "hintEn": "Stopping on two Fathahs gives a 1 Alif Madd."
     },
     {
       "itemId": "noorani_l12_i12",
@@ -189,7 +200,8 @@
         "مُسَمًّى",
         "مُسَمَّا"
       ],
-      "hintBn": "দুই যবরযুক্ত খাড়া ইয়া-তে ওয়াকফে ১ আলিফ মাদ্দে এওয়াজ"
+      "hintBn": "দুই যবরযুক্ত খাড়া ইয়া-তে ওয়াকফে ১ আলিফ মাদ্দে এওয়াজ",
+      "hintEn": "Stopping on a Khada Yaa (Alif Maqsurah) with two Fathahs gives a 1 Alif Madd 'Iwad."
     },
     {
       "itemId": "noorani_l12_i13",
@@ -200,7 +212,8 @@
       "tajweedTag": "waqf_symbol",
       "displayOrder": 13,
       "vowelCategory": "symbol",
-      "hintBn": "ওয়াকফে লাযিম: এখানে থামা অবশ্যই জরুরী, না থামলে অর্থ বদলে যায়"
+      "hintBn": "ওয়াকফে লাযিম: এখানে থামা অবশ্যই জরুরী, না থামলে অর্থ বদলে যায়",
+      "hintEn": "Waqf Lazim (Compulsory Stop): Stopping here is mandatory; continuing changes the meaning."
     },
     {
       "itemId": "noorani_l12_i14",
@@ -211,7 +224,8 @@
       "tajweedTag": "waqf_symbol",
       "displayOrder": 14,
       "vowelCategory": "symbol",
-      "hintBn": "ওয়াকফে মুতলাক্ব: এখানে বাক্য সম্পূর্ণ হয়েছে, থামা উত্তম"
+      "hintBn": "ওয়াকফে মুতলাক্ব: এখানে বাক্য সম্পূর্ণ হয়েছে, থামা উত্তম",
+      "hintEn": "Waqf Mutlaq (Absolute Stop): The sentence is complete here; stopping is better."
     },
     {
       "itemId": "noorani_l12_i15",
@@ -222,7 +236,8 @@
       "tajweedTag": "waqf_symbol",
       "displayOrder": 15,
       "vowelCategory": "symbol",
-      "hintBn": "ওয়াকফে জায়েয: এখানে থামা বা মিলিয়ে পড়া উভয়ই জায়েয"
+      "hintBn": "ওয়াকফে জায়েয: এখানে থামা বা মিলিয়ে পড়া উভয়ই জায়েয",
+      "hintEn": "Waqf Ja'iz (Permissible Stop): Either stopping or continuing is permissible here."
     },
     {
       "itemId": "noorani_l12_i16",
@@ -233,7 +248,8 @@
       "tajweedTag": "waqf_symbol",
       "displayOrder": 16,
       "vowelCategory": "symbol",
-      "hintBn": "ওয়াকফে মুজাওওয়ায: না থেমে মিলিয়ে পড়া উত্তম, তবে থামাও যায়"
+      "hintBn": "ওয়াকফে মুজাওওয়ায: না থেমে মিলিয়ে পড়া উত্তম, তবে থামাও যায়",
+      "hintEn": "Waqf Mujawwaz (Permitted Stop): Continuing without stopping is better, though stopping is allowed."
     },
     {
       "itemId": "noorani_l12_i17",
@@ -244,7 +260,8 @@
       "tajweedTag": "waqf_symbol",
       "displayOrder": 17,
       "vowelCategory": "symbol",
-      "hintBn": "ওয়াকফে মুরাখ্খাছ: শ্বাস না থাকলে থামা যাবে, অন্যথায় মিলিয়ে পড়া উত্তম"
+      "hintBn": "ওয়াকফে মুরাখ্খাছ: শ্বাস না থাকলে থামা যাবে, অন্যথায় মিলিয়ে পড়া উত্তম",
+      "hintEn": "Waqf Murakhkhas (Licensed Stop): You may stop if out of breath; otherwise continuing is better."
     },
     {
       "itemId": "noorani_l12_i18",
@@ -255,7 +272,8 @@
       "tajweedTag": "waqf_symbol",
       "displayOrder": 18,
       "vowelCategory": "symbol",
-      "hintBn": "ক্বিফ অর্থ থামুন — এখানে ওয়াকফ করা উচিত"
+      "hintBn": "ক্বিফ অর্থ থামুন — এখানে ওয়াকফ করা উচিত",
+      "hintEn": "Qif means \"Stop\" — you should stop (Waqf) here."
     },
     {
       "itemId": "noorani_l12_i19",
@@ -266,7 +284,8 @@
       "tajweedTag": "waqf_symbol",
       "displayOrder": 19,
       "vowelCategory": "symbol",
-      "hintBn": "ওয়াকফে লা: এখানে থামা নিষেধ। শ্বাস শেষ হলে পিছন থেকে মিলিয়ে পড়তে হবে"
+      "hintBn": "ওয়াকফে লা: এখানে থামা নিষেধ। শ্বাস শেষ হলে পিছন থেকে মিলিয়ে পড়তে হবে",
+      "hintEn": "Waqf Laa (Do Not Stop): Stopping is prohibited here. If you run out of breath, go back a word or two and connect."
     },
     {
       "itemId": "noorani_l12_i20",
@@ -281,7 +300,8 @@
         "أَفَاْئِنْ مَّاتَ",
         "أَفَئِنْ مَّاتَ"
       ],
-      "hintBn": "হামযার পর গোল চিহ্নযুক্ত আলিফ উচ্চারণে বাদ পড়বে: আফা-ইম্ মা-তা (আ-ফা-ঈ নয়)"
+      "hintBn": "হামযার পর গোল চিহ্নযুক্ত আলিফ উচ্চারণে বাদ পড়বে: আফা-ইম্ মা-তা (আ-ফা-ঈ নয়)",
+      "hintEn": "The Alif with a small circle after Hamzah is silent in pronunciation: \"Afa-im maata\" (not \"Afa-ee\")."
     },
     {
       "itemId": "noorani_l12_i21",
@@ -296,7 +316,8 @@
         "لٰكِنَّاْ هُوَ اللّٰهُ",
         "لٰكِنَّ هُوَ اللّٰهُ"
       ],
-      "hintBn": "লম্বা নূনের পর আলিফ মিলিয়ে পড়ার সময় টানা হবে না (তবে থামলে ১ আলিফ টান)"
+      "hintBn": "লম্বা নূনের পর আলিফ মিলিয়ে পড়ার সময় টানা হবে না (তবে থামলে ১ আলিফ টান)",
+      "hintEn": "When continuing, do not stretch the Alif after the Noon (but if stopping on it, stretch for 1 Alif)."
     },
     {
       "itemId": "noorani_l12_i22",
@@ -311,7 +332,8 @@
         "بَصْطَةً",
         "بَسْطَةً"
       ],
-      "hintBn": "ছোয়াদের উপর ছোট সীন থাকায় ছোয়াদের বদলে সীন (س) পড়তে হয়"
+      "hintBn": "ছোয়াদের উপর ছোট সীন থাকায় ছোয়াদের বদলে সীন (س) পড়তে হয়",
+      "hintEn": "Because a small Seen is written above Saad, read Seen (س) instead of Saad."
     }
   ]
 }

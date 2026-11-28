@@ -3,6 +3,8 @@ import "package:material_ui/material_ui.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_curriculum_local_ds.dart";
@@ -115,6 +117,7 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final scriptType = context.watch<AppPreferencesCubit>().state.scriptType;
     final arabicFont = qaidaArabicFontFamily(scriptType);
 
@@ -129,7 +132,7 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
                   children: [
                     Text(
-                      "দৈনিক অনুশীলন ও মশক",
+                      l10n.practiceHubTitle,
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
@@ -138,7 +141,7 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
                     ),
                     const Gap(2),
                     Text(
-                      "নিয়মিত চর্চা, দুর্বল হরফ পুনরাবৃত্তি এবং আরবি লেখা",
+                      l10n.practiceHubSubtitle,
                       style: TextStyle(fontSize: 12.5, color: p.mutedInk),
                     ),
                     const Gap(16),
@@ -183,7 +186,7 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "আরবি হরফ লেখা অনুশীলন",
+                                  l10n.letterTracingTitle,
                                   style: TextStyle(
                                     fontSize: 15.5,
                                     fontWeight: FontWeight.w800,
@@ -192,7 +195,7 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
                                 ),
                                 const Gap(2),
                                 Text(
-                                  "আলিফ থেকে ইয়া পর্যন্ত আঙুল দিয়ে লেখার মশক",
+                                  l10n.letterTracingSubtitle,
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: p.mutedInk,
@@ -212,9 +215,8 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
 
                     // Weak Items Section
                     SectionHeader(
-                      title:
-                          "পুনরাবৃত্তি প্রয়োজন (${BanglaNumeralHelper.toBanglaDigits(_weakItems.length)})",
-                      subtitle: "কুইজে ভুল হওয়া হরফ ও শব্দগুলো এখানে জমা থাকে",
+                      title: l10n.needsRevisionHeader(_weakItems.length),
+                      subtitle: l10n.needsRevisionSubtitle,
                       padding: EdgeInsets.zero,
                     ),
                     const Gap(10),
@@ -230,7 +232,7 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
                             const Gap(10),
                             Expanded(
                               child: Text(
-                                "আলহামদুলিল্লাহ! এই মুহূর্তে কোনো দুর্বল হরফ নেই।",
+                                l10n.noWeakItemsMsg,
                                 style: TextStyle(
                                   fontSize: 13,
                                   color: p.mutedInk,
@@ -270,7 +272,7 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
                                     ),
                                     const Gap(4),
                                     Text(
-                                      pair.item.transliterationBn,
+                                      pair.item.localizedTransliteration(l10n),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
@@ -290,9 +292,8 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
 
                     // Bookmarks Section
                     SectionHeader(
-                      title:
-                          "সংরক্ষিত বুকমার্ক (${BanglaNumeralHelper.toBanglaDigits(_bookmarkedItems.length)})",
-                      subtitle: "যে কোনো হরফ বা শব্দে চেপে ধরে বুকমার্ক করুন",
+                      title: l10n.savedBookmarksHeader(_bookmarkedItems.length),
+                      subtitle: l10n.savedBookmarksSubtitle,
                       padding: EdgeInsets.zero,
                     ),
                     const Gap(10),
@@ -300,7 +301,7 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
                       MushafCard(
                         backgroundColor: p.recessed.withValues(alpha: 0.45),
                         child: Text(
-                          "এখনো কোনো হরফ বুকমার্ক করা হয়নি।",
+                          l10n.noBookmarksMsg,
                           style: TextStyle(fontSize: 13, color: p.mutedInk),
                         ),
                       )
@@ -327,7 +328,7 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
                                   ),
                                   const Gap(4),
                                   Text(
-                                    pair.item.transliterationBn,
+                                    pair.item.localizedTransliteration(l10n),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
@@ -345,9 +346,9 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
                     const Gap(22),
 
                     // Quick Quiz Launcher
-                    const SectionHeader(
-                      title: "অধ্যায়ভিত্তিক কুইজ",
-                      subtitle: "শ্রবণ, চাক্ষুষ অথবা মাখরাজ পরীক্ষা দিন",
+                    SectionHeader(
+                      title: l10n.chapterQuizzesTitle,
+                      subtitle: l10n.chapterQuizzesSubtitle,
                       padding: EdgeInsets.zero,
                     ),
                     const Gap(10),
@@ -386,7 +387,7 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      lesson.titleBn,
+                                      lesson.localizedTitle(l10n),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
@@ -397,8 +398,8 @@ class _PracticeHubScreenState extends State<PracticeHubScreen> {
                                     ),
                                     Text(
                                       lesson.trackId == "nadiatul"
-                                          ? "নাদিয়াতুল কায়দা"
-                                          : "নূরানী কায়দা",
+                                          ? l10n.trackNadiatul
+                                          : l10n.trackNoorani,
                                       style: TextStyle(
                                         fontSize: 11.5,
                                         color: p.mutedInk,
@@ -432,6 +433,7 @@ class _DailyGoalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final ratio = stats.dailyGoal > 0
         ? (stats.todayPracticedCount / stats.dailyGoal).clamp(0.0, 1.0)
         : 0.0;
@@ -452,7 +454,7 @@ class _DailyGoalCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "${BanglaNumeralHelper.toBanglaDigits(stats.streakDays)} দিনের ধারাবাহিকতা",
+                      l10n.streakDaysCount(stats.streakDays),
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 15.5,
@@ -460,14 +462,17 @@ class _DailyGoalCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      "আজকের মশক: ${BanglaNumeralHelper.toBanglaDigits(stats.todayPracticedCount)}/${BanglaNumeralHelper.toBanglaDigits(stats.dailyGoal)}টি হরফ",
+                      l10n.todayPracticeCount(
+                        stats.todayPracticedCount,
+                        stats.dailyGoal,
+                      ),
                       style: TextStyle(fontSize: 12, color: p.mutedInk),
                     ),
                   ],
                 ),
               ),
               Text(
-                "${BanglaNumeralHelper.toBanglaDigits(stats.totalQuizzesCompleted)}টি কুইজ",
+                l10n.quizzesCount(stats.totalQuizzesCompleted),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,

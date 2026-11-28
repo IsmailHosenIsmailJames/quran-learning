@@ -9,6 +9,8 @@ const STUDIO_HTML = `<!DOCTYPE html>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Al-Bayan হাফেজ ও আলেম স্টুডিও | Quran Learning CMS</title>
+<link rel="icon" type="image/png" href="/app-icon.png" />
+<link rel="apple-touch-icon" href="/app-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" />
@@ -31,7 +33,7 @@ html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden;font-family:'Noto 
 a{color:inherit;text-decoration:none}
 header{background:var(--header-bg);color:#FFFDF8;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 2px 12px rgba(0,0,0,.15)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-mark{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.14);border:1px solid rgba(212,175,55,.45);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.14);border:1px solid rgba(212,175,55,.45);display:grid;place-items:center;font-size:20px;flex-shrink:0;overflow:hidden}
 .brand h1{margin:0;font-size:17px;font-weight:800;line-height:1.25}
 .brand small{opacity:.85;display:block;font-size:11.5px}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
@@ -96,7 +98,7 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
 <body>
 <header>
   <div class="brand">
-    <a href="/" class="brand-mark" title="হোম পেজ">📖</a>
+    <a href="/" class="brand-mark" title="হোম পেজ"><img src="/app-icon.png" alt="Al-Bayan Logo" style="width:100%;height:100%;object-fit:cover;display:block" /></a>
     <div>
       <h1>Al-Bayan হাফেজ ও আলেম স্টুডিও</h1>
       <small>Noorani, Nadiatul &amp; Tajweed Audio + Curriculum Portal</small>
@@ -354,10 +356,24 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
     <div id="tab-review" class="tab-panel hidden">
       <div class="card">
         <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <h3 style="margin:0">পাবলিক শিক্ষক ও পাঠ যাচাইকরণ (Public Lesson Submissions)</h3>
+          <button type="button" class="btn-g" onclick="loadPending()">রিফ্রেশ</button>
+        </div>
+        <div id="pubReviewList">লোড হচ্ছে...</div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
           <h3 style="margin:0">আলেম যাচাইকরণ কিউ (Pending Review Audio)</h3>
           <button type="button" class="btn-g" onclick="loadPending()">রিফ্রেশ</button>
         </div>
         <div id="pendingList">লোড হচ্ছে...</div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <h3 style="margin:0">রিপোর্টকৃত অডিও (Content Reports)</h3>
+          <button type="button" class="btn-g" onclick="loadPending()">রিফ্রেশ</button>
+        </div>
+        <div id="reportsList">লোড হচ্ছে...</div>
       </div>
     </div>
 
@@ -703,10 +719,10 @@ async function loadTracksAndPresets(){
   await onTrackChange();
 }
 async function loadReciters(){
-  const r = await api('/api/v1/reciters');
+  const r = await api('/api/v1/reciters/all').catch(()=>api('/api/v1/reciters'));
   reciters = r.reciters || [];
   document.getElementById('selReciter').innerHTML = reciters.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
-  document.getElementById('recitersList').innerHTML = reciters.map(x=>'<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><div><b>'+esc(x.name)+'</b> <small style="color:var(--muted)">('+esc(x.id)+' • '+x.recordingCount+' অডিও)</small></div></div>').join('');
+  document.getElementById('recitersList').innerHTML = reciters.map(x=>'<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><div><b>'+esc(x.name)+'</b> <small style="color:var(--muted)">('+esc(x.id)+' • '+x.recordingCount+' অডিও • '+esc(x.visibility||'public_verified')+')</small></div></div>').join('');
 }
 
 function updateTrackCoverageUI(trackId, lessons){
@@ -1142,12 +1158,63 @@ async function bulkImportItems(){
 }
 async function loadPending(){
   try{
-    const r = await api('/api/v1/audio/pending');
+    const [r, pubRes, repRes] = await Promise.all([
+      api('/api/v1/audio/pending'),
+      api('/api/v1/admin/publications/pending').catch(()=>({publications:[]})),
+      api('/api/v1/admin/reports').catch(()=>({reports:[]}))
+    ]);
+    const pubs = pubRes.publications || [];
+    document.getElementById('pubReviewList').innerHTML = pubs.length===0
+      ? '<div style="color:var(--muted)">কোনো পাবলিক পাঠ যাচাইয়ের জন্য অপেক্ষমাণ নেই।</div>'
+      : pubs.map(p=>{
+          const clips = (p.sampleClips||[]).map(c=>'<div class="row" style="margin:4px 0"><small style="min-width:95px">'+esc(c.itemId)+'</small><audio controls src="'+esc(c.url)+'" style="height:30px"></audio></div>').join('');
+          return '<div class="custom-row" style="display:block;padding:12px">'+
+            '<div class="row" style="justify-content:space-between">'+
+              '<div><b>'+esc(p.reciterName||p.reciterId)+'</b> <small style="color:var(--muted)">('+esc(p.reciterQualification||'')+' • '+esc(p.reciterLanguage||'bn')+')</small><br><small>'+esc(p.trackId)+' / '+esc(p.lessonId)+' ('+p.itemCount+'/'+p.requiredItemCount+')'+(p.needsRecheck?' • পুনঃযাচাই':'')+'</small></div>'+
+              '<div class="row"><button type="button" class="btn-p" onclick="reviewPublication(\\''+esc(p.reciterId)+'\\',\\''+esc(p.trackId)+'\\',\\''+esc(p.lessonId)+'\\',\\'approved\\')">অনুমোদন</button><button type="button" class="btn-r" onclick="reviewPublication(\\''+esc(p.reciterId)+'\\',\\''+esc(p.trackId)+'\\',\\''+esc(p.lessonId)+'\\',\\'rejected\\')">ফেরত পাঠান</button></div>'+
+            '</div>'+
+            (clips ? '<div style="margin-top:8px">'+clips+'</div>' : '')+
+          '</div>';
+        }).join('');
+
     const items = r.items||[];
     document.getElementById('pendingList').innerHTML = items.length===0 ? '<div style="color:var(--muted)">কোনো অডিও রিভিউয়ের জন্য অপেক্ষমাণ নেই।</div>' :
       '<div class="table-wrap"><table><thead><tr><th>আইটেম</th><th>ক্বারী</th><th>শুনুন</th><th>সিদ্ধান্ত</th></tr></thead><tbody>'+
       items.map(it=>'<tr><td><b>'+esc(it.itemId)+'</b><br><small>'+esc(it.trackId)+'/'+esc(it.lessonId)+'</small></td><td>'+esc(it.uploadedBy||it.reciterId)+'</td><td><audio controls src="'+esc(it.url)+'" style="height:32px"></audio></td><td class="row"><button type="button" class="btn-p" onclick="reviewAudio(\\''+esc(it.trackId)+'\\',\\''+esc(it.lessonId)+'\\',\\''+esc(it.itemId)+'\\',\\''+esc(it.reciterId)+'\\',\\'published\\')">প্রকাশ</button><button type="button" class="btn-r" onclick="reviewAudio(\\''+esc(it.trackId)+'\\',\\''+esc(it.lessonId)+'\\',\\''+esc(it.itemId)+'\\',\\''+esc(it.reciterId)+'\\',\\'rejected\\')">বাতিল</button></td></tr>').join('')+'</tbody></table></div>';
+
+    const reps = (repRes.reports || []).filter(x=>x.status==='open');
+    document.getElementById('reportsList').innerHTML = reps.length===0
+      ? '<div style="color:var(--muted)">কোনো পেন্ডিং রিপোর্ট নেই।</div>'
+      : reps.map(rp=>'<div class="custom-row"><div><b>'+esc(rp.reciterName||rp.reciterId)+'</b> — '+esc(rp.reason)+'<br><small style="color:var(--muted)">'+esc(rp.lessonId||'')+' '+esc(rp.itemId||'')+' • '+esc(rp.details||'')+'</small></div><div class="row"><button type="button" class="btn-g" onclick="resolveReport(\\''+esc(rp.id)+'\\',\\'dismissed\\',false)">খারিজ</button><button type="button" class="btn-r" onclick="resolveReport(\\''+esc(rp.id)+'\\',\\'action_taken\\',true)">সাসপেন্ড</button></div></div>').join('');
   }catch(e){ document.getElementById('pendingList').innerHTML = '<div style="color:var(--red)">'+esc(e.message)+'</div>'; }
+}
+async function reviewPublication(recId, trackId, lessonId, decision){
+  let reviewNotes = '';
+  if(decision==='rejected'){
+    const entered = await openActionModal({
+      title:'সংশোধনের নির্দেশ দিন',
+      desc:'শিক্ষকের জন্য মন্তব্য লিখুন:',
+      inputPlaceholder:'যেমন: তাজবীদ ও মাখরাজ আরও স্পষ্ট করুন...',
+      confirmLabel:'ফেরত পাঠান',
+      danger:true
+    });
+    if(entered === null) return;
+    reviewNotes = entered;
+  }
+  try{
+    await api('/api/v1/admin/publications/'+encodeURIComponent(recId)+'/'+encodeURIComponent(trackId)+'/'+encodeURIComponent(lessonId)+'/review',{method:'POST',json:{decision,reviewNotes}});
+    toast('যাচাইকরণ আপডেট সম্পন্ন'); loadPending(); loadReciters(); loadStats();
+  }catch(e){ toast(e.message,true); }
+}
+async function resolveReport(id, status, suspendReciter){
+  if(suspendReciter){
+    const ok = await openActionModal({title:'শিক্ষক সাসপেন্ড করবেন?',desc:'এই শিক্ষকের সব পাবলিক পাঠ ও অডিও অস্থায়ীভাবে বন্ধ হয়ে যাবে।',confirmLabel:'সাসপেন্ড করুন',danger:true});
+    if(!ok) return;
+  }
+  try{
+    await api('/api/v1/admin/reports/'+encodeURIComponent(id),{method:'PATCH',json:{status,suspendReciter}});
+    toast('রিপোর্ট সমাধান হয়েছে'); loadPending(); loadReciters();
+  }catch(e){ toast(e.message,true); }
 }
 async function reviewAudio(t,l,i,rec,status){
   let notes = '';

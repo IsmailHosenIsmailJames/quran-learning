@@ -20,7 +20,8 @@
       "tajweedTag": "madd_tabii",
       "displayOrder": 1,
       "vowelCategory": "1_alif",
-      "hintBn": "পৃষ্ঠা ২০ শুরু: ওয়াও মাদ, ইয়া মাদ ও আলিফ মাদ প্রতিটি ১ আলিফ"
+      "hintBn": "পৃষ্ঠা ২০ শুরু: ওয়াও মাদ, ইয়া মাদ ও আলিফ মাদ প্রতিটি ১ আলিফ",
+      "hintEn": "Page 20 start: Waw Madd, Ya Madd, and Alif Madd — 1 Alif each"
     },
     {
       "itemId": "nadiatul_l16_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "madd_munfasil",
       "displayOrder": 2,
       "vowelCategory": "3_alif",
-      "hintBn": "চিকন মাদ চিহ্নের বামে পৃথক শব্দে হামযাহ: ৩ আলিফ মুনফাসিল + ইখফা"
+      "hintBn": "চিকন মাদ চিহ্নের বামে পৃথক শব্দে হামযাহ: ৩ আলিফ মুনফাসিল + ইখফা",
+      "hintEn": "Thin Madd sign followed by Hamza in a separate word: 3-Alif Madd al-Munfasil plus Ikhfa"
     },
     {
       "itemId": "nadiatul_l16_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "madd_munfasil",
       "displayOrder": 3,
       "vowelCategory": "3_alif",
-      "hintBn": "৩ আলিফ মাদ্দে মুনফাসিল ও নূনে ওয়াজিব গুন্নাহ"
+      "hintBn": "৩ আলিফ মাদ্দে মুনফাসিল ও নূনে ওয়াজিব গুন্নাহ",
+      "hintEn": "3-Alif Madd al-Munfasil and Wajib Ghunnah on Noon"
     },
     {
       "itemId": "nadiatul_l16_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "madd_munfasil",
       "displayOrder": 4,
       "vowelCategory": "3_alif",
-      "hintBn": "উভয় স্থানে ৩ আলিফ মুনফাসিল, ইখফা এবং দাল ক্বলক্বলাহ"
+      "hintBn": "উভয় স্থানে ৩ আলিফ মুনফাসিল, ইখফা এবং দাল ক্বলক্বলাহ",
+      "hintEn": "3-Alif Madd al-Munfasil in both places, Ikhfa, and Qalqalah on Dal"
     },
     {
       "itemId": "nadiatul_l16_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "madd_munfasil",
       "displayOrder": 5,
       "vowelCategory": "3_alif",
-      "hintBn": "ওয়াজিব গুন্নাহ + ৩ আলিফ মুনফাসিল ও লীন"
+      "hintBn": "ওয়াজিব গুন্নাহ + ৩ আলিফ মুনফাসিল ও লীন",
+      "hintEn": "Wajib Ghunnah plus 3-Alif Madd al-Munfasil and Leen"
     },
     {
       "itemId": "nadiatul_l16_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "madd_munfasil",
       "displayOrder": 6,
       "vowelCategory": "3_alif",
-      "hintBn": "ইয়া লীন তাড়াতাড়ি, নূন ৩ আলিফ মুনফাসিল"
+      "hintBn": "ইয়া লীন তাড়াতাড়ি, নূন ৩ আলিফ মুনফাসিল",
+      "hintEn": "Read Ya Leen quickly, and 3-Alif Madd al-Munfasil on Noon"
     },
     {
       "itemId": "nadiatul_l16_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "madd_muttasil",
       "displayOrder": 7,
       "vowelCategory": "4_alif",
-      "hintBn": "একই শব্দে গোল হামযাহ থাকায় ৪ আলিফ মাদ্দে মুত্তাসিল + আল্লাহর লাম পুর"
+      "hintBn": "একই শব্দে গোল হামযাহ থাকায় ৪ আলিফ মাদ্দে মুত্তাসিল + আল্লাহর লাম পুর",
+      "hintEn": "Round Hamza in the same word gives 4-Alif Madd al-Muttasil, plus heavy (Pur) Lam in Allah"
     },
     {
       "itemId": "nadiatul_l16_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "madd_muttasil",
       "displayOrder": 8,
       "vowelCategory": "4_alif",
-      "hintBn": "মোটা মাদ + একই শব্দে হামযাহ: ৪ আলিফ মাদ্দে মুত্তাসিল"
+      "hintBn": "মোটা মাদ + একই শব্দে হামযাহ: ৪ আলিফ মাদ্দে মুত্তাসিল",
+      "hintEn": "Thick Madd plus Hamza in the same word: 4-Alif Madd al-Muttasil"
     },
     {
       "itemId": "nadiatul_l16_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "madd_muttasil",
       "displayOrder": 9,
       "vowelCategory": "4_alif",
-      "hintBn": "ওয়াও পড়া যাবে না, লামে খাড়া যবর ৪ আলিফ মুত্তাসিল"
+      "hintBn": "ওয়াও পড়া যাবে না, লামে খাড়া যবর ৪ আলিফ মুত্তাসিল",
+      "hintEn": "Do not pronounce the silent Waw; standing Fathah on Lam has 4-Alif Madd al-Muttasil"
     },
     {
       "itemId": "nadiatul_l16_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "madd_muttasil",
       "displayOrder": 10,
       "vowelCategory": "4_alif",
-      "hintBn": "৪ আলিফ মুত্তাসিল ও শেষে বা ক্বলক্বলাহ"
+      "hintBn": "৪ আলিফ মুত্তাসিল ও শেষে বা ক্বলক্বলাহ",
+      "hintEn": "4-Alif Madd al-Muttasil and Qalqalah on Ba at the end"
     },
     {
       "itemId": "nadiatul_l16_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 11,
       "vowelCategory": "4_alif",
-      "hintBn": "মোটা মাদ চিহ্নের পর তাশদীদ: ৪ আলিফ মাদ্দে লাযিম কালমী মুছাক্কাল"
+      "hintBn": "মোটা মাদ চিহ্নের পর তাশদীদ: ৪ আলিফ মাদ্দে লাযিম কালমী মুছাক্কাল",
+      "hintEn": "Tashdid after thick Madd sign: 4-Alif Madd al-Lazim Kalimi Muthaqqal"
     },
     {
       "itemId": "nadiatul_l16_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 12,
       "vowelCategory": "4_alif",
-      "hintBn": "৪ আলিফ টেনে বা তাশদীদে চাপ দিন"
+      "hintBn": "৪ আলিফ টেনে বা তাশদীদে চাপ দিন",
+      "hintEn": "Stretch 4 Alif and press firmly into Ba Tashdid"
     },
     {
       "itemId": "nadiatul_l16_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 13,
       "vowelCategory": "4_alif",
-      "hintBn": "৪ আলিফ মাদ্দে লাযিম ও জীম তাশদীদ"
+      "hintBn": "৪ আলিফ মাদ্দে লাযিম ও জীম তাশদীদ",
+      "hintEn": "4-Alif Madd al-Lazim and Jeem Tashdid"
     },
     {
       "itemId": "nadiatul_l16_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 14,
       "vowelCategory": "4_alif",
-      "hintBn": "৪ আলিফ লাযিম টেনে লাম তাশদীদে চাপ"
+      "hintBn": "৪ আলিফ লাযিম টেনে লাম তাশদীদে চাপ",
+      "hintEn": "Stretch 4-Alif Lazim and press into Lam Tashdid"
     },
     {
       "itemId": "nadiatul_l16_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 15,
       "vowelCategory": "4_alif",
-      "hintBn": "৪ আলিফ মাদ্দে লাযিম ও শেষে ৩ আলিফ আরেযী"
+      "hintBn": "৪ আলিফ মাদ্দে লাযিম ও শেষে ৩ আলিফ আরেযী",
+      "hintEn": "4-Alif Madd al-Lazim and 3-Alif Madd al-'Arid at the end"
     },
     {
       "itemId": "nadiatul_l16_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 16,
       "vowelCategory": "4_alif",
-      "hintBn": "একই শব্দে ২ বার ৪ আলিফ মাদ্দে লাযিম + নূন ওয়াজিব গুন্নাহ"
+      "hintBn": "একই শব্দে ২ বার ৪ আলিফ মাদ্দে লাযিম + নূন ওয়াজিব গুন্নাহ",
+      "hintEn": "Two 4-Alif Madd al-Lazim stretches in the same word plus Wajib Ghunnah on Noon"
     },
     {
       "itemId": "nadiatul_l16_i17",
@@ -196,7 +212,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 17,
       "vowelCategory": "4_alif",
-      "hintBn": "আলিফ-লাম শামসিয়্যাহ বাদ, ছোয়াদে ৪ আলিফ লাযিম + ফা তাশদীদ"
+      "hintBn": "আলিফ-লাম শামসিয়্যাহ বাদ, ছোয়াদে ৪ আলিফ লাযিম + ফা তাশদীদ",
+      "hintEn": "Skip Shamsiyyah Alif-Lam, 4-Alif Lazim on Sad plus Fa Tashdid"
     },
     {
       "itemId": "nadiatul_l16_i18",
@@ -207,7 +224,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 18,
       "vowelCategory": "4_alif",
-      "hintBn": "জা-আতি ৪ আলিফ মুত্তাসিল, ত্বোয়া-ম্মাতু ৪ আলিফ লাযিম ও কুব্রায় বা ক্বলক্বলাহ"
+      "hintBn": "জা-আতি ৪ আলিফ মুত্তাসিল, ত্বোয়া-ম্মাতু ৪ আলিফ লাযিম ও কুব্রায় বা ক্বলক্বলাহ",
+      "hintEn": "4-Alif Muttasil in 'Jaaa'ati', 4-Alif Lazim in 'Taaaammatu', and Qalqalah on Ba in 'Kubraa'"
     },
     {
       "itemId": "nadiatul_l16_i19",
@@ -218,7 +236,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 19,
       "vowelCategory": "muqattaat",
-      "hintBn": "আলিফ দ্রুত, লাম ৪ আলিফ (তাশদীদসহ মীমে যুক্ত), মীম ৪ আলিফ"
+      "hintBn": "আলিফ দ্রুত, লাম ৪ আলিফ (তাশদীদসহ মীমে যুক্ত), মীম ৪ আলিফ",
+      "hintEn": "Alif quickly, Lam 4 Alif (merging with Tashdid into Meem), and Meem 4 Alif"
     },
     {
       "itemId": "nadiatul_l16_i20",
@@ -229,7 +248,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 20,
       "vowelCategory": "muqattaat",
-      "hintBn": "লাম-মীম-ছোয়াদ ৪ আলিফ ও শেষে দাল ক্বলক্বলাহ"
+      "hintBn": "লাম-মীম-ছোয়াদ ৪ আলিফ ও শেষে দাল ক্বলক্বলাহ",
+      "hintEn": "Lam, Meem, and Sad 4 Alif each, ending with Qalqalah on Dal"
     },
     {
       "itemId": "nadiatul_l16_i21",
@@ -240,7 +260,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 21,
       "vowelCategory": "muqattaat",
-      "hintBn": "আলিফ দ্রুত, লাম ৪ আলিফ, র ১ আলিফ"
+      "hintBn": "আলিফ দ্রুত, লাম ৪ আলিফ, র ১ আলিফ",
+      "hintEn": "Alif quickly, Lam 4 Alif, Raa 1 Alif"
     },
     {
       "itemId": "nadiatul_l16_i22",
@@ -251,7 +272,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 22,
       "vowelCategory": "muqattaat",
-      "hintBn": "লাম-মীম ৪ আলিফ ও র ১ আলিফ"
+      "hintBn": "লাম-মীম ৪ আলিফ ও র ১ আলিফ",
+      "hintEn": "Lam and Meem 4 Alif each, and Raa 1 Alif"
     },
     {
       "itemId": "nadiatul_l16_i23",
@@ -262,7 +284,8 @@
       "tajweedTag": "madd_tabii",
       "displayOrder": 23,
       "vowelCategory": "muqattaat",
-      "hintBn": "ত্বোয়া ও হা উভয়ই ১ আলিফ খাড়া যবর"
+      "hintBn": "ত্বোয়া ও হা উভয়ই ১ আলিফ খাড়া যবর",
+      "hintEn": "Both Taa (ط) and Ha have 1-Alif standing Fathah"
     },
     {
       "itemId": "nadiatul_l16_i24",
@@ -273,7 +296,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 24,
       "vowelCategory": "muqattaat",
-      "hintBn": "কাফ/আইন/ছোয়াদ ৪ আলিফ; হা ও ইয়া ১ আলিফ; নূন-ছোয়াদে ইখফা"
+      "hintBn": "কাফ/আইন/ছোয়াদ ৪ আলিফ; হা ও ইয়া ১ আলিফ; নূন-ছোয়াদে ইখফা",
+      "hintEn": "Kaf, 'Ayn, and Sad are 4 Alif; Ha and Ya are 1 Alif; Ikhfa between Noon and Sad"
     },
     {
       "itemId": "nadiatul_l16_i25",
@@ -284,7 +308,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 25,
       "vowelCategory": "muqattaat",
-      "hintBn": "ত্বোয়া ১ আলিফ; সীন ও মীম ৪ আলিফ"
+      "hintBn": "ত্বোয়া ১ আলিফ; সীন ও মীম ৪ আলিফ",
+      "hintEn": "Taa (ط) is 1 Alif; Seen and Meem are 4 Alif each"
     },
     {
       "itemId": "nadiatul_l16_i26",
@@ -295,7 +320,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 26,
       "vowelCategory": "muqattaat",
-      "hintBn": "ইয়া ১ আলিফ ও সীন ৪ আলিফ"
+      "hintBn": "ইয়া ১ আলিফ ও সীন ৪ আলিফ",
+      "hintEn": "Ya is 1 Alif and Seen is 4 Alif"
     },
     {
       "itemId": "nadiatul_l16_i27",
@@ -306,7 +332,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 27,
       "vowelCategory": "muqattaat",
-      "hintBn": "ছোয়াদ ৪ আলিফ ও শেষে দাল ক্বলক্বলাহ"
+      "hintBn": "ছোয়াদ ৪ আলিফ ও শেষে দাল ক্বলক্বলাহ",
+      "hintEn": "Sad is 4 Alif, ending with Qalqalah on Dal"
     },
     {
       "itemId": "nadiatul_l16_i28",
@@ -317,7 +344,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 28,
       "vowelCategory": "muqattaat",
-      "hintBn": "ত্বোয়া ১ আলিফ ও সীন ৪ আলিফ"
+      "hintBn": "ত্বোয়া ১ আলিফ ও সীন ৪ আলিফ",
+      "hintEn": "Taa (ط) is 1 Alif and Seen is 4 Alif"
     },
     {
       "itemId": "nadiatul_l16_i29",
@@ -328,7 +356,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 29,
       "vowelCategory": "muqattaat",
-      "hintBn": "হা ১ আলিফ ও মীম ৪ আলিফ"
+      "hintBn": "হা ১ আলিফ ও মীম ৪ আলিফ",
+      "hintEn": "Haa (ح) is 1 Alif and Meem is 4 Alif"
     },
     {
       "itemId": "nadiatul_l16_i30",
@@ -339,7 +368,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 30,
       "vowelCategory": "muqattaat",
-      "hintBn": "তিনটি হরফই ৪ আলিফ, মাঝে ইখফা গুন্নাহসহ"
+      "hintBn": "তিনটি হরফই ৪ আলিফ, মাঝে ইখফা গুন্নাহসহ",
+      "hintEn": "All three letters are 4 Alif each, with Ikhfa Ghunnah in between"
     },
     {
       "itemId": "nadiatul_l16_i31",
@@ -350,7 +380,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 31,
       "vowelCategory": "muqattaat",
-      "hintBn": "ক্বফ ৪ আলিফ"
+      "hintBn": "ক্বফ ৪ আলিফ",
+      "hintEn": "Qaf is 4 Alif"
     },
     {
       "itemId": "nadiatul_l16_i32",
@@ -361,7 +392,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 32,
       "vowelCategory": "muqattaat",
-      "hintBn": "নূন ৪ আলিফ"
+      "hintBn": "নূন ৪ আলিফ",
+      "hintEn": "Noon is 4 Alif"
     }
   ]
 }

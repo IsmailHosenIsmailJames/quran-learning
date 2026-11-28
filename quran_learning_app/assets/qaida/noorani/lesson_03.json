@@ -24,7 +24,8 @@
         "تَ",
         "طَ"
       ],
-      "hintBn": "তা (ت): পাতলা আওয়াজে (তা-তি-তু) • ত্বোয়া (ط): মোটা আওয়াজে (ত্বা-ত্বি-ত্বু)"
+      "hintBn": "তা (ت): পাতলা আওয়াজে (তা-তি-তু) • ত্বোয়া (ط): মোটা আওয়াজে (ত্বা-ত্বি-ত্বু)",
+      "hintEn": "Taa (ت): light sound (Ta-Ti-Tu) • Twaa (ط): heavy sound (Twa-Twi-Twu)"
     },
     {
       "itemId": "noorani_l03_i02",
@@ -39,7 +40,8 @@
         "هَ",
         "حَ"
       ],
-      "hintBn": "হা (ه): হলকের শুরু থেকে সহজ আওয়াজে • হা (ح): হলকের মধ্যভাগ থেকে আওয়াজকে চাপ দিয়ে"
+      "hintBn": "হা (ه): হলকের শুরু থেকে সহজ আওয়াজে • হা (ح): হলকের মধ্যভাগ থেকে আওয়াজকে চাপ দিয়ে",
+      "hintEn": "Haa (ه): easy breath from the lower throat • Haa (ح): pressed sound from the middle throat"
     },
     {
       "itemId": "noorani_l03_i03",
@@ -54,7 +56,8 @@
         "ءَ",
         "عَ"
       ],
-      "hintBn": "হামযাহ (ء): শক্ত ও পাতলা আওয়াজে • আইন (ع): হলকের মধ্যখান চেপে নরম ও গভীর আওয়াজে"
+      "hintBn": "হামযাহ (ء): শক্ত ও পাতলা আওয়াজে • আইন (ع): হলকের মধ্যখান চেপে নরম ও গভীর আওয়াজে",
+      "hintEn": "Hamzah (ء): crisp and light sound • Ayn (ع): soft, deep sound by squeezing the middle throat"
     },
     {
       "itemId": "noorani_l03_i04",
@@ -69,7 +72,8 @@
         "ذَ",
         "زَ"
       ],
-      "hintBn": "যাল (ذ): দাঁতের আগা থেকে নরম ও পাতলা • যা (ز): ঝিরঝিরে ও নরম শিস ধ্বনিতে"
+      "hintBn": "যাল (ذ): দাঁতের আগা থেকে নরম ও পাতলা • যা (ز): ঝিরঝিরে ও নরম শিস ধ্বনিতে",
+      "hintEn": "Dhaal (ذ): soft and light from the edges of the teeth • Zaa (ز): soft buzzing whistling sound"
     },
     {
       "itemId": "noorani_l03_i05",
@@ -84,7 +88,8 @@
         "زَ",
         "جَ"
       ],
-      "hintBn": "যা (ز): ঝিরঝির ও নরম আওয়াজে • জীম (ج): শক্ত ও কঠিন আওয়াজে"
+      "hintBn": "যা (ز): ঝিরঝির ও নরম আওয়াজে • জীম (ج): শক্ত ও কঠিন আওয়াজে",
+      "hintEn": "Zaa (ز): soft buzzing sound • Jeem (ج): firm, solid sound from the middle tongue"
     },
     {
       "itemId": "noorani_l03_i06",
@@ -99,7 +104,8 @@
         "ذَ",
         "ظَ"
       ],
-      "hintBn": "যাল (ذ): পাতলা আওয়াজে • যোয়া (ظ): জিহ্বার গোড়া উঁচিয়ে মোটা আওয়াজে"
+      "hintBn": "যাল (ذ): পাতলা আওয়াজে • যোয়া (ظ): জিহ্বার গোড়া উঁচিয়ে মোটা আওয়াজে",
+      "hintEn": "Dhaal (ذ): light sound • Zwaa (ظ): heavy sound by raising the back of the tongue"
     },
     {
       "itemId": "noorani_l03_i07",
@@ -114,7 +120,8 @@
         "دَ",
         "ضَ"
       ],
-      "hintBn": "দাল (د): শক্ত ও পাতলা আওয়াজে • দ্বোয়াদ (ض): মাখরাজে জমিয়ে মোটা আওয়াজে"
+      "hintBn": "দাল (د): শক্ত ও পাতলা আওয়াজে • দ্বোয়াদ (ض): মাখরাজে জমিয়ে মোটা আওয়াজে",
+      "hintEn": "Daal (د): firm and light sound • Daad (ض): heavy sound pressed firmly at its Makhraj"
     },
     {
       "itemId": "noorani_l03_i08",
@@ -129,7 +136,8 @@
         "ثَ",
         "سَ"
       ],
-      "hintBn": "ছা (ث): দাঁতের আগা থেকে নরম আওয়াজে • সীন (س): সিরসির ও পাতলা আওয়াজে"
+      "hintBn": "ছা (ث): দাঁতের আগা থেকে নরম আওয়াজে • সীন (س): সিরসির ও পাতলা আওয়াজে",
+      "hintEn": "Thaa (ث): soft sound from the edges of the teeth • Seen (س): light whistling sound"
     },
     {
       "itemId": "noorani_l03_i09",
@@ -144,7 +152,8 @@
         "سَ",
         "صَ"
       ],
-      "hintBn": "সীন (س): সিরসির ও পাতলা আওয়াজে • ছোয়াদ (ص): সিরসির ও মোটা আওয়াজে"
+      "hintBn": "সীন (س): সিরসির ও পাতলা আওয়াজে • ছোয়াদ (ص): সিরসির ও মোটা আওয়াজে",
+      "hintEn": "Seen (س): light whistling sound • Saad (ص): heavy whistling sound"
     },
     {
       "itemId": "noorani_l03_i10",
@@ -159,7 +168,8 @@
         "سَ",
         "شَ"
       ],
-      "hintBn": "সীন (س): সিরসির ও পাতলা শিস • শীন (ش): জিহ্বার মধ্যভাগ থেকে বাতাস ছড়িয়ে"
+      "hintBn": "সীন (س): সিরসির ও পাতলা শিস • শীন (ش): জিহ্বার মধ্যভাগ থেকে বাতাস ছড়িয়ে",
+      "hintEn": "Seen (س): light sharp whistle • Sheen (ش): spreading breath from the middle of the tongue"
     },
     {
       "itemId": "noorani_l03_i11",
@@ -174,7 +184,8 @@
         "ءَ",
         "يَ"
       ],
-      "hintBn": "হামযাহ (ء): হলকের শুরু থেকে ঝটকায় • ইয়া (ي): জিহ্বার মধ্যভাগ থেকে নরমভাবে"
+      "hintBn": "হামযাহ (ء): হলকের শুরু থেকে ঝটকায় • ইয়া (ي): জিহ্বার মধ্যভাগ থেকে নরমভাবে",
+      "hintEn": "Hamzah (ء): sharp stop from the lower throat • Yaa (ي): soft glide from the middle of the tongue"
     },
     {
       "itemId": "noorani_l03_i12",
@@ -189,7 +200,8 @@
         "ءَ",
         "وَ"
       ],
-      "hintBn": "হামযাহ (ء): মুখ না গোল করে • ওয়াও (و): দুই ঠোঁট গোল করে পাতলা আওয়াজে"
+      "hintBn": "হামযাহ (ء): মুখ না গোল করে • ওয়াও (و): দুই ঠোঁট গোল করে পাতলা আওয়াজে",
+      "hintEn": "Hamzah (ء): without rounding the lips • Waaw (و): light sound with both lips rounded"
     },
     {
       "itemId": "noorani_l03_i13",
@@ -204,7 +216,8 @@
         "وَ",
         "بَ"
       ],
-      "hintBn": "ওয়াও (و): দুই ঠোঁট গোল করে ফাঁক রেখে • বা (ب): দুই ঠোঁটের ভিজা অংশ মিলিয়ে"
+      "hintBn": "ওয়াও (و): দুই ঠোঁট গোল করে ফাঁক রেখে • বা (ب): দুই ঠোঁটের ভিজা অংশ মিলিয়ে",
+      "hintEn": "Waaw (و): rounding both lips with a slight opening • Baa (ب): pressing the wet part of both lips together"
     },
     {
       "itemId": "noorani_l03_i14",
@@ -219,7 +232,8 @@
         "كَ",
         "قَ"
       ],
-      "hintBn": "কাফ (ك): শক্ত তালু থেকে পাতলা আওয়াজে • ক্বফ (ق): নরম তালু থেকে মোটা আওয়াজে"
+      "hintBn": "কাফ (ك): শক্ত তালু থেকে পাতলা আওয়াজে • ক্বফ (ق): নরম তালু থেকে মোটা আওয়াজে",
+      "hintEn": "Kaaf (ك): light sound from the hard palate • Qaaf (ق): heavy sound from the soft palate"
     },
     {
       "itemId": "noorani_l03_i15",
@@ -234,7 +248,8 @@
         "ءَ",
         "هَ"
       ],
-      "hintBn": "হলকের শুরু (বুকের দিক) থেকে যবর, যের ও পেশে হামযাহ এবং গোল হা মশক"
+      "hintBn": "হলকের শুরু (বুকের দিক) থেকে যবর, যের ও পেশে হামযাহ এবং গোল হা মশক",
+      "hintEn": "Makhraj drill of Hamzah and round Haa with Fathah, Kasrah, and Dammah from the lower throat (chest side)"
     },
     {
       "itemId": "noorani_l03_i16",
@@ -249,7 +264,8 @@
         "عَ",
         "حَ"
       ],
-      "hintBn": "হলকের মধ্যভাগ থেকে আইন চেপে এবং হা পরিষ্কার বাতাসসহ মশক"
+      "hintBn": "হলকের মধ্যভাগ থেকে আইন চেপে এবং হা পরিষ্কার বাতাসসহ মশক",
+      "hintEn": "Makhraj drill of squeezed Ayn and clear breathy Haa from the middle throat"
     },
     {
       "itemId": "noorani_l03_i17",
@@ -264,7 +280,8 @@
         "غَ",
         "خَ"
       ],
-      "hintBn": "হলকের মুখের দিকের শেষ অংশ থেকে উভয় মোটা হরফের ১২টি উচ্চারণ"
+      "hintBn": "হলকের মুখের দিকের শেষ অংশ থেকে উভয় মোটা হরফের ১২টি উচ্চারণ",
+      "hintEn": "12 pronunciation drills of both heavy letters (Ghayn & Khaa) from the upper throat (mouth side)"
     },
     {
       "itemId": "noorani_l03_i18",
@@ -280,7 +297,8 @@
         "قِ",
         "قُ"
       ],
-      "hintBn": "জিহ্বার গোড়া নরম তালুতে লাগিয়ে মোটা আওয়াজে: ক্বা - ক্বি - ক্বু"
+      "hintBn": "জিহ্বার গোড়া নরম তালুতে লাগিয়ে মোটা আওয়াজে: ক্বা - ক্বি - ক্বু",
+      "hintEn": "Touch the back of the tongue to the soft palate with a heavy sound: Qa - Qi - Qu"
     },
     {
       "itemId": "noorani_l03_i19",
@@ -296,7 +314,8 @@
         "كِ",
         "كُ"
       ],
-      "hintBn": "ক্বফ থেকে একটু এগিয়ে শক্ত তালুতে লাগিয়ে পাতলা আওয়াজে: কা - কি - কু"
+      "hintBn": "ক্বফ থেকে একটু এগিয়ে শক্ত তালুতে লাগিয়ে পাতলা আওয়াজে: কা - কি - কু",
+      "hintEn": "Slightly forward from Qaaf on the hard palate with a light sound: Ka - Ki - Ku"
     },
     {
       "itemId": "noorani_l03_i20",
@@ -312,7 +331,8 @@
         "شَ",
         "يَ"
       ],
-      "hintBn": "জিহ্বার মধ্যভাগ তার বরাবর উপরের তালুর সাথে লাগিয়ে স্পষ্ট উচ্চারণ"
+      "hintBn": "জিহ্বার মধ্যভাগ তার বরাবর উপরের তালুর সাথে লাগিয়ে স্পষ্ট উচ্চারণ",
+      "hintEn": "Clear pronunciation by bringing the middle of the tongue to the upper palate opposite it"
     },
     {
       "itemId": "noorani_l03_i21",
@@ -328,7 +348,8 @@
         "ضِ",
         "ضُ"
       ],
-      "hintBn": "জিহ্বার গোড়ার কিনারা উপরের মাড়ির দাঁতের গোড়ায় লাগিয়ে মোটা দ্বোয়াদ"
+      "hintBn": "জিহ্বার গোড়ার কিনারা উপরের মাড়ির দাঁতের গোড়ায় লাগিয়ে মোটা দ্বোয়াদ",
+      "hintEn": "Heavy Daad by pressing the side of the back of the tongue against the base of the upper molars"
     },
     {
       "itemId": "noorani_l03_i22",
@@ -344,7 +365,8 @@
         "لِ",
         "لُ"
       ],
-      "hintBn": "জিহ্বার আগার কিনারা সামনের উপরের দাঁতের মাড়ির সাথে লাগিয়ে"
+      "hintBn": "জিহ্বার আগার কিনারা সামনের উপরের দাঁতের মাড়ির সাথে লাগিয়ে",
+      "hintEn": "Touch the front edge of the tongue to the gums of the upper front teeth"
     },
     {
       "itemId": "noorani_l03_i23",
@@ -359,7 +381,8 @@
         "نَ",
         "رَ"
       ],
-      "hintBn": "জিহ্বার আগা তালুতে লাগিয়ে নূন, এবং জিহ্বার আগার পিঠ তালুতে লাগিয়ে র"
+      "hintBn": "জিহ্বার আগা তালুতে লাগিয়ে নূন, এবং জিহ্বার আগার পিঠ তালুতে লাগিয়ে র",
+      "hintEn": "Noon with the tip of the tongue on the upper gums, and Raa with the top of the tongue tip on the gums"
     },
     {
       "itemId": "noorani_l03_i24",
@@ -375,7 +398,8 @@
         "دَ",
         "تَ"
       ],
-      "hintBn": "জিহ্বার আগা সামনের উপরের দুই দাঁতের গোড়ায় লাগিয়ে উচ্চারণ (ত্বোয়া মোটা, দাল-তা পাতলা)"
+      "hintBn": "জিহ্বার আগা সামনের উপরের দুই দাঁতের গোড়ায় লাগিয়ে উচ্চারণ (ত্বোয়া মোটা, দাল-তা পাতলা)",
+      "hintEn": "Pronounce with the tongue tip at the base of the upper front teeth (Twaa is heavy; Daal and Taa are light)"
     },
     {
       "itemId": "noorani_l03_i25",
@@ -391,7 +415,8 @@
         "سَ",
         "زَ"
       ],
-      "hintBn": "জিহ্বার আগা নিচের দুই দাঁতের পেট ও আগায় লাগিয়ে শিসসহ (ছোয়াদ মোটা)"
+      "hintBn": "জিহ্বার আগা নিচের দুই দাঁতের পেট ও আগায় লাগিয়ে শিসসহ (ছোয়াদ মোটা)",
+      "hintEn": "With a whistle, tongue tip near the inner face and edge of the lower front teeth (Saad is heavy)"
     },
     {
       "itemId": "noorani_l03_i26",
@@ -407,7 +432,8 @@
         "ذَ",
         "ثَ"
       ],
-      "hintBn": "জিহ্বার আগা উপরের দুই দাঁতের আগায় লাগিয়ে (যোয়া মোটা, যাল-ছা নরম ও পাতলা)"
+      "hintBn": "জিহ্বার আগা উপরের দুই দাঁতের আগায় লাগিয়ে (যোয়া মোটা, যাল-ছা নরম ও পাতলা)",
+      "hintEn": "Tongue tip at the edges of the upper front teeth (Zwaa is heavy; Dhaal and Thaa are soft and light)"
     }
   ]
 }

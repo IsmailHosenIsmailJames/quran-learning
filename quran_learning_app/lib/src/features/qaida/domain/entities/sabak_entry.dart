@@ -4,6 +4,7 @@ class SabakEntry {
   final String studentId;
   final String lessonId;
   final String lessonTitleBn;
+  final String? lessonTitleEn;
   final int rating; // 1 to 5
   final String notes;
   final int masteredCount;
@@ -15,6 +16,7 @@ class SabakEntry {
     required this.studentId,
     required this.lessonId,
     required this.lessonTitleBn,
+    this.lessonTitleEn,
     this.rating = 4,
     this.notes = "",
     this.masteredCount = 0,
@@ -27,6 +29,7 @@ class SabakEntry {
     String? studentId,
     String? lessonId,
     String? lessonTitleBn,
+    String? lessonTitleEn,
     int? rating,
     String? notes,
     int? masteredCount,
@@ -38,6 +41,7 @@ class SabakEntry {
       studentId: studentId ?? this.studentId,
       lessonId: lessonId ?? this.lessonId,
       lessonTitleBn: lessonTitleBn ?? this.lessonTitleBn,
+      lessonTitleEn: lessonTitleEn ?? this.lessonTitleEn,
       rating: rating ?? this.rating,
       notes: notes ?? this.notes,
       masteredCount: masteredCount ?? this.masteredCount,
@@ -51,6 +55,7 @@ class SabakEntry {
         "studentId": studentId,
         "lessonId": lessonId,
         "lessonTitleBn": lessonTitleBn,
+        if (lessonTitleEn != null) "lessonTitleEn": lessonTitleEn,
         "rating": rating,
         "notes": notes,
         "masteredCount": masteredCount,
@@ -64,6 +69,7 @@ class SabakEntry {
       studentId: (json["studentId"] ?? "").toString(),
       lessonId: (json["lessonId"] ?? "").toString(),
       lessonTitleBn: (json["lessonTitleBn"] ?? "").toString(),
+      lessonTitleEn: json["lessonTitleEn"] as String?,
       rating: (json["rating"] as num?)?.toInt() ?? 4,
       notes: (json["notes"] ?? "").toString(),
       masteredCount: (json["masteredCount"] as num?)?.toInt() ?? 0,

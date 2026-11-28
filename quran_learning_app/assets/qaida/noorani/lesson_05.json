@@ -24,7 +24,8 @@
         "بَ",
         "ا"
       ],
-      "hintBn": "যবরের বামপাশে খালি আলিফ: ১ আলিফ টেনে পড়ুন"
+      "hintBn": "যবরের বামপাশে খালি আলিফ: ১ আলিফ টেনে পড়ুন",
+      "hintEn": "Empty Alif after Fathah: stretch for 1 Alif (2 counts)"
     },
     {
       "itemId": "noorani_l05_i02",
@@ -39,7 +40,8 @@
         "نَ",
         "ا"
       ],
-      "hintBn": "যবরের বামপাশে খালি আলিফ: ১ আলিফ মাদ"
+      "hintBn": "যবরের বামপাশে খালি আলিফ: ১ আলিফ মাদ",
+      "hintEn": "Empty Alif after Fathah: 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i03",
@@ -54,7 +56,8 @@
         "يَ",
         "ا"
       ],
-      "hintBn": "যবরের বামপাশে খালি আলিফ: ১ আলিফ মাদ"
+      "hintBn": "যবরের বামপাশে খালি আলিফ: ১ আলিফ মাদ",
+      "hintEn": "Empty Alif after Fathah: 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i04",
@@ -69,7 +72,8 @@
         "تَ",
         "ا"
       ],
-      "hintBn": "যবরের বামপাশে খালি আলিফ: ১ আলিফ মাদ"
+      "hintBn": "যবরের বামপাশে খালি আলিফ: ১ আলিফ মাদ",
+      "hintEn": "Empty Alif after Fathah: 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i05",
@@ -84,7 +88,8 @@
         "قَ",
         "ا"
       ],
-      "hintBn": "মোটা হরফে যবর + আলিফ: মুখ ভরে ১ আলিফ টানুন"
+      "hintBn": "মোটা হরফে যবর + আলিফ: মুখ ভরে ১ আলিফ টানুন",
+      "hintEn": "Fathah + Alif on a heavy letter: stretch for 1 Alif with a full mouth"
     },
     {
       "itemId": "noorani_l05_i06",
@@ -99,7 +104,8 @@
         "بُ",
         "وْ"
       ],
-      "hintBn": "পেশের বামপাশে জযমওয়ালা ওয়াও: ১ আলিফ মাদ"
+      "hintBn": "পেশের বামপাশে জযমওয়ালা ওয়াও: ১ আলিফ মাদ",
+      "hintEn": "Waaw with Jazm (Sukoon) after Dammah: 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i07",
@@ -114,7 +120,8 @@
         "نُ",
         "وْ"
       ],
-      "hintBn": "পেশের বামপাশে জযমওয়ালা ওয়াও: ১ আলিফ মাদ"
+      "hintBn": "পেশের বামপাশে জযমওয়ালা ওয়াও: ১ আলিফ মাদ",
+      "hintEn": "Waaw with Jazm (Sukoon) after Dammah: 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i08",
@@ -129,7 +136,8 @@
         "ثُ",
         "وْ"
       ],
-      "hintBn": "নরম ছ-এ পেশ + জযমওয়ালা ওয়াও: ১ আলিফ মাদ"
+      "hintBn": "নরম ছ-এ পেশ + জযমওয়ালা ওয়াও: ১ আলিফ মাদ",
+      "hintEn": "Dammah on soft Thaa + Waaw with Jazm (Sukoon): 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i09",
@@ -144,7 +152,8 @@
         "خُ",
         "وْ"
       ],
-      "hintBn": "মোটা খ-এ পেশ + ওয়াও: ১ আলিফ মাদ"
+      "hintBn": "মোটা খ-এ পেশ + ওয়াও: ১ আলিফ মাদ",
+      "hintEn": "Dammah on heavy Khaa + Waaw: 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i10",
@@ -159,7 +168,8 @@
         "عُ",
         "وْ"
       ],
-      "hintBn": "আইনে পেশ + জযমওয়ালা ওয়াও: ১ আলিফ মাদ"
+      "hintBn": "আইনে পেশ + জযমওয়ালা ওয়াও: ১ আলিফ মাদ",
+      "hintEn": "Dammah on Ayn + Waaw with Jazm (Sukoon): 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i11",
@@ -174,7 +184,8 @@
         "بِ",
         "يْ"
       ],
-      "hintBn": "যেরের বামপাশে জযমওয়ালা ইয়া: ১ আলিফ মাদ"
+      "hintBn": "যেরের বামপাশে জযমওয়ালা ইয়া: ১ আলিফ মাদ",
+      "hintEn": "Yaa with Jazm (Sukoon) after Kasrah: 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i12",
@@ -189,7 +200,8 @@
         "نِ",
         "يْ"
       ],
-      "hintBn": "যেরের বামপাশে জযমওয়ালা ইয়া: ১ আলিফ মাদ"
+      "hintBn": "যেরের বামপাশে জযমওয়ালা ইয়া: ১ আলিফ মাদ",
+      "hintEn": "Yaa with Jazm (Sukoon) after Kasrah: 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i13",
@@ -204,7 +216,8 @@
         "ثِ",
         "يْ"
       ],
-      "hintBn": "যেরের বামপাশে জযমওয়ালা ইয়া: ১ আলিফ মাদ"
+      "hintBn": "যেরের বামপাশে জযমওয়ালা ইয়া: ১ আলিফ মাদ",
+      "hintEn": "Yaa with Jazm (Sukoon) after Kasrah: 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i14",
@@ -219,7 +232,8 @@
         "صِ",
         "يْ"
       ],
-      "hintBn": "মোটা ছোয়াদে যের + ইয়া: ১ আলিফ মাদ"
+      "hintBn": "মোটা ছোয়াদে যের + ইয়া: ১ আলিফ মাদ",
+      "hintEn": "Kasrah on heavy Saad + Yaa: 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i15",
@@ -234,7 +248,8 @@
         "أُو",
         "أِي"
       ],
-      "hintBn": "হামযাহয় পেশ + ওয়াও এবং যের + ইয়া: ১ আলিফ মাদ"
+      "hintBn": "হামযাহয় পেশ + ওয়াও এবং যের + ইয়া: ১ আলিফ মাদ",
+      "hintEn": "Hamzah with Dammah + Waaw, and Kasrah + Yaa: 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i16",
@@ -249,7 +264,8 @@
         "ب",
         "ٰ"
       ],
-      "hintBn": "খাড়া যবর ১ আলিফ মাদের সমান টেনে পড়তে হয়"
+      "hintBn": "খাড়া যবর ১ আলিফ মাদের সমান টেনে পড়তে হয়",
+      "hintEn": "Standing Fathah (Khara Zabar) is stretched equal to 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i17",
@@ -264,7 +280,8 @@
         "ي",
         "ٰ"
       ],
-      "hintBn": "খাড়া যবর ১ আলিফ টেনে পড়ুন"
+      "hintBn": "খাড়া যবর ১ আলিফ টেনে পড়ুন",
+      "hintEn": "Stretch the Standing Fathah for 1 Alif"
     },
     {
       "itemId": "noorani_l05_i18",
@@ -279,7 +296,8 @@
         "ر",
         "ٰ"
       ],
-      "hintBn": "খাড়া যবর ১ আলিফ মাদের সমান"
+      "hintBn": "খাড়া যবর ১ আলিফ মাদের সমান",
+      "hintEn": "Standing Fathah equal to 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i19",
@@ -294,7 +312,8 @@
         "ب",
         "ٖ"
       ],
-      "hintBn": "খাড়া যের ১ আলিফ মাদের সমান টেনে পড়তে হয়"
+      "hintBn": "খাড়া যের ১ আলিফ মাদের সমান টেনে পড়তে হয়",
+      "hintEn": "Standing Kasrah (Khara Zair) is stretched equal to 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i20",
@@ -309,7 +328,8 @@
         "ن",
         "ٖ"
       ],
-      "hintBn": "খাড়া যের ১ আলিফ টেনে পড়ুন"
+      "hintBn": "খাড়া যের ১ আলিফ টেনে পড়ুন",
+      "hintEn": "Stretch the Standing Kasrah for 1 Alif"
     },
     {
       "itemId": "noorani_l05_i21",
@@ -324,7 +344,8 @@
         "ه",
         "ٖ"
       ],
-      "hintBn": "গোল হা-এ খাড়া যের: ১ আলিফ মাদ"
+      "hintBn": "গোল হা-এ খাড়া যের: ১ আলিফ মাদ",
+      "hintEn": "Standing Kasrah on round Haa: 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i22",
@@ -339,7 +360,8 @@
         "ب",
         "ٗ"
       ],
-      "hintBn": "উল্টা পেশ ১ আলিফ মাদের সমান টেনে পড়তে হয়"
+      "hintBn": "উল্টা পেশ ১ আলিফ মাদের সমান টেনে পড়তে হয়",
+      "hintEn": "Inverted Dammah (Ulta Pesh) is stretched equal to 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i23",
@@ -354,7 +376,8 @@
         "ه",
         "ٗ"
       ],
-      "hintBn": "উল্টা পেশ ১ আলিফ টেনে পড়ুন"
+      "hintBn": "উল্টা পেশ ১ আলিফ টেনে পড়ুন",
+      "hintEn": "Stretch the Inverted Dammah for 1 Alif"
     },
     {
       "itemId": "noorani_l05_i24",
@@ -369,7 +392,8 @@
         "ي",
         "ٗ"
       ],
-      "hintBn": "উল্টা পেশ ১ আলিফ মাদের সমান"
+      "hintBn": "উল্টা পেশ ১ আলিফ মাদের সমান",
+      "hintEn": "Inverted Dammah equal to 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i25",
@@ -384,7 +408,8 @@
         "بَوْ",
         "بَيْ"
       ],
-      "hintBn": "যবরের বামপাশে জযমওয়ালা ওয়াও ও ইয়া লীনের হরফ: নরম সুরে তাড়াতাড়ি"
+      "hintBn": "যবরের বামপাশে জযমওয়ালা ওয়াও ও ইয়া লীনের হরফ: নরম সুরে তাড়াতাড়ি",
+      "hintEn": "Waaw or Yaa with Jazm (Sukoon) after Fathah are Leen letters: read softly and briskly"
     },
     {
       "itemId": "noorani_l05_i26",
@@ -399,7 +424,8 @@
         "تَوْ",
         "تَيْ"
       ],
-      "hintBn": "নরম সুরে তাড়াতাড়ি পড়ুন (টানা নিষেধ)"
+      "hintBn": "নরম সুরে তাড়াতাড়ি পড়ুন (টানা নিষেধ)",
+      "hintEn": "Read softly and briskly (do not stretch)"
     },
     {
       "itemId": "noorani_l05_i27",
@@ -414,7 +440,8 @@
         "ثَوْ",
         "ثَيْ"
       ],
-      "hintBn": "নরম ছা + ওয়াও/ইয়া লীন: তাড়াতাড়ি পড়ুন"
+      "hintBn": "নরম ছা + ওয়াও/ইয়া লীন: তাড়াতাড়ি পড়ুন",
+      "hintEn": "Soft Thaa + Waaw/Yaa Leen: read briskly"
     },
     {
       "itemId": "noorani_l05_i28",
@@ -429,7 +456,8 @@
         "جَوْ",
         "جَيْ"
       ],
-      "hintBn": "নরম সুরে তাড়াতাড়ি পড়ুন"
+      "hintBn": "নরম সুরে তাড়াতাড়ি পড়ুন",
+      "hintEn": "Read softly and briskly"
     },
     {
       "itemId": "noorani_l05_i29",
@@ -444,7 +472,8 @@
         "حَوْ",
         "حَيْ"
       ],
-      "hintBn": "হলক থেকে হা + ওয়াও/ইয়া লীন"
+      "hintBn": "হলক থেকে হা + ওয়াও/ইয়া লীন",
+      "hintEn": "Throat Haa + Waaw/Yaa Leen"
     },
     {
       "itemId": "noorani_l05_i30",
@@ -459,7 +488,8 @@
         "خَوْ",
         "خَيْ"
       ],
-      "hintBn": "খ মোটা করে নরম সুরে তাড়াতাড়ি"
+      "hintBn": "খ মোটা করে নরম সুরে তাড়াতাড়ি",
+      "hintEn": "Heavy Khaa with soft and brisk Leen"
     },
     {
       "itemId": "noorani_l05_i31",
@@ -474,7 +504,8 @@
         "رَوْ",
         "رَيْ"
       ],
-      "hintBn": "র পুর করে নরম সুরে তাড়াতাড়ি"
+      "hintBn": "র পুর করে নরম সুরে তাড়াতাড়ি",
+      "hintEn": "Heavy Raa with soft and brisk Leen"
     },
     {
       "itemId": "noorani_l05_i32",
@@ -489,7 +520,8 @@
         "أَوْ",
         "أَيْ"
       ],
-      "hintBn": "হামযাহয় যবরের পর ওয়াও/ইয়া লীন: তাড়াতাড়ি"
+      "hintBn": "হামযাহয় যবরের পর ওয়াও/ইয়া লীন: তাড়াতাড়ি",
+      "hintEn": "Hamzah with Fathah followed by Waaw/Yaa Leen: read briskly"
     },
     {
       "itemId": "noorani_l05_i33",
@@ -504,7 +536,8 @@
         "مَا",
         "كَا"
       ],
-      "hintBn": "মীম ও কাফ উভয়েই আলিফ মাদ (১ আলিফ টান)"
+      "hintBn": "মীম ও কাফ উভয়েই আলিফ মাদ (১ আলিফ টান)",
+      "hintEn": "Both Meem and Kaaf have Alif Madd (1-Alif stretch)"
     },
     {
       "itemId": "noorani_l05_i34",
@@ -519,7 +552,8 @@
         "دِيْ",
         "هٖ"
       ],
-      "hintBn": "দাল-এ ইয়া মাদ এবং হা-এ খাড়া যের (উভয়ই ১ আলিফ)"
+      "hintBn": "দাল-এ ইয়া মাদ এবং হা-এ খাড়া যের (উভয়ই ১ আলিফ)",
+      "hintEn": "Yaa Madd on Daal and Standing Kasrah on Haa (both 1 Alif)"
     },
     {
       "itemId": "noorani_l05_i35",
@@ -533,7 +567,8 @@
       "breakdownComponents": [
         "بِيْ"
       ],
-      "hintBn": "বা-এ ইয়া মাদ ১ আলিফ; বাকি হরকত তাড়াতাড়ি"
+      "hintBn": "বা-এ ইয়া মাদ ১ আলিফ; বাকি হরকত তাড়াতাড়ি",
+      "hintEn": "Yaa Madd on Baa (1 Alif); read the remaining Harakat briskly"
     },
     {
       "itemId": "noorani_l05_i36",
@@ -549,7 +584,8 @@
         "زِيْ",
         "هٗ"
       ],
-      "hintBn": "ওয়াও আলিফ মাদ, যা-এ ইয়া মাদ এবং হা-এ উল্টা পেশ (১ আলিফ)"
+      "hintBn": "ওয়াও আলিফ মাদ, যা-এ ইয়া মাদ এবং হা-এ উল্টা পেশ (১ আলিফ)",
+      "hintEn": "Alif Madd on Waaw, Yaa Madd on Zaa, and Inverted Dammah on Haa (1 Alif each)"
     },
     {
       "itemId": "noorani_l05_i37",
@@ -564,7 +600,8 @@
         "فِيْ",
         "مَا"
       ],
-      "hintBn": "ফা-এ ইয়া মাদ ও মীম-এ আলিফ মাদ"
+      "hintBn": "ফা-এ ইয়া মাদ ও মীম-এ আলিফ মাদ",
+      "hintEn": "Yaa Madd on Faa and Alif Madd on Meem"
     },
     {
       "itemId": "noorani_l05_i38",
@@ -580,7 +617,8 @@
         "يٰ",
         "قَوْ"
       ],
-      "hintBn": "ক্বা ও ইয়া ১ আলিফ মাদ, ক্বও লীনের হরফ তাড়াতাড়ি"
+      "hintBn": "ক্বা ও ইয়া ১ আলিফ মাদ, ক্বও লীনের হরফ তাড়াতাড়ি",
+      "hintEn": "Qaa and Yaa have 1-Alif Madd; Qaw is a Leen letter read briskly"
     },
     {
       "itemId": "noorani_l05_i39",
@@ -595,7 +633,8 @@
         "بَيْ",
         "مَا"
       ],
-      "hintBn": "বাই লীন তাড়াতাড়ি এবং মীম আলিফ ১ আলিফ মাদ"
+      "hintBn": "বাই লীন তাড়াতাড়ি এবং মীম আলিফ ১ আলিফ মাদ",
+      "hintEn": "Bay is Leen read briskly, and Meem-Alif is 1-Alif Madd"
     },
     {
       "itemId": "noorani_l05_i40",
@@ -610,7 +649,8 @@
         "نُوْ",
         "هٗ"
       ],
-      "hintBn": "নূ ওয়াও মাদ ও হূ উল্টা পেশ ১ আলিফ মাদ (শেষ আলিফ পড়া যাবে না)"
+      "hintBn": "নূ ওয়াও মাদ ও হূ উল্টা পেশ ১ আলিফ মাদ (শেষ আলিফ পড়া যাবে না)",
+      "hintEn": "Noo (Waaw Madd) and Hoo (Inverted Dammah) are 1-Alif Madd (do not pronounce the silent final Alif)"
     },
     {
       "itemId": "noorani_l05_i41",
@@ -625,7 +665,8 @@
         "زَوْ",
         "جَيْ"
       ],
-      "hintBn": "যাও ও জাই উভয়ই লীনের হরফ — নরম সুরে তাড়াতাড়ি"
+      "hintBn": "যাও ও জাই উভয়ই লীনের হরফ — নরম সুরে তাড়াতাড়ি",
+      "hintEn": "Both Zaw and Jay are Leen letters — read softly and briskly"
     },
     {
       "itemId": "noorani_l05_i42",
@@ -640,7 +681,8 @@
         "اَوْ",
         "لٰ"
       ],
-      "hintBn": "আও লীন তাড়াতাড়ি এবং লা খাড়া যবর ১ আলিফ"
+      "hintBn": "আও লীন তাড়াতাড়ি এবং লা খাড়া যবর ১ আলিফ",
+      "hintEn": "Aw is Leen read briskly, and Laa with Standing Fathah is 1 Alif"
     },
     {
       "itemId": "noorani_l05_i43",
@@ -654,7 +696,8 @@
       "breakdownComponents": [
         "خَيْ"
       ],
-      "hintBn": "খ মোটা করে ইয়া লীন নরম সুরে তাড়াতাড়ি"
+      "hintBn": "খ মোটা করে ইয়া লীন নরম সুরে তাড়াতাড়ি",
+      "hintEn": "Heavy Khaa followed by Yaa Leen read softly and briskly"
     },
     {
       "itemId": "noorani_l05_i44",
@@ -670,7 +713,8 @@
         "هَا",
         "سَا"
       ],
-      "hintBn": "১ আলিফ মাদ ও দ্রুত হরকতের সুন্দর সমন্বয়"
+      "hintBn": "১ আলিফ মাদ ও দ্রুত হরকতের সুন্দর সমন্বয়",
+      "hintEn": "Smooth combination of 1-Alif Madd and brisk Harakat"
     }
   ]
 }

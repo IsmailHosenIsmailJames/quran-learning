@@ -7,6 +7,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:flutter_test/flutter_test.dart";
 import "package:get_it/get_it.dart";
 import "package:hive_ce_flutter/hive_flutter.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/theme/app_theme.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_audio_cache_ds.dart";
@@ -14,12 +15,15 @@ import "package:quran_learning/src/features/qaida/data/datasources/qaida_curricu
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_manifest_remote_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_teacher_local_ds.dart";
+import "package:quran_learning/src/features/qaida/data/services/google_teacher_auth_service.dart";
 import "package:quran_learning/src/features/qaida/data/services/qaida_audio_engine.dart";
 import "package:quran_learning/src/features/qaida/data/services/quiz_sound_effects_service.dart";
 import "package:quran_learning/src/features/qaida/domain/adapters/qaida_host_bridge.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/qaida_track.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/student_profile.dart";
 import "package:quran_learning/src/features/qaida/domain/repositories/i_qaida_repository.dart";
 import "package:quran_learning/src/features/qaida/domain/usecases/save_lesson_progress_usecase.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/app_preferences_cubit.dart";
@@ -36,12 +40,15 @@ import "package:quran_learning/src/features/qaida/presentation/screens/classroom
 import "package:quran_learning/src/features/qaida/presentation/screens/qaida_quiz_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/letter_tracing_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/makhraj_atlas_screen.dart";
+import "package:quran_learning/src/features/qaida/presentation/screens/qaida_admin_dashboard_screen.dart";
+import "package:quran_learning/src/features/qaida/presentation/screens/teacher_students_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/utils/qaida_quiz_generator.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/lesson_views/lesson_view_callbacks.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/lesson_views/qaida_adaptive_grid.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/lesson_views/qaida_compound_view.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/lesson_views/qaida_page_grid_view.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/makhraj_detail_sheet.dart";
+import "package:quran_learning/src/features/qaida/presentation/widgets/teacher_profile_setup_dialog.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/qaida_playback_bar.dart";
 import "package:quran_learning/src/features/qaida/presentation/widgets/quiz/qaida_quiz_question_bodies.dart";
 
@@ -56,6 +63,12 @@ class _StubLessonCubit extends Cubit<QaidaLessonState>
 class _StubAdminCubit extends Cubit<QaidaAdminState>
     implements QaidaAdminCubit {
   _StubAdminCubit() : super(const QaidaAdminState());
+
+  @override
+  Future<void> loadCoverageStats(
+    List<QaidaLesson> lessons, {
+    String? trackId,
+  }) async {}
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -125,6 +138,46 @@ class _FakeHostBridge implements QaidaHostBridge {
   Future<void> setActiveQariEmail(String? email) async {}
 }
 
+class _InMemoryTeacherLocalDs extends QaidaTeacherLocalDataSource {
+  final List<StudentProfile> _students = [];
+
+  @override
+  Future<void> ensureBoxesOpen() async {}
+
+  @override
+  Future<List<StudentProfile>> getStudents() async => List.unmodifiable(_students);
+
+  @override
+  Future<StudentProfile> saveStudent(StudentProfile profile) async {
+    _students.removeWhere((s) => s.id == profile.id);
+    _students.insert(0, profile);
+    return profile;
+  }
+}
+
+class _UiSmokeProgressHiveDs extends QaidaProgressHiveDataSource {
+  String? _teacherName;
+  final Set<String> _confirmedEmails = {};
+
+  @override
+  String? getActiveTeacherNameSync() => _teacherName;
+
+  @override
+  Future<void> setActiveTeacherName(String? name) async {
+    _teacherName = (name == null || name.trim().isEmpty) ? null : name.trim();
+  }
+
+  @override
+  bool hasConfirmedTeacherNameSync(String email) =>
+      _confirmedEmails.contains(email.trim().toLowerCase());
+
+  @override
+  Future<void> markTeacherNameConfirmed(String email) async {
+    final clean = email.trim().toLowerCase();
+    if (clean.isNotEmpty) _confirmedEmails.add(clean);
+  }
+}
+
 void main() {
   late Directory hiveTempDir;
 
@@ -135,14 +188,14 @@ void main() {
 
     final getIt = GetIt.instance;
     if (!getIt.isRegistered<QaidaProgressHiveDataSource>()) {
-      final hiveDs = QaidaProgressHiveDataSource();
+      final hiveDs = _UiSmokeProgressHiveDs();
       await hiveDs.ensureBoxesOpen();
       final cacheDs = QaidaAudioCacheDataSource()
         ..setBasePathForTest("${hiveTempDir.path}/audio");
       final bridge = _FakeHostBridge();
       final engine = QaidaAudioEngine(bridge, cacheDs);
       final prefs = AppPreferencesCubit(hiveDs, engine);
-      final teacherDs = QaidaTeacherLocalDataSource();
+      final teacherDs = _InMemoryTeacherLocalDs();
       await teacherDs.ensureBoxesOpen();
 
       getIt.registerSingleton<QaidaProgressHiveDataSource>(hiveDs);
@@ -155,6 +208,7 @@ void main() {
       );
       getIt.registerSingleton<IQaidaRepository>(_FakeQaidaRepo());
       getIt.registerFactory<QaidaHomeCubit>(() => _StubHomeCubit());
+      getIt.registerFactory<QaidaAdminCubit>(() => _StubAdminCubit());
       getIt.registerFactory<QaidaQuizCubit>(() => _createTestQuizCubit());
       getIt.registerSingleton<QaidaHostBridge>(bridge);
       getIt.registerSingleton<QaidaAudioEngine>(engine);
@@ -164,10 +218,20 @@ void main() {
   });
 
   tearDownAll(() async {
+    AppStrings.setCurrentLanguage("en");
     await Hive.close();
     if (await hiveTempDir.exists()) {
       await hiveTempDir.delete(recursive: true);
     }
+  });
+
+  setUp(() {
+    // Existing smoke suite verifies legacy Bangla labels via AppStrings.current.
+    AppStrings.setCurrentLanguage("bn");
+  });
+
+  tearDown(() {
+    AppStrings.setCurrentLanguage("en");
   });
 
   test("Codebase hygiene: zero forbidden words or Firebase/Toast imports remain in lib/", () {
@@ -1322,6 +1386,189 @@ void main() {
       expect(nextBtn, findsOneWidget);
       // Bottom button must stay near bottom (>= 700px), not expand over the body
       expect(tester.getTopLeft(nextBtn).dy, greaterThan(700));
+    });
+
+    testWidgets("TeacherStudentsScreen adds a student without TextEditingController-after-dispose error", (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.reset());
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const TeacherStudentsScreen(),
+        ),
+      );
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextFormField), "আবদুর রহমান");
+      await tester.pump();
+
+      await tester.tap(find.text(AppStrings.current.addToList));
+      await tester.pumpAndSettle();
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text("আবদুর রহমান"), findsOneWidget);
+
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets("TeacherStudentsScreen prominently shows Teacher Cloud Studio Sign-In & Studio button at 360px", (tester) async {
+      tester.view.physicalSize = const Size(360, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.reset());
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const TeacherStudentsScreen(),
+        ),
+      );
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text(AppStrings.current.teacherCloudStudioCardTitle), findsOneWidget);
+      expect(find.text(AppStrings.current.signInWithGoogleTeacherBtn), findsOneWidget);
+      expect(find.text(AppStrings.current.openAudioStudioAndSubmissionsBtn), findsOneWidget);
+    });
+
+    testWidgets("QaidaAdminDashboardScreen always shows Sign-In card and Submit Public footer at 360px", (tester) async {
+      tester.view.physicalSize = const Size(360, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.reset());
+
+      const track = QaidaTrack(
+        trackId: "noorani",
+        titleBn: "নূরানী কায়দা",
+        titleEn: "Noorani Qaida",
+        descriptionBn: "মূল কায়দা",
+        descriptionEn: "Core Qaida",
+        totalLessons: 1,
+        lessonFileNames: ["lesson_01.json"],
+      );
+      const lesson = QaidaLesson(
+        lessonId: "noorani_l01",
+        trackId: "noorani",
+        order: 1,
+        titleBn: "একক হরফ",
+        titleEn: "Single Letters",
+        items: [
+          QaidaItem(
+            itemId: "i1",
+            arabicIndopak: "ا",
+            arabicUthmani: "ا",
+            transliterationBn: "আলিফ",
+            transliterationEn: "Alif",
+            displayOrder: 1,
+          ),
+        ],
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const QaidaAdminDashboardScreen(
+            tracks: [track],
+            allLessons: [lesson],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text(AppStrings.current.teacherCloudStudioCardTitle), findsOneWidget);
+      expect(find.text(AppStrings.current.signInWithGoogleTeacherBtn), findsOneWidget);
+      expect(find.text(AppStrings.current.staffPasscodeSignInBtn), findsOneWidget);
+      expect(find.text(AppStrings.current.signInToSubmitPublicBtn), findsOneWidget);
+    });
+
+    test("GoogleTeacherAuthService.deriveDisplayName formats Gmail name or email cleanly", () {
+      expect(
+        GoogleTeacherAuthService.deriveDisplayName(
+          googleDisplayName: "Qari Abdur Rahman",
+          email: "abdur@gmail.com",
+        ),
+        "Qari Abdur Rahman",
+      );
+      expect(
+        GoogleTeacherAuthService.deriveDisplayName(
+          googleDisplayName: null,
+          email: "abdul.karim_99@gmail.com",
+        ),
+        "Abdul Karim",
+      );
+      expect(
+        GoogleTeacherAuthService.deriveDisplayName(
+          googleDisplayName: "   ",
+          email: "tariq-hassan@example.com",
+        ),
+        "Tariq Hassan",
+      );
+    });
+
+    testWidgets("TeacherProfileSetupDialog pre-fills Gmail name, shows email, validates, and closes cleanly", (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() => tester.view.reset());
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: Builder(
+            builder: (ctx) => Scaffold(
+              body: Center(
+                child: FilledButton(
+                  onPressed: () {
+                    TeacherProfileSetupDialog.show(
+                      ctx,
+                      email: "abdul.karim@gmail.com",
+                      initialName: "Abdul Karim",
+                    );
+                  },
+                  child: const Text("Open Profile Prompt"),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text("Open Profile Prompt"));
+      await tester.pumpAndSettle();
+
+      expect(find.text(AppStrings.current.completeQariProfileTitle), findsOneWidget);
+      expect(find.text("abdul.karim@gmail.com"), findsOneWidget);
+      expect(find.text("Abdul Karim"), findsOneWidget);
+
+      // Clear name to verify validation message appears
+      await tester.enterText(find.byType(TextFormField).first, "A");
+      await tester.tap(find.text(AppStrings.current.saveFullNameBtn));
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.current.fullQariNameValidation), findsOneWidget);
+
+      // Save full name (offline bridge updates Hive cache and closes cleanly)
+      await tester.enterText(
+        find.byType(TextFormField).first,
+        "ক্বারী আব্দুর রহমান",
+      );
+      await tester.tap(find.text(AppStrings.current.saveFullNameBtn));
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text(AppStrings.current.completeQariProfileTitle), findsNothing);
+      expect(
+        GetIt.instance<QaidaProgressHiveDataSource>().getActiveTeacherNameSync(),
+        "ক্বারী আব্দুর রহমান",
+      );
     });
   });
 }

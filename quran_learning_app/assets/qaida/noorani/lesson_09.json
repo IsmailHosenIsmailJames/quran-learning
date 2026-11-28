@@ -20,7 +20,8 @@
       "tajweedTag": "tanween",
       "displayOrder": 1,
       "vowelCategory": "tanween",
-      "hintBn": "তানবীনের ভেতরে নূন সাকিন লুকিয়ে থাকে: بًا = بَنْ , بٍ = بِنْ , بٌ = بُنْ"
+      "hintBn": "তানবীনের ভেতরে নূন সাকিন লুকিয়ে থাকে: بًا = بَنْ , بٍ = بِنْ , بٌ = بُنْ",
+      "hintEn": "A Noon Sakinah is hidden inside Tanween: بًا = بَنْ , بٍ = بِنْ , بٌ = بُنْ."
     },
     {
       "itemId": "noorani_l09_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "tanween",
       "displayOrder": 2,
       "vowelCategory": "tanween",
-      "hintBn": "দুই যবর, দুই যের ও দুই পেশকে তানবীন বলে (নূন সাকিনসহ উচ্চারণ)"
+      "hintBn": "দুই যবর, দুই যের ও দুই পেশকে তানবীন বলে (নূন সাকিনসহ উচ্চারণ)",
+      "hintEn": "Two Fathahs, two Kasrahs, and two Dammahs are called Tanween (pronounced with a Noon Sakinah sound)."
     },
     {
       "itemId": "noorani_l09_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "tanween",
       "displayOrder": 3,
       "vowelCategory": "tanween",
-      "hintBn": "র মোটা + আলিফ মাদ ও বা-এ দুই যবর তানবীন"
+      "hintBn": "র মোটা + আলিফ মাদ ও বা-এ দুই যবর তানবীন",
+      "hintEn": "Raa heavy (Pur) + Alif Madd, and Baa with two Fathahs (Tanween)."
     },
     {
       "itemId": "noorani_l09_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "tanween",
       "displayOrder": 4,
       "vowelCategory": "tanween",
-      "hintBn": "নূনে দুই যের তানবীন: 'আই-নিন্"
+      "hintBn": "নূনে দুই যের তানবীন: 'আই-নিন্",
+      "hintEn": "Noon with two Kasrahs (Tanween): 'Ay-nin."
     },
     {
       "itemId": "noorani_l09_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "tanween",
       "displayOrder": 5,
       "vowelCategory": "tanween",
-      "hintBn": "হামযায় দুই যবর তানবীন"
+      "hintBn": "হামযায় দুই যবর তানবীন",
+      "hintEn": "Hamzah with two Fathahs (Tanween)."
     },
     {
       "itemId": "noorani_l09_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "tanween",
       "displayOrder": 6,
       "vowelCategory": "tanween",
-      "hintBn": "ওয়াও মাদ এবং লামে দুই যবর তানবীন"
+      "hintBn": "ওয়াও মাদ এবং লামে দুই যবর তানবীন",
+      "hintEn": "Waw Madd, and Laam with two Fathahs (Tanween)."
     },
     {
       "itemId": "noorani_l09_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "iqlab",
       "displayOrder": 7,
       "vowelCategory": "iqlab",
-      "hintBn": "নূন সাকিনের পর বা (ب) আসায় নূন ছোট মীম (ۢ)-এ রূপান্তর হয়ে ১ আলিফ গুন্নাহ"
+      "hintBn": "নূন সাকিনের পর বা (ب) আসায় নূন ছোট মীম (ۢ)-এ রূপান্তর হয়ে ১ আলিফ গুন্নাহ",
+      "hintEn": "Iqlab: When Baa (ب) follows Noon Sakinah, Noon changes into a small Meem (ۢ) with 1 Alif Ghunnah."
     },
     {
       "itemId": "noorani_l09_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "iqlab",
       "displayOrder": 8,
       "vowelCategory": "iqlab",
-      "hintBn": "নূন সাকিনের পর বা: মীমে বদলিয়ে গুন্নাহ এবং শেষে নূন ওয়াজিব গুন্নাহ"
+      "hintBn": "নূন সাকিনের পর বা: মীমে বদলিয়ে গুন্নাহ এবং শেষে নূন ওয়াজিব গুন্নাহ",
+      "hintEn": "Noon Sakinah followed by Baa: convert to Meem with Ghunnah, and apply Wajib Ghunnah on the ending Noon."
     },
     {
       "itemId": "noorani_l09_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "iqlab",
       "displayOrder": 9,
       "vowelCategory": "iqlab",
-      "hintBn": "তানবীনের পর বা আসায় মীমে রূপান্তর করে গুন্নাহ"
+      "hintBn": "তানবীনের পর বা আসায় মীমে রূপান্তর করে গুন্নাহ",
+      "hintEn": "Tanween followed by Baa: convert to Meem with Ghunnah (Iqlab)."
     },
     {
       "itemId": "noorani_l09_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "iqlab",
       "displayOrder": 10,
       "vowelCategory": "iqlab",
-      "hintBn": "নূন সাকিনের পর বা আসায় মীম বানিয়ে ১ আলিফ গুন্নাহ"
+      "hintBn": "নূন সাকিনের পর বা আসায় মীম বানিয়ে ১ আলিফ গুন্নাহ",
+      "hintEn": "Noon Sakinah followed by Baa: convert to Meem with 1 Alif Ghunnah."
     },
     {
       "itemId": "noorani_l09_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "iqlab",
       "displayOrder": 11,
       "vowelCategory": "iqlab",
-      "hintBn": "তানবীনের পর বা: দুই ঠোঁট মিলিয়ে মীম ও গুন্নাহ"
+      "hintBn": "তানবীনের পর বা: দুই ঠোঁট মিলিয়ে মীম ও গুন্নাহ",
+      "hintEn": "Tanween followed by Baa: close both lips gently to pronounce Meem with Ghunnah."
     },
     {
       "itemId": "noorani_l09_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "iqlab",
       "displayOrder": 12,
       "vowelCategory": "iqlab",
-      "hintBn": "দুই যের তানবীনের পর বা আসায় ইক্বলাব গুন্নাহ"
+      "hintBn": "দুই যের তানবীনের পর বা আসায় ইক্বলাব গুন্নাহ",
+      "hintEn": "Two Kasrahs (Tanween) followed by Baa: apply Iqlab Ghunnah."
     },
     {
       "itemId": "noorani_l09_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "idgham_ghunnah",
       "displayOrder": 13,
       "vowelCategory": "idgham",
-      "hintBn": "ইয়ানমূ (ي ن م و) এর হরফ ي আসায় তাশদীদসহ ১ আলিফ গুন্নাহ করে মিলিয়ে পড়ুন"
+      "hintBn": "ইয়ানমূ (ي ن م و) এর হরফ ي আসায় তাশদীদসহ ১ আলিফ গুন্নাহ করে মিলিয়ে পড়ুন",
+      "hintEn": "Idgham with Ghunnah: Since ي (a letter of Yanmu: ي ن م و) follows, merge with Tashdeed and 1 Alif Ghunnah."
     },
     {
       "itemId": "noorani_l09_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "idgham_ghunnah",
       "displayOrder": 14,
       "vowelCategory": "idgham",
-      "hintBn": "নূন সাকিনের পর নূন: মিলিয়ে ১ আলিফ গুন্নাহ"
+      "hintBn": "নূন সাকিনের পর নূন: মিলিয়ে ১ আলিফ গুন্নাহ",
+      "hintEn": "Noon Sakinah followed by Noon: merge with 1 Alif Ghunnah."
     },
     {
       "itemId": "noorani_l09_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "idgham_ghunnah",
       "displayOrder": 15,
       "vowelCategory": "idgham",
-      "hintBn": "তানবীন ও নূন সাকিনের পর মীম আসায় মিলিয়ে গুন্নাহ"
+      "hintBn": "তানবীন ও নূন সাকিনের পর মীম আসায় মিলিয়ে গুন্নাহ",
+      "hintEn": "Tanween and Noon Sakinah followed by Meem: merge each with Ghunnah."
     },
     {
       "itemId": "noorani_l09_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "idgham_ghunnah",
       "displayOrder": 16,
       "vowelCategory": "idgham",
-      "hintBn": "তানবীনের পর নূন আসায় মিলিয়ে গুন্নাহ"
+      "hintBn": "তানবীনের পর নূন আসায় মিলিয়ে গুন্নাহ",
+      "hintEn": "Tanween followed by Noon: merge with Ghunnah."
     },
     {
       "itemId": "noorani_l09_i17",
@@ -196,7 +212,8 @@
       "tajweedTag": "idgham_ghunnah",
       "displayOrder": 17,
       "vowelCategory": "idgham",
-      "hintBn": "তানবীনের পর ওয়াও আসায় মিলিয়ে গুন্নাহ করুন"
+      "hintBn": "তানবীনের পর ওয়াও আসায় মিলিয়ে গুন্নাহ করুন",
+      "hintEn": "Tanween followed by Waw: merge with Ghunnah."
     },
     {
       "itemId": "noorani_l09_i18",
@@ -207,7 +224,8 @@
       "tajweedTag": "idgham_no_ghunnah",
       "displayOrder": 18,
       "vowelCategory": "idgham",
-      "hintBn": "লাম ও র-তে গুন্নাহ ছাড়া সরাসরি মিলিয়ে পড়াকে ইদগাম বেলা-গুন্নাহ বলে"
+      "hintBn": "লাম ও র-তে গুন্নাহ ছাড়া সরাসরি মিলিয়ে পড়াকে ইদগাম বেলা-গুন্নাহ বলে",
+      "hintEn": "Idgham bila-Ghunnah (without Ghunnah): Merging directly into Laam or Raa without Ghunnah."
     },
     {
       "itemId": "noorani_l09_i19",
@@ -218,7 +236,8 @@
       "tajweedTag": "idgham_no_ghunnah",
       "displayOrder": 19,
       "vowelCategory": "idgham",
-      "hintBn": "তানবীনের পর র আসায় গুন্নাহ ছাড়া মিলিয়ে পড়ুন"
+      "hintBn": "তানবীনের পর র আসায় গুন্নাহ ছাড়া মিলিয়ে পড়ুন",
+      "hintEn": "Tanween followed by Raa: merge directly without Ghunnah."
     },
     {
       "itemId": "noorani_l09_i20",
@@ -229,7 +248,8 @@
       "tajweedTag": "idgham_no_ghunnah",
       "displayOrder": 20,
       "vowelCategory": "idgham",
-      "hintBn": "নূন সাকিনের পর লাম: গুন্নাহ ছাড়া লামে মিলিয়ে পড়ুন"
+      "hintBn": "নূন সাকিনের পর লাম: গুন্নাহ ছাড়া লামে মিলিয়ে পড়ুন",
+      "hintEn": "Noon Sakinah followed by Laam: merge into Laam without Ghunnah."
     },
     {
       "itemId": "noorani_l09_i21",
@@ -240,7 +260,8 @@
       "tajweedTag": "izhar_mutlaq",
       "displayOrder": 21,
       "vowelCategory": "izhar_mutlaq",
-      "hintBn": "একই শব্দে নূন সাকিনের পর ي/و আসলে ইদগাম হয় না — স্পষ্ট পড়া ওয়াজিব (কুরআনে ৪ শব্দ)"
+      "hintBn": "একই শব্দে নূন সাকিনের পর ي/و আসলে ইদগাম হয় না — স্পষ্ট পড়া ওয়াজিব (কুরআনে ৪ শব্দ)",
+      "hintEn": "Izhar Mutlaq: When ي or و follows Noon Sakinah in the same word, do not apply Idgham—clear pronunciation is Wajib (4 words in the Quran)."
     },
     {
       "itemId": "noorani_l09_i22",
@@ -251,7 +272,8 @@
       "tajweedTag": "izhar_mutlaq",
       "displayOrder": 22,
       "vowelCategory": "izhar_mutlaq",
-      "hintBn": "একই শব্দে নূন সাকিনের পর ইয়া: গুন্নাহ ও মিলানো ছাড়াই স্পষ্ট"
+      "hintBn": "একই শব্দে নূন সাকিনের পর ইয়া: গুন্নাহ ও মিলানো ছাড়াই স্পষ্ট",
+      "hintEn": "Noon Sakinah followed by Yaa in the same word: pronounce clearly without Ghunnah or merging."
     },
     {
       "itemId": "noorani_l09_i23",
@@ -262,7 +284,8 @@
       "tajweedTag": "izhar_mutlaq",
       "displayOrder": 23,
       "vowelCategory": "izhar_mutlaq",
-      "hintBn": "একই শব্দে নূন সাকিনের পর ওয়াও: স্পষ্ট পড়ুন"
+      "hintBn": "একই শব্দে নূন সাকিনের পর ওয়াও: স্পষ্ট পড়ুন",
+      "hintEn": "Noon Sakinah followed by Waw in the same word: pronounce clearly."
     },
     {
       "itemId": "noorani_l09_i24",
@@ -273,7 +296,8 @@
       "tajweedTag": "izhar_mutlaq",
       "displayOrder": 24,
       "vowelCategory": "izhar_mutlaq",
-      "hintBn": "একই শব্দে নূন সাকিনের পর ওয়াও: স্পষ্ট পড়ুন"
+      "hintBn": "একই শব্দে নূন সাকিনের পর ওয়াও: স্পষ্ট পড়ুন",
+      "hintEn": "Noon Sakinah followed by Waw in the same word: pronounce clearly."
     },
     {
       "itemId": "noorani_l09_i25",
@@ -284,7 +308,8 @@
       "tajweedTag": "izhar",
       "displayOrder": 25,
       "vowelCategory": "izhar",
-      "hintBn": "হলকের ৬ হরফ (ء ه ع ح غ خ) আসলে গুন্নাহ ছাড়া স্পষ্ট পড়াকে ইযহারে হালক্বী বলে"
+      "hintBn": "হলকের ৬ হরফ (ء ه ع ح غ خ) আসলে গুন্নাহ ছাড়া স্পষ্ট পড়াকে ইযহারে হালক্বী বলে",
+      "hintEn": "Izhar Halqi: Pronouncing clearly without Ghunnah when followed by any of the 6 throat letters (ء ه ع ح غ خ)."
     },
     {
       "itemId": "noorani_l09_i26",
@@ -295,7 +320,8 @@
       "tajweedTag": "izhar",
       "displayOrder": 26,
       "vowelCategory": "izhar",
-      "hintBn": "নূন সাকিনের পর গোল হা: গুন্নাহ ছাড়া স্পষ্ট"
+      "hintBn": "নূন সাকিনের পর গোল হা: গুন্নাহ ছাড়া স্পষ্ট",
+      "hintEn": "Noon Sakinah followed by round Haa: pronounce clearly without Ghunnah."
     },
     {
       "itemId": "noorani_l09_i27",
@@ -306,7 +332,8 @@
       "tajweedTag": "izhar",
       "displayOrder": 27,
       "vowelCategory": "izhar",
-      "hintBn": "তানবীনের পর আইন: গুন্নাহ ছাড়া স্পষ্ট"
+      "hintBn": "তানবীনের পর আইন: গুন্নাহ ছাড়া স্পষ্ট",
+      "hintEn": "Tanween followed by 'Ayn: pronounce clearly without Ghunnah."
     },
     {
       "itemId": "noorani_l09_i28",
@@ -317,7 +344,8 @@
       "tajweedTag": "izhar",
       "displayOrder": 28,
       "vowelCategory": "izhar",
-      "hintBn": "নূন সাকিনের পর হা: গুন্নাহ ছাড়া স্পষ্ট"
+      "hintBn": "নূন সাকিনের পর হা: গুন্নাহ ছাড়া স্পষ্ট",
+      "hintEn": "Noon Sakinah followed by Haa (ح): pronounce clearly without Ghunnah."
     },
     {
       "itemId": "noorani_l09_i29",
@@ -328,7 +356,8 @@
       "tajweedTag": "izhar",
       "displayOrder": 29,
       "vowelCategory": "izhar",
-      "hintBn": "নূন সাকিনের পর গাইন: স্পষ্ট পড়ুন"
+      "hintBn": "নূন সাকিনের পর গাইন: স্পষ্ট পড়ুন",
+      "hintEn": "Noon Sakinah followed by Ghayn: pronounce clearly."
     },
     {
       "itemId": "noorani_l09_i30",
@@ -339,7 +368,8 @@
       "tajweedTag": "izhar",
       "displayOrder": 30,
       "vowelCategory": "izhar",
-      "hintBn": "নূন সাকিনের পর খ: গুন্নাহ ছাড়া স্পষ্ট"
+      "hintBn": "নূন সাকিনের পর খ: গুন্নাহ ছাড়া স্পষ্ট",
+      "hintEn": "Noon Sakinah followed by Khaa: pronounce clearly without Ghunnah."
     },
     {
       "itemId": "noorani_l09_i31",
@@ -350,7 +380,8 @@
       "tajweedTag": "ikhfa",
       "displayOrder": 31,
       "vowelCategory": "ikhfa",
-      "hintBn": "ইখফার ১৫ হরফ আসলে নাকের বাঁশিতে লুকিয়ে ১ আলিফ গুন্নাহ (একে ইখফায়ে হাক্বীক্বী বলে)"
+      "hintBn": "ইখফার ১৫ হরফ আসলে নাকের বাঁশিতে লুকিয়ে ১ আলিফ গুন্নাহ (একে ইখফায়ে হাক্বীক্বী বলে)",
+      "hintEn": "Ikhfa Haqiqi: When one of the 15 Ikhfa letters follows, conceal the sound in the nose with 1 Alif Ghunnah."
     },
     {
       "itemId": "noorani_l09_i32",
@@ -361,7 +392,8 @@
       "tajweedTag": "ikhfa",
       "displayOrder": 32,
       "vowelCategory": "ikhfa",
-      "hintBn": "নূন সাকিনের পর যা: নাকের বাঁশিতে পাতলা গুন্নাহ"
+      "hintBn": "নূন সাকিনের পর যা: নাকের বাঁশিতে পাতলা গুন্নাহ",
+      "hintEn": "Noon Sakinah followed by Zaa: apply light (thin) nasal Ghunnah."
     },
     {
       "itemId": "noorani_l09_i33",
@@ -372,7 +404,8 @@
       "tajweedTag": "ikhfa",
       "displayOrder": 33,
       "vowelCategory": "ikhfa",
-      "hintBn": "নূন সাকিনের পর সীন: পাতলা গুন্নাহ"
+      "hintBn": "নূন সাকিনের পর সীন: পাতলা গুন্নাহ",
+      "hintEn": "Noon Sakinah followed by Seen: apply light (thin) Ghunnah."
     },
     {
       "itemId": "noorani_l09_i34",
@@ -383,7 +416,8 @@
       "tajweedTag": "ikhfa",
       "displayOrder": 34,
       "vowelCategory": "ikhfa",
-      "hintBn": "নূন সাকিনের পর দাল: পাতলা গুন্নাহ"
+      "hintBn": "নূন সাকিনের পর দাল: পাতলা গুন্নাহ",
+      "hintEn": "Noon Sakinah followed by Daal: apply light (thin) Ghunnah."
     },
     {
       "itemId": "noorani_l09_i35",
@@ -394,7 +428,8 @@
       "tajweedTag": "ikhfa",
       "displayOrder": 35,
       "vowelCategory": "ikhfa",
-      "hintBn": "নূন সাকিনের পর কাফ: নাকের বাঁশিতে পাতলা গুন্নাহ"
+      "hintBn": "নূন সাকিনের পর কাফ: নাকের বাঁশিতে পাতলা গুন্নাহ",
+      "hintEn": "Noon Sakinah followed by Kaaf: apply light (thin) nasal Ghunnah."
     },
     {
       "itemId": "noorani_l09_i36",
@@ -405,7 +440,8 @@
       "tajweedTag": "ikhfa",
       "displayOrder": 36,
       "vowelCategory": "ikhfa",
-      "hintBn": "নূন সাকিনের পর শীন: পাতলা গুন্নাহ (এখানে কোনো মীম চিহ্ন থাকে না)"
+      "hintBn": "নূন সাকিনের পর শীন: পাতলা গুন্নাহ (এখানে কোনো মীম চিহ্ন থাকে না)",
+      "hintEn": "Noon Sakinah followed by Sheen: apply light (thin) Ghunnah (there is no small Meem sign here)."
     },
     {
       "itemId": "noorani_l09_i37",
@@ -416,7 +452,8 @@
       "tajweedTag": "ikhfa",
       "displayOrder": 37,
       "vowelCategory": "ikhfa",
-      "hintBn": "ص ض ط ظ ق এই ৫ হরফের পূর্বে ইখফার গুন্নাহ মোটা করে আদায় করতে হয়"
+      "hintBn": "ص ض ط ظ ق এই ৫ হরফের পূর্বে ইখফার গুন্নাহ মোটা করে আদায় করতে হয়",
+      "hintEn": "Before the 5 heavy letters ص ض ط ظ ق, the Ikhfa Ghunnah must be pronounced heavy (Pur)."
     },
     {
       "itemId": "noorani_l09_i38",
@@ -427,7 +464,8 @@
       "tajweedTag": "ikhfa",
       "displayOrder": 38,
       "vowelCategory": "ikhfa",
-      "hintBn": "নূন সাকিনের পর মোটা ত্বোয়া: তাই গুন্নাহ মোটা হবে"
+      "hintBn": "নূন সাকিনের পর মোটা ত্বোয়া: তাই গুন্নাহ মোটা হবে",
+      "hintEn": "Noon Sakinah followed by heavy Taa (ط): therefore the Ghunnah is heavy."
     },
     {
       "itemId": "noorani_l09_i39",
@@ -438,7 +476,8 @@
       "tajweedTag": "ikhfa",
       "displayOrder": 39,
       "vowelCategory": "ikhfa",
-      "hintBn": "ত্বোয়া হরফের পূর্বে ইখফা গুন্নাহ মোটা করে আদায় করুন"
+      "hintBn": "ত্বোয়া হরফের পূর্বে ইখফা গুন্নাহ মোটা করে আদায় করুন",
+      "hintEn": "Before Taa (ط), pronounce the Ikhfa Ghunnah heavy."
     },
     {
       "itemId": "noorani_l09_i40",
@@ -449,7 +488,8 @@
       "tajweedTag": "ikhfa",
       "displayOrder": 40,
       "vowelCategory": "ikhfa",
-      "hintBn": "ক্বফ হরফের পূর্বে মোটা গুন্নাহ এবং বা সাকিনে ক্বলক্বলাহ"
+      "hintBn": "ক্বফ হরফের পূর্বে মোটা গুন্নাহ এবং বা সাকিনে ক্বলক্বলাহ",
+      "hintEn": "Heavy Ghunnah before Qaaf, and Qalqalah on Baa Sakin."
     }
   ]
 }

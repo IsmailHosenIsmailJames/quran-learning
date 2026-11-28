@@ -25,7 +25,8 @@
         "بـ",
         "ـبـ"
       ],
-      "hintBn": "বা-এর শুরু ও মধ্যের রূপ: ১ দাঁতের নিচে ১ নুকতা"
+      "hintBn": "বা-এর শুরু ও মধ্যের রূপ: ১ দাঁতের নিচে ১ নুকতা",
+      "hintEn": "Initial and medial forms of Baa: 1 dot below 1 tooth"
     },
     {
       "itemId": "nadiatul_l02_i02",
@@ -41,7 +42,8 @@
         "تـ",
         "ـتـ"
       ],
-      "hintBn": "তা-এর মাথা ও নুকতা: উপরে ২ নুকতা"
+      "hintBn": "তা-এর মাথা ও নুকতা: উপরে ২ নুকতা",
+      "hintEn": "Head and dots of Taa: 2 dots above"
     },
     {
       "itemId": "nadiatul_l02_i03",
@@ -57,7 +59,8 @@
         "ثـ",
         "ـثـ"
       ],
-      "hintBn": "ছা-এর মাথা ও নুকতা: উপরে ৩ নুকতা"
+      "hintBn": "ছা-এর মাথা ও নুকতা: উপরে ৩ নুকতা",
+      "hintEn": "Head and dots of Thaa: 3 dots above"
     },
     {
       "itemId": "nadiatul_l02_i04",
@@ -73,7 +76,8 @@
         "نـ",
         "ـنـ"
       ],
-      "hintBn": "যুক্ত অবস্থায় নূনের দাঁত বা-এর মতো, শুধু উপরে ১ নুকতা"
+      "hintBn": "যুক্ত অবস্থায় নূনের দাঁত বা-এর মতো, শুধু উপরে ১ নুকতা",
+      "hintEn": "When connected, Noon's tooth looks like Baa, only with 1 dot above"
     },
     {
       "itemId": "nadiatul_l02_i05",
@@ -89,7 +93,8 @@
         "يـ",
         "ـيـ"
       ],
-      "hintBn": "যুক্ত অবস্থায় ইয়ার নিচে ২ নুকতা থাকে"
+      "hintBn": "যুক্ত অবস্থায় ইয়ার নিচে ২ নুকতা থাকে",
+      "hintEn": "When connected, Yaa has 2 dots below"
     },
     {
       "itemId": "nadiatul_l02_i06",
@@ -105,7 +110,8 @@
         "جـ",
         "ـجـ"
       ],
-      "hintBn": "জীমের বাঁকা মাথা ও নিচে ১ নুকতা"
+      "hintBn": "জীমের বাঁকা মাথা ও নিচে ১ নুকতা",
+      "hintEn": "Curved head of Jeem with 1 dot below"
     },
     {
       "itemId": "nadiatul_l02_i07",
@@ -121,7 +127,8 @@
         "حـ",
         "ـحـ"
       ],
-      "hintBn": "নুকতাহীন হা-এর মাথা"
+      "hintBn": "নুকতাহীন হা-এর মাথা",
+      "hintEn": "Head of Haa with no dots"
     },
     {
       "itemId": "nadiatul_l02_i08",
@@ -137,7 +144,8 @@
         "خـ",
         "ـخـ"
       ],
-      "hintBn": "খ-এর মাথার উপরে ১ নুকতা"
+      "hintBn": "খ-এর মাথার উপরে ১ নুকতা",
+      "hintEn": "1 dot above the head of Khaa"
     },
     {
       "itemId": "nadiatul_l02_i09",
@@ -153,7 +161,8 @@
         "سـ",
         "ـسـ"
       ],
-      "hintBn": "যুক্ত অবস্থায় সীনের ৩ দাঁত স্পষ্ট থাকে"
+      "hintBn": "যুক্ত অবস্থায় সীনের ৩ দাঁত স্পষ্ট থাকে",
+      "hintEn": "When connected, the 3 teeth of Seen remain clear"
     },
     {
       "itemId": "nadiatul_l02_i10",
@@ -169,7 +178,8 @@
         "شـ",
         "ـشـ"
       ],
-      "hintBn": "৩ দাঁতের উপরে ৩ নুকতা শীন"
+      "hintBn": "৩ দাঁতের উপরে ৩ নুকতা শীন",
+      "hintEn": "Sheen: 3 dots above 3 teeth"
     },
     {
       "itemId": "nadiatul_l02_i11",
@@ -185,7 +195,8 @@
         "صـ",
         "ـصـ"
       ],
-      "hintBn": "নুকতাহীন ছোয়াদের গোল মাথা"
+      "hintBn": "নুকতাহীন ছোয়াদের গোল মাথা",
+      "hintEn": "Rounded head of Saad with no dots"
     },
     {
       "itemId": "nadiatul_l02_i12",
@@ -201,7 +212,8 @@
         "ضـ",
         "ـضـ"
       ],
-      "hintBn": "ছোয়াদের মাথার উপরে ১ নুকতা দ্বোয়াদ"
+      "hintBn": "ছোয়াদের মাথার উপরে ১ নুকতা দ্বোয়াদ",
+      "hintEn": "Daad: 1 dot above the head of Saad"
     },
     {
       "itemId": "nadiatul_l02_i13",
@@ -217,7 +229,8 @@
         "عـ",
         "ـعـ"
       ],
-      "hintBn": "শুরুতে খোলা মাথা এবং মাঝে বন্ধ চ্যাপ্টা চোখ আইন"
+      "hintBn": "শুরুতে খোলা মাথা এবং মাঝে বন্ধ চ্যাপ্টা চোখ আইন",
+      "hintEn": "Ayn: open head at the beginning and a closed flat loop in the middle"
     },
     {
       "itemId": "nadiatul_l02_i14",
@@ -233,7 +246,8 @@
         "غـ",
         "ـغـ"
       ],
-      "hintBn": "আইনের মাথার উপরে ১ নুকতা গাইন"
+      "hintBn": "আইনের মাথার উপরে ১ নুকতা গাইন",
+      "hintEn": "Ghayn: 1 dot above the head of Ayn"
     },
     {
       "itemId": "nadiatul_l02_i15",
@@ -249,7 +263,8 @@
         "فـ",
         "ـفـ"
       ],
-      "hintBn": "গোল মাথার উপরে ১ নুকতা ফা"
+      "hintBn": "গোল মাথার উপরে ১ নুকতা ফা",
+      "hintEn": "Faa: 1 dot above a rounded head"
     },
     {
       "itemId": "nadiatul_l02_i16",
@@ -265,7 +280,8 @@
         "قـ",
         "ـقـ"
       ],
-      "hintBn": "গোল মাথার উপরে ২ নুকতা ক্বফ"
+      "hintBn": "গোল মাথার উপরে ২ নুকতা ক্বফ",
+      "hintEn": "Qaaf: 2 dots above a rounded head"
     },
     {
       "itemId": "nadiatul_l02_i17",
@@ -281,7 +297,8 @@
         "كـ",
         "ـكـ"
       ],
-      "hintBn": "যুক্ত অবস্থায় কাফের মাথা S বা বাঁকা আকার ধারণ করে"
+      "hintBn": "যুক্ত অবস্থায় কাফের মাথা S বা বাঁকা আকার ধারণ করে",
+      "hintEn": "When connected, the head of Kaaf takes an S-like or angled shape"
     },
     {
       "itemId": "nadiatul_l02_i18",
@@ -297,7 +314,8 @@
         "لـ",
         "ـلـ"
       ],
-      "hintBn": "আলিফের মতো লম্বা হয়ে ডান-বাম উভয় দিকে যুক্ত হলে লাম"
+      "hintBn": "আলিফের মতো লম্বা হয়ে ডান-বাম উভয় দিকে যুক্ত হলে লাম",
+      "hintEn": "Laam: tall like Alif, connecting on both the right and left sides"
     },
     {
       "itemId": "nadiatul_l02_i19",
@@ -313,7 +331,8 @@
         "مـ",
         "ـمـ"
       ],
-      "hintBn": "গোল ভরাট মাথা হলো মীম"
+      "hintBn": "গোল ভরাট মাথা হলো মীম",
+      "hintEn": "Meem has a solid rounded head"
     },
     {
       "itemId": "nadiatul_l02_i20",
@@ -330,7 +349,8 @@
         "ـهـ",
         "ـه"
       ],
-      "hintBn": "শুরুতে দু-চোখা, মাঝে বক্র এবং শেষে বাঁকা রূপ হলো গোল হা"
+      "hintBn": "শুরুতে দু-চোখা, মাঝে বক্র এবং শেষে বাঁকা রূপ হলো গোল হা",
+      "hintEn": "Round Haa: two-eyed at the start, looped in the middle, and curved at the end"
     },
     {
       "itemId": "nadiatul_l02_i21",
@@ -345,7 +365,8 @@
         "ط",
         "ظ"
       ],
-      "hintBn": "ত্বোয়া ও যোয়ার মূল আকৃতি সবসময় অটুট থাকে"
+      "hintBn": "ত্বোয়া ও যোয়ার মূল আকৃতি সবসময় অটুট থাকে",
+      "hintEn": "The core shape of Twaa and Zwaa always remains intact"
     },
     {
       "itemId": "nadiatul_l02_i22",
@@ -364,7 +385,8 @@
         "ز",
         "و"
       ],
-      "hintBn": "এই ৬টি হরফ ডানে যুক্ত হয় কিন্তু বামে কোনো হরফের সাথে যুক্ত হয় না"
+      "hintBn": "এই ৬টি হরফ ডানে যুক্ত হয় কিন্তু বামে কোনো হরফের সাথে যুক্ত হয় না",
+      "hintEn": "These 6 letters connect to the right, but never connect to any letter on the left"
     },
     {
       "itemId": "nadiatul_l02_i23",
@@ -383,7 +405,8 @@
         "م",
         "ه"
       ],
-      "hintBn": "৩নং পৃষ্ঠার ১ম সারি: মিশ্র অর্ধ-হরফ দ্রুত চিনে পড়ুন"
+      "hintBn": "৩নং পৃষ্ঠার ১ম সারি: মিশ্র অর্ধ-হরফ দ্রুত চিনে পড়ুন",
+      "hintEn": "Page 3, Row 1: quickly recognize and read these mixed half-letter forms"
     },
     {
       "itemId": "nadiatul_l02_i24",
@@ -402,7 +425,8 @@
         "ب",
         "غ"
       ],
-      "hintBn": "৩নং পৃষ্ঠার ২য় সারি: কাফ, শীন, আইন, লাম, বা, গাইন"
+      "hintBn": "৩নং পৃষ্ঠার ২য় সারি: কাফ, শীন, আইন, লাম, বা, গাইন",
+      "hintEn": "Page 3, Row 2: Kaaf, Sheen, Ayn, Laam, Baa, Ghayn"
     },
     {
       "itemId": "nadiatul_l02_i25",
@@ -421,7 +445,8 @@
         "ت",
         "م"
       ],
-      "hintBn": "৩নং পৃষ্ঠার ৩য় সারি: বিভিন্ন কাফ, ক্বফ, সীন, হা, তা, মীম"
+      "hintBn": "৩নং পৃষ্ঠার ৩য় সারি: বিভিন্ন কাফ, ক্বফ, সীন, হা, তা, মীম",
+      "hintEn": "Page 3, Row 3: varied forms of Kaaf, Qaaf, Seen, Haa, Taa, Meem"
     },
     {
       "itemId": "nadiatul_l02_i26",
@@ -442,7 +467,8 @@
         "ذ",
         "ع"
       ],
-      "hintBn": "৩নং পৃষ্ঠার ৪র্থ-৫ম সারি: দ্বোয়াদ, খ, জীম, ইয়া, ছা, হামযাহ, যাল, আইন"
+      "hintBn": "৩নং পৃষ্ঠার ৪র্থ-৫ম সারি: দ্বোয়াদ, খ, জীম, ইয়া, ছা, হামযাহ, যাল, আইন",
+      "hintEn": "Page 3, Rows 4-5: Daad, Khaa, Jeem, Yaa, Thaa, Hamzah, Dhaal, Ayn"
     }
   ]
 }

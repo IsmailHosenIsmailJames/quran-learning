@@ -45,6 +45,7 @@ class QaidaAudioCacheDataSource {
   }
 
   Future<String> getRemoteCacheFilePath({
+    String reciterId = "default",
     String? trackId,
     required String lessonId,
     required String itemId,
@@ -53,10 +54,14 @@ class QaidaAudioCacheDataSource {
   }) async {
     final base = await getAudioCacheDirPath();
     final resolvedTrack = trackId ?? inferTrackId(lessonId);
-    return "$base/cache/$resolvedTrack/$lessonId/${itemId}_v$version.$ext";
+    if (reciterId == "default" || reciterId.trim().isEmpty) {
+      return "$base/cache/$resolvedTrack/$lessonId/${itemId}_v$version.$ext";
+    }
+    return "$base/cache/reciters/$reciterId/$resolvedTrack/$lessonId/${itemId}_v$version.$ext";
   }
 
   Future<String> getExpectedFilePath({
+    String reciterId = "default",
     String? trackId,
     required String lessonId,
     required String itemId,
@@ -64,6 +69,7 @@ class QaidaAudioCacheDataSource {
     String ext = "m4a",
   }) {
     return getRemoteCacheFilePath(
+      reciterId: reciterId,
       trackId: trackId,
       lessonId: lessonId,
       itemId: itemId,
@@ -83,9 +89,11 @@ class QaidaAudioCacheDataSource {
     return "$base/local_recordings/$resolvedTrack/$lessonId/$itemId.$ext";
   }
 
-  /// Checks teacher local recordings first, then versioned remote cache,
-  /// then legacy flat path (`base/$lessonId/${itemId}_v$version.$ext`) for seamless upgrade.
+  /// Checks teacher local recordings first (when [preferLocalRecording] is true),
+  /// then reciter-scoped versioned remote cache, then legacy flat path for default.
   Future<File?> resolvePlayableFile({
+    String reciterId = "default",
+    bool preferLocalRecording = true,
     String? trackId,
     required String lessonId,
     required String itemId,
@@ -95,22 +103,25 @@ class QaidaAudioCacheDataSource {
     if (kIsWeb) return null;
     final resolvedTrack = trackId ?? inferTrackId(lessonId);
 
-    // 1. Local teacher recording takes highest priority
-    for (final candidateExt in [ext, "m4a", "mp3", "wav", "aac", "ogg"]) {
-      final recPath = await getLocalRecordingFilePath(
-        trackId: resolvedTrack,
-        lessonId: lessonId,
-        itemId: itemId,
-        ext: candidateExt,
-      );
-      final recFile = File(recPath);
-      if (await recFile.exists() && (await recFile.length()) > 0) {
-        return recFile;
+    // 1. Local teacher recording takes highest priority when enabled
+    if (preferLocalRecording) {
+      for (final candidateExt in [ext, "m4a", "mp3", "wav", "aac", "ogg"]) {
+        final recPath = await getLocalRecordingFilePath(
+          trackId: resolvedTrack,
+          lessonId: lessonId,
+          itemId: itemId,
+          ext: candidateExt,
+        );
+        final recFile = File(recPath);
+        if (await recFile.exists() && (await recFile.length()) > 0) {
+          return recFile;
+        }
       }
     }
 
     // 2. Versioned remote cache
     return getCachedAudioFile(
+      reciterId: reciterId,
       trackId: resolvedTrack,
       lessonId: lessonId,
       itemId: itemId,
@@ -187,6 +198,7 @@ class QaidaAudioCacheDataSource {
   }
 
   Future<File?> getCachedAudioFile({
+    String reciterId = "default",
     String? trackId,
     required String lessonId,
     required String itemId,
@@ -197,6 +209,7 @@ class QaidaAudioCacheDataSource {
     try {
       final resolvedTrack = trackId ?? inferTrackId(lessonId);
       final path = await getRemoteCacheFilePath(
+        reciterId: reciterId,
         trackId: resolvedTrack,
         lessonId: lessonId,
         itemId: itemId,
@@ -208,11 +221,13 @@ class QaidaAudioCacheDataSource {
         return file;
       }
 
-      // Check legacy path from v1.x installs
-      final base = await getAudioCacheDirPath();
-      final legacyFile = File("$base/$lessonId/${itemId}_v$version.$ext");
-      if (await legacyFile.exists() && (await legacyFile.length()) > 0) {
-        return legacyFile;
+      if (reciterId == "default") {
+        // Check legacy path from v1.x installs
+        final base = await getAudioCacheDirPath();
+        final legacyFile = File("$base/$lessonId/${itemId}_v$version.$ext");
+        if (await legacyFile.exists() && (await legacyFile.length()) > 0) {
+          return legacyFile;
+        }
       }
       return null;
     } catch (e) {
@@ -224,6 +239,7 @@ class QaidaAudioCacheDataSource {
   /// Single-flight deduplicated download and atomic disk caching.
   Future<File> downloadAndCacheAudio({
     required String url,
+    String reciterId = "default",
     String? trackId,
     required String lessonId,
     required String itemId,
@@ -238,6 +254,7 @@ class QaidaAudioCacheDataSource {
     final resolvedTrack = trackId ?? inferTrackId(lessonId);
     final resolvedExt = _extractExtFromUrl(url, fallback: ext);
     final finalPath = await getRemoteCacheFilePath(
+      reciterId: reciterId,
       trackId: resolvedTrack,
       lessonId: lessonId,
       itemId: itemId,
@@ -251,7 +268,7 @@ class QaidaAudioCacheDataSource {
       return finalFile;
     }
 
-    final inFlightKey = "$resolvedTrack:$lessonId:$itemId:$version";
+    final inFlightKey = "$reciterId:$resolvedTrack:$lessonId:$itemId:$version";
     final existingFuture = _inFlightDownloads[inFlightKey];
     if (existingFuture != null) {
       return existingFuture;
@@ -320,6 +337,7 @@ class QaidaAudioCacheDataSource {
   /// Copies an already recorded local file directly into the remote cache
   /// after a successful upload so zero re-download is needed.
   Future<void> seedCacheFromFile({
+    String reciterId = "default",
     required String trackId,
     required String lessonId,
     required String itemId,
@@ -328,6 +346,7 @@ class QaidaAudioCacheDataSource {
     String ext = "m4a",
   }) async {
     final destPath = await getRemoteCacheFilePath(
+      reciterId: reciterId,
       trackId: trackId,
       lessonId: lessonId,
       itemId: itemId,
@@ -363,17 +382,22 @@ class QaidaAudioCacheDataSource {
   }
 
   Future<bool> isLessonFullyCached({
+    String reciterId = "default",
     String? trackId,
     required String lessonId,
     required List<String> itemIds,
     Map<String, int>? versions,
+    Map<String, String>? itemReciterIds,
   }) async {
     if (kIsWeb) return false;
     if (itemIds.isEmpty) return true;
     final resolvedTrack = trackId ?? inferTrackId(lessonId);
     for (final id in itemIds) {
       final ver = versions?[id] ?? 1;
+      final itemReciter = itemReciterIds?[id] ?? reciterId;
       final file = await resolvePlayableFile(
+        reciterId: itemReciter,
+        preferLocalRecording: itemReciter == "default",
         trackId: resolvedTrack,
         lessonId: lessonId,
         itemId: id,
@@ -386,6 +410,7 @@ class QaidaAudioCacheDataSource {
 
   /// Computes detailed cache and local-recording status for a lesson.
   Future<LessonAudioCacheStatus> getLessonCacheStatus({
+    String reciterId = "default",
     required String trackId,
     required String lessonId,
     required List<String> itemIds,
@@ -419,7 +444,10 @@ class QaidaAudioCacheDataSource {
       final entry = manifest[itemId];
       final ver = entry?.version ?? 1;
       final ext = entry != null ? _extractExtFromUrl(entry.url) : "m4a";
+      final itemReciter = entry?.reciterId ?? reciterId;
       final file = await resolvePlayableFile(
+        reciterId: itemReciter,
+        preferLocalRecording: itemReciter == "default",
         trackId: trackId,
         lessonId: lessonId,
         itemId: itemId,

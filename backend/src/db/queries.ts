@@ -2,19 +2,40 @@ import {
   AdminUser,
   AudioEntry,
   AuditLogEntry,
+  ContentReport,
   CreateCustomLessonItemInput,
   CreateLessonInput,
   CustomLessonItem,
   DynamicLesson,
   DynamicTrack,
   LessonManifestSummary,
+  LessonPublicationStatus,
   Reciter,
+  ReciterApprovedLesson,
+  ReciterLessonPublication,
+  ReciterRecordedLesson,
+  ReciterVisibility,
   ScholarApplication,
   StaffRole,
 } from '../types';
 import { AUTHENTIC_TAJWEED_RULES, TajweedRule } from '../data/tajweedRules';
+import { BUILTIN_LESSONS } from '../data/builtinCurriculum';
 
 export class DbRepository {
+  private static schemaReady = new WeakMap<D1Database, Promise<void>>();
+
+  static ensureSchemaOnce(db: D1Database): Promise<void> {
+    let pending = DbRepository.schemaReady.get(db);
+    if (!pending) {
+      pending = new DbRepository(db).initTables().catch((err) => {
+        DbRepository.schemaReady.delete(db);
+        throw err;
+      });
+      DbRepository.schemaReady.set(db, pending);
+    }
+    return pending;
+  }
+
   constructor(private db: D1Database) {}
 
   async initTables(): Promise<void> {
@@ -58,7 +79,6 @@ export class DbRepository {
         created_at INTEGER,
         updated_at INTEGER
       );`,
-      `CREATE INDEX IF NOT EXISTS idx_lessons_track_order ON lessons(track_id, order_index);`,
       `CREATE TABLE IF NOT EXISTS lesson_custom_items (
         id TEXT PRIMARY KEY,
         track_id TEXT NOT NULL,
@@ -86,7 +106,6 @@ export class DbRepository {
         created_at INTEGER,
         updated_at INTEGER
       );`,
-      `CREATE INDEX IF NOT EXISTS idx_lesson_custom_items_lookup ON lesson_custom_items(track_id, lesson_id);`,
       `CREATE TABLE IF NOT EXISTS audio_entries (
         id TEXT PRIMARY KEY,
         track_id TEXT NOT NULL,
@@ -107,8 +126,6 @@ export class DbRepository {
         created_at INTEGER,
         updated_at INTEGER
       );`,
-      `CREATE INDEX IF NOT EXISTS idx_audio_entries_lookup ON audio_entries(track_id, lesson_id, reciter_id);`,
-      `CREATE INDEX IF NOT EXISTS idx_audio_entries_status ON audio_entries(status);`,
       `CREATE TABLE IF NOT EXISTS reciters (
         id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
@@ -119,9 +136,48 @@ export class DbRepository {
         bio TEXT,
         qualification TEXT,
         avatar_url TEXT,
+        owner_email TEXT,
+        owner_uid TEXT,
+        visibility TEXT DEFAULT 'private',
+        join_code TEXT,
+        language TEXT DEFAULT 'bn',
+        country TEXT,
+        gender TEXT,
+        sample_audio_url TEXT,
+        storage_bytes_used INTEGER DEFAULT 0,
         is_active INTEGER DEFAULT 1,
         is_default INTEGER DEFAULT 0,
-        created_at INTEGER
+        created_at INTEGER,
+        updated_at INTEGER
+      );`,
+      `CREATE TABLE IF NOT EXISTS reciter_lesson_publications (
+        id TEXT PRIMARY KEY,
+        reciter_id TEXT NOT NULL,
+        track_id TEXT NOT NULL,
+        lesson_id TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'private',
+        item_count INTEGER DEFAULT 0,
+        required_item_count INTEGER DEFAULT 0,
+        needs_recheck INTEGER DEFAULT 0,
+        submitted_at INTEGER,
+        reviewed_by TEXT,
+        reviewed_at INTEGER,
+        review_notes TEXT,
+        updated_at INTEGER NOT NULL
+      );`,
+      `CREATE TABLE IF NOT EXISTS content_reports (
+        id TEXT PRIMARY KEY,
+        reciter_id TEXT NOT NULL,
+        track_id TEXT,
+        lesson_id TEXT,
+        item_id TEXT,
+        reason TEXT NOT NULL,
+        details TEXT,
+        reporter_hint TEXT,
+        status TEXT DEFAULT 'open',
+        reviewed_by TEXT,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL
       );`,
       `CREATE TABLE IF NOT EXISTS admins (
         id TEXT PRIMARY KEY,
@@ -160,7 +216,6 @@ export class DbRepository {
         expires_at INTEGER NOT NULL,
         created_at INTEGER NOT NULL
       );`,
-      `CREATE INDEX IF NOT EXISTS idx_auth_sessions_email ON auth_sessions(email);`,
       `CREATE TABLE IF NOT EXISTS scholar_applications (
         id TEXT PRIMARY KEY,
         email TEXT NOT NULL,
@@ -218,6 +273,16 @@ export class DbRepository {
       `ALTER TABLE reciters ADD COLUMN qiraat TEXT DEFAULT 'Hafs an Asim';`,
       `ALTER TABLE reciters ADD COLUMN qualification TEXT;`,
       `ALTER TABLE reciters ADD COLUMN is_default INTEGER DEFAULT 0;`,
+      `ALTER TABLE reciters ADD COLUMN owner_email TEXT;`,
+      `ALTER TABLE reciters ADD COLUMN owner_uid TEXT;`,
+      `ALTER TABLE reciters ADD COLUMN visibility TEXT DEFAULT 'private';`,
+      `ALTER TABLE reciters ADD COLUMN join_code TEXT;`,
+      `ALTER TABLE reciters ADD COLUMN language TEXT DEFAULT 'bn';`,
+      `ALTER TABLE reciters ADD COLUMN country TEXT;`,
+      `ALTER TABLE reciters ADD COLUMN gender TEXT;`,
+      `ALTER TABLE reciters ADD COLUMN sample_audio_url TEXT;`,
+      `ALTER TABLE reciters ADD COLUMN storage_bytes_used INTEGER DEFAULT 0;`,
+      `ALTER TABLE reciters ADD COLUMN updated_at INTEGER;`,
       `ALTER TABLE audio_entries ADD COLUMN content_type TEXT DEFAULT 'audio/mp4';`,
       `ALTER TABLE audio_entries ADD COLUMN review_notes TEXT;`,
       `ALTER TABLE audio_entries ADD COLUMN waveform_json TEXT;`,
@@ -236,6 +301,37 @@ export class DbRepository {
       } catch {
         // Column already exists on production table
       }
+    }
+
+    const indexStatements = [
+      `CREATE INDEX IF NOT EXISTS idx_lessons_track_order ON lessons(track_id, order_index);`,
+      `CREATE INDEX IF NOT EXISTS idx_lesson_custom_items_lookup ON lesson_custom_items(track_id, lesson_id);`,
+      `CREATE INDEX IF NOT EXISTS idx_audio_entries_lookup ON audio_entries(track_id, lesson_id, reciter_id);`,
+      `CREATE INDEX IF NOT EXISTS idx_audio_entries_status ON audio_entries(status);`,
+      `CREATE INDEX IF NOT EXISTS idx_reciters_visibility ON reciters(visibility, is_active);`,
+      `CREATE INDEX IF NOT EXISTS idx_reciters_join_code ON reciters(join_code);`,
+      `CREATE INDEX IF NOT EXISTS idx_pub_reciter_status ON reciter_lesson_publications(reciter_id, status);`,
+      `CREATE INDEX IF NOT EXISTS idx_pub_lesson_status ON reciter_lesson_publications(track_id, lesson_id, status);`,
+      `CREATE INDEX IF NOT EXISTS idx_reports_status ON content_reports(status, created_at);`,
+      `CREATE INDEX IF NOT EXISTS idx_auth_sessions_email ON auth_sessions(email);`,
+    ];
+
+    for (const sql of indexStatements) {
+      try {
+        await this.db.prepare(sql).run();
+      } catch (e) {
+        console.warn('initTables index warning:', e);
+      }
+    }
+
+    try {
+      await this.db
+        .prepare(
+          `UPDATE reciters SET visibility = 'public_verified', is_default = 1 WHERE id = 'default' AND (visibility IS NULL OR visibility = 'private')`
+        )
+        .run();
+    } catch {
+      // Ignore if reciters table has no default row yet
     }
   }
 
@@ -469,46 +565,15 @@ export class DbRepository {
     return Boolean((res.meta?.changes ?? 0) > 0);
   }
 
-  // ─── Reciters ───────────────────────────────────────────────────────────────
+  // ─── Reciters & Teacher Multi-Tenancy ───────────────────────────────────────
 
-  async listReciters(includeInactive: boolean = false): Promise<Reciter[]> {
-    const sql = includeInactive
-      ? `SELECT r.*, COUNT(a.id) AS recording_count
-         FROM reciters r
-         LEFT JOIN audio_entries a ON a.reciter_id = r.id AND a.status = 'published'
-         GROUP BY r.id
-         ORDER BY r.is_default DESC, r.created_at ASC`
-      : `SELECT r.*, COUNT(a.id) AS recording_count
-         FROM reciters r
-         LEFT JOIN audio_entries a ON a.reciter_id = r.id AND a.status = 'published'
-         WHERE r.is_active = 1
-         GROUP BY r.id
-         ORDER BY r.is_default DESC, r.created_at ASC`;
+  private mapReciterRow(row: any, options?: { omitPrivate?: boolean }): Reciter {
+    const isDefault = Boolean(row.is_default || row.id === 'default');
+    const visibility: ReciterVisibility = isDefault
+      ? 'public_verified'
+      : ((row.visibility as ReciterVisibility) || (row.owner_email ? 'private' : 'public_verified'));
+    const omitPrivate = Boolean(options?.omitPrivate);
 
-    const res = await this.db.prepare(sql).all<any>();
-    return (res.results || []).map((row) => ({
-      id: row.id,
-      name: row.name,
-      nameEn: row.name_en || undefined,
-      title: row.title || undefined,
-      style: row.style || 'teacher',
-      qiraat: row.qiraat || 'Hafs an Asim',
-      bio: row.bio || undefined,
-      qualification: row.qualification || undefined,
-      avatarUrl: row.avatar_url || undefined,
-      isActive: Boolean(row.is_active),
-      isDefault: Boolean(row.is_default || row.id === 'default'),
-      recordingCount: Number(row.recording_count ?? 0),
-      createdAt: Number(row.created_at ?? 0),
-    }));
-  }
-
-  async getReciterById(id: string): Promise<Reciter | null> {
-    const row = await this.db
-      .prepare('SELECT * FROM reciters WHERE id = ? LIMIT 1')
-      .bind(id)
-      .first<any>();
-    if (!row) return null;
     return {
       id: row.id,
       name: row.name,
@@ -519,10 +584,186 @@ export class DbRepository {
       bio: row.bio || undefined,
       qualification: row.qualification || undefined,
       avatarUrl: row.avatar_url || undefined,
+      ownerEmail: omitPrivate ? undefined : row.owner_email || undefined,
+      visibility,
+      joinCode: omitPrivate ? undefined : row.join_code || undefined,
+      language: row.language || 'bn',
+      country: row.country || undefined,
+      gender: row.gender || undefined,
+      sampleAudioUrl: row.sample_audio_url || undefined,
       isActive: Boolean(row.is_active),
-      isDefault: Boolean(row.is_default || row.id === 'default'),
+      isDefault,
+      recordingCount: row.recording_count !== undefined ? Number(row.recording_count ?? 0) : undefined,
+      approvedLessonCount:
+        row.approved_lesson_count !== undefined ? Number(row.approved_lesson_count ?? 0) : undefined,
+      storageBytesUsed:
+        row.storage_bytes_used !== undefined ? Number(row.storage_bytes_used ?? 0) : undefined,
       createdAt: Number(row.created_at ?? 0),
+      updatedAt: row.updated_at ? Number(row.updated_at) : undefined,
     };
+  }
+
+  async generateUniqueJoinCode(): Promise<string> {
+    const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+    for (let attempt = 0; attempt < 15; attempt++) {
+      const bytes = new Uint8Array(4);
+      crypto.getRandomValues(bytes);
+      let suffix = '';
+      for (let i = 0; i < bytes.length; i++) {
+        suffix += alphabet[bytes[i] % alphabet.length];
+      }
+      const candidate = `USTAD-${suffix}`;
+      const existing = await this.db
+        .prepare('SELECT id FROM reciters WHERE UPPER(join_code) = ? LIMIT 1')
+        .bind(candidate)
+        .first<{ id: string }>();
+      if (!existing) return candidate;
+    }
+    return `USTAD-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
+  }
+
+  async listReciters(includeInactive: boolean = false): Promise<Reciter[]> {
+    const sql = includeInactive
+      ? `SELECT r.*, COUNT(DISTINCT a.id) AS recording_count,
+                COUNT(DISTINCT CASE WHEN p.status = 'approved' THEN p.id END) AS approved_lesson_count
+         FROM reciters r
+         LEFT JOIN audio_entries a ON a.reciter_id = r.id AND a.status = 'published'
+         LEFT JOIN reciter_lesson_publications p ON p.reciter_id = r.id
+         GROUP BY r.id
+         ORDER BY r.is_default DESC, r.created_at ASC`
+      : `SELECT r.*, COUNT(DISTINCT a.id) AS recording_count,
+                COUNT(DISTINCT CASE WHEN p.status = 'approved' THEN p.id END) AS approved_lesson_count
+         FROM reciters r
+         LEFT JOIN audio_entries a ON a.reciter_id = r.id AND a.status = 'published'
+         LEFT JOIN reciter_lesson_publications p ON p.reciter_id = r.id
+         WHERE r.is_active = 1
+         GROUP BY r.id
+         ORDER BY r.is_default DESC, r.created_at ASC`;
+
+    const res = await this.db.prepare(sql).all<any>();
+    return (res.results || []).map((row) => this.mapReciterRow(row));
+  }
+
+  async listPublicReciters(filters?: {
+    query?: string;
+    trackId?: string;
+    lessonId?: string;
+    language?: string;
+  }): Promise<Reciter[]> {
+    const res = await this.db
+      .prepare(
+        `SELECT r.*,
+                COUNT(DISTINCT CASE WHEN a.status = 'published' THEN a.id END) AS recording_count,
+                MIN(CASE WHEN a.status = 'published' THEN a.url END) AS fallback_sample_url
+         FROM reciters r
+         LEFT JOIN audio_entries a ON a.reciter_id = r.id
+         WHERE r.is_active = 1
+           AND (
+             r.is_default = 1
+             OR r.id = 'default'
+             OR r.visibility = 'public_verified'
+           )
+         GROUP BY r.id
+         ORDER BY r.is_default DESC, recording_count DESC, r.created_at ASC`
+      )
+      .all<any>();
+
+    const pubRes = await this.db
+      .prepare(
+        `SELECT reciter_id, track_id, lesson_id, item_count
+         FROM reciter_lesson_publications
+         WHERE status = 'approved'`
+      )
+      .all<any>();
+
+    const approvedByReciter = new Map<string, ReciterApprovedLesson[]>();
+    for (const p of pubRes.results || []) {
+      const list = approvedByReciter.get(p.reciter_id) || [];
+      list.push({
+        trackId: p.track_id,
+        lessonId: p.lesson_id,
+        itemCount: Number(p.item_count ?? 0),
+      });
+      approvedByReciter.set(p.reciter_id, list);
+    }
+
+    const q = (filters?.query || '').trim().toLowerCase();
+    const filterTrack = (filters?.trackId || '').trim();
+    const filterLesson = (filters?.lessonId || '').trim();
+    const filterLang = (filters?.language || '').trim().toLowerCase();
+
+    const mapped: Reciter[] = [];
+    for (const row of res.results || []) {
+      const reciter = this.mapReciterRow(row, { omitPrivate: true });
+      const approvedLessons = approvedByReciter.get(reciter.id) || [];
+      reciter.approvedLessons = approvedLessons;
+      reciter.approvedLessonCount = approvedLessons.length;
+      if (!reciter.sampleAudioUrl && row.fallback_sample_url) {
+        reciter.sampleAudioUrl = row.fallback_sample_url;
+      }
+
+      if (filterLang && (reciter.language || 'bn').toLowerCase() !== filterLang && !reciter.isDefault) {
+        continue;
+      }
+
+      if (filterLesson && !reciter.isDefault) {
+        const hasLesson = approvedLessons.some(
+          (l) => l.lessonId === filterLesson && (!filterTrack || l.trackId === filterTrack)
+        );
+        if (!hasLesson) continue;
+      } else if (filterTrack && !reciter.isDefault) {
+        const hasTrack = approvedLessons.some((l) => l.trackId === filterTrack);
+        if (!hasTrack) continue;
+      }
+
+      if (q) {
+        const hay = [
+          reciter.name,
+          reciter.nameEn || '',
+          reciter.title || '',
+          reciter.qualification || '',
+          reciter.country || '',
+          reciter.bio || '',
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) continue;
+      }
+
+      mapped.push(reciter);
+    }
+
+    return mapped;
+  }
+
+  async getReciterById(id: string): Promise<Reciter | null> {
+    const row = await this.db
+      .prepare('SELECT * FROM reciters WHERE id = ? LIMIT 1')
+      .bind(id)
+      .first<any>();
+    return row ? this.mapReciterRow(row) : null;
+  }
+
+  async getReciterByJoinCode(code: string): Promise<Reciter | null> {
+    const clean = code.trim().toUpperCase();
+    if (!clean) return null;
+    const row = await this.db
+      .prepare(
+        `SELECT r.*, COUNT(DISTINCT a.id) AS recording_count
+         FROM reciters r
+         LEFT JOIN audio_entries a ON a.reciter_id = r.id AND a.status = 'published'
+         WHERE UPPER(r.join_code) = ? AND r.is_active = 1 AND COALESCE(r.visibility, 'private') != 'suspended'
+         GROUP BY r.id
+         LIMIT 1`
+      )
+      .bind(clean)
+      .first<any>();
+    if (!row) return null;
+    const reciter = this.mapReciterRow(row);
+    // Strip ownerEmail for public join resolution while keeping joinCode + recordedLessons
+    reciter.ownerEmail = undefined;
+    reciter.recordedLessons = await this.getReciterRecordedLessons(reciter.id, true);
+    return reciter;
   }
 
   async upsertReciter(input: {
@@ -535,6 +776,13 @@ export class DbRepository {
     bio?: string;
     qualification?: string;
     avatarUrl?: string;
+    ownerEmail?: string;
+    ownerUid?: string;
+    visibility?: ReciterVisibility;
+    joinCode?: string;
+    language?: string;
+    country?: string;
+    gender?: string;
     isDefault?: boolean;
   }): Promise<Reciter> {
     const now = Date.now();
@@ -547,12 +795,23 @@ export class DbRepository {
       await this.db.prepare('UPDATE reciters SET is_default = 0').run();
     }
 
+    const existing = await this.getReciterById(id);
+    const joinCode =
+      input.joinCode ||
+      existing?.joinCode ||
+      (id === 'default' ? null : await this.generateUniqueJoinCode());
+    const visibility: ReciterVisibility =
+      input.isDefault || id === 'default'
+        ? 'public_verified'
+        : input.visibility || existing?.visibility || 'public_verified';
+
     await this.db
       .prepare(
         `INSERT INTO reciters (
            id, name, name_en, title, style, qiraat, bio, qualification, avatar_url,
-           is_active, is_default, created_at
-         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+           owner_email, owner_uid, visibility, join_code, language, country, gender,
+           is_active, is_default, created_at, updated_at
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET
            name = excluded.name,
            name_en = excluded.name_en,
@@ -562,8 +821,16 @@ export class DbRepository {
            bio = excluded.bio,
            qualification = excluded.qualification,
            avatar_url = excluded.avatar_url,
+           owner_email = COALESCE(excluded.owner_email, reciters.owner_email),
+           owner_uid = COALESCE(excluded.owner_uid, reciters.owner_uid),
+           visibility = excluded.visibility,
+           join_code = COALESCE(reciters.join_code, excluded.join_code),
+           language = COALESCE(excluded.language, reciters.language),
+           country = COALESCE(excluded.country, reciters.country),
+           gender = COALESCE(excluded.gender, reciters.gender),
            is_active = 1,
-           is_default = excluded.is_default`
+           is_default = excluded.is_default,
+           updated_at = excluded.updated_at`
       )
       .bind(
         id,
@@ -575,7 +842,15 @@ export class DbRepository {
         input.bio || null,
         input.qualification || null,
         input.avatarUrl || null,
+        input.ownerEmail || null,
+        input.ownerUid || null,
+        visibility,
+        joinCode,
+        input.language || 'bn',
+        input.country || null,
+        input.gender || null,
         input.isDefault ? 1 : 0,
+        existing?.createdAt || now,
         now
       )
       .run();
@@ -584,11 +859,670 @@ export class DbRepository {
     return saved!;
   }
 
+  async updateReciterProfile(
+    reciterId: string,
+    patch: {
+      name?: string;
+      nameEn?: string;
+      title?: string;
+      style?: string;
+      qiraat?: string;
+      bio?: string;
+      qualification?: string;
+      language?: string;
+      country?: string;
+      gender?: string;
+      avatarUrl?: string;
+    }
+  ): Promise<Reciter | null> {
+    const existing = await this.getReciterById(reciterId);
+    if (!existing) return null;
+    const now = Date.now();
+    const updatedName =
+      patch.name !== undefined ? patch.name.trim() || existing.name : existing.name;
+    const updatedNameEn =
+      patch.nameEn !== undefined
+        ? patch.nameEn.trim() || null
+        : patch.name !== undefined
+          ? updatedName
+          : existing.nameEn || null;
+
+    await this.db
+      .prepare(
+        `UPDATE reciters
+         SET name = ?, name_en = ?, title = ?, style = ?, qiraat = ?,
+             bio = ?, qualification = ?, language = ?, country = ?, gender = ?,
+             avatar_url = ?, updated_at = ?
+         WHERE id = ?`
+      )
+      .bind(
+        updatedName,
+        updatedNameEn,
+        patch.title !== undefined ? patch.title.trim() || null : existing.title || null,
+        patch.style !== undefined ? patch.style.trim() || existing.style : existing.style,
+        patch.qiraat !== undefined ? patch.qiraat.trim() || 'Hafs an Asim' : existing.qiraat || 'Hafs an Asim',
+        patch.bio !== undefined ? patch.bio.trim() || null : existing.bio || null,
+        patch.qualification !== undefined ? patch.qualification.trim() || null : existing.qualification || null,
+        patch.language !== undefined ? patch.language.trim() || 'bn' : existing.language || 'bn',
+        patch.country !== undefined ? patch.country.trim() || null : existing.country || null,
+        patch.gender !== undefined ? patch.gender.trim() || null : existing.gender || null,
+        patch.avatarUrl !== undefined ? patch.avatarUrl.trim() || null : existing.avatarUrl || null,
+        now,
+        reciterId
+      )
+      .run();
+
+    if (patch.name !== undefined && patch.name.trim().length > 0) {
+      await this.db
+        .prepare('UPDATE admins SET name = ?, updated_at = ? WHERE linked_reciter_id = ?')
+        .bind(updatedName, now, reciterId)
+        .run();
+    }
+
+    return this.getReciterById(reciterId);
+  }
+
+  deriveReadableNameFromEmail(email: string): string {
+    const localPart = email.trim().toLowerCase().split('@')[0] || '';
+    const cleaned = localPart.replace(/\d+$/g, '').replace(/[._+-]+/g, ' ').trim();
+    if (!cleaned) {
+      return localPart || 'Teacher';
+    }
+    return cleaned
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(' ');
+  }
+
+  async rotateReciterJoinCode(reciterId: string): Promise<string | null> {
+    const existing = await this.getReciterById(reciterId);
+    if (!existing || existing.isDefault) return null;
+    const nextCode = await this.generateUniqueJoinCode();
+    await this.db
+      .prepare('UPDATE reciters SET join_code = ?, updated_at = ? WHERE id = ?')
+      .bind(nextCode, Date.now(), reciterId)
+      .run();
+    return nextCode;
+  }
+
+  async findOrProvisionGoogleTeacher(input: {
+    email: string;
+    uid?: string;
+    name?: string;
+    avatarUrl?: string;
+  }): Promise<{ user: AdminUser; reciter: Reciter; isNewProfile: boolean }> {
+    const email = input.email.trim().toLowerCase();
+    const fallbackName = (input.name || '').trim() || this.deriveReadableNameFromEmail(email);
+    const existingAny = await this.db
+      .prepare('SELECT * FROM admins WHERE LOWER(email) = ? LIMIT 1')
+      .bind(email)
+      .first<any>();
+
+    if (existingAny) {
+      if (!existingAny.is_active) {
+        throw new Error('This teacher account has been deactivated by an administrator.');
+      }
+      const user = this.mapAdminRow(existingAny);
+      let reciter = user.linkedReciterId ? await this.getReciterById(user.linkedReciterId) : null;
+      let isNewProfile = false;
+      if (!reciter) {
+        const displayName = input.name?.trim() || user.name || fallbackName;
+        const joinCode = await this.generateUniqueJoinCode();
+        reciter = await this.upsertReciter({
+          id: `teacher_${crypto.randomUUID().replace(/-/g, '').slice(0, 10)}`,
+          name: displayName,
+          nameEn: displayName,
+          style: 'teacher',
+          avatarUrl: input.avatarUrl,
+          ownerEmail: email,
+          ownerUid: input.uid,
+          visibility: 'private',
+          joinCode,
+        });
+        await this.db
+          .prepare('UPDATE admins SET linked_reciter_id = ?, name = COALESCE(NULLIF(name, \'\'), ?), updated_at = ? WHERE id = ?')
+          .bind(reciter.id, displayName, Date.now(), user.id)
+          .run();
+        user.linkedReciterId = reciter.id;
+        if (!user.name) user.name = displayName;
+        isNewProfile = true;
+      } else {
+        if ((!user.name || !user.name.trim()) && input.name?.trim()) {
+          await this.db
+            .prepare('UPDATE admins SET name = ?, updated_at = ? WHERE id = ?')
+            .bind(input.name.trim(), Date.now(), user.id)
+            .run();
+          user.name = input.name.trim();
+        }
+        if (!reciter.joinCode && !reciter.isDefault) {
+          const nextCode = await this.rotateReciterJoinCode(reciter.id);
+          if (nextCode) reciter.joinCode = nextCode;
+        }
+      }
+      return { user, reciter, isNewProfile };
+    }
+
+    const displayName = fallbackName;
+    const joinCode = await this.generateUniqueJoinCode();
+    const reciterId = `teacher_${crypto.randomUUID().replace(/-/g, '').slice(0, 10)}`;
+    const reciter = await this.upsertReciter({
+      id: reciterId,
+      name: displayName,
+      nameEn: displayName,
+      style: 'teacher',
+      avatarUrl: input.avatarUrl,
+      ownerEmail: email,
+      ownerUid: input.uid,
+      visibility: 'private',
+      joinCode,
+      language: 'bn',
+    });
+
+    const user = await this.upsertAdminUser({
+      email,
+      name: displayName,
+      role: 'teacher',
+      linkedReciterId: reciter.id,
+    });
+
+    return { user, reciter, isNewProfile: true };
+  }
+
+  async getReciterStorageBytes(reciterId: string): Promise<number> {
+    const row = await this.db
+      .prepare('SELECT COALESCE(SUM(file_bytes), 0) AS total_bytes FROM audio_entries WHERE reciter_id = ?')
+      .bind(reciterId)
+      .first<{ total_bytes: number }>();
+    return Number(row?.total_bytes ?? 0);
+  }
+
+  async getReciterRecordedLessons(
+    reciterId: string,
+    onlyWithRecordings: boolean = false
+  ): Promise<ReciterRecordedLesson[]> {
+    const [countsRes, pubsRes] = await Promise.all([
+      this.db
+        .prepare(
+          `SELECT track_id, lesson_id, COUNT(*) AS item_count
+           FROM audio_entries
+           WHERE reciter_id = ? AND status = 'published' AND item_id != '__lesson_intro__'
+           GROUP BY track_id, lesson_id`
+        )
+        .bind(reciterId)
+        .all<any>(),
+      this.db
+        .prepare(
+          `SELECT track_id, lesson_id, status, review_notes
+           FROM reciter_lesson_publications
+           WHERE reciter_id = ?`
+        )
+        .bind(reciterId)
+        .all<any>(),
+    ]);
+
+    const countMap = new Map<string, number>();
+    for (const row of countsRes.results || []) {
+      countMap.set(`${row.track_id}:${row.lesson_id}`, Number(row.item_count ?? 0));
+    }
+
+    const pubMap = new Map<string, { status: LessonPublicationStatus; reviewNotes?: string }>();
+    for (const row of pubsRes.results || []) {
+      pubMap.set(`${row.track_id}:${row.lesson_id}`, {
+        status: (row.status || 'private') as LessonPublicationStatus,
+        reviewNotes: row.review_notes || undefined,
+      });
+    }
+
+    const list: ReciterRecordedLesson[] = [];
+    for (const [key, spec] of Object.entries(BUILTIN_LESSONS)) {
+      const itemCount = countMap.get(key) ?? 0;
+      const pub = pubMap.get(key);
+      if (onlyWithRecordings && itemCount === 0 && !pub) continue;
+      list.push({
+        trackId: spec.trackId,
+        lessonId: spec.lessonId,
+        itemCount,
+        requiredItemCount: spec.totalItems,
+        status: pub?.status ?? 'private',
+        reviewNotes: pub?.reviewNotes,
+      });
+    }
+    return list;
+  }
+
+  async getLessonPublishedItemIds(
+    reciterId: string,
+    trackId: string,
+    lessonId: string
+  ): Promise<string[]> {
+    const res = await this.db
+      .prepare(
+        `SELECT item_id FROM audio_entries
+         WHERE reciter_id = ? AND track_id = ? AND lesson_id = ?
+           AND status = 'published' AND item_id != '__lesson_intro__'`
+      )
+      .bind(reciterId, trackId, lessonId)
+      .all<{ item_id: string }>();
+    return (res.results || []).map((r) => r.item_id);
+  }
+
+  async isLessonApprovedForPublic(
+    reciterId: string,
+    trackId: string,
+    lessonId: string
+  ): Promise<boolean> {
+    if (reciterId === 'default') return true;
+    const row = await this.db
+      .prepare(
+        `SELECT status FROM reciter_lesson_publications
+         WHERE reciter_id = ? AND track_id = ? AND lesson_id = ?
+         LIMIT 1`
+      )
+      .bind(reciterId, trackId, lessonId)
+      .first<{ status: string }>();
+    return row?.status === 'approved';
+  }
+
+  async getApprovedLessonIdsForReciter(reciterId: string, trackId: string): Promise<string[]> {
+    const res = await this.db
+      .prepare(
+        `SELECT lesson_id FROM reciter_lesson_publications
+         WHERE reciter_id = ? AND track_id = ? AND status = 'approved'`
+      )
+      .bind(reciterId, trackId)
+      .all<{ lesson_id: string }>();
+    return (res.results || []).map((r) => r.lesson_id);
+  }
+
+  async submitLessonPublication(input: {
+    reciterId: string;
+    trackId: string;
+    lessonId: string;
+    itemCount: number;
+    requiredItemCount: number;
+  }): Promise<ReciterLessonPublication> {
+    const now = Date.now();
+    const id = `${input.reciterId}:${input.trackId}:${input.lessonId}`;
+    await this.db
+      .prepare(
+        `INSERT INTO reciter_lesson_publications (
+           id, reciter_id, track_id, lesson_id, status, item_count, required_item_count,
+           needs_recheck, submitted_at, review_notes, updated_at
+         ) VALUES (?, ?, ?, ?, 'pending_review', ?, ?, 0, ?, NULL, ?)
+         ON CONFLICT(id) DO UPDATE SET
+           status = 'pending_review',
+           item_count = excluded.item_count,
+           required_item_count = excluded.required_item_count,
+           needs_recheck = 0,
+           submitted_at = excluded.submitted_at,
+           review_notes = NULL,
+           updated_at = excluded.updated_at`
+      )
+      .bind(
+        id,
+        input.reciterId,
+        input.trackId,
+        input.lessonId,
+        input.itemCount,
+        input.requiredItemCount,
+        now,
+        now
+      )
+      .run();
+
+    await this.recomputeReciterVisibility(input.reciterId);
+
+    return {
+      id,
+      reciterId: input.reciterId,
+      trackId: input.trackId,
+      lessonId: input.lessonId,
+      status: 'pending_review',
+      itemCount: input.itemCount,
+      requiredItemCount: input.requiredItemCount,
+      needsRecheck: false,
+      submittedAt: now,
+      updatedAt: now,
+    };
+  }
+
+  async markPublicationNeedsRecheck(
+    reciterId: string,
+    trackId: string,
+    lessonId: string
+  ): Promise<void> {
+    const id = `${reciterId}:${trackId}:${lessonId}`;
+    await this.db
+      .prepare(
+        `UPDATE reciter_lesson_publications
+         SET needs_recheck = 1, updated_at = ?
+         WHERE id = ? AND status = 'approved'`
+      )
+      .bind(Date.now(), id)
+      .run();
+  }
+
+  async handleTeacherAudioDeleted(
+    reciterId: string,
+    trackId: string,
+    lessonId: string,
+    requiredItemCount: number
+  ): Promise<void> {
+    const id = `${reciterId}:${trackId}:${lessonId}`;
+    const remainingIds = await this.getLessonPublishedItemIds(reciterId, trackId, lessonId);
+    if (remainingIds.length < requiredItemCount) {
+      await this.db
+        .prepare(
+          `UPDATE reciter_lesson_publications
+           SET item_count = ?, status = CASE WHEN status IN ('approved', 'pending_review') THEN 'private' ELSE status END,
+               needs_recheck = 0, updated_at = ?
+           WHERE id = ?`
+        )
+        .bind(remainingIds.length, Date.now(), id)
+        .run();
+      await this.recomputeReciterVisibility(reciterId);
+    }
+  }
+
+  async recomputeReciterVisibility(reciterId: string): Promise<ReciterVisibility> {
+    const reciter = await this.getReciterById(reciterId);
+    if (!reciter) return 'private';
+    if (reciter.isDefault) return 'public_verified';
+    if (reciter.visibility === 'suspended') return 'suspended';
+
+    const counts = await this.db
+      .prepare(
+        `SELECT
+           SUM(CASE WHEN status = 'approved' THEN 1 ELSE 0 END) AS approved_count,
+           SUM(CASE WHEN status = 'pending_review' THEN 1 ELSE 0 END) AS pending_count
+         FROM reciter_lesson_publications
+         WHERE reciter_id = ?`
+      )
+      .bind(reciterId)
+      .first<{ approved_count: number | null; pending_count: number | null }>();
+
+    const nextVisibility: ReciterVisibility =
+      (counts?.approved_count ?? 0) > 0
+        ? 'public_verified'
+        : (counts?.pending_count ?? 0) > 0
+        ? 'pending_public'
+        : 'private';
+
+    await this.db
+      .prepare('UPDATE reciters SET visibility = ?, updated_at = ? WHERE id = ?')
+      .bind(nextVisibility, Date.now(), reciterId)
+      .run();
+
+    return nextVisibility;
+  }
+
+  async listPendingLessonPublications(): Promise<ReciterLessonPublication[]> {
+    const res = await this.db
+      .prepare(
+        `SELECT p.*, r.name AS reciter_name, r.title AS reciter_title,
+                r.qualification AS reciter_qualification, r.language AS reciter_language,
+                r.country AS reciter_country, r.bio AS reciter_bio
+         FROM reciter_lesson_publications p
+         JOIN reciters r ON r.id = p.reciter_id
+         WHERE p.status = 'pending_review' OR p.needs_recheck = 1
+         ORDER BY p.submitted_at DESC, p.updated_at DESC
+         LIMIT 50`
+      )
+      .all<any>();
+
+    const results: ReciterLessonPublication[] = [];
+    for (const row of res.results || []) {
+      const clipsRes = await this.db
+        .prepare(
+          `SELECT item_id, url, duration_ms
+           FROM audio_entries
+           WHERE reciter_id = ? AND track_id = ? AND lesson_id = ?
+             AND status = 'published' AND item_id != '__lesson_intro__'
+           ORDER BY updated_at DESC
+           LIMIT 6`
+        )
+        .bind(row.reciter_id, row.track_id, row.lesson_id)
+        .all<any>();
+
+      results.push({
+        id: row.id,
+        reciterId: row.reciter_id,
+        reciterName: row.reciter_name || undefined,
+        reciterTitle: row.reciter_title || undefined,
+        reciterQualification: row.reciter_qualification || undefined,
+        reciterLanguage: row.reciter_language || undefined,
+        reciterCountry: row.reciter_country || undefined,
+        reciterBio: row.reciter_bio || undefined,
+        trackId: row.track_id,
+        lessonId: row.lesson_id,
+        status: row.status as LessonPublicationStatus,
+        itemCount: Number(row.item_count ?? 0),
+        requiredItemCount: Number(row.required_item_count ?? 0),
+        needsRecheck: Boolean(row.needs_recheck),
+        submittedAt: row.submitted_at ? Number(row.submitted_at) : undefined,
+        reviewedBy: row.reviewed_by || undefined,
+        reviewedAt: row.reviewed_at ? Number(row.reviewed_at) : undefined,
+        reviewNotes: row.review_notes || undefined,
+        updatedAt: Number(row.updated_at ?? 0),
+        sampleClips: (clipsRes.results || []).map((c) => ({
+          itemId: c.item_id,
+          url: c.url,
+          durationMs: Number(c.duration_ms ?? 0),
+        })),
+      });
+    }
+    return results;
+  }
+
+  async reviewLessonPublication(input: {
+    reciterId: string;
+    trackId: string;
+    lessonId: string;
+    decision: 'approved' | 'rejected' | 'suspended';
+    reviewedBy: string;
+    reviewNotes?: string;
+  }): Promise<ReciterLessonPublication | null> {
+    const id = `${input.reciterId}:${input.trackId}:${input.lessonId}`;
+    const now = Date.now();
+    const res = await this.db
+      .prepare(
+        `UPDATE reciter_lesson_publications
+         SET status = ?, needs_recheck = 0, reviewed_by = ?, reviewed_at = ?, review_notes = ?, updated_at = ?
+         WHERE id = ?`
+      )
+      .bind(
+        input.decision,
+        input.reviewedBy,
+        now,
+        input.reviewNotes || null,
+        now,
+        id
+      )
+      .run();
+
+    if ((res.meta?.changes ?? 0) === 0) return null;
+
+    if (input.decision === 'approved') {
+      // Ensure sample_audio_url is populated for directory voice preview
+      const reciter = await this.getReciterById(input.reciterId);
+      if (reciter && !reciter.sampleAudioUrl) {
+        const sample = await this.db
+          .prepare(
+            `SELECT url FROM audio_entries
+             WHERE reciter_id = ? AND track_id = ? AND lesson_id = ? AND status = 'published'
+             ORDER BY item_id ASC LIMIT 1`
+          )
+          .bind(input.reciterId, input.trackId, input.lessonId)
+          .first<{ url: string }>();
+        if (sample?.url) {
+          await this.db
+            .prepare('UPDATE reciters SET sample_audio_url = ? WHERE id = ?')
+            .bind(sample.url, input.reciterId)
+            .run();
+        }
+      }
+    }
+
+    await this.recomputeReciterVisibility(input.reciterId);
+
+    const row = await this.db
+      .prepare('SELECT * FROM reciter_lesson_publications WHERE id = ? LIMIT 1')
+      .bind(id)
+      .first<any>();
+    if (!row) return null;
+
+    return {
+      id: row.id,
+      reciterId: row.reciter_id,
+      trackId: row.track_id,
+      lessonId: row.lesson_id,
+      status: row.status as LessonPublicationStatus,
+      itemCount: Number(row.item_count ?? 0),
+      requiredItemCount: Number(row.required_item_count ?? 0),
+      needsRecheck: Boolean(row.needs_recheck),
+      submittedAt: row.submitted_at ? Number(row.submitted_at) : undefined,
+      reviewedBy: row.reviewed_by || undefined,
+      reviewedAt: row.reviewed_at ? Number(row.reviewed_at) : undefined,
+      reviewNotes: row.review_notes || undefined,
+      updatedAt: Number(row.updated_at ?? 0),
+    };
+  }
+
+  async suspendReciter(reciterId: string, reviewedBy: string, reason?: string): Promise<boolean> {
+    if (reciterId === 'default') return false;
+    const now = Date.now();
+    const res = await this.db
+      .prepare(`UPDATE reciters SET visibility = 'suspended', updated_at = ? WHERE id = ?`)
+      .bind(now, reciterId)
+      .run();
+    await this.db
+      .prepare(
+        `UPDATE reciter_lesson_publications
+         SET status = 'suspended', reviewed_by = ?, reviewed_at = ?, review_notes = COALESCE(?, review_notes), updated_at = ?
+         WHERE reciter_id = ? AND status IN ('approved', 'pending_review')`
+      )
+      .bind(reviewedBy, now, reason || null, now, reciterId)
+      .run();
+    return Boolean((res.meta?.changes ?? 0) > 0);
+  }
+
+  async createContentReport(input: {
+    reciterId: string;
+    trackId?: string;
+    lessonId?: string;
+    itemId?: string;
+    reason: string;
+    details?: string;
+    reporterHint?: string;
+  }): Promise<ContentReport> {
+    const now = Date.now();
+    const id = `rep_${now}_${crypto.randomUUID().slice(0, 6)}`;
+    await this.db
+      .prepare(
+        `INSERT INTO content_reports (
+           id, reciter_id, track_id, lesson_id, item_id, reason, details, reporter_hint, status, created_at, updated_at
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'open', ?, ?)`
+      )
+      .bind(
+        id,
+        input.reciterId,
+        input.trackId || null,
+        input.lessonId || null,
+        input.itemId || null,
+        input.reason.trim(),
+        input.details?.trim() || null,
+        input.reporterHint || null,
+        now,
+        now
+      )
+      .run();
+
+    return {
+      id,
+      reciterId: input.reciterId,
+      trackId: input.trackId,
+      lessonId: input.lessonId,
+      itemId: input.itemId,
+      reason: input.reason.trim(),
+      details: input.details?.trim(),
+      reporterHint: input.reporterHint,
+      status: 'open',
+      createdAt: now,
+      updatedAt: now,
+    };
+  }
+
+  async listContentReports(statusFilter?: string): Promise<ContentReport[]> {
+    const sql = statusFilter
+      ? `SELECT cr.*, r.name AS reciter_name
+         FROM content_reports cr
+         LEFT JOIN reciters r ON r.id = cr.reciter_id
+         WHERE cr.status = ?
+         ORDER BY cr.created_at DESC LIMIT 100`
+      : `SELECT cr.*, r.name AS reciter_name
+         FROM content_reports cr
+         LEFT JOIN reciters r ON r.id = cr.reciter_id
+         ORDER BY CASE WHEN cr.status = 'open' THEN 0 ELSE 1 END, cr.created_at DESC LIMIT 100`;
+    const res = statusFilter
+      ? await this.db.prepare(sql).bind(statusFilter).all<any>()
+      : await this.db.prepare(sql).all<any>();
+
+    return (res.results || []).map((row) => ({
+      id: row.id,
+      reciterId: row.reciter_id,
+      reciterName: row.reciter_name || undefined,
+      trackId: row.track_id || undefined,
+      lessonId: row.lesson_id || undefined,
+      itemId: row.item_id || undefined,
+      reason: row.reason,
+      details: row.details || undefined,
+      reporterHint: row.reporter_hint || undefined,
+      status: (row.status || 'open') as 'open' | 'dismissed' | 'action_taken',
+      reviewedBy: row.reviewed_by || undefined,
+      createdAt: Number(row.created_at),
+      updatedAt: Number(row.updated_at),
+    }));
+  }
+
+  async resolveContentReport(
+    reportId: string,
+    status: 'dismissed' | 'action_taken',
+    reviewedBy: string
+  ): Promise<ContentReport | null> {
+    const now = Date.now();
+    const res = await this.db
+      .prepare(
+        `UPDATE content_reports SET status = ?, reviewed_by = ?, updated_at = ? WHERE id = ?`
+      )
+      .bind(status, reviewedBy, now, reportId)
+      .run();
+    if ((res.meta?.changes ?? 0) === 0) return null;
+    const row = await this.db
+      .prepare('SELECT * FROM content_reports WHERE id = ? LIMIT 1')
+      .bind(reportId)
+      .first<any>();
+    if (!row) return null;
+    return {
+      id: row.id,
+      reciterId: row.reciter_id,
+      trackId: row.track_id || undefined,
+      lessonId: row.lesson_id || undefined,
+      itemId: row.item_id || undefined,
+      reason: row.reason,
+      details: row.details || undefined,
+      status: row.status,
+      reviewedBy: row.reviewed_by || undefined,
+      createdAt: Number(row.created_at),
+      updatedAt: Number(row.updated_at),
+    };
+  }
+
   async deactivateReciter(id: string): Promise<boolean> {
     if (id === 'default') return false;
     const res = await this.db
-      .prepare('UPDATE reciters SET is_active = 0 WHERE id = ?')
-      .bind(id)
+      .prepare('UPDATE reciters SET is_active = 0, updated_at = ? WHERE id = ?')
+      .bind(Date.now(), id)
       .run();
     return Boolean((res.meta?.changes ?? 0) > 0);
   }

@@ -1,6 +1,7 @@
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:material_ui/material_ui.dart";
 import "package:gap/gap.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 
@@ -25,16 +26,16 @@ class QaidaPlaybackBar extends StatelessWidget {
     required this.onStartQuizTap,
   });
 
-  String _formatSpeed(double s) {
-    if (s == 0.75) return "০.৭৫x";
-    if (s == 1.0) return "১.০x";
-    if (s == 1.25) return "১.২৫x";
-    return "${BanglaNumeralHelper.toBanglaDigits(s)}x";
+  String _formatSpeed(AppStrings l10n, double s) {
+    if (s == 0.75) return "${l10n.digits('0.75')}x";
+    if (s == 1.0) return "${l10n.digits('1.0')}x";
+    if (s == 1.25) return "${l10n.digits('1.25')}x";
+    return "${l10n.digits(s)}x";
   }
 
-  String _formatRepeat(int count) {
+  String _formatRepeat(AppStrings l10n, int count) {
     if (count == -1) return "∞";
-    return "${BanglaNumeralHelper.toBanglaDigits(count)}x";
+    return "${l10n.digits(count)}x";
   }
 
   void _cycleSpeed() {
@@ -62,6 +63,7 @@ class QaidaPlaybackBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
@@ -99,7 +101,7 @@ class QaidaPlaybackBar extends StatelessWidget {
                 label: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
-                    isSequencePlaying ? "থামান" : "ধারাবাহিক",
+                    isSequencePlaying ? l10n.pause : l10n.continuousPlay,
                     maxLines: 1,
                     style: const TextStyle(
                       fontWeight: FontWeight.w700,
@@ -111,15 +113,15 @@ class QaidaPlaybackBar extends StatelessWidget {
             ),
             const Gap(8),
             _DockPillButton(
-              label: _formatSpeed(speed),
-              tooltip: "গতি পরিবর্তন",
+              label: _formatSpeed(l10n, speed),
+              tooltip: l10n.changeSpeed,
               onTap: _cycleSpeed,
             ),
             const Gap(6),
             _DockPillButton(
               icon: FluentIcons.arrow_repeat_all_20_regular,
-              label: _formatRepeat(repeatCount),
-              tooltip: "পুনরাবৃত্তি",
+              label: _formatRepeat(l10n, repeatCount),
+              tooltip: l10n.repeatTooltip,
               onTap: _cycleRepeat,
             ),
             const Spacer(),
@@ -138,9 +140,10 @@ class QaidaPlaybackBar extends StatelessWidget {
                 ),
               ),
               icon: const Icon(FluentIcons.quiz_new_20_regular, size: 17),
-              label: const Text(
-                "কুইজ",
-                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5),
+              label: Text(
+                l10n.quiz,
+                style:
+                    const TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5),
               ),
             ),
           ],

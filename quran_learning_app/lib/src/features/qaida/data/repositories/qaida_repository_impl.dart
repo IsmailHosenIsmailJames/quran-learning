@@ -218,14 +218,18 @@ class QaidaRepositoryImpl implements IQaidaRepository {
 
   @override
   Future<bool> isLessonFullyDownloaded({
+    String reciterId = "default",
     required String lessonId,
     required List<String> itemIds,
     Map<String, int>? versions,
+    Map<String, String>? itemReciterIds,
   }) {
     return _audioCacheDs.isLessonFullyCached(
+      reciterId: reciterId,
       lessonId: lessonId,
       itemIds: itemIds,
       versions: versions,
+      itemReciterIds: itemReciterIds,
     );
   }
 
@@ -263,6 +267,7 @@ class QaidaRepositoryImpl implements IQaidaRepository {
         try {
           await _audioCacheDs.downloadAndCacheAudio(
             url: audioEntry.url,
+            reciterId: audioEntry.reciterId,
             trackId: trackId,
             lessonId: lessonId,
             itemId: itemId,

@@ -2,6 +2,8 @@ import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:material_ui/material_ui.dart";
 import "package:gap/gap.dart";
 import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_curriculum_local_ds.dart";
@@ -83,15 +85,16 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
 
   Future<void> _addManualSabakNote() async {
     if (_trackLessons.isEmpty) return;
+    final l10n = context.l10n;
     QaidaLesson selectedLesson = _currentLesson ?? _trackLessons.first;
     int rating = 5;
-    final notesCtrl = TextEditingController();
+    String notes = "";
 
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setS) => AlertDialog(
-          title: const Text("নতুন সবক নোট"),
+          title: Text(l10n.newSabakNoteTitle),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -99,13 +102,16 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                 DropdownButtonFormField<String>(
                   initialValue: selectedLesson.lessonId,
                   isExpanded: true,
-                  decoration: const InputDecoration(labelText: "পাঠ নির্বাচন"),
+                  decoration: InputDecoration(labelText: l10n.chooseLessonField),
                   items: _trackLessons
                       .map(
                         (l) => DropdownMenuItem<String>(
                           value: l.lessonId,
                           child: Text(
-                            "পাঠ ${BanglaNumeralHelper.toBanglaDigits(l.order)}: ${l.titleBn}",
+                            l10n.lessonOptionLabel(
+                              l.order,
+                              l.localizedTitle(l10n),
+                            ),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -138,11 +144,11 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                   ),
                 ),
                 const Gap(8),
-                TextField(
-                  controller: notesCtrl,
+                TextFormField(
                   maxLines: 3,
-                  decoration: const InputDecoration(
-                    labelText: "উস্তাদের মন্তব্য",
+                  onChanged: (v) => notes = v,
+                  decoration: InputDecoration(
+                    labelText: l10n.teacherCommentLabel,
                   ),
                 ),
               ],
@@ -151,11 +157,11 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text("বাতিল"),
+              child: Text(l10n.cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.of(ctx).pop(true),
-              child: const Text("সংরক্ষণ"),
+              child: Text(l10n.saveShort),
             ),
           ],
         ),
@@ -169,19 +175,20 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
           studentId: _student.id,
           lessonId: selectedLesson.lessonId,
           lessonTitleBn: selectedLesson.titleBn,
+          lessonTitleEn: selectedLesson.titleEn,
           rating: rating,
-          notes: notesCtrl.text.trim(),
+          notes: notes.trim(),
           createdAt: DateTime.now().millisecondsSinceEpoch,
         ),
       );
       _reload();
     }
-    notesCtrl.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final lesson = _currentLesson;
 
     return Scaffold(
@@ -193,17 +200,17 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
               final confirm = await showDialog<bool>(
                 context: context,
                 builder: (ctx) => AlertDialog(
-                  title: const Text("শিক্ষার্থী মুছতে চান?"),
-                  content: Text("${_student.name} এবং সব সবক নোট মুছে যাবে।"),
+                  title: Text(l10n.deleteStudentTitle),
+                  content: Text(l10n.deleteStudentConfirm(_student.name)),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.of(ctx).pop(false),
-                      child: const Text("বাতিল"),
+                      child: Text(l10n.cancel),
                     ),
                     FilledButton(
                       onPressed: () => Navigator.of(ctx).pop(true),
                       style: FilledButton.styleFrom(backgroundColor: p.danger),
-                      child: const Text("মুছে ফেলুন"),
+                      child: Text(l10n.deleteBtn),
                     ),
                   ],
                 ),
@@ -231,8 +238,8 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                     children: [
                       Text(
                         _student.trackId == "nadiatul"
-                            ? "নাদিয়াতুল কায়দা"
-                            : "নূরানী কায়দা",
+                            ? l10n.trackNadiatul
+                            : l10n.trackNoorani,
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -242,8 +249,11 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                       const Gap(4),
                       Text(
                         lesson != null
-                            ? "বর্তমান পাঠ: পাঠ ${BanglaNumeralHelper.toBanglaDigits(lesson.order)} — ${lesson.titleBn}"
-                            : "পাঠ নির্বাচন করুন",
+                            ? l10n.currentLessonLabel(
+                                lesson.order,
+                                lesson.localizedTitle(l10n),
+                              )
+                            : l10n.selectLesson,
                         style: TextStyle(
                           fontSize: 15.5,
                           fontWeight: FontWeight.w800,
@@ -254,14 +264,14 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                       Row(
                         children: [
                           TajweedRulePill(
-                            label:
-                                "পারদর্শী: ${BanglaNumeralHelper.toBanglaDigits(_student.masteredItemIds.length)}",
+                            label: l10n
+                                .masteredColon(_student.masteredItemIds.length),
                             color: p.success,
                           ),
                           const Gap(8),
                           TajweedRulePill(
-                            label:
-                                "পুনরাবৃত্তি: ${BanglaNumeralHelper.toBanglaDigits(_student.revisionItemIds.length)}",
+                            label: l10n
+                                .revisionColon(_student.revisionItemIds.length),
                             color: p.warning,
                           ),
                         ],
@@ -288,7 +298,7 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                                   FluentIcons.book_open_20_filled,
                                   size: 18,
                                 ),
-                                label: const Text("সবক শুরু করুন"),
+                                label: Text(l10n.startLesson),
                               ),
                             ),
                             const Gap(8),
@@ -317,7 +327,7 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                                 FluentIcons.whiteboard_20_regular,
                                 size: 18,
                               ),
-                              label: const Text("বোর্ড"),
+                              label: Text(l10n.boardBtn),
                             ),
                           ],
                         ),
@@ -327,13 +337,12 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                 ),
                 const Gap(20),
                 SectionHeader(
-                  title:
-                      "সবক ইতিহাস (${BanglaNumeralHelper.toBanglaDigits(_logs.length)})",
+                  title: l10n.sabakHistory(_logs.length),
                   padding: EdgeInsets.zero,
                   trailing: TextButton.icon(
                     onPressed: _addManualSabakNote,
                     icon: const Icon(FluentIcons.add_16_regular, size: 16),
-                    label: const Text("নতুন নোট"),
+                    label: Text(l10n.newNote),
                   ),
                 ),
                 const Gap(10),
@@ -341,7 +350,7 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                   MushafCard(
                     backgroundColor: p.recessed.withValues(alpha: 0.45),
                     child: Text(
-                      "এখনো কোনো সবক নোট সংরক্ষণ করা হয়নি।",
+                      l10n.noSabakNotes,
                       style: TextStyle(color: p.mutedInk),
                     ),
                   )
@@ -350,7 +359,13 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                     final dt =
                         DateTime.fromMillisecondsSinceEpoch(log.createdAt);
                     final dateStr =
-                        "${BanglaNumeralHelper.toBanglaDigits(dt.day)}/${BanglaNumeralHelper.toBanglaDigits(dt.month)}/${BanglaNumeralHelper.toBanglaDigits(dt.year)}";
+                        "${l10n.digits(dt.day)}/${l10n.digits(dt.month)}/${l10n.digits(dt.year)}";
+                    final matchedLesson = _trackLessons
+                        .where((l) => l.lessonId == log.lessonId)
+                        .firstOrNull;
+                    final titleText = matchedLesson != null
+                        ? matchedLesson.localizedTitle(l10n)
+                        : log.localizedLessonTitle(l10n);
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: MushafCard(
@@ -362,7 +377,7 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    log.lessonTitleBn,
+                                    titleText,
                                     style: TextStyle(
                                       fontWeight: FontWeight.w700,
                                       fontSize: 14,

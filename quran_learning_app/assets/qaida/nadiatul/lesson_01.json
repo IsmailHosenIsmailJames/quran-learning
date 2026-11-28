@@ -20,6 +20,7 @@
       "tajweedTag": "none",
       "displayOrder": 1,
       "hintBn": "আলিফ — মুখের খালি জায়গা থেকে স্বাভাবিক বাতাসে উচ্চারিত হয়",
+      "hintEn": "Alif — pronounced from the empty space of the mouth with natural breath",
       "makhraj": {
         "zoneKey": "jauf",
         "titleBn": "মুখের খালি জায়গা (জাওফ)",
@@ -43,6 +44,7 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 2,
       "hintBn": "বা — নিচে ১ নুকতা, দুই ঠোঁটের ভিজা অংশ মিলিয়ে",
+      "hintEn": "Baa — 1 dot below, articulated by pressing the moist part of both lips together",
       "makhraj": {
         "zoneKey": "shafatan",
         "titleBn": "দুই ঠোঁট (আশ-শাফাতান)",
@@ -66,6 +68,7 @@
       "tajweedTag": "none",
       "displayOrder": 3,
       "hintBn": "তা — উপরে ২ নুকতা, জিহ্বার আগা উপরের দাঁতের গোড়ায়",
+      "hintEn": "Taa — 2 dots above, tip of the tongue against the roots of the upper front teeth",
       "makhraj": {
         "zoneKey": "lisan_tip",
         "titleBn": "জিহ্বার আগা (তারফুল লিসান)",
@@ -89,6 +92,7 @@
       "tajweedTag": "none",
       "displayOrder": 4,
       "hintBn": "ছা — উপরে ৩ নুকতা, নরম সুরে দাঁতের আগায়",
+      "hintEn": "Thaa — 3 dots above, softly placing the tip of the tongue at the edge of the upper front teeth",
       "makhraj": {
         "zoneKey": "lisan_tip",
         "titleBn": "জিহ্বার আগা (তারফুল লিসান)",
@@ -112,6 +116,7 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 5,
       "hintBn": "জীম — পেটে ১ নুকতা, জিহ্বার মধ্যভাগ তালুতে",
+      "hintEn": "Jeem — 1 dot inside, middle of the tongue touching the upper palate",
       "makhraj": {
         "zoneKey": "lisan_mid",
         "titleBn": "জিহ্বার মধ্যভাগ (ওয়াসাতুল লিসান)",
@@ -135,6 +140,7 @@
       "tajweedTag": "none",
       "displayOrder": 6,
       "hintBn": "হা — নুকতাহীন, হলকের মধ্যভাগ থেকে পরিষ্কার বাতাসসহ",
+      "hintEn": "Haa — no dots, pronounced from the middle of the throat with clear breath",
       "makhraj": {
         "zoneKey": "halq_mid",
         "titleBn": "হলকের মধ্যভাগ (ওয়াসাতুল হলক)",
@@ -158,6 +164,7 @@
       "tajweedTag": "istila",
       "displayOrder": 7,
       "hintBn": "খ — উপরে ১ নুকতা, হলকের শেষ থেকে মোটা উচ্চারণ",
+      "hintEn": "Khaa — 1 dot above, heavy sound from the upper throat",
       "makhraj": {
         "zoneKey": "halq_top",
         "titleBn": "হলকের শেষ (মুখের দিক · আদনাল হলক)",
@@ -181,6 +188,7 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 8,
       "hintBn": "দাল — নুকতাহীন, জিহ্বার আগা উপরের দাঁতের গোড়ায়",
+      "hintEn": "Daal — no dots, tip of the tongue against the roots of the upper front teeth",
       "makhraj": {
         "zoneKey": "lisan_tip",
         "titleBn": "জিহ্বার আগা (তারফুল লিসান)",
@@ -204,6 +212,7 @@
       "tajweedTag": "none",
       "displayOrder": 9,
       "hintBn": "যাল — উপরে ১ নুকতা, জিহ্বার আগা দাঁতের আগায় নরম সুরে",
+      "hintEn": "Dhaal — 1 dot above, softly placing the tip of the tongue at the edge of the upper front teeth",
       "makhraj": {
         "zoneKey": "lisan_tip",
         "titleBn": "জিহ্বার আগা (তারফুল লিসান)",
@@ -227,6 +236,7 @@
       "tajweedTag": "none",
       "displayOrder": 10,
       "hintBn": "র — নুকতাহীন, জিহ্বার আগার পিঠ তালুতে লাগিয়ে",
+      "hintEn": "Raa — no dots, back of the tongue tip touching the upper gum ridge",
       "makhraj": {
         "zoneKey": "lisan_tip",
         "titleBn": "জিহ্বার আগার পিঠ",
@@ -250,6 +260,7 @@
       "tajweedTag": "none",
       "displayOrder": 11,
       "hintBn": "যা — উপরে ১ নুকতা, নিচের দাঁতের পেটে তীক্ষ্ণ শিসসহ",
+      "hintEn": "Zaa — 1 dot above, sharp whistling sound from the inner surface of the lower front teeth",
       "makhraj": {
         "zoneKey": "lisan_tip",
         "titleBn": "জিহ্বার আগা ও নিচের দাঁত",
@@ -273,6 +284,7 @@
       "tajweedTag": "none",
       "displayOrder": 12,
       "hintBn": "সীন — ৩ দাঁত, নুকতাহীন, পাতলা শিস ধ্বনি",
+      "hintEn": "Seen — 3 teeth, no dots, light whistling sound",
       "makhraj": {
         "zoneKey": "lisan_tip",
         "titleBn": "জিহ্বার আগা ও নিচের দাঁত",
@@ -296,6 +308,7 @@
       "tajweedTag": "none",
       "displayOrder": 13,
       "hintBn": "শীন — উপরে ৩ নুকতা, জিহ্বার মধ্যভাগ থেকে বাতাস ছড়িয়ে",
+      "hintEn": "Sheen — 3 dots above, spreading air from the middle of the tongue",
       "makhraj": {
         "zoneKey": "lisan_mid",
         "titleBn": "জিহ্বার মধ্যভাগ (ওয়াসাতুল লিসান)",
@@ -319,6 +332,7 @@
       "tajweedTag": "istila",
       "displayOrder": 14,
       "hintBn": "ছোয়াদ — নুকতাহীন মোটা হরফ, পুরু শিস ধ্বনিসহ",
+      "hintEn": "Saad — no dots, heavy letter with a thick whistling sound",
       "makhraj": {
         "zoneKey": "lisan_tip",
         "titleBn": "জিহ্বার আগা ও নিচের দাঁত (মোটা)",
@@ -342,6 +356,7 @@
       "tajweedTag": "istila",
       "displayOrder": 15,
       "hintBn": "দ্বোয়াদ — উপরে ১ নুকতা, জিহ্বার গোড়ার কিনারা মাড়ির দাঁতে",
+      "hintEn": "Daad — 1 dot above, side edge of the tongue pressing against the upper molars",
       "makhraj": {
         "zoneKey": "lisan_side",
         "titleBn": "জিহ্বার কিনারা ও মাড়ির দাঁত",
@@ -365,6 +380,7 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 16,
       "hintBn": "ত্বোয়া — নুকতাহীন মোটা হরফ ও ক্বলক্বলাহ",
+      "hintEn": "Twaa — no dots, heavy letter with Qalqalah",
       "makhraj": {
         "zoneKey": "lisan_tip",
         "titleBn": "জিহ্বার আগা ও ওপরের দাঁতের গোড়া",
@@ -388,6 +404,7 @@
       "tajweedTag": "istila",
       "displayOrder": 17,
       "hintBn": "যোয়া — উপরে ১ নুকতা, দাঁতের আগায় মোটা উচ্চারণ",
+      "hintEn": "Zwaa — 1 dot above, heavy pronunciation at the edge of the upper front teeth",
       "makhraj": {
         "zoneKey": "lisan_tip",
         "titleBn": "জিহ্বার আগা ও ওপরের দাঁতের আগা (মোটা)",
@@ -411,6 +428,7 @@
       "tajweedTag": "none",
       "displayOrder": 18,
       "hintBn": "আইন — নুকতাহীন, হলকের মধ্যখান চেপে গভীর স্বরে",
+      "hintEn": "Ayn — no dots, deep sound by constricting the middle of the throat",
       "makhraj": {
         "zoneKey": "halq_mid",
         "titleBn": "হলকের মধ্যভাগ (ওয়াসাতুল হলক)",
@@ -434,6 +452,7 @@
       "tajweedTag": "istila",
       "displayOrder": 19,
       "hintBn": "গাইন — উপরে ১ নুকতা, হলকের শেষ থেকে মোটা করে",
+      "hintEn": "Ghayn — 1 dot above, heavy sound from the upper throat",
       "makhraj": {
         "zoneKey": "halq_top",
         "titleBn": "হলকের শেষ (মুখের দিক · আদনাল হলক)",
@@ -457,6 +476,7 @@
       "tajweedTag": "none",
       "displayOrder": 20,
       "hintBn": "ফা — উপরে ১ নুকতা, নিচের ঠোঁটের পেট উপরের দাঁতের আগায়",
+      "hintEn": "Faa — 1 dot above, inner lower lip touching the edge of the upper front teeth",
       "makhraj": {
         "zoneKey": "shafatan",
         "titleBn": "নিচের ঠোঁট ও ওপরের দাঁত",
@@ -480,6 +500,7 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 21,
       "hintBn": "ক্বফ — উপরে ২ নুকতা, নরম তালু থেকে মোটা হরফ ও ক্বলক্বলাহ",
+      "hintEn": "Qaaf — 2 dots above, heavy letter from the soft palate with Qalqalah",
       "makhraj": {
         "zoneKey": "lisan_back",
         "titleBn": "জিহ্বার গোড়া ও নরম তালু",
@@ -503,6 +524,7 @@
       "tajweedTag": "none",
       "displayOrder": 22,
       "hintBn": "কাফ — শক্ত তালু থেকে পাতলা আওয়াজে",
+      "hintEn": "Kaaf — light sound from the hard palate",
       "makhraj": {
         "zoneKey": "lisan_back",
         "titleBn": "জিহ্বার গোড়া ও শক্ত তালু",
@@ -526,6 +548,7 @@
       "tajweedTag": "none",
       "displayOrder": 23,
       "hintBn": "লাম — জিহ্বার আগার কিনারা সামনের উপরের দাঁতের মাড়িতে",
+      "hintEn": "Laam — edge of the tongue tip against the gums of the upper front teeth",
       "makhraj": {
         "zoneKey": "lisan_side",
         "titleBn": "জিহ্বার আগার কিনারা ও ওপরের তালু",
@@ -549,6 +572,7 @@
       "tajweedTag": "none",
       "displayOrder": 24,
       "hintBn": "মীম — দুই ঠোঁটের শুকনো অংশ মিলিয়ে",
+      "hintEn": "Meem — articulated by pressing the dry part of both lips together",
       "makhraj": {
         "zoneKey": "shafatan",
         "titleBn": "দুই ঠোঁটের শুকনো অংশ",
@@ -572,6 +596,7 @@
       "tajweedTag": "none",
       "displayOrder": 25,
       "hintBn": "নূন — উপরে ১ নুকতা, জিহ্বার আগা উপরের তালুতে",
+      "hintEn": "Noon — 1 dot above, tip of the tongue against the upper gum ridge",
       "makhraj": {
         "zoneKey": "lisan_tip",
         "titleBn": "জিহ্বার আগা ও ওপরের দাঁতের মাড়ি",
@@ -595,6 +620,7 @@
       "tajweedTag": "none",
       "displayOrder": 26,
       "hintBn": "ওয়াও — দুই ঠোঁট গোল করে উচ্চারিত হয়",
+      "hintEn": "Waaw — pronounced by rounding both lips",
       "makhraj": {
         "zoneKey": "shafatan",
         "titleBn": "দুই ঠোঁট গোল করে",
@@ -618,6 +644,7 @@
       "tajweedTag": "none",
       "displayOrder": 27,
       "hintBn": "গোল হা — হলকের শুরু (বুকের দিক) থেকে সহজ বাতাসে",
+      "hintEn": "Round Haa — pronounced with easy breath from the deepest part of the throat (toward the chest)",
       "makhraj": {
         "zoneKey": "halq_bottom",
         "titleBn": "হলকের শুরু (বুকের দিক · আক্বসাল হলক)",
@@ -641,6 +668,7 @@
       "tajweedTag": "none",
       "displayOrder": 28,
       "hintBn": "হামযাহ — হলকের গভীর তলদেশ থেকে ঝটকাসহ উচ্চারিত হয়",
+      "hintEn": "Hamzah — pronounced with a crisp stop from the deepest part of the throat",
       "makhraj": {
         "zoneKey": "halq_bottom",
         "titleBn": "হলকের শুরু (বুকের দিক · আক্বসাল হলক)",
@@ -664,6 +692,7 @@
       "tajweedTag": "none",
       "displayOrder": 29,
       "hintBn": "ছোট ইয়া — জিহ্বার মধ্যভাগ উপরের তালুতে (মাখরাজ ৬)",
+      "hintEn": "Small Yaa — middle of the tongue against the upper palate (Makhraj 6)",
       "makhraj": {
         "zoneKey": "lisan_mid",
         "titleBn": "জিহ্বার মধ্যভাগ ও ওপরের তালু",
@@ -687,6 +716,7 @@
       "tajweedTag": "none",
       "displayOrder": 30,
       "hintBn": "বড় ইয়া — নাদিয়াতুল কায়দায় ৩০তম রূপ: উচ্চারণ ও মাখরাজ ছোট ইয়ার মতোই",
+      "hintEn": "Large Yaa — 30th form in Nadiatul Qaida: pronunciation and Makhraj are the same as Small Yaa",
       "makhraj": {
         "zoneKey": "lisan_mid",
         "titleBn": "জিহ্বার মধ্যভাগ ও ওপরের তালু",

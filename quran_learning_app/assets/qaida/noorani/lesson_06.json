@@ -20,7 +20,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 1,
       "vowelCategory": "qalqalah",
-      "hintBn": "ক্বফ (ق) ক্বলক্বলাহ: জিহ্বার গোড়া তালুতে লাগিয়ে মোটা ধাক্কায় প্রতিধ্বনি"
+      "hintBn": "ক্বফ (ق) ক্বলক্বলাহ: জিহ্বার গোড়া তালুতে লাগিয়ে মোটা ধাক্কায় প্রতিধ্বনি",
+      "hintEn": "Qaaf (ق) Qalqalah: press the back of the tongue to the palate and release with a heavy bouncing echo"
     },
     {
       "itemId": "noorani_l06_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 2,
       "vowelCategory": "qalqalah",
-      "hintBn": "যেরসহ ক্বফ ক্বলক্বলাহ: ইক্ব্-ধ্বনি প্রতিধ্বনিত করুন"
+      "hintBn": "যেরসহ ক্বফ ক্বলক্বলাহ: ইক্ব্-ধ্বনি প্রতিধ্বনিত করুন",
+      "hintEn": "Qaaf Qalqalah with Kasrah: echo the 'Iq' sound"
     },
     {
       "itemId": "noorani_l06_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 3,
       "vowelCategory": "qalqalah",
-      "hintBn": "পেশসহ ক্বফ ক্বলক্বলাহ: উক্ব্-ধ্বনি প্রতিধ্বনিত করুন"
+      "hintBn": "পেশসহ ক্বফ ক্বলক্বলাহ: উক্ব্-ধ্বনি প্রতিধ্বনিত করুন",
+      "hintEn": "Qaaf Qalqalah with Dammah: echo the 'Uq' sound"
     },
     {
       "itemId": "noorani_l06_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 4,
       "vowelCategory": "qalqalah",
-      "hintBn": "ত্বোয়া (ط) ক্বলক্বলাহ: দাঁতের গোড়ায় লাগিয়ে মোটা ধাক্কা দিন"
+      "hintBn": "ত্বোয়া (ط) ক্বলক্বলাহ: দাঁতের গোড়ায় লাগিয়ে মোটা ধাক্কা দিন",
+      "hintEn": "Twaa (ط) Qalqalah: press at the base of the upper front teeth and give a heavy bounce"
     },
     {
       "itemId": "noorani_l06_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 5,
       "vowelCategory": "qalqalah",
-      "hintBn": "যেরসহ ত্বোয়া ক্বলক্বলাহ: ইত্ব্-প্রতিধ্বনি"
+      "hintBn": "যেরসহ ত্বোয়া ক্বলক্বলাহ: ইত্ব্-প্রতিধ্বনি",
+      "hintEn": "Twaa Qalqalah with Kasrah: 'Itw' echo"
     },
     {
       "itemId": "noorani_l06_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 6,
       "vowelCategory": "qalqalah",
-      "hintBn": "পেশসহ ত্বোয়া ক্বলক্বলাহ: উত্ব্-প্রতিধ্বনি"
+      "hintBn": "পেশসহ ত্বোয়া ক্বলক্বলাহ: উত্ব্-প্রতিধ্বনি",
+      "hintEn": "Twaa Qalqalah with Dammah: 'Utw' echo"
     },
     {
       "itemId": "noorani_l06_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 7,
       "vowelCategory": "qalqalah",
-      "hintBn": "বা (ب) ক্বলক্বলাহ: দুই ঠোঁটের ভিজা অংশ বন্ধ করে সজোরে ধাক্কা দিয়ে খুলুন"
+      "hintBn": "বা (ب) ক্বলক্বলাহ: দুই ঠোঁটের ভিজা অংশ বন্ধ করে সজোরে ধাক্কা দিয়ে খুলুন",
+      "hintEn": "Baa (ب) Qalqalah: close the wet part of both lips and release firmly with a bounce"
     },
     {
       "itemId": "noorani_l06_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 8,
       "vowelCategory": "qalqalah",
-      "hintBn": "যেরসহ বা ক্বলক্বলাহ: ইব্-প্রতিধ্বনি"
+      "hintBn": "যেরসহ বা ক্বলক্বলাহ: ইব্-প্রতিধ্বনি",
+      "hintEn": "Baa Qalqalah with Kasrah: 'Ib' echo"
     },
     {
       "itemId": "noorani_l06_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 9,
       "vowelCategory": "qalqalah",
-      "hintBn": "পেশসহ বা ক্বলক্বলাহ: উব্-প্রতিধ্বনি"
+      "hintBn": "পেশসহ বা ক্বলক্বলাহ: উব্-প্রতিধ্বনি",
+      "hintEn": "Baa Qalqalah with Dammah: 'Ub' echo"
     },
     {
       "itemId": "noorani_l06_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 10,
       "vowelCategory": "qalqalah",
-      "hintBn": "জীম (ج) ক্বলক্বলাহ: জিহ্বার মধ্যভাগ তালুতে চেপে ধাক্কা দিয়ে ছাড়ুন"
+      "hintBn": "জীম (ج) ক্বলক্বলাহ: জিহ্বার মধ্যভাগ তালুতে চেপে ধাক্কা দিয়ে ছাড়ুন",
+      "hintEn": "Jeem (ج) Qalqalah: press the middle of the tongue to the palate and release with a bounce"
     },
     {
       "itemId": "noorani_l06_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 11,
       "vowelCategory": "qalqalah",
-      "hintBn": "যেরসহ জীম ক্বলক্বলাহ: ইজ্-প্রতিধ্বনি"
+      "hintBn": "যেরসহ জীম ক্বলক্বলাহ: ইজ্-প্রতিধ্বনি",
+      "hintEn": "Jeem Qalqalah with Kasrah: 'Ij' echo"
     },
     {
       "itemId": "noorani_l06_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 12,
       "vowelCategory": "qalqalah",
-      "hintBn": "পেশসহ জীম ক্বলক্বলাহ: উজ্-প্রতিধ্বনি"
+      "hintBn": "পেশসহ জীম ক্বলক্বলাহ: উজ্-প্রতিধ্বনি",
+      "hintEn": "Jeem Qalqalah with Dammah: 'Uj' echo"
     },
     {
       "itemId": "noorani_l06_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 13,
       "vowelCategory": "qalqalah",
-      "hintBn": "দাল (د) ক্বলক্বলাহ: জিহ্বার আগা দাঁতের গোড়ায় লাগিয়ে প্রতিধ্বনি"
+      "hintBn": "দাল (د) ক্বলক্বলাহ: জিহ্বার আগা দাঁতের গোড়ায় লাগিয়ে প্রতিধ্বনি",
+      "hintEn": "Daal (د) Qalqalah: touch the tongue tip to the base of the upper front teeth with an echo"
     },
     {
       "itemId": "noorani_l06_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 14,
       "vowelCategory": "qalqalah",
-      "hintBn": "যেরসহ দাল ক্বলক্বলাহ: ইদ্-প্রতিধ্বনি"
+      "hintBn": "যেরসহ দাল ক্বলক্বলাহ: ইদ্-প্রতিধ্বনি",
+      "hintEn": "Daal Qalqalah with Kasrah: 'Id' echo"
     },
     {
       "itemId": "noorani_l06_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 15,
       "vowelCategory": "qalqalah",
-      "hintBn": "পেশসহ দাল ক্বলক্বলাহ: উদ্-প্রতিধ্বনি"
+      "hintBn": "পেশসহ দাল ক্বলক্বলাহ: উদ্-প্রতিধ্বনি",
+      "hintEn": "Daal Qalqalah with Dammah: 'Ud' echo"
     },
     {
       "itemId": "noorani_l06_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 16,
       "vowelCategory": "qalqalah",
-      "hintBn": "ক্বফ সাকিনে সুগরা ক্বলক্বলাহ (আক্ব্-বালা)"
+      "hintBn": "ক্বফ সাকিনে সুগরা ক্বলক্বলাহ (আক্ব্-বালা)",
+      "hintEn": "Minor Qalqalah (Qalqalah Sughra) on Qaaf Sakinah (Aq-bala)"
     },
     {
       "itemId": "noorani_l06_i17",
@@ -196,7 +212,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 17,
       "vowelCategory": "qalqalah",
-      "hintBn": "ত্বোয়া সাকিনে ক্বলক্বলাহর ধাক্কা, এরপর আইন স্পষ্ট"
+      "hintBn": "ত্বোয়া সাকিনে ক্বলক্বলাহর ধাক্কা, এরপর আইন স্পষ্ট",
+      "hintEn": "Qalqalah bounce on Twaa Sakinah, followed by a clear Ayn"
     },
     {
       "itemId": "noorani_l06_i18",
@@ -207,7 +224,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 18,
       "vowelCategory": "qalqalah",
-      "hintBn": "বা সাকিনে ক্বলক্বলাহ, থা নরম ও ওয়াও ১ আলিফ মাদ"
+      "hintBn": "বা সাকিনে ক্বলক্বলাহ, থা নরম ও ওয়াও ১ আলিফ মাদ",
+      "hintEn": "Qalqalah on Baa Sakinah, soft Thaa, and 1-Alif Waaw Madd"
     },
     {
       "itemId": "noorani_l06_i19",
@@ -218,7 +236,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 19,
       "vowelCategory": "qalqalah",
-      "hintBn": "জীম সাকিনে ক্বলক্বলাহ, র যের-এ বারিক এবং ইয়া মাদ"
+      "hintBn": "জীম সাকিনে ক্বলক্বলাহ, র যের-এ বারিক এবং ইয়া মাদ",
+      "hintEn": "Qalqalah on Jeem Sakinah, light Raa with Kasrah, and Yaa Madd"
     },
     {
       "itemId": "noorani_l06_i20",
@@ -229,7 +248,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 20,
       "vowelCategory": "qalqalah",
-      "hintBn": "আইন চেপে বা সাকিনে ক্বলক্বলাহ ও হা উল্টা পেশ"
+      "hintBn": "আইন চেপে বা সাকিনে ক্বলক্বলাহ ও হা উল্টা পেশ",
+      "hintEn": "Squeeze Ayn, Qalqalah on Baa Sakinah, and Inverted Dammah on Haa"
     },
     {
       "itemId": "noorani_l06_i21",
@@ -240,7 +260,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 21,
       "vowelCategory": "qalqalah",
-      "hintBn": "ক্বফ মোটা, দাল সাকিনে ক্বলক্বলাহ, র বারিক"
+      "hintBn": "ক্বফ মোটা, দাল সাকিনে ক্বলক্বলাহ, র বারিক",
+      "hintEn": "Heavy Qaaf, Qalqalah on Daal Sakinah, and light Raa"
     },
     {
       "itemId": "noorani_l06_i22",
@@ -251,7 +272,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 22,
       "vowelCategory": "normal_jazm",
-      "hintBn": "সাধারণ জযম: প্রতিধ্বনি ছাড়া ডানের হরকতের সাথে ১ বার পড়ুন"
+      "hintBn": "সাধারণ জযম: প্রতিধ্বনি ছাড়া ডানের হরকতের সাথে ১ বার পড়ুন",
+      "hintEn": "Regular Jazm (Sukoon): read once with the preceding vowel without any echo"
     },
     {
       "itemId": "noorani_l06_i23",
@@ -262,7 +284,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 23,
       "vowelCategory": "normal_jazm",
-      "hintBn": "লাম সাকিন: জিহ্বার আগার কিনারা উপরের মাড়িতে লাগিয়ে ধরুন"
+      "hintBn": "লাম সাকিন: জিহ্বার আগার কিনারা উপরের মাড়িতে লাগিয়ে ধরুন",
+      "hintEn": "Laam Sakinah: hold with the front edge of the tongue against the upper gums"
     },
     {
       "itemId": "noorani_l06_i24",
@@ -273,7 +296,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 24,
       "vowelCategory": "normal_jazm",
-      "hintBn": "মীম সাকিন: দুই ঠোঁট মিলিয়ে সাধারণ জযম"
+      "hintBn": "মীম সাকিন: দুই ঠোঁট মিলিয়ে সাধারণ জযম",
+      "hintEn": "Meem Sakinah: regular Jazm (Sukoon) by closing both lips"
     },
     {
       "itemId": "noorani_l06_i25",
@@ -284,7 +308,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 25,
       "vowelCategory": "normal_jazm",
-      "hintBn": "নূন সাকিন: জিহ্বার আগা তালুতে লাগিয়ে স্পষ্ট উচ্চারণ"
+      "hintBn": "নূন সাকিন: জিহ্বার আগা তালুতে লাগিয়ে স্পষ্ট উচ্চারণ",
+      "hintEn": "Noon Sakinah: clear pronunciation with the tongue tip on the upper palate/gums"
     },
     {
       "itemId": "noorani_l06_i26",
@@ -295,7 +320,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 26,
       "vowelCategory": "normal_jazm",
-      "hintBn": "আইন সাকিন: হলকের মধ্যখান চেপে পরিষ্কারভাবে পড়ুন"
+      "hintBn": "আইন সাকিন: হলকের মধ্যখান চেপে পরিষ্কারভাবে পড়ুন",
+      "hintEn": "Ayn Sakinah: read clearly by squeezing the middle of the throat"
     },
     {
       "itemId": "noorani_l06_i27",
@@ -306,7 +332,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 27,
       "vowelCategory": "normal_jazm",
-      "hintBn": "ফা সাকিনে নরম বাতাস বের করে হা পরিষ্কার পড়ুন"
+      "hintBn": "ফা সাকিনে নরম বাতাস বের করে হা পরিষ্কার পড়ুন",
+      "hintEn": "Release soft breath on Faa Sakinah and pronounce Haa clearly"
     },
     {
       "itemId": "noorani_l06_i28",
@@ -317,7 +344,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 28,
       "vowelCategory": "normal_jazm",
-      "hintBn": "আইন সাকিন হলকের মধ্যখান থেকে স্পষ্ট পড়ুন"
+      "hintBn": "আইন সাকিন হলকের মধ্যখান থেকে স্পষ্ট পড়ুন",
+      "hintEn": "Pronounce Ayn Sakinah clearly from the middle of the throat"
     },
     {
       "itemId": "noorani_l06_i29",
@@ -328,7 +356,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 29,
       "vowelCategory": "normal_jazm",
-      "hintBn": "লাম সাকিন ও মীম সাকিনে কোনো প্রতিধ্বনি হবে না"
+      "hintBn": "লাম সাকিন ও মীম সাকিনে কোনো প্রতিধ্বনি হবে না",
+      "hintEn": "No echo on Laam Sakinah or Meem Sakinah"
     },
     {
       "itemId": "noorani_l06_i30",
@@ -339,7 +368,8 @@
       "tajweedTag": "hamzah_jazm",
       "displayOrder": 30,
       "vowelCategory": "hamzah_jazm",
-      "hintBn": "হামযাহ সাকিন হলে কণ্ঠনালীর গোড়া চেপে ঝটকা দিয়ে আওয়াজ থামাতে হয়"
+      "hintBn": "হামযাহ সাকিন হলে কণ্ঠনালীর গোড়া চেপে ঝটকা দিয়ে আওয়াজ থামাতে হয়",
+      "hintEn": "When Hamzah has Jazm (Sukoon), stop the sound sharply by closing the lower throat"
     },
     {
       "itemId": "noorani_l06_i31",
@@ -350,7 +380,8 @@
       "tajweedTag": "hamzah_jazm",
       "displayOrder": 31,
       "vowelCategory": "hamzah_jazm",
-      "hintBn": "হামযাহ সাকিনে হালকা ঝটকা দিয়ে থামুন, তারপর কাফ পেশ পড়ুন"
+      "hintBn": "হামযাহ সাকিনে হালকা ঝটকা দিয়ে থামুন, তারপর কাফ পেশ পড়ুন",
+      "hintEn": "Stop with a crisp glottal catch on Hamzah Sakinah, then read Kaaf with Dammah"
     },
     {
       "itemId": "noorani_l06_i32",
@@ -361,7 +392,8 @@
       "tajweedTag": "hamzah_jazm",
       "displayOrder": 32,
       "vowelCategory": "hamzah_jazm",
-      "hintBn": "ওয়াও-এর উপর হামযাহ সাকিনে ঝটকা দিয়ে পড়ুন"
+      "hintBn": "ওয়াও-এর উপর হামযাহ সাকিনে ঝটকা দিয়ে পড়ুন",
+      "hintEn": "Read Hamzah Sakinah seated on Waaw with a crisp glottal catch"
     },
     {
       "itemId": "noorani_l06_i33",
@@ -372,7 +404,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 33,
       "vowelCategory": "silent_before_jazm",
-      "hintBn": "হামযায়ে ওয়াসলি (ا) বাদ দিয়ে ওয়াও-কে সরাসরি হা সাকিনের সাথে মিলিয়ে পড়ুন"
+      "hintBn": "হামযায়ে ওয়াসলি (ا) বাদ দিয়ে ওয়াও-কে সরাসরি হা সাকিনের সাথে মিলিয়ে পড়ুন",
+      "hintEn": "Skip Hamzatul Wasl (ا) and connect Waaw directly to Haa Sakinah"
     },
     {
       "itemId": "noorani_l06_i34",
@@ -383,7 +416,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 34,
       "vowelCategory": "silent_before_jazm",
-      "hintBn": "জযমের ডানে হরকতহীন আলিফ পড়া যায় না: সরাসরি ওয়াও + হা সাকিন"
+      "hintBn": "জযমের ডানে হরকতহীন আলিফ পড়া যায় না: সরাসরি ওয়াও + হা সাকিন",
+      "hintEn": "An unvoweled Alif before Jazm is not read: connect Waaw directly to Haa Sakinah"
     },
     {
       "itemId": "noorani_l06_i35",
@@ -394,7 +428,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 35,
       "vowelCategory": "silent_before_jazm",
-      "hintBn": "বা যেরকে আলিফ বাদ দিয়ে লাম সাকিনের সাথে মিলিয়ে পড়ুন"
+      "hintBn": "বা যেরকে আলিফ বাদ দিয়ে লাম সাকিনের সাথে মিলিয়ে পড়ুন",
+      "hintEn": "Skip the Alif and connect Baa with Kasrah directly to Laam Sakinah"
     },
     {
       "itemId": "noorani_l06_i36",
@@ -405,7 +440,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 36,
       "vowelCategory": "silent_before_jazm",
-      "hintBn": "হরকতহীন আলিফ বাদ দিয়ে ওয়াও + সীন সাকিন"
+      "hintBn": "হরকতহীন আলিফ বাদ দিয়ে ওয়াও + সীন সাকিন",
+      "hintEn": "Skip the unvoweled Alif and connect Waaw to Seen Sakinah"
     },
     {
       "itemId": "noorani_l06_i37",
@@ -416,7 +452,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 37,
       "vowelCategory": "silent_before_jazm",
-      "hintBn": "উভয় হরকতহীন আলিফ বাদ দিয়ে লাম সাকিনের সাথে মিলিয়ে পড়ুন"
+      "hintBn": "উভয় হরকতহীন আলিফ বাদ দিয়ে লাম সাকিনের সাথে মিলিয়ে পড়ুন",
+      "hintEn": "Skip both unvoweled Alifs and connect directly into each Laam Sakinah"
     },
     {
       "itemId": "noorani_l06_i38",
@@ -427,7 +464,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 38,
       "vowelCategory": "silent_before_jazm",
-      "hintBn": "আলিফ বাদ দিয়ে লাম সাকিন + মীম খাড়া যবর"
+      "hintBn": "আলিফ বাদ দিয়ে লাম সাকিন + মীম খাড়া যবর",
+      "hintEn": "Skip the Alif into Laam Sakinah + Standing Fathah on Meem"
     }
   ]
 }

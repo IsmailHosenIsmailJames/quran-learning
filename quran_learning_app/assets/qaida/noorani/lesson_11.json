@@ -20,7 +20,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 1,
       "vowelCategory": "pur",
-      "hintBn": "পুর অবস্থা ১: র-এ যবর থাকলে র পুর (মোটা) করে পড়তে হয়"
+      "hintBn": "পুর অবস্থা ১: র-এ যবর থাকলে র পুর (মোটা) করে পড়তে হয়",
+      "hintEn": "Pur Condition 1: When Raa has a Fathah, pronounce Raa heavy (Pur)."
     },
     {
       "itemId": "noorani_l11_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 2,
       "vowelCategory": "pur",
-      "hintBn": "র-এ যবর থাকায় মুখ গোল ও মোটা করে পড়ুন"
+      "hintBn": "র-এ যবর থাকায় মুখ গোল ও মোটা করে পড়ুন",
+      "hintEn": "Since Raa has a Fathah, round the mouth and pronounce it heavy."
     },
     {
       "itemId": "noorani_l11_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 3,
       "vowelCategory": "pur",
-      "hintBn": "পুর অবস্থা ১: র-এ পেশ থাকলে র পুর (মোটা) হয়"
+      "hintBn": "পুর অবস্থা ১: র-এ পেশ থাকলে র পুর (মোটা) হয়",
+      "hintEn": "Pur Condition 1: When Raa has a Dammah, Raa is pronounced heavy (Pur)."
     },
     {
       "itemId": "noorani_l11_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 4,
       "vowelCategory": "pur",
-      "hintBn": "পুর অবস্থা ২: র সাকিনের ডানে যবর বা পেশ থাকলে র পুর হয়"
+      "hintBn": "পুর অবস্থা ২: র সাকিনের ডানে যবর বা পেশ থাকলে র পুর হয়",
+      "hintEn": "Pur Condition 2: When the letter before Raa Sakin has a Fathah or Dammah, Raa is heavy (Pur)."
     },
     {
       "itemId": "noorani_l11_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 5,
       "vowelCategory": "pur",
-      "hintBn": "র সাকিনের ডানে পেশ থাকায় র পুর (মোটা) হবে"
+      "hintBn": "র সাকিনের ডানে পেশ থাকায় র পুর (মোটা) হবে",
+      "hintEn": "Since the letter before Raa Sakin has a Dammah, Raa is heavy (Pur)."
     },
     {
       "itemId": "noorani_l11_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 6,
       "vowelCategory": "pur",
-      "hintBn": "র সাকিনের ডানে যবর থাকায় র পুর"
+      "hintBn": "র সাকিনের ডানে যবর থাকায় র পুর",
+      "hintEn": "Since the letter before Raa Sakin has a Fathah, Raa is heavy (Pur)."
     },
     {
       "itemId": "noorani_l11_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 7,
       "vowelCategory": "pur",
-      "hintBn": "পুর অবস্থা ৩: র সাকিনের ডানে খালি আলিফ ও তার ডানে আরজী (অস্থায়ী) যের থাকায় র পুর"
+      "hintBn": "পুর অবস্থা ৩: র সাকিনের ডানে খালি আলিফ ও তার ডানে আরজী (অস্থায়ী) যের থাকায় র পুর",
+      "hintEn": "Pur Condition 3: Raa Sakin is preceded by an empty Alif and a temporary ('Aaridi) Kasrah, so Raa is heavy (Pur)."
     },
     {
       "itemId": "noorani_l11_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 8,
       "vowelCategory": "pur",
-      "hintBn": "হামযায়ে ওয়াসলির অস্থায়ী যের থাকায় র পুর হবে"
+      "hintBn": "হামযায়ে ওয়াসলির অস্থায়ী যের থাকায় র পুর হবে",
+      "hintEn": "Because of the temporary Kasrah on Hamzatul-Wasl, Raa is heavy (Pur)."
     },
     {
       "itemId": "noorani_l11_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 9,
       "vowelCategory": "pur",
-      "hintBn": "পুর অবস্থা ৪: র সাকিনের ডানে যেরের বামে একই শব্দে মোটা হরফ (ত্বোয়া) থাকায় র পুর"
+      "hintBn": "পুর অবস্থা ৪: র সাকিনের ডানে যেরের বামে একই শব্দে মোটা হরফ (ত্বোয়া) থাকায় র পুর",
+      "hintEn": "Pur Condition 4: Raa Sakin is preceded by a Kasrah, but followed in the same word by a heavy letter (Taa/ط), so Raa is heavy (Pur)."
     },
     {
       "itemId": "noorani_l11_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 10,
       "vowelCategory": "pur",
-      "hintBn": "র সাকিনের পরে মোটা ছোয়াদ থাকায় র পুর"
+      "hintBn": "র সাকিনের পরে মোটা ছোয়াদ থাকায় র পুর",
+      "hintEn": "Since Raa Sakin is followed by heavy Saad, Raa is heavy (Pur)."
     },
     {
       "itemId": "noorani_l11_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 11,
       "vowelCategory": "pur",
-      "hintBn": "পুর অবস্থা ৫: ওয়াকফে র সাকিনের ডানে ইয়া সাকিন ব্যতীত অন্য সাকিন ও তার ডানে যবর/পেশ"
+      "hintBn": "পুর অবস্থা ৫: ওয়াকফে র সাকিনের ডানে ইয়া সাকিন ব্যতীত অন্য সাকিন ও তার ডানে যবর/পেশ",
+      "hintEn": "Pur Condition 5: On Waqf, Raa Sakin is preceded by a Sukoon other than Yaa Sakin, which is preceded by a Fathah or Dammah."
     },
     {
       "itemId": "noorani_l11_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 12,
       "vowelCategory": "pur",
-      "hintBn": "ওয়াকফের কারণে র সাকিনের ডানে ছোয়াদ সাকিন এবং তার ডানে যবর থাকায় র পুর"
+      "hintBn": "ওয়াকফের কারণে র সাকিনের ডানে ছোয়াদ সাকিন এবং তার ডানে যবর থাকায় র পুর",
+      "hintEn": "On Waqf, Raa Sakin is preceded by Saad Sakin, which is preceded by a Fathah, so Raa is heavy (Pur)."
     },
     {
       "itemId": "noorani_l11_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 13,
       "vowelCategory": "bareeq",
-      "hintBn": "বারীক অবস্থা ১: র-এ যের থাকলে র বারীক (পাতলা) করে পড়তে হয়"
+      "hintBn": "বারীক অবস্থা ১: র-এ যের থাকলে র বারীক (পাতলা) করে পড়তে হয়",
+      "hintEn": "Bareeq Condition 1: When Raa has a Kasrah, pronounce Raa light (Bareeq)."
     },
     {
       "itemId": "noorani_l11_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 14,
       "vowelCategory": "bareeq",
-      "hintBn": "র-এ যের থাকায় মুখ সমান্তরাল রেখে পাতলা করে পড়ুন"
+      "hintBn": "র-এ যের থাকায় মুখ সমান্তরাল রেখে পাতলা করে পড়ুন",
+      "hintEn": "Since Raa has a Kasrah, keep the mouth flat and pronounce it light."
     },
     {
       "itemId": "noorani_l11_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 15,
       "vowelCategory": "bareeq",
-      "hintBn": "তাশদীদযুক্ত র-এ যের থাকায় বারীক হবে"
+      "hintBn": "তাশদীদযুক্ত র-এ যের থাকায় বারীক হবে",
+      "hintEn": "Since Raa with Tashdeed has a Kasrah, it is light (Bareeq)."
     },
     {
       "itemId": "noorani_l11_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 16,
       "vowelCategory": "bareeq",
-      "hintBn": "বারীক অবস্থা ২: র সাকিনের ডানে আসল যের ও বামে মোটা হরফ না থাকায় বারীক"
+      "hintBn": "বারীক অবস্থা ২: র সাকিনের ডানে আসল যের ও বামে মোটা হরফ না থাকায় বারীক",
+      "hintEn": "Bareeq Condition 2: Raa Sakin is preceded by a true (original) Kasrah and not followed by a heavy letter, so it is light (Bareeq)."
     },
     {
       "itemId": "noorani_l11_i17",
@@ -196,7 +212,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 17,
       "vowelCategory": "bareeq",
-      "hintBn": "র সাকিনের ডানে আসল যের ও পরে ফা পাতলা হরফ"
+      "hintBn": "র সাকিনের ডানে আসল যের ও পরে ফা পাতলা হরফ",
+      "hintEn": "Raa Sakin is preceded by an original Kasrah and followed by the light letter Faa."
     },
     {
       "itemId": "noorani_l11_i18",
@@ -207,7 +224,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 18,
       "vowelCategory": "bareeq",
-      "hintBn": "বা-এ আসল যের থাকায় র সাকিন বারীক হবে"
+      "hintBn": "বা-এ আসল যের থাকায় র সাকিন বারীক হবে",
+      "hintEn": "Since Baa has an original Kasrah, Raa Sakin is light (Bareeq)."
     },
     {
       "itemId": "noorani_l11_i19",
@@ -218,7 +236,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 19,
       "vowelCategory": "bareeq",
-      "hintBn": "বারীক অবস্থা ৩: ওয়াকফের কারণে র সাকিনের ডানে ইয়া সাকিন থাকলে র বারীক"
+      "hintBn": "বারীক অবস্থা ৩: ওয়াকফের কারণে র সাকিনের ডানে ইয়া সাকিন থাকলে র বারীক",
+      "hintEn": "Bareeq Condition 3: On Waqf, when Raa Sakin is preceded by a Yaa Sakin, Raa is light (Bareeq)."
     },
     {
       "itemId": "noorani_l11_i20",
@@ -229,7 +248,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 20,
       "vowelCategory": "bareeq",
-      "hintBn": "ইয়া সাকিনের পর র-তে ওয়াকফ করায় র বারীক হবে"
+      "hintBn": "ইয়া সাকিনের পর র-তে ওয়াকফ করায় র বারীক হবে",
+      "hintEn": "Stopping (Waqf) on Raa after a Yaa Sakin makes Raa light (Bareeq)."
     },
     {
       "itemId": "noorani_l11_i21",
@@ -240,7 +260,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 21,
       "vowelCategory": "bareeq",
-      "hintBn": "ইয়া লীন সাকিনের পর র-তে ওয়াকফ করায় র বারীক"
+      "hintBn": "ইয়া লীন সাকিনের পর র-তে ওয়াকফ করায় র বারীক",
+      "hintEn": "Stopping (Waqf) on Raa after a Yaa Leen Sakin makes Raa light (Bareeq)."
     },
     {
       "itemId": "noorani_l11_i22",
@@ -251,7 +272,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 22,
       "vowelCategory": "bareeq",
-      "hintBn": "বারীক অবস্থা ৪: ওয়াকফের কারণে র সাকিনের ডানে সাকিন ও তার ডানে যের থাকায় বারীক"
+      "hintBn": "বারীক অবস্থা ৪: ওয়াকফের কারণে র সাকিনের ডানে সাকিন ও তার ডানে যের থাকায় বারীক",
+      "hintEn": "Bareeq Condition 4: On Waqf, Raa Sakin is preceded by a Sukoon, which is preceded by a Kasrah, so Raa is light (Bareeq)."
     },
     {
       "itemId": "noorani_l11_i23",
@@ -262,7 +284,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 23,
       "vowelCategory": "bareeq",
-      "hintBn": "হা সাকিনের ডানে যের থাকায় ওয়াকফে র বারীক হবে"
+      "hintBn": "হা সাকিনের ডানে যের থাকায় ওয়াকফে র বারীক হবে",
+      "hintEn": "Since Haa Sakin is preceded by a Kasrah, Raa is light (Bareeq) on Waqf."
     },
     {
       "itemId": "noorani_l11_i24",
@@ -273,7 +296,8 @@
       "tajweedTag": "imalah",
       "displayOrder": 24,
       "vowelCategory": "imalah",
-      "hintBn": "ইমালাহ (সূরা হুদ ৪১ নং আয়াত): ইমাম হাফসের ক্বিরাআতে সমগ্র কুরআনে শুধু مَجْرٰهَا শব্দের ر-এর উচ্চারণ যবর ও যেরের মাঝামাঝি ঝুকিয়ে পড়তে হয়"
+      "hintBn": "ইমালাহ (সূরা হুদ ৪১ নং আয়াত): ইমাম হাফসের ক্বিরাআতে সমগ্র কুরআনে শুধু مَجْرٰهَا শব্দের ر-এর উচ্চারণ যবর ও যেরের মাঝামাঝি ঝুকিয়ে পড়তে হয়",
+      "hintEn": "Imalah (Surah Hud, Ayah 41): In the Hafs recitation, the Raa in مَجْرٰهَا is the only place in the Quran pronounced slanted halfway between Fathah and Kasrah (\"Majreehaa\")."
     }
   ]
 }

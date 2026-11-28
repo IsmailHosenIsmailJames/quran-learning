@@ -6,6 +6,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:injectable/injectable.dart";
 import "package:just_audio/just_audio.dart";
 import "package:path_provider/path_provider.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
 import "package:quran_learning/src/features/qaida/domain/repositories/i_qaida_admin_repository.dart";
@@ -94,7 +95,8 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
         await _audioRecorder.start(
           const RecordConfig(
             encoder: AudioEncoder.aacLc,
-            bitRate: 128000,
+            bitRate: 64000,
+            numChannels: 1,
             sampleRate: 44100,
           ),
           path: filePath,
@@ -129,7 +131,7 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
       } else {
         emit(
           state.copyWith(
-            errorMessage: "মাইক্রোফোন ব্যবহারের অনুমতি প্রয়োজন।",
+            errorMessage: AppStrings.current.micPermissionNeeded,
           ),
         );
         return false;
@@ -139,7 +141,7 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
       emit(
         state.copyWith(
           isRecording: false,
-          errorMessage: "রেকর্ডিং শুরু করা যায়নি: $e",
+          errorMessage: AppStrings.current.errRecordStart("$e"),
         ),
       );
       return false;
@@ -168,7 +170,7 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
       emit(
         state.copyWith(
           isRecording: false,
-          errorMessage: "রেকর্ডিং শেষ করতে ব্যর্থ: $e",
+          errorMessage: AppStrings.current.errRecordStop("$e"),
         ),
       );
     }
@@ -207,7 +209,7 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
         return file;
       }
     } catch (e) {
-      emit(state.copyWith(errorMessage: "ফাইল নির্বাচন করতে ব্যর্থ: $e"));
+      emit(state.copyWith(errorMessage: AppStrings.current.errFilePick("$e")));
     }
     return null;
   }
@@ -238,7 +240,11 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
         emit(state.copyWith(isPreviewPlaying: true));
       } catch (e) {
         debugPrint("Error previewing audio: $e");
-        emit(state.copyWith(errorMessage: "প্রিভিউ প্লে করতে ব্যর্থ: $e"));
+        emit(
+          state.copyWith(
+            errorMessage: AppStrings.current.errPreviewPlay("$e"),
+          ),
+        );
       }
     }
   }
@@ -253,7 +259,11 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
   }) async {
     final file = overrideFile ?? state.selectedAudioFile;
     if (file == null) {
-      emit(state.copyWith(errorMessage: "প্রথমে অডিও রেকর্ড বা নির্বাচন করুন।"));
+      emit(
+        state.copyWith(
+          errorMessage: AppStrings.current.errRecordOrSelectFirst,
+        ),
+      );
       return null;
     }
 
@@ -282,7 +292,7 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
           uploadProgress: 1.0,
           uploadingItemId: null,
           selectedAudioFile: null,
-          successMessage: "ডিভাইসে অফলাইন অডিও হিসেবে সংরক্ষিত হয়েছে!",
+          successMessage: AppStrings.current.msgSavedOfflineAudio,
         ),
       );
       return entry;
@@ -309,7 +319,11 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
   }) async {
     final file = overrideFile ?? state.selectedAudioFile;
     if (file == null) {
-      emit(state.copyWith(errorMessage: "প্রথমে অডিও রেকর্ড বা নির্বাচন করুন।"));
+      emit(
+        state.copyWith(
+          errorMessage: AppStrings.current.errRecordOrSelectFirst,
+        ),
+      );
       return null;
     }
 
@@ -341,7 +355,7 @@ class QaidaAdminCubit extends Cubit<QaidaAdminState> {
           uploadProgress: 1.0,
           uploadingItemId: null,
           selectedAudioFile: null,
-          successMessage: "অডিও ক্লাউডে পাবলিশ ও ক্যাশ হয়েছে!",
+          successMessage: AppStrings.current.msgPublishedToCloud,
         ),
       );
       return entry;

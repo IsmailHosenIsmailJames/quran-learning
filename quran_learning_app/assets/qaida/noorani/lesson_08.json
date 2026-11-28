@@ -20,7 +20,8 @@
       "tajweedTag": "madd_tabii",
       "displayOrder": 1,
       "vowelCategory": "1_alif",
-      "hintBn": "মাদ্দে ত্ববাঈ (১ আলিফ): ওয়াও মাদ, ইয়া মাদ ও আলিফ মাদ পরপর ৩টি ১ আলিফ মাদ"
+      "hintBn": "মাদ্দে ত্ববাঈ (১ আলিফ): ওয়াও মাদ, ইয়া মাদ ও আলিফ মাদ পরপর ৩টি ১ আলিফ মাদ",
+      "hintEn": "Madd Tabee'i (1 Alif): Waw Madd, Yaa Madd, and Alif Madd occur consecutively—stretch each for 1 Alif."
     },
     {
       "itemId": "noorani_l08_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "madd_tabii",
       "displayOrder": 2,
       "vowelCategory": "1_alif",
-      "hintBn": "মাদ্দে ত্ববাঈ (১ আলিফ): সীন ওয়াও মাদ ও হা খাড়া যের ১ আলিফ"
+      "hintBn": "মাদ্দে ত্ববাঈ (১ আলিফ): সীন ওয়াও মাদ ও হা খাড়া যের ১ আলিফ",
+      "hintEn": "Madd Tabee'i (1 Alif): Stretch Seen-Waw Madd and Haa with Khada Kasrah (standing kasrah) for 1 Alif each."
     },
     {
       "itemId": "noorani_l08_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "madd_badal",
       "displayOrder": 3,
       "vowelCategory": "1_alif",
-      "hintBn": "মাদ্দে বদল (১ আলিফ): হামযায় ১ আলিফ টেনে যে মাদ পড়া হয়"
+      "hintBn": "মাদ্দে বদল (১ আলিফ): হামযায় ১ আলিফ টেনে যে মাদ পড়া হয়",
+      "hintEn": "Madd Badal (1 Alif): Madd applied to a Hamzah, stretched for 1 Alif."
     },
     {
       "itemId": "noorani_l08_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "madd_badal",
       "displayOrder": 4,
       "vowelCategory": "1_alif",
-      "hintBn": "মাদ্দে বদল (১ আলিফ): হামযাহর উল্টা পেশ/ওয়াও মাদ ১ আলিফ টানুন"
+      "hintBn": "মাদ্দে বদল (১ আলিফ): হামযাহর উল্টা পেশ/ওয়াও মাদ ১ আলিফ টানুন",
+      "hintEn": "Madd Badal (1 Alif): Stretch the Hamzah with Ulta Dammah (inverted dammah) / Waw Madd for 1 Alif."
     },
     {
       "itemId": "noorani_l08_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "madd_badal",
       "displayOrder": 5,
       "vowelCategory": "1_alif",
-      "hintBn": "মাদ্দে বদল (১ আলিফ): হামযাহর খাড়া যের/ইয়া মাদ ১ আলিফ"
+      "hintBn": "মাদ্দে বদল (১ আলিফ): হামযাহর খাড়া যের/ইয়া মাদ ১ আলিফ",
+      "hintEn": "Madd Badal (1 Alif): Stretch the Hamzah with Khada Kasrah (standing kasrah) / Yaa Madd for 1 Alif."
     },
     {
       "itemId": "noorani_l08_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "madd_leen",
       "displayOrder": 6,
       "vowelCategory": "1_alif",
-      "hintBn": "মাদ্দে লীন (১ আলিফ): লীনের হরফের বামের হরফে ওয়াকফ করলে ১ আলিফ টেনে পড়তে হয়"
+      "hintBn": "মাদ্দে লীন (১ আলিফ): লীনের হরফের বামের হরফে ওয়াকফ করলে ১ আলিফ টেনে পড়তে হয়",
+      "hintEn": "Madd Leen (1 Alif): When stopping (Waqf) on the letter after a Leen letter, stretch for 1 Alif."
     },
     {
       "itemId": "noorani_l08_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "madd_leen",
       "displayOrder": 7,
       "vowelCategory": "1_alif",
-      "hintBn": "মাদ্দে লীন (১ আলিফ): ওয়াও লীনের পর ফা-তে ওয়াকফ করায় ১ আলিফ টান"
+      "hintBn": "মাদ্দে লীন (১ আলিফ): ওয়াও লীনের পর ফা-তে ওয়াকফ করায় ১ আলিফ টান",
+      "hintEn": "Madd Leen (1 Alif): Stretch for 1 Alif when stopping (Waqf) on Faa after Waw Leen."
     },
     {
       "itemId": "noorani_l08_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "madd_ewad",
       "displayOrder": 8,
       "vowelCategory": "1_alif",
-      "hintBn": "মাদ্দে এওয়াজ (১ আলিফ): দুই যবরের বামে ওয়াকফে ১ যবর বাদ দিয়ে ১ আলিফ টান"
+      "hintBn": "মাদ্দে এওয়াজ (১ আলিফ): দুই যবরের বামে ওয়াকফে ১ যবর বাদ দিয়ে ১ আলিফ টান",
+      "hintEn": "Madd 'Iwad (1 Alif): When stopping (Waqf) on two Fathahs (Fathatain), drop one Fathah and stretch for 1 Alif."
     },
     {
       "itemId": "noorani_l08_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "madd_ewad",
       "displayOrder": 9,
       "vowelCategory": "1_alif",
-      "hintBn": "মাদ্দে এওয়াজ (১ আলিফ): দুই যবর-আলিফে ওয়াকফ করে ১ আলিফ টানুন"
+      "hintBn": "মাদ্দে এওয়াজ (১ আলিফ): দুই যবর-আলিফে ওয়াকফ করে ১ আলিফ টানুন",
+      "hintEn": "Madd 'Iwad (1 Alif): Stop (Waqf) on the two Fathahs with Alif and stretch for 1 Alif."
     },
     {
       "itemId": "noorani_l08_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "madd_ewad",
       "displayOrder": 10,
       "vowelCategory": "1_alif",
-      "hintBn": "মাদ্দে এওয়াজ (১ আলিফ): মীম তাশদীদে ওয়াজিব গুন্নাহ ও শেষে ১ আলিফ"
+      "hintBn": "মাদ্দে এওয়াজ (১ আলিফ): মীম তাশদীদে ওয়াজিব গুন্নাহ ও শেষে ১ আলিফ",
+      "hintEn": "Madd 'Iwad (1 Alif): Apply Wajib Ghunnah on Meem with Tashdeed, and stretch the ending for 1 Alif."
     },
     {
       "itemId": "noorani_l08_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "madd_aridi",
       "displayOrder": 11,
       "vowelCategory": "3_alif",
-      "hintBn": "মাদ্দে আরেযী (৩ আলিফ): মাদের হরফের বামের হরফে ওয়াকফ করলে ৩ আলিফ টান"
+      "hintBn": "মাদ্দে আরেযী (৩ আলিফ): মাদের হরফের বামের হরফে ওয়াকফ করলে ৩ আলিফ টান",
+      "hintEn": "Madd 'Aarid (3 Alif): When stopping (Waqf) on the letter after a Madd letter, stretch for 3 Alif."
     },
     {
       "itemId": "noorani_l08_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "madd_aridi",
       "displayOrder": 12,
       "vowelCategory": "3_alif",
-      "hintBn": "মাদ্দে আরেযী (৩ আলিফ): ইয়া মাদের পর মীমে ওয়াকফ"
+      "hintBn": "মাদ্দে আরেযী (৩ আলিফ): ইয়া মাদের পর মীমে ওয়াকফ",
+      "hintEn": "Madd 'Aarid (3 Alif): Stop (Waqf) on Meem after Yaa Madd (3 Alif stretch)."
     },
     {
       "itemId": "noorani_l08_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "madd_aridi",
       "displayOrder": 13,
       "vowelCategory": "3_alif",
-      "hintBn": "মাদ্দে আরেযী (৩ আলিফ): খ মোটা, ইয়া মাদের পর নূনে ওয়াকফ"
+      "hintBn": "মাদ্দে আরেযী (৩ আলিফ): খ মোটা, ইয়া মাদের পর নূনে ওয়াকফ",
+      "hintEn": "Madd 'Aarid (3 Alif): Pronounce Khaa heavy (Pur), and stop (Waqf) on Noon after Yaa Madd (3 Alif stretch)."
     },
     {
       "itemId": "noorani_l08_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "madd_aridi",
       "displayOrder": 14,
       "vowelCategory": "3_alif",
-      "hintBn": "মাদ্দে আরেযী (৩ আলিফ): ওয়াও মাদের পর নূনে ওয়াকফ"
+      "hintBn": "মাদ্দে আরেযী (৩ আলিফ): ওয়াও মাদের পর নূনে ওয়াকফ",
+      "hintEn": "Madd 'Aarid (3 Alif): Stop (Waqf) on Noon after Waw Madd (3 Alif stretch)."
     },
     {
       "itemId": "noorani_l08_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "madd_munfasil",
       "displayOrder": 15,
       "vowelCategory": "3_alif",
-      "hintBn": "মাদ্দে মুনফাসিল (৩ আলিফ): চিকন মাদ চিহ্নের বামে ভিন্ন শব্দে লম্বা হামযাহ"
+      "hintBn": "মাদ্দে মুনফাসিল (৩ আলিফ): চিকন মাদ চিহ্নের বামে ভিন্ন শব্দে লম্বা হামযাহ",
+      "hintEn": "Madd Munfasil (3 Alif): A thin Madd sign followed by a tall Hamzah in the next word (3 Alif stretch)."
     },
     {
       "itemId": "noorani_l08_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "madd_munfasil",
       "displayOrder": 16,
       "vowelCategory": "3_alif",
-      "hintBn": "মাদ্দে মুনফাসিল (৩ আলিফ): ৩ আলিফ টেনে পরের শব্দের হামযাহ পড়ুন"
+      "hintBn": "মাদ্দে মুনফাসিল (৩ আলিফ): ৩ আলিফ টেনে পরের শব্দের হামযাহ পড়ুন",
+      "hintEn": "Madd Munfasil (3 Alif): Stretch for 3 Alif, then read the Hamzah of the next word."
     },
     {
       "itemId": "noorani_l08_i17",
@@ -196,7 +212,8 @@
       "tajweedTag": "madd_munfasil",
       "displayOrder": 17,
       "vowelCategory": "3_alif",
-      "hintBn": "মাদ্দে মুনফাসিল (৩ আলিফ): পৃথক শব্দে লম্বা হামযাহ"
+      "hintBn": "মাদ্দে মুনফাসিল (৩ আলিফ): পৃথক শব্দে লম্বা হামযাহ",
+      "hintEn": "Madd Munfasil (3 Alif): Stretch for 3 Alif before the tall Hamzah in a separate word."
     },
     {
       "itemId": "noorani_l08_i18",
@@ -207,7 +224,8 @@
       "tajweedTag": "madd_munfasil",
       "displayOrder": 18,
       "vowelCategory": "3_alif",
-      "hintBn": "মাদ্দে মুনফাসিল (৩ আলিফ): খাড়া যবরের পর ভিন্ন শব্দে লম্বা হামযাহ"
+      "hintBn": "মাদ্দে মুনফাসিল (৩ আলিফ): খাড়া যবরের পর ভিন্ন শব্দে লম্বা হামযাহ",
+      "hintEn": "Madd Munfasil (3 Alif): Khada Fathah (standing fathah) followed by a tall Hamzah in the next word (3 Alif stretch)."
     },
     {
       "itemId": "noorani_l08_i19",
@@ -218,7 +236,8 @@
       "tajweedTag": "madd_muttasil",
       "displayOrder": 19,
       "vowelCategory": "4_alif",
-      "hintBn": "মাদ্দে মুত্তাসিল (৪ আলিফ): মোটা মাদ চিহ্নের পর একই শব্দে গোল হামযাহ"
+      "hintBn": "মাদ্দে মুত্তাসিল (৪ আলিফ): মোটা মাদ চিহ্নের পর একই শব্দে গোল হামযাহ",
+      "hintEn": "Madd Muttasil (4 Alif): A thick Madd sign followed by a round Hamzah in the same word."
     },
     {
       "itemId": "noorani_l08_i20",
@@ -229,7 +248,8 @@
       "tajweedTag": "madd_muttasil",
       "displayOrder": 20,
       "vowelCategory": "4_alif",
-      "hintBn": "মাদ্দে মুত্তাসিল (৪ আলিফ): পূর্ণ ৪ আলিফ টেনে গোল হামযাহ পড়ুন"
+      "hintBn": "মাদ্দে মুত্তাসিল (৪ আলিফ): পূর্ণ ৪ আলিফ টেনে গোল হামযাহ পড়ুন",
+      "hintEn": "Madd Muttasil (4 Alif): Stretch for a full 4 Alif, then pronounce the round Hamzah."
     },
     {
       "itemId": "noorani_l08_i21",
@@ -240,7 +260,8 @@
       "tajweedTag": "madd_muttasil",
       "displayOrder": 21,
       "vowelCategory": "4_alif",
-      "hintBn": "মাদ্দে মুত্তাসিল (৪ আলিফ): ওয়াও মাদের পর একই শব্দে গোল হামযাহ"
+      "hintBn": "মাদ্দে মুত্তাসিল (৪ আলিফ): ওয়াও মাদের পর একই শব্দে গোল হামযাহ",
+      "hintEn": "Madd Muttasil (4 Alif): Waw Madd followed by a round Hamzah in the same word (4 Alif stretch)."
     },
     {
       "itemId": "noorani_l08_i22",
@@ -251,7 +272,8 @@
       "tajweedTag": "madd_muttasil",
       "displayOrder": 22,
       "vowelCategory": "4_alif",
-      "hintBn": "মাদ্দে মুত্তাসিল (৪ আলিফ): ইয়া মাদের পর একই শব্দে হামযাহ"
+      "hintBn": "মাদ্দে মুত্তাসিল (৪ আলিফ): ইয়া মাদের পর একই শব্দে হামযাহ",
+      "hintEn": "Madd Muttasil (4 Alif): Yaa Madd followed by a Hamzah in the same word (4 Alif stretch)."
     },
     {
       "itemId": "noorani_l08_i23",
@@ -262,7 +284,8 @@
       "tajweedTag": "madd_muttasil",
       "displayOrder": 23,
       "vowelCategory": "4_alif",
-      "hintBn": "মাদ্দে মুত্তাসিল (৪ আলিফ): খাড়া যবরে মোটা মাদ চিহ্ন + একই শব্দে হামযাহ"
+      "hintBn": "মাদ্দে মুত্তাসিল (৪ আলিফ): খাড়া যবরে মোটা মাদ চিহ্ন + একই শব্দে হামযাহ",
+      "hintEn": "Madd Muttasil (4 Alif): Thick Madd sign on Khada Fathah (standing fathah) followed by a Hamzah in the same word (4 Alif stretch)."
     },
     {
       "itemId": "noorani_l08_i24",
@@ -273,7 +296,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 24,
       "vowelCategory": "4_alif",
-      "hintBn": "মাদ্দে লাযিম কালমী মুখাফফাফ (৪ আলিফ): সমগ্র কুরআনে এই একটি শব্দ ২ স্থানে রয়েছে (সূরা ইউনুস)"
+      "hintBn": "মাদ্দে লাযিম কালমী মুখাফফাফ (৪ আলিফ): সমগ্র কুরআনে এই একটি শব্দ ২ স্থানে রয়েছে (সূরা ইউনুস)",
+      "hintEn": "Madd Laazim Kalimi Mukhaffaf (4 Alif): This is the only such word in the entire Quran, appearing in 2 places (Surah Yunus)."
     },
     {
       "itemId": "noorani_l08_i25",
@@ -284,7 +308,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 25,
       "vowelCategory": "4_alif",
-      "hintBn": "মাদ্দে লাযিম কালমী মুছাক্কাল (৪ আলিফ): মোটা মাদের বামে তাশদীদ"
+      "hintBn": "মাদ্দে লাযিম কালমী মুছাক্কাল (৪ আলিফ): মোটা মাদের বামে তাশদীদ",
+      "hintEn": "Madd Laazim Kalimi Muthaqqal (4 Alif): A thick Madd followed by a Tashdeed."
     },
     {
       "itemId": "noorani_l08_i26",
@@ -295,7 +320,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 26,
       "vowelCategory": "4_alif",
-      "hintBn": "মাদ্দে লাযিম কালমী মুছাক্কাল (৪ আলিফ): ৪ আলিফ টেনে বা-তে চাপ দিন"
+      "hintBn": "মাদ্দে লাযিম কালমী মুছাক্কাল (৪ আলিফ): ৪ আলিফ টেনে বা-তে চাপ দিন",
+      "hintEn": "Madd Laazim Kalimi Muthaqqal (4 Alif): Stretch for 4 Alif and press firmly on Baa."
     },
     {
       "itemId": "noorani_l08_i27",
@@ -306,7 +332,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 27,
       "vowelCategory": "4_alif",
-      "hintBn": "মাদ্দে লাযিম কালমী মুছাক্কাল (৪ আলিফ): ৪ আলিফ টেনে ক্বফ তাশদীদ মোটা"
+      "hintBn": "মাদ্দে লাযিম কালমী মুছাক্কাল (৪ আলিফ): ৪ আলিফ টেনে ক্বফ তাশদীদ মোটা",
+      "hintEn": "Madd Laazim Kalimi Muthaqqal (4 Alif): Stretch for 4 Alif, then pronounce Qaaf with Tashdeed heavy (Pur)."
     },
     {
       "itemId": "noorani_l08_i28",
@@ -317,7 +344,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 28,
       "vowelCategory": "4_alif",
-      "hintBn": "মাদ্দে লাযিম কালমী মুছাক্কাল (৪ আলিফ): ৪ আলিফ টেনে লাম তাশদীদে চাপ"
+      "hintBn": "মাদ্দে লাযিম কালমী মুছাক্কাল (৪ আলিফ): ৪ আলিফ টেনে লাম তাশদীদে চাপ",
+      "hintEn": "Madd Laazim Kalimi Muthaqqal (4 Alif): Stretch for 4 Alif and press firmly on Laam with Tashdeed."
     },
     {
       "itemId": "noorani_l08_i29",
@@ -328,7 +356,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 29,
       "vowelCategory": "muqattaat",
-      "hintBn": "মাদ্দে লাযিম হারফী মুছাক্কাল: আলিফ দ্রুত, লাম ৪ আলিফ টেনে মীমের সাথে তাশদীদসহ ৪ আলিফ"
+      "hintBn": "মাদ্দে লাযিম হারফী মুছাক্কাল: আলিফ দ্রুত, লাম ৪ আলিফ টেনে মীমের সাথে তাশদীদসহ ৪ আলিফ",
+      "hintEn": "Madd Laazim Harfi Muthaqqal: Pronounce Alif quickly, stretch Laam for 4 Alif merging into Meem with Tashdeed, and stretch Meem for 4 Alif."
     },
     {
       "itemId": "noorani_l08_i30",
@@ -339,7 +368,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 30,
       "vowelCategory": "muqattaat",
-      "hintBn": "লাম ও মীম মুছাক্কাল, ছোয়াদ ৪ আলিফ টেনে শেষে দাল ক্বলক্বলাহ"
+      "hintBn": "লাম ও মীম মুছাক্কাল, ছোয়াদ ৪ আলিফ টেনে শেষে দাল ক্বলক্বলাহ",
+      "hintEn": "Laam and Meem are Muthaqqal (4 Alif with merge); stretch Saad for 4 Alif and end with Qalqalah on Daal."
     },
     {
       "itemId": "noorani_l08_i31",
@@ -350,7 +380,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 31,
       "vowelCategory": "muqattaat",
-      "hintBn": "আলিফ দ্রুত, লাম ৪ আলিফ (মুখাফফাফ) ও রা ১ আলিফ (খাড়া যবর)"
+      "hintBn": "আলিফ দ্রুত, লাম ৪ আলিফ (মুখাফফাফ) ও রা ১ আলিফ (খাড়া যবর)",
+      "hintEn": "Pronounce Alif quickly, stretch Laam for 4 Alif (Mukhaffaf), and stretch Raa for 1 Alif (Khada Fathah)."
     },
     {
       "itemId": "noorani_l08_i32",
@@ -361,7 +392,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 32,
       "vowelCategory": "muqattaat",
-      "hintBn": "লাম-মীম ৪ আলিফ (মুছাক্কাল) ও রা ১ আলিফ (খাড়া যবর)"
+      "hintBn": "লাম-মীম ৪ আলিফ (মুছাক্কাল) ও রা ১ আলিফ (খাড়া যবর)",
+      "hintEn": "Laam-Meem 4 Alif (Muthaqqal), and Raa 1 Alif (Khada Fathah)."
     },
     {
       "itemId": "noorani_l08_i33",
@@ -372,7 +404,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 33,
       "vowelCategory": "muqattaat",
-      "hintBn": "কাফ/আইন/ছোয়াদ ৪ আলিফ (মুখাফফাফ); হা ও ইয়া ১ আলিফ; নূন-ছোয়াদে ইখফা"
+      "hintBn": "কাফ/আইন/ছোয়াদ ৪ আলিফ (মুখাফফাফ); হা ও ইয়া ১ আলিফ; নূন-ছোয়াদে ইখফা",
+      "hintEn": "Stretch Kaaf, 'Ayn, and Saad for 4 Alif (Mukhaffaf); Haa and Yaa for 1 Alif; apply Ikhfa between Noon of 'Ayn and Saad."
     },
     {
       "itemId": "noorani_l08_i34",
@@ -383,7 +416,8 @@
       "tajweedTag": "madd_tabii",
       "displayOrder": 34,
       "vowelCategory": "muqattaat",
-      "hintBn": "খাড়া যবর হওয়ায় ত্বোয়া ও হা উভয়ই ১ আলিফ টান হবে"
+      "hintBn": "খাড়া যবর হওয়ায় ত্বোয়া ও হা উভয়ই ১ আলিফ টান হবে",
+      "hintEn": "Because of Khada Fathah (standing fathah), stretch both Taa and Haa for 1 Alif each."
     },
     {
       "itemId": "noorani_l08_i35",
@@ -394,7 +428,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 35,
       "vowelCategory": "muqattaat",
-      "hintBn": "ত্বোয়া ১ আলিফ, সীন ৪ আলিফ টেনে মীমের সাথে তাশদীদসহ (মুছাক্কাল) ৪ আলিফ"
+      "hintBn": "ত্বোয়া ১ আলিফ, সীন ৪ আলিফ টেনে মীমের সাথে তাশদীদসহ (মুছাক্কাল) ৪ আলিফ",
+      "hintEn": "Taa 1 Alif; stretch Seen for 4 Alif merging into Meem with Tashdeed (Muthaqqal) for 4 Alif."
     },
     {
       "itemId": "noorani_l08_i36",
@@ -405,7 +440,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 36,
       "vowelCategory": "muqattaat",
-      "hintBn": "ত্বোয়া ১ আলিফ ও সীন ৪ আলিফ মাদ্দে লাযিম হারফী মুখাফফাফ"
+      "hintBn": "ত্বোয়া ১ আলিফ ও সীন ৪ আলিফ মাদ্দে লাযিম হারফী মুখাফফাফ",
+      "hintEn": "Taa 1 Alif, and Seen 4 Alif (Madd Laazim Harfi Mukhaffaf)."
     },
     {
       "itemId": "noorani_l08_i37",
@@ -416,7 +452,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 37,
       "vowelCategory": "muqattaat",
-      "hintBn": "ইয়া ১ আলিফ ও সীন ৪ আলিফ মাদ্দে লাযিম হারফী মুখাফফাফ"
+      "hintBn": "ইয়া ১ আলিফ ও সীন ৪ আলিফ মাদ্দে লাযিম হারফী মুখাফফাফ",
+      "hintEn": "Yaa 1 Alif, and Seen 4 Alif (Madd Laazim Harfi Mukhaffaf)."
     },
     {
       "itemId": "noorani_l08_i38",
@@ -427,7 +464,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 38,
       "vowelCategory": "muqattaat",
-      "hintBn": "মাদ্দে লাযিম হারফী মুখাফফাফ: ৪ আলিফ টেনে শেষে দাল ক্বলক্বলাহ"
+      "hintBn": "মাদ্দে লাযিম হারফী মুখাফফাফ: ৪ আলিফ টেনে শেষে দাল ক্বলক্বলাহ",
+      "hintEn": "Madd Laazim Harfi Mukhaffaf: Stretch for 4 Alif and end with Qalqalah on Daal."
     },
     {
       "itemId": "noorani_l08_i39",
@@ -438,7 +476,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 39,
       "vowelCategory": "muqattaat",
-      "hintBn": "হা ১ আলিফ ও মীম ৪ আলিফ মাদ্দে লাযিম হারফী মুখাফফাফ"
+      "hintBn": "হা ১ আলিফ ও মীম ৪ আলিফ মাদ্দে লাযিম হারফী মুখাফফাফ",
+      "hintEn": "Haa 1 Alif, and Meem 4 Alif (Madd Laazim Harfi Mukhaffaf)."
     },
     {
       "itemId": "noorani_l08_i40",
@@ -449,7 +488,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 40,
       "vowelCategory": "muqattaat",
-      "hintBn": "আইন, সীন ও ক্বফ ৪ আলিফ; মাঝে ইখফা গুন্নাহসহ পড়তে হবে"
+      "hintBn": "আইন, সীন ও ক্বফ ৪ আলিফ; মাঝে ইখফা গুন্নাহসহ পড়তে হবে",
+      "hintEn": "Stretch 'Ayn, Seen, and Qaaf for 4 Alif each, with Ikhfa Ghunnah between the letters."
     },
     {
       "itemId": "noorani_l08_i41",
@@ -460,7 +500,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 41,
       "vowelCategory": "muqattaat",
-      "hintBn": "মাদ্দে লাযিম হারফী মুখাফফাফ: ৪ আলিফ টেনে শেষে ফা সাকিন"
+      "hintBn": "মাদ্দে লাযিম হারফী মুখাফফাফ: ৪ আলিফ টেনে শেষে ফা সাকিন",
+      "hintEn": "Madd Laazim Harfi Mukhaffaf: Stretch for 4 Alif and end with Faa Sakin."
     },
     {
       "itemId": "noorani_l08_i42",
@@ -471,7 +512,8 @@
       "tajweedTag": "madd_lazim",
       "displayOrder": 42,
       "vowelCategory": "muqattaat",
-      "hintBn": "মাদ্দে লাযিম হারফী মুখাফফাফ: ৪ আলিফ টেনে শেষে নূন সাকিন"
+      "hintBn": "মাদ্দে লাযিম হারফী মুখাফফাফ: ৪ আলিফ টেনে শেষে নূন সাকিন",
+      "hintEn": "Madd Laazim Harfi Mukhaffaf: Stretch for 4 Alif and end with Noon Sakin."
     }
   ]
 }

@@ -1,6 +1,8 @@
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:material_ui/material_ui.dart";
 import "package:gap/gap.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
@@ -26,36 +28,10 @@ class _QaidaTajweedRulesViewState extends State<QaidaTajweedRulesView> {
   String _selectedCategory = "all";
   bool _isWaqfMode = true;
 
-  static const Map<String, String> _categoryLabels = {
-    "1_alif": "১ আলিফ",
-    "3_alif": "৩ আলিফ",
-    "4_alif": "৪ আলিফ",
-    "muqattaat": "হরুফে মুকাত্তাআত",
-    "tanween": "তানবীন পরিচিতি",
-    "izhar": "১. ইযহার",
-    "izhar_mutlaq": "ইযহারে মুতলাক্ব",
-    "idgham": "২. ইদগাম",
-    "iqlab": "৩. ইক্বলাব",
-    "ikhfa": "৪. ইখফা",
-    "ikhfa_shafawi": "১. ইখফায়ে শাফাবী",
-    "idgham_shafawi": "২. ইদগামে শাফাবী",
-    "izhar_shafawi": "৩. ইযহারে শাফাবী",
-    "pur": "‘র’ পুর (মোটা)",
-    "bareeq": "‘র’ বারিক (চিকন)",
-    "imalah": "ইমালাহ",
-    "lam_allah": "আল্লাহ শব্দের লাম",
-    "lam_allah_pur": "আল্লাহর লাম (মোটা)",
-    "lam_allah_bareeq": "আল্লাহর লাম (চিকন)",
-    "sukoon_transform": "সুকূন রূপান্তর",
-    "taa_to_haa": "গোল-তা ‘হ্’ সাকিন",
-    "two_fathah_stretch": "দুই যবর ১-আলিফ",
-    "symbol": "কুরআনী সংকেত",
-    "rasmul_khat": "রসমুল খত",
-  };
-
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final lessonType = widget.config.lesson.lessonType;
     final baseItems = widget.config.visibleItems;
     final arabicFont = qaidaArabicFontFamily(widget.config.state.scriptType);
@@ -79,14 +55,13 @@ class _QaidaTajweedRulesViewState extends State<QaidaTajweedRulesView> {
         ? <({String id, String label, Color? accent})>[
             (
               id: "all",
-              label:
-                  "সকল নিয়ম (${BanglaNumeralHelper.toBanglaDigits(baseItems.length)})",
+              label: l10n.allRulesCount(baseItems.length),
               accent: p.emerald,
             ),
             for (final cat in seen)
               (
                 id: cat,
-                label: _categoryLabels[cat] ?? cat,
+                label: l10n.lessonCategoryLabel(cat),
                 accent: tajweedColorForTag(cat, p),
               ),
           ]
@@ -132,7 +107,7 @@ class _QaidaTajweedRulesViewState extends State<QaidaTajweedRulesView> {
                           ),
                           child: Center(
                             child: Text(
-                              "ওয়াসল (মিলিয়ে পড়া)",
+                              l10n.waslLabel,
                               style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: !_isWaqfMode
@@ -158,7 +133,7 @@ class _QaidaTajweedRulesViewState extends State<QaidaTajweedRulesView> {
                           ),
                           child: Center(
                             child: Text(
-                              "ওয়াকফ (থেমে পড়া)",
+                              l10n.waqfLabel,
                               style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: _isWaqfMode
@@ -189,8 +164,8 @@ class _QaidaTajweedRulesViewState extends State<QaidaTajweedRulesView> {
             child: Center(
               child: Text(
                 widget.config.showMissingOnly
-                    ? "এই ফিল্টারে কোনো অডিও বাকি নেই!"
-                    : "কোনো নিয়ম পাওয়া যায়নি",
+                    ? l10n.noMissingAudioInFilter
+                    : l10n.noRulesFound,
                 style: TextStyle(color: p.mutedInk),
               ),
             ),
@@ -259,11 +234,14 @@ class _RuleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final state = config.state;
     final isActive = state.activePlayingItemId == item.itemId;
     final hasAudio = state.manifest[item.itemId]?.url != null;
 
-    final meta = _resolveRuleMeta(item, p);
+    final meta = _resolveRuleMeta(l10n, item, p);
+    final translit = item.localizedTransliteration(l10n);
+    final hint = item.localizedHint(l10n);
 
     final bool hasTransform = isWaqfLesson &&
         item.breakdownComponents != null &&
@@ -332,9 +310,9 @@ class _RuleCard extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (state.showTransliteration)
+              if (state.showTransliteration && translit.isNotEmpty)
                 Text(
-                  item.transliterationBn,
+                  translit,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -343,10 +321,10 @@ class _RuleCard extends StatelessWidget {
                     color: p.ink,
                   ),
                 ),
-              if (item.hintBn != null && item.hintBn!.isNotEmpty) ...[
+              if (hint != null && hint.isNotEmpty) ...[
                 const Gap(2),
                 Text(
-                  item.hintBn!,
+                  hint,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -363,68 +341,94 @@ class _RuleCard extends StatelessWidget {
     );
   }
 
-  ({String label, Color color}) _resolveRuleMeta(QaidaItem item, AppPalette p) {
+  ({String label, Color color}) _resolveRuleMeta(
+    AppStrings l10n,
+    QaidaItem item,
+    AppPalette p,
+  ) {
     final cat = item.vowelCategory ?? item.tajweedTag;
     if (isWaqfLesson) {
       if (cat == "symbol") {
-        return (label: "ওয়াকফের সংকেত", color: p.tajweedIkhfa);
+        return (label: l10n.waqfSymbolBadge, color: p.tajweedIkhfa);
       }
       if (cat == "rasmul_khat") {
         return (
-          label: isWaqfMode ? "রসমুল খত (উচ্চারণ)" : "রসমুল খত (লিখিত)",
+          label: isWaqfMode
+              ? l10n.rasmulKhatPronounced
+              : l10n.rasmulKhatWritten,
           color: p.tajweedHeavy,
         );
       }
       return (
-        label: isWaqfMode ? "ওয়াকফ (থেমে পড়া)" : "ওয়াসল (মিলিয়ে পড়া)",
+        label: isWaqfMode ? l10n.waqfLabel : l10n.waslLabel,
         color: isWaqfMode ? p.tajweedHeavy : p.emerald,
       );
     }
 
     switch (cat) {
       case "1_alif":
-        return (label: "১ আলিফ মাদ", color: p.tajweedQalqalah);
+        return (label: l10n.tajweedRuleLabel("1_alif"), color: p.tajweedQalqalah);
       case "3_alif":
-        return (label: "৩ আলিফ মাদ", color: p.tajweedIkhfa);
+        return (label: l10n.tajweedRuleLabel("3_alif"), color: p.tajweedIkhfa);
       case "4_alif":
-        return (label: "৪ আলিফ মাদ", color: p.tajweedHeavy);
+        return (label: l10n.tajweedRuleLabel("4_alif"), color: p.tajweedHeavy);
       case "muqattaat":
-        return (label: "হরুফে মুকাত্তাআত", color: p.tajweedMadd);
+        return (label: l10n.tajweedRuleLabel("muqattaat"), color: p.tajweedMadd);
       case "tanween":
-        return (label: "তানবীন", color: p.mutedInk);
+        return (label: l10n.tajweedRuleLabel("tanween"), color: p.mutedInk);
       case "izhar":
-        return (label: "ইযহার (স্পষ্ট)", color: p.tajweedQalqalah);
+        return (label: l10n.tajweedRuleLabel("izhar"), color: p.tajweedQalqalah);
       case "izhar_mutlaq":
-        return (label: "ইযহারে মুতলাক্ব", color: p.tajweedHeavy);
+        return (
+          label: l10n.tajweedRuleLabel("izhar_mutlaq"),
+          color: p.tajweedHeavy,
+        );
       case "idgham":
         return (
-          label: item.tajweedTag == "idgham_no_ghunnah"
-              ? "ইদগাম বেলাগুন্নাহ"
-              : "ইদগাম বাগুন্নাহ",
+          label: l10n.tajweedRuleLabel(
+            item.tajweedTag == "idgham_no_ghunnah"
+                ? "idgham_no_ghunnah"
+                : "idgham_ghunnah",
+          ),
           color: p.tajweedGhunnah,
         );
       case "iqlab":
-        return (label: "ইক্বলাব (মীম রূপান্তর)", color: p.tajweedIkhfa);
+        return (label: l10n.tajweedRuleLabel("iqlab"), color: p.tajweedIkhfa);
       case "ikhfa":
-        return (label: "ইখফা (গোপন গুন্নাহ)", color: p.tajweedMadd);
+        return (label: l10n.tajweedRuleLabel("ikhfa"), color: p.tajweedMadd);
       case "ikhfa_shafawi":
-        return (label: "ইখফায়ে শাফাবী", color: p.tajweedMadd);
+        return (
+          label: l10n.tajweedRuleLabel("ikhfa_shafawi"),
+          color: p.tajweedMadd,
+        );
       case "idgham_shafawi":
-        return (label: "ইদগামে শাফাবী", color: p.tajweedGhunnah);
+        return (
+          label: l10n.tajweedRuleLabel("idgham_shafawi"),
+          color: p.tajweedGhunnah,
+        );
       case "izhar_shafawi":
-        return (label: "ইযহারে শাফাবী", color: p.tajweedQalqalah);
+        return (
+          label: l10n.tajweedRuleLabel("izhar_shafawi"),
+          color: p.tajweedQalqalah,
+        );
       case "pur":
-        return (label: "‘র’ পুর (মোটা)", color: p.tajweedHeavy);
+        return (label: l10n.tajweedRuleLabel("pur"), color: p.tajweedHeavy);
       case "bareeq":
-        return (label: "‘র’ বারিক (চিকন)", color: p.tajweedIkhfa);
+        return (label: l10n.tajweedRuleLabel("bareeq"), color: p.tajweedIkhfa);
       case "imalah":
-        return (label: "ইমালাহ", color: p.tajweedMadd);
+        return (label: l10n.tajweedRuleLabel("imalah"), color: p.tajweedMadd);
       case "lam_allah_pur":
-        return (label: "আল্লাহর লাম (মোটা)", color: p.tajweedHeavy);
+        return (
+          label: l10n.tajweedRuleLabel("lam_allah_pur"),
+          color: p.tajweedHeavy,
+        );
       case "lam_allah_bareeq":
-        return (label: "আল্লাহর লাম (চিকন)", color: p.tajweedQalqalah);
+        return (
+          label: l10n.tajweedRuleLabel("lam_allah_bareeq"),
+          color: p.tajweedQalqalah,
+        );
       default:
-        return (label: "তাজবীদ নিয়ম", color: p.emerald);
+        return (label: l10n.tajweedRuleDefault, color: p.emerald);
     }
   }
 }

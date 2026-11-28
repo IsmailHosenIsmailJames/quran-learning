@@ -4,6 +4,7 @@ import "package:flutter_animate/flutter_animate.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
@@ -62,6 +63,7 @@ class _QaidaQuizView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final scriptType = context.watch<AppPreferencesCubit>().state.scriptType;
     final hasMakhrajQuiz =
         lesson.items.where((i) => i.makhraj != null).length >= 4;
@@ -71,10 +73,10 @@ class _QaidaQuizView extends StatelessWidget {
       builder: (context, state) {
         if (state.questions.isEmpty) {
           return Scaffold(
-            appBar: AppBar(title: const Text("অনুশীলন কুইজ")),
+            appBar: AppBar(title: Text(l10n.practiceQuiz)),
             body: Center(
               child: Text(
-                "কুইজের জন্য পর্যাপ্ত হরফ পাওয়া যায়নি",
+                l10n.notEnoughQuizItems,
                 style: TextStyle(color: p.mutedInk),
               ),
             ),
@@ -97,7 +99,11 @@ class _QaidaQuizView extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             title: Text(
-              "${state.isRetryRound ? 'ভুল সংশোধন' : 'প্রশ্ন'} ${BanglaNumeralHelper.toBanglaDigits(state.currentIndex + 1)} / ${BanglaNumeralHelper.toBanglaDigits(state.questions.length)}",
+              l10n.quizQuestionTitle(
+                state.isRetryRound,
+                state.currentIndex + 1,
+                state.questions.length,
+              ),
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 fontSize: 16,
@@ -129,7 +135,7 @@ class _QaidaQuizView extends StatelessWidget {
                         ),
                         const Gap(4),
                         Text(
-                          "${BanglaNumeralHelper.toBanglaDigits(state.currentStreak)}x",
+                          "${l10n.digits(state.currentStreak)}x",
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
@@ -149,8 +155,8 @@ class _QaidaQuizView extends StatelessWidget {
                   color: state.isSfxMuted ? p.mutedInk : p.emerald,
                 ),
                 tooltip: state.isSfxMuted
-                    ? "কুইজ সাউন্ড চালু করুন"
-                    : "কুইজ সাউন্ড বন্ধ করুন",
+                    ? l10n.enableQuizSound
+                    : l10n.muteQuizSound,
               ),
             ],
             bottom: PreferredSize(
@@ -175,8 +181,8 @@ class _QaidaQuizView extends StatelessWidget {
                     onPressed: state.isAnswered ? cubit.nextQuestion : null,
                     child: Text(
                       state.currentIndex + 1 == state.questions.length
-                          ? "ফলাফল দেখুন"
-                          : "পরবর্তী প্রশ্ন",
+                          ? l10n.viewResults
+                          : l10n.nextQuestion,
                     ),
                   ),
                 ),
@@ -194,7 +200,7 @@ class _QaidaQuizView extends StatelessWidget {
                   child: Row(
                     children: [
                       ChoiceChip(
-                        label: const Text("মিশ্র কুইজ"),
+                        label: Text(l10n.quizTypeMixed),
                         selected: state.quizType == QaidaQuizType.mixed,
                         visualDensity: VisualDensity.compact,
                         onSelected: (selected) {
@@ -211,7 +217,7 @@ class _QaidaQuizView extends StatelessWidget {
                       if (hasAudio) ...[
                         const Gap(8),
                         ChoiceChip(
-                          label: const Text("শ্রবণ"),
+                          label: Text(l10n.quizTypeListening),
                           selected: state.quizType == QaidaQuizType.listening,
                           visualDensity: VisualDensity.compact,
                           onSelected: (selected) {
@@ -228,7 +234,7 @@ class _QaidaQuizView extends StatelessWidget {
                       ],
                       const Gap(8),
                       ChoiceChip(
-                        label: const Text("চাক্ষুষ"),
+                        label: Text(l10n.quizTypeVisual),
                         selected: state.quizType == QaidaQuizType.visual,
                         visualDensity: VisualDensity.compact,
                         onSelected: (selected) {
@@ -245,7 +251,7 @@ class _QaidaQuizView extends StatelessWidget {
                       if (hasMakhrajQuiz) ...[
                         const Gap(8),
                         ChoiceChip(
-                          label: const Text("মাখরাজ"),
+                          label: Text(l10n.quizTypeMakhraj),
                           selected: state.quizType == QaidaQuizType.makhraj,
                           visualDensity: VisualDensity.compact,
                           onSelected: (selected) {
@@ -354,26 +360,35 @@ class _QuestionPromptCard extends StatelessWidget {
     required this.scriptType,
   });
 
-  String _formatBadgeLabel() {
+  String _formatBadgeLabel(AppStrings l10n) {
     switch (question.format) {
       case QaidaQuestionFormat.pickArabic:
-        return question.isAudioPrompt ? "শ্রবণ যাচাই" : "চাক্ষুষ যাচাই";
+        return question.isAudioPrompt
+            ? l10n.badgeAudioVerify
+            : l10n.badgeVisualVerify;
       case QaidaQuestionFormat.pickAudio:
-        return "কণ্ঠ বাছাই";
+        return l10n.badgePickAudio;
       case QaidaQuestionFormat.pickMeaningOrRule:
-        return question.optionsShowMakhraj ? "মাখরাজ যাচাই" : "তাজবীদ ও উচ্চারণ";
+        return question.optionsShowMakhraj
+            ? l10n.badgeMakhrajVerify
+            : l10n.badgeTajweedPron;
       case QaidaQuestionFormat.trueFalse:
-        return question.isAudioPrompt ? "কণ্ঠ বনাম হরফ" : "সঠিক না ভুল";
+        return question.isAudioPrompt
+            ? l10n.badgeVoiceVsLetter
+            : l10n.badgeTrueFalse;
       case QaidaQuestionFormat.assembleLetters:
-        return "মুরাক্কাব গঠন";
+        return l10n.badgeAssemble;
       case QaidaQuestionFormat.matchPairs:
-        return question.matchUseAudio ? "অডিও জোড়া মেলানো" : "জোড়া মেলানো";
+        return question.matchUseAudio
+            ? l10n.badgeMatchAudio
+            : l10n.badgeMatchPairs;
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final cubit = context.read<QaidaQuizCubit>();
     final showArabicInPrompt =
         question.format == QaidaQuestionFormat.pickAudio ||
@@ -396,7 +411,7 @@ class _QuestionPromptCard extends StatelessWidget {
               border: Border.all(color: p.emerald.withValues(alpha: 0.2)),
             ),
             child: Text(
-              _formatBadgeLabel(),
+              _formatBadgeLabel(l10n),
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
@@ -446,7 +461,7 @@ class _QuestionPromptCard extends StatelessWidget {
                       FluentIcons.speaker_2_24_regular,
                       color: p.emerald,
                     ),
-                    tooltip: "উচ্চারণ শুনুন",
+                    tooltip: l10n.listenPronunciation,
                   ),
                 ],
               ],
@@ -466,13 +481,13 @@ class _QuestionPromptCard extends StatelessWidget {
                         ? FluentIcons.speaker_2_24_filled
                         : FluentIcons.speaker_2_24_regular,
                   ),
-                  label: const Text("উচ্চারণ শুনুন"),
+                  label: Text(l10n.listenPronunciation),
                 ),
                 OutlinedButton.icon(
                   onPressed: () =>
                       cubit.replayQuestionAudio(temporarySpeed: 0.7),
                   icon: const Icon(FluentIcons.gauge_20_regular, size: 18),
-                  label: const Text("০.৭x ধীরে"),
+                  label: Text(l10n.slow07x),
                 ),
               ],
             ),
@@ -497,6 +512,7 @@ class _MicroUstadFeedbackCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final cubit = context.read<QaidaQuizCubit>();
     final isCorrect = state.lastAnswerCorrect;
     final cardColor = isCorrect
@@ -550,7 +566,7 @@ class _MicroUstadFeedbackCard extends StatelessWidget {
               const Gap(8),
               Expanded(
                 child: Text(
-                  isCorrect ? "মাশাআল্লাহ! সঠিক উত্তর" : "আরেকটু খেয়াল করুন",
+                  isCorrect ? l10n.feedbackCorrect : l10n.feedbackWrong,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
@@ -587,8 +603,8 @@ class _MicroUstadFeedbackCard extends StatelessWidget {
                     icon: const Icon(FluentIcons.speaker_2_16_regular, size: 16),
                     label: Text(
                       isTrueFalseAudioMismatch
-                          ? "শোনা কণ্ঠ শুনুন"
-                          : "আপনার উত্তর শুনুন",
+                          ? l10n.listenHeardVoice
+                          : l10n.listenYourAnswer,
                       style: const TextStyle(fontSize: 12),
                     ),
                   ),
@@ -598,8 +614,8 @@ class _MicroUstadFeedbackCard extends StatelessWidget {
                     icon: const Icon(FluentIcons.speaker_2_16_filled, size: 16),
                     label: Text(
                       isTrueFalseAudioMismatch
-                          ? "সঠিক কণ্ঠ শুনুন"
-                          : "সঠিক উত্তর শুনুন",
+                          ? l10n.listenCorrectVoice
+                          : l10n.listenCorrectAnswer,
                       style: const TextStyle(fontSize: 12),
                     ),
                   ),
@@ -628,6 +644,7 @@ class _CompletionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final cubit = context.read<QaidaQuizCubit>();
     final scriptType = context.watch<AppPreferencesCubit>().state.scriptType;
     final totalScore = state.questions.length * 10;
@@ -636,7 +653,7 @@ class _CompletionView extends StatelessWidget {
         lesson.items.where((i) => weakSet.contains(i.itemId)).toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text("কুইজ ফলাফল")),
+      appBar: AppBar(title: Text(l10n.quizResultsTitle)),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
@@ -661,10 +678,8 @@ class _CompletionView extends StatelessWidget {
                 const Gap(16),
                 Text(
                   state.stars == 3
-                      ? "মাশাআল্লাহ! অসাধারণ দক্ষতা!"
-                      : (state.stars == 2
-                          ? "আলহামদুলিল্লাহ! খুব ভালো হয়েছে!"
-                          : "ইনশাআল্লাহ! আরেকটু অনুশীলন করুন!"),
+                      ? l10n.stars3Msg
+                      : (state.stars == 2 ? l10n.stars2Msg : l10n.stars1Msg),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 19,
@@ -674,7 +689,7 @@ class _CompletionView extends StatelessWidget {
                 ),
                 const Gap(8),
                 Text(
-                  "স্কোর: ${BanglaNumeralHelper.toBanglaDigits(state.score)} / ${BanglaNumeralHelper.toBanglaDigits(totalScore)}",
+                  l10n.scoreDisplay(state.score, totalScore),
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
@@ -691,14 +706,14 @@ class _CompletionView extends StatelessWidget {
                     children: [
                       if (state.masteredThisSessionIds.isNotEmpty)
                         TajweedRulePill(
-                          label:
-                              "নতুন আয়ত্ত: ${BanglaNumeralHelper.toBanglaDigits(state.masteredThisSessionIds.length)}টি",
+                          label: l10n.newlyMasteredPill(
+                            state.masteredThisSessionIds.length,
+                          ),
                           color: p.emerald,
                         ),
                       if (state.bestStreak >= 2)
                         TajweedRulePill(
-                          label:
-                              "সেরা ধারা: ${BanglaNumeralHelper.toBanglaDigits(state.bestStreak)}x",
+                          label: l10n.bestStreakPill(state.bestStreak),
                           color: p.gold,
                         ),
                     ],
@@ -716,7 +731,7 @@ class _CompletionView extends StatelessWidget {
                     child: Column(
                       children: [
                         Text(
-                          "আরও চর্চা প্রয়োজন (${BanglaNumeralHelper.toBanglaDigits(missedItems.length)}টি):",
+                          l10n.needsMorePracticeCount(missedItems.length),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: p.gold,
@@ -768,7 +783,7 @@ class _CompletionView extends StatelessWidget {
                       onPressed: cubit.startMistakeRetryRound,
                       icon: const Icon(FluentIcons.arrow_repeat_all_24_filled),
                       label: Text(
-                        "শুধু ভুলগুলো আবার দিন (${BanglaNumeralHelper.toBanglaDigits(missedItems.length)}টি)",
+                        l10n.retryMistakesOnly(missedItems.length),
                       ),
                     ),
                   ),
@@ -784,14 +799,14 @@ class _CompletionView extends StatelessWidget {
                           type: state.quizType,
                           focusItems: focusItems,
                         ),
-                        child: const Text("আবার দিন"),
+                        child: Text(l10n.tryAgain),
                       ),
                     ),
                     const Gap(12),
                     Expanded(
                       child: FilledButton(
                         onPressed: () => Navigator.of(context).pop(),
-                        child: const Text("অধ্যায়ে ফিরুন"),
+                        child: Text(l10n.backToLesson),
                       ),
                     ),
                   ],

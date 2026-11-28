@@ -120,6 +120,24 @@ void main() {
             );
             expect(lesson.titleBn.trim(), isNotEmpty);
             expect(lesson.titleEn.trim(), isNotEmpty);
+            expect((lesson.subtitleEn ?? '').trim(), isNotEmpty);
+            expect((lesson.ruleSummaryEn ?? '').trim(), isNotEmpty);
+            final banglaRe = RegExp(r'[\u0980-\u09FF]');
+            expect(
+              banglaRe.hasMatch(lesson.titleEn),
+              isFalse,
+              reason: '${lesson.lessonId} titleEn contains Bengali characters',
+            );
+            expect(
+              banglaRe.hasMatch(lesson.subtitleEn ?? ''),
+              isFalse,
+              reason: '${lesson.lessonId} subtitleEn contains Bengali characters',
+            );
+            expect(
+              banglaRe.hasMatch(lesson.ruleSummaryEn ?? ''),
+              isFalse,
+              reason: '${lesson.lessonId} ruleSummaryEn contains Bengali characters',
+            );
             expect(
               lesson.items,
               isNotEmpty,
@@ -153,6 +171,43 @@ void main() {
                 isNotEmpty,
                 reason: '${item.itemId} missing transliterationEn',
               );
+              expect(
+                banglaRe.hasMatch(item.transliterationEn),
+                isFalse,
+                reason: '${item.itemId} transliterationEn contains Bengali characters',
+              );
+              expect(
+                (item.hintEn ?? '').trim(),
+                isNotEmpty,
+                reason: '${lesson.lessonId}/${item.itemId} missing hintEn',
+              );
+              expect(
+                banglaRe.hasMatch(item.hintEn ?? ''),
+                isFalse,
+                reason: '${lesson.lessonId}/${item.itemId} hintEn contains Bengali characters',
+              );
+              if (item.makhraj != null) {
+                expect(
+                  (item.makhraj!.titleEn ?? '').trim(),
+                  isNotEmpty,
+                  reason: '${lesson.lessonId}/${item.itemId} missing makhraj.titleEn',
+                );
+                expect(
+                  (item.makhraj!.guideEn ?? '').trim(),
+                  isNotEmpty,
+                  reason: '${lesson.lessonId}/${item.itemId} missing makhraj.guideEn',
+                );
+                expect(
+                  banglaRe.hasMatch(item.makhraj!.titleEn ?? ''),
+                  isFalse,
+                  reason: '${lesson.lessonId}/${item.itemId} makhraj.titleEn contains Bengali characters',
+                );
+                expect(
+                  banglaRe.hasMatch(item.makhraj!.guideEn ?? ''),
+                  isFalse,
+                  reason: '${lesson.lessonId}/${item.itemId} makhraj.guideEn contains Bengali characters',
+                );
+              }
 
               // Stray small Meem (U+06E2) is only expected on Iqlab items or complete Quranic ayahs.
               final isIqlab = item.itemId.toLowerCase().contains('iqlab') ||

@@ -1,6 +1,8 @@
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:material_ui/material_ui.dart";
 import "package:gap/gap.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/presentation/utils/qaida_script_helper.dart";
@@ -19,14 +21,10 @@ class QaidaContrastView extends StatefulWidget {
 class _QaidaContrastViewState extends State<QaidaContrastView> {
   String _selectedCategory = "all";
 
-  static const Map<String, String> _categoryLabels = {
-    "sound_contrast": "উচ্চারণের পার্থক্য",
-    "makhraj_drill": "মাখরাজ অনুশীলন",
-  };
-
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final state = widget.config.state;
     final arabicFont = qaidaArabicFontFamily(state.scriptType);
     final baseItems = widget.config.visibleItems;
@@ -42,14 +40,13 @@ class _QaidaContrastViewState extends State<QaidaContrastView> {
         ? <({String id, String label, Color? accent})>[
             (
               id: "all",
-              label:
-                  "সকল (${BanglaNumeralHelper.toBanglaDigits(baseItems.length)})",
+              label: l10n.allCount(baseItems.length),
               accent: p.emerald,
             ),
             for (final cat in seen)
               (
                 id: cat,
-                label: _categoryLabels[cat] ?? cat,
+                label: l10n.lessonCategoryLabel(cat),
                 accent: p.emerald,
               ),
           ]
@@ -83,7 +80,7 @@ class _QaidaContrastViewState extends State<QaidaContrastView> {
                   const Gap(10),
                   Expanded(
                     child: Text(
-                      "সতর্কতা: নিকটবর্তী মাখরাজের হরফের উচ্চারণ সতর্কতার সাথে পৃথক করুন।",
+                      l10n.contrastWarning,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -114,6 +111,8 @@ class _QaidaContrastViewState extends State<QaidaContrastView> {
               final isActive = state.activePlayingItemId == item.itemId;
               final hasAudio = state.manifest[item.itemId]?.url != null;
               final comps = item.breakdownComponents ?? const [];
+
+              final hint = item.localizedHint(l10n);
 
               return MushafCard(
                 isActive: isActive,
@@ -149,14 +148,15 @@ class _QaidaContrastViewState extends State<QaidaContrastView> {
                             children: [
                               if (state.showTransliteration)
                                 Text(
-                                  item.transliterationBn,
+                                  item.localizedTransliteration(l10n),
                                   style: TextStyle(
                                     fontWeight: FontWeight.w700,
                                     fontSize: 14,
                                     color: p.ink,
                                   ),
                                 ),
-                              if (state.showTransliteration &&
+                              if (l10n.isBangla &&
+                                  state.showTransliteration &&
                                   item.transliterationEn.isNotEmpty)
                                 Text(
                                   item.transliterationEn,
@@ -216,7 +216,9 @@ class _QaidaContrastViewState extends State<QaidaContrastView> {
                                         ),
                                       ),
                                       Text(
-                                        heavy ? "মোটা হরফ" : "পাতলা হরফ",
+                                        heavy
+                                            ? l10n.heavyLetterBadge
+                                            : l10n.lightLetterBadge,
                                         style: TextStyle(
                                           fontSize: 10,
                                           fontWeight: FontWeight.w700,
@@ -239,7 +241,7 @@ class _QaidaContrastViewState extends State<QaidaContrastView> {
                               ),
                             ),
                     ),
-                    if (item.hintBn != null && item.hintBn!.isNotEmpty) ...[
+                    if (hint != null && hint.isNotEmpty) ...[
                       const Gap(10),
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -251,7 +253,7 @@ class _QaidaContrastViewState extends State<QaidaContrastView> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          item.hintBn!,
+                          hint,
                           style: TextStyle(
                             fontSize: 12,
                             height: 1.4,

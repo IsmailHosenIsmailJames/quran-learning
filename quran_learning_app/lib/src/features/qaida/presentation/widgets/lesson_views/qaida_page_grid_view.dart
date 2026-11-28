@@ -1,6 +1,8 @@
 import "package:fluentui_system_icons/fluentui_system_icons.dart";
 import "package:material_ui/material_ui.dart";
 import "package:gap/gap.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_item.dart";
@@ -26,38 +28,16 @@ class QaidaPageGridView extends StatefulWidget {
 class _QaidaPageGridViewState extends State<QaidaPageGridView> {
   String _selectedFilter = "all";
 
-  static const Map<String, String> _categoryLabels = {
-    "fathah": "যবর ( َ )",
-    "kasrah": "যের ( ِ )",
-    "dammah": "পেশ ( ُ )",
-    "fathatain": "দুই যবর ( ً )",
-    "kasratain": "দুই যের ( ٍ )",
-    "dammatain": "দুই পেশ ( ٌ )",
-    "word_practice": "শব্দ মশক",
-    "madd_letter": "মাদের হরফ",
-    "khara_harakat": "খাড়া হরকত",
-    "leen_letter": "লীনের হরফ",
-    "contrast": "উচ্চারণের পার্থক্য",
-    "qalqalah": "ক্বলক্বলাহ (৫ হরফ)",
-    "normal_jazm": "সাধারণ জযম",
-    "hamzah_jazm": "হামযাহ",
-    "silent_before_jazm": "সাকিন নিয়ম",
-    "wajib_ghunnah": "ওয়াজিব গুন্নাহ",
-    "normal_tashdid": "সাধারণ তাশদীদ",
-    "shamsiyyah_rule": "শামসিয়্যাহ",
-    "lam_allah_pur": "আল্লাহর লাম (মোটা)",
-    "lam_allah_bareeq": "আল্লাহর লাম (চিকন)",
-  };
-
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final state = widget.config.state;
     final lessonType = widget.config.lesson.lessonType;
     final baseItems = widget.config.visibleItems;
     final fontFamily = qaidaArabicFontFamily(state.scriptType);
 
-    final filters = _buildFilters(lessonType, baseItems, p);
+    final filters = _buildFilters(l10n, lessonType, baseItems, p);
     final items = _applyFilter(lessonType, baseItems);
 
     return CustomScrollView(
@@ -84,8 +64,8 @@ class _QaidaPageGridViewState extends State<QaidaPageGridView> {
                 Expanded(
                   child: Text(
                     widget.config.isStudioMode
-                        ? "স্টুডিও মোড: যেকোনো হরফে চাপ দিয়ে কণ্ঠ রেকর্ড করুন"
-                        : "শুনতে চাপুন • মাখরাজ, লেখা ও তুলনার জন্য চেপে ধরে রাখুন",
+                        ? l10n.studioTapHint
+                        : l10n.learnerTapHint,
                     style: TextStyle(fontSize: 11.5, color: p.mutedInk),
                   ),
                 ),
@@ -99,8 +79,8 @@ class _QaidaPageGridViewState extends State<QaidaPageGridView> {
             child: Center(
               child: Text(
                 widget.config.showMissingOnly
-                    ? "এই অধ্যায়ে কোনো অডিও বাকি নেই!"
-                    : "কোনো আইটেম পাওয়া যায়নি",
+                    ? l10n.noMissingAudioInLesson
+                    : l10n.noItemsFound,
                 style: TextStyle(color: p.mutedInk),
               ),
             ),
@@ -116,8 +96,9 @@ class _QaidaPageGridViewState extends State<QaidaPageGridView> {
                 lessonType,
                 _selectedFilter,
               );
-              final labelText = _resolveItemBanglaLabel(
+              final labelText = _resolveItemLocalizedLabel(
                 item,
+                l10n,
                 lessonType,
                 _selectedFilter,
               );
@@ -175,24 +156,32 @@ class _QaidaPageGridViewState extends State<QaidaPageGridView> {
   }
 
   List<({String id, String label, Color? accent})> _buildFilters(
+    AppStrings l10n,
     String lessonType,
     List<QaidaItem> baseItems,
     AppPalette p,
   ) {
-    final countBn = BanglaNumeralHelper.toBanglaDigits(baseItems.length);
     final List<({String id, String label, Color? accent})> filters = [
-      (id: "all", label: "সকল ($countBn)", accent: p.emerald),
+      (id: "all", label: l10n.allCount(baseItems.length), accent: p.emerald),
     ];
 
     if (lessonType == "alphabet_grid") {
       if (baseItems.any((i) => isHeavyArabicLetter(i.arabicIndopak))) {
         filters.add(
-          (id: "heavy", label: "মোটা হরফ (৭টি)", accent: p.tajweedHeavy),
+          (
+            id: "heavy",
+            label: l10n.heavyLettersFilter,
+            accent: p.tajweedHeavy,
+          ),
         );
       }
       if (baseItems.any((i) => isQalqalahArabicLetter(i.arabicIndopak))) {
         filters.add(
-          (id: "qalqalah", label: "ক্বলক্বলাহ (৫টি)", accent: p.tajweedQalqalah),
+          (
+            id: "qalqalah",
+            label: l10n.qalqalahFilter,
+            accent: p.tajweedQalqalah,
+          ),
         );
       }
       return filters;
@@ -201,13 +190,29 @@ class _QaidaPageGridViewState extends State<QaidaPageGridView> {
     if (lessonType == "vowel_drill" &&
         baseItems.any((i) => i.vowelCategory == "trio")) {
       filters.addAll([
-        (id: "fathah", label: "যবর ( َ )", accent: p.emerald),
-        (id: "kasrah", label: "যের ( ِ )", accent: p.tajweedIkhfa),
-        (id: "dammah", label: "পেশ ( ُ )", accent: p.tajweedMadd),
+        (
+          id: "fathah",
+          label: l10n.lessonCategoryLabel("fathah"),
+          accent: p.emerald,
+        ),
+        (
+          id: "kasrah",
+          label: l10n.lessonCategoryLabel("kasrah"),
+          accent: p.tajweedIkhfa,
+        ),
+        (
+          id: "dammah",
+          label: l10n.lessonCategoryLabel("dammah"),
+          accent: p.tajweedMadd,
+        ),
       ]);
       if (baseItems.any((i) => i.vowelCategory == "word_practice")) {
         filters.add(
-          (id: "word_practice", label: "শব্দ মশক", accent: p.gold),
+          (
+            id: "word_practice",
+            label: l10n.lessonCategoryLabel("word_practice"),
+            accent: p.gold,
+          ),
         );
       }
       return filters;
@@ -226,7 +231,7 @@ class _QaidaPageGridViewState extends State<QaidaPageGridView> {
     for (final cat in seen) {
       filters.add((
         id: cat,
-        label: _categoryLabels[cat] ?? cat,
+        label: l10n.lessonCategoryLabel(cat),
         accent: tajweedColorForTag(cat, p),
       ));
     }
@@ -282,6 +287,7 @@ class _MushafGridTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final state = config.state;
     final isActive = state.activePlayingItemId == item.itemId;
     final isCompleted =
@@ -296,8 +302,9 @@ class _MushafGridTile extends StatelessWidget {
       lessonType,
       selectedFilter,
     );
-    final labelText = _resolveItemBanglaLabel(
+    final labelText = _resolveItemLocalizedLabel(
       item,
+      l10n,
       lessonType,
       selectedFilter,
     );
@@ -452,7 +459,7 @@ class _MushafGridTile extends StatelessWidget {
               bottom: 1,
               right: 1,
               child: Tooltip(
-                message: "মোটা ও ক্বলক্বলাহ উভয়ই",
+                message: l10n.dualHeavyQalqalahTooltip,
                 child: Container(
                   width: 6,
                   height: 6,
@@ -526,13 +533,15 @@ String _resolveItemArabicDisplay(
   return qaidaArabicText(item, scriptType);
 }
 
-String _resolveItemBanglaLabel(
+String _resolveItemLocalizedLabel(
   QaidaItem item,
+  AppStrings l10n,
   String lessonType,
   String selectedFilter,
 ) {
+  final raw = item.localizedTransliteration(l10n);
   if (lessonType == "vowel_drill" && item.vowelCategory == "trio") {
-    final match = RegExp(r"\(([^)]+)\)").firstMatch(item.transliterationBn);
+    final match = RegExp(r"\(([^)]+)\)").firstMatch(raw);
     if (match != null) {
       final parts = match
           .group(1)!
@@ -547,7 +556,5 @@ String _resolveItemBanglaLabel(
       }
     }
   }
-  return item.transliterationBn.isNotEmpty
-      ? item.transliterationBn
-      : item.transliterationEn;
+  return raw;
 }

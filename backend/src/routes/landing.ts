@@ -24,6 +24,8 @@ export function renderLandingHtml(env: Env): string {
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>আল-বায়ান কুরআন শিক্ষা ও তাজবীদ প্ল্যাটফর্ম | Al-Bayan Edge</title>
+<link rel="icon" type="image/png" href="/app-icon.png" />
+<link rel="apple-touch-icon" href="/app-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" />
@@ -45,7 +47,7 @@ a{color:inherit;text-decoration:none}
 .topbar{background:var(--header-bg);color:#FFFDF8;border-bottom:1px solid rgba(255,255,255,.1)}
 .topbar-inner{max-width:1120px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand-mark{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(212,175,55,.45);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(212,175,55,.45);display:grid;place-items:center;font-size:20px;flex-shrink:0;overflow:hidden}
 .brand-title{font-size:17px;font-weight:800;line-height:1.2}
 .brand-sub{font-size:12px;opacity:.85}
 .nav-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -97,7 +99,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);fon
 <header class="topbar">
   <div class="topbar-inner">
     <a href="/" class="brand">
-      <div class="brand-mark">📖</div>
+      <div class="brand-mark"><img src="/app-icon.png" alt="Al-Bayan Logo" style="width:100%;height:100%;object-fit:cover;display:block" /></div>
       <div>
         <div class="brand-title">আল-বায়ান (Al-Bayan)</div>
         <div class="brand-sub">Cloudflare Edge Audio &amp; Curriculum Platform</div>

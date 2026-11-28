@@ -20,7 +20,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 1,
       "vowelCategory": "pur",
-      "hintBn": "পৃষ্ঠা ১৯: র-এ যবর ও পেশ থাকায় র পুর (মোটা) হবে"
+      "hintBn": "পৃষ্ঠা ১৯: র-এ যবর ও পেশ থাকায় র পুর (মোটা) হবে",
+      "hintEn": "Page 19: Raa has Fathah and Dammah, so Raa is pronounced heavy (Pur)"
     },
     {
       "itemId": "nadiatul_l15_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 2,
       "vowelCategory": "pur",
-      "hintBn": "র সাকিনের ডানে যবর ও পেশ থাকায় উভয় র পুর (মোটা)"
+      "hintBn": "র সাকিনের ডানে যবর ও পেশ থাকায় উভয় র পুর (মোটা)",
+      "hintEn": "Fathah and Dammah precede Raa Sakin, so both Raa letters are heavy (Pur)"
     },
     {
       "itemId": "nadiatul_l15_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 3,
       "vowelCategory": "bareeq",
-      "hintBn": "র-এ যের থাকায় র বারিক (পাতলা) ও বা-তে ইদগাম"
+      "hintBn": "র-এ যের থাকায় র বারিক (পাতলা) ও বা-তে ইদগাম",
+      "hintEn": "Raa has Kasrah, so Raa is light (Bareeq), plus Idgham into Ba"
     },
     {
       "itemId": "nadiatul_l15_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 4,
       "vowelCategory": "bareeq",
-      "hintBn": "র-এ যের আসায় র বারিক (চিকন) হবে"
+      "hintBn": "র-এ যের আসায় র বারিক (চিকন) হবে",
+      "hintEn": "Raa has Kasrah, so Raa is light (Bareeq)"
     },
     {
       "itemId": "nadiatul_l15_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 5,
       "vowelCategory": "bareeq",
-      "hintBn": "পৃষ্ঠা ১৯ মার্জিন: র-এ যের থাকায় র বারিক ও তানবীনে ইদগাম বেলা-গুন্নাহ"
+      "hintBn": "পৃষ্ঠা ১৯ মার্জিন: র-এ যের থাকায় র বারিক ও তানবীনে ইদগাম বেলা-গুন্নাহ",
+      "hintEn": "Page 19 margin: Raa has Kasrah so it is light (Bareeq), plus Idgham bila-Ghunnah on Tanween"
     },
     {
       "itemId": "nadiatul_l15_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 6,
       "vowelCategory": "bareeq",
-      "hintBn": "র সাকিনের ডানে আসল যের থাকায় র বারিক (পাতলা)"
+      "hintBn": "র সাকিনের ডানে আসল যের থাকায় র বারিক (পাতলা)",
+      "hintEn": "An original Kasrah precedes Raa Sakin, so Raa is light (Bareeq)"
     },
     {
       "itemId": "nadiatul_l15_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "raa_bareeq",
       "displayOrder": 7,
       "vowelCategory": "bareeq",
-      "hintBn": "র সাকিনের ডানে আসল যের: র বারিক এবং দাল ক্বলক্বলাহ"
+      "hintBn": "র সাকিনের ডানে আসল যের: র বারিক এবং দাল ক্বলক্বলাহ",
+      "hintEn": "Original Kasrah before Raa Sakin: Raa is light (Bareeq), plus Qalqalah on Dal"
     },
     {
       "itemId": "nadiatul_l15_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 8,
       "vowelCategory": "pur",
-      "hintBn": "র যবরে পুর, তা সাকিন তা তাশদীদে মিশে যাবে ও র পেশে পুর"
+      "hintBn": "র যবরে পুর, তা সাকিন তা তাশদীদে মিশে যাবে ও র পেশে পুর",
+      "hintEn": "First Raa is heavy with Fathah, Ta Sakin merges into Ta Tashdid, and second Raa is heavy with Dammah"
     },
     {
       "itemId": "nadiatul_l15_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "raa_pur",
       "displayOrder": 9,
       "vowelCategory": "pur",
-      "hintBn": "র-এ যবর থাকায় মুখ গোল করে পুর (মোটা) উচ্চারণ"
+      "hintBn": "র-এ যবর থাকায় মুখ গোল করে পুর (মোটা) উচ্চারণ",
+      "hintEn": "Since Raa has Fathah, round the mouth slightly for a heavy (Pur) pronunciation"
     },
     {
       "itemId": "nadiatul_l15_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "lam_allah_pur",
       "displayOrder": 10,
       "vowelCategory": "lam_allah",
-      "hintBn": "আলিফে যবর থাকায় আল্লাহ শব্দের লাম পুর (মোটা) করে পড়ুন"
+      "hintBn": "আলিফে যবর থাকায় আল্লাহ শব্দের লাম পুর (মোটা) করে পড়ুন",
+      "hintEn": "Since Alif has Fathah, pronounce the Lam of the word Allah heavily (Pur)"
     },
     {
       "itemId": "nadiatul_l15_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "lam_allah_pur",
       "displayOrder": 11,
       "vowelCategory": "lam_allah",
-      "hintBn": "লামের পেশের পর আল্লাহ শব্দ আসায় লাম পুর (মোটা) হবে"
+      "hintBn": "লামের পেশের পর আল্লাহ শব্দ আসায় লাম পুর (মোটা) হবে",
+      "hintEn": "Since the word Allah follows a Dammah on Lam, its Lam is pronounced heavy (Pur)"
     },
     {
       "itemId": "nadiatul_l15_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "lam_allah_pur",
       "displayOrder": 12,
       "vowelCategory": "lam_allah",
-      "hintBn": "লামে যবর থাকায় আল্লাহ শব্দের লাম পুর (মোটা) ও ৩ আলিফ মুনফাসিল"
+      "hintBn": "লামে যবর থাকায় আল্লাহ শব্দের লাম পুর (মোটা) ও ৩ আলিফ মুনফাসিল",
+      "hintEn": "Since Fathah precedes the word Allah, its Lam is heavy (Pur); also 3-Alif Madd al-Munfasil"
     },
     {
       "itemId": "nadiatul_l15_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "lam_allah_pur",
       "displayOrder": 13,
       "vowelCategory": "lam_allah",
-      "hintBn": "আল্লাহর লাম পুর, মীম তাশদীদে ওয়াজিব গুন্নাহ, প্রথম র বারিক ও দ্বিতীয় র পুর"
+      "hintBn": "আল্লাহর লাম পুর, মীম তাশদীদে ওয়াজিব গুন্নাহ, প্রথম র বারিক ও দ্বিতীয় র পুর",
+      "hintEn": "Lam of Allah is heavy (Pur), Wajib Ghunnah on Meem Tashdid, first Raa is light (Bareeq), and second Raa is heavy (Pur)"
     },
     {
       "itemId": "nadiatul_l15_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "lam_allah_bareeq",
       "displayOrder": 14,
       "vowelCategory": "lam_allah",
-      "hintBn": "পৃষ্ঠা ১৯ মার্জিন: লামে যের থাকায় আল্লাহ শব্দের লাম বারিক (পাতলা) হবে"
+      "hintBn": "পৃষ্ঠা ১৯ মার্জিন: লামে যের থাকায় আল্লাহ শব্দের লাম বারিক (পাতলা) হবে",
+      "hintEn": "Page 19 margin: Since Kasrah precedes the word Allah, its Lam is light (Bareeq)"
     },
     {
       "itemId": "nadiatul_l15_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "lam_allah_bareeq",
       "displayOrder": 15,
       "vowelCategory": "lam_allah",
-      "hintBn": "মীমে যের থাকায় আল্লাহর লাম বারিক (পাতলা) করে পড়ুন"
+      "hintBn": "মীমে যের থাকায় আল্লাহর লাম বারিক (পাতলা) করে পড়ুন",
+      "hintEn": "Since Kasrah on Meem precedes Allah, pronounce the Lam of Allah lightly (Bareeq)"
     },
     {
       "itemId": "nadiatul_l15_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "lam_allah_bareeq",
       "displayOrder": 16,
       "vowelCategory": "lam_allah",
-      "hintBn": "বা-এ যের থাকায় আল্লাহ শব্দের লাম বারিক হবে"
+      "hintBn": "বা-এ যের থাকায় আল্লাহ শব্দের লাম বারিক হবে",
+      "hintEn": "Since Kasrah on Ba precedes Allah, the Lam of Allah is light (Bareeq)"
     }
   ]
 }

@@ -3,6 +3,7 @@ class MakhrajPreset {
   final String numberBn;
   final String zoneKey;
   final String zoneNameBn;
+  final String zoneNameEn;
   final String letters;
   final String titleBn;
   final String titleEn;
@@ -14,12 +15,31 @@ class MakhrajPreset {
     required this.numberBn,
     required this.zoneKey,
     required this.zoneNameBn,
+    this.zoneNameEn = "",
     required this.letters,
     required this.titleBn,
     required this.titleEn,
     required this.guideBn,
     required this.guideEn,
   });
+
+  String get resolvedZoneNameEn {
+    if (zoneNameEn.isNotEmpty) return zoneNameEn;
+    switch (zoneKey) {
+      case "jauf":
+        return "Al-Jawf (Oral Cavity)";
+      case "halq":
+        return "Al-Halq (Throat)";
+      case "lisan":
+        return "Al-Lisan (Tongue)";
+      case "shafatan":
+        return "Ash-Shafatan (Both Lips)";
+      case "khaishum":
+        return "Al-Khaishum (Nasal Cavity)";
+      default:
+        return zoneKey;
+    }
+  }
 
   /// Individual Arabic tokens parsed cleanly from [letters].
   List<String> get letterList => letters
@@ -34,6 +54,7 @@ class MakhrajPreset {
       numberBn: json['numberBn'] as String? ?? '',
       zoneKey: json['zoneKey'] as String? ?? 'lisan',
       zoneNameBn: json['zoneNameBn'] as String? ?? '',
+      zoneNameEn: json['zoneNameEn'] as String? ?? '',
       letters: json['letters'] as String? ?? '',
       titleBn: json['titleBn'] as String? ?? '',
       titleEn: json['titleEn'] as String? ?? '',
@@ -48,6 +69,7 @@ class MakhrajPreset {
       'numberBn': numberBn,
       'zoneKey': zoneKey,
       'zoneNameBn': zoneNameBn,
+      'zoneNameEn': zoneNameEn,
       'letters': letters,
       'titleBn': titleBn,
       'titleEn': titleEn,
@@ -62,6 +84,7 @@ class MakhrajPreset {
       numberBn: "১",
       zoneKey: "jauf",
       zoneNameBn: "জাওফ (মুখের খালি জায়গা)",
+      zoneNameEn: "Al-Jawf (Oral Cavity)",
       letters: "ا, و, ي",
       titleBn: "মাখরাজ ১: মুখের খালি জায়গা",
       titleEn: "Makhraj 1: Empty space of mouth (Al-Jawf)",
@@ -73,6 +96,7 @@ class MakhrajPreset {
       numberBn: "২",
       zoneKey: "halq",
       zoneNameBn: "হলক (কণ্ঠনালী)",
+      zoneNameEn: "Al-Halq (Throat)",
       letters: "ء, هـ",
       titleBn: "মাখরাজ ২: হলকের শুরু (বুকের দিক)",
       titleEn: "Makhraj 2: Bottom of the throat",
@@ -84,6 +108,7 @@ class MakhrajPreset {
       numberBn: "৩",
       zoneKey: "halq",
       zoneNameBn: "হলক (কণ্ঠনালী)",
+      zoneNameEn: "Al-Halq (Throat)",
       letters: "ع, ح",
       titleBn: "মাখরাজ ৩: হলকের মধ্যভাগ",
       titleEn: "Makhraj 3: Middle of the throat",
@@ -95,6 +120,7 @@ class MakhrajPreset {
       numberBn: "৪",
       zoneKey: "halq",
       zoneNameBn: "হলক (কণ্ঠনালী)",
+      zoneNameEn: "Al-Halq (Throat)",
       letters: "غ, خ",
       titleBn: "মাখরাজ ৪: হলকের শেষ (মুখের দিক)",
       titleEn: "Makhraj 4: Top of the throat",
@@ -106,6 +132,7 @@ class MakhrajPreset {
       numberBn: "৫",
       zoneKey: "lisan",
       zoneNameBn: "লিসান (জিহ্বা)",
+      zoneNameEn: "Al-Lisan (Tongue)",
       letters: "ق",
       titleBn: "মাখরাজ ৫: জিহ্বার গোড়া ও নরম তালু",
       titleEn: "Makhraj 5: Deep tongue root & soft palate",
@@ -117,6 +144,7 @@ class MakhrajPreset {
       numberBn: "৬",
       zoneKey: "lisan",
       zoneNameBn: "লিসান (জিহ্বা)",
+      zoneNameEn: "Al-Lisan (Tongue)",
       letters: "ك",
       titleBn: "মাখরাজ ৬: জিহ্বার গোড়া ও শক্ত তালু",
       titleEn: "Makhraj 6: Tongue root & hard palate",
@@ -128,6 +156,7 @@ class MakhrajPreset {
       numberBn: "৭",
       zoneKey: "lisan",
       zoneNameBn: "লিসান (জিহ্বা)",
+      zoneNameEn: "Al-Lisan (Tongue)",
       letters: "ج, ش, ي",
       titleBn: "মাখরাজ ৭: জিহ্বার মধ্যভাগ",
       titleEn: "Makhraj 7: Middle of the tongue",
@@ -139,6 +168,7 @@ class MakhrajPreset {
       numberBn: "৮",
       zoneKey: "lisan",
       zoneNameBn: "লিসান (জিহ্বা)",
+      zoneNameEn: "Al-Lisan (Tongue)",
       letters: "ض",
       titleBn: "মাখরাজ ৮: জিহ্বার গোড়ার কিনারা",
       titleEn: "Makhraj 8: Tongue side edge & molars",
@@ -150,6 +180,7 @@ class MakhrajPreset {
       numberBn: "৯",
       zoneKey: "lisan",
       zoneNameBn: "লিসান (জিহ্বা)",
+      zoneNameEn: "Al-Lisan (Tongue)",
       letters: "ل",
       titleBn: "মাখরাজ ৯: জিহ্বার আগার কিনারা",
       titleEn: "Makhraj 9: Tongue front edge & gums",
@@ -161,6 +192,7 @@ class MakhrajPreset {
       numberBn: "১০",
       zoneKey: "lisan",
       zoneNameBn: "লিসান (জিহ্বা)",
+      zoneNameEn: "Al-Lisan (Tongue)",
       letters: "ن",
       titleBn: "মাখরাজ ১০: জিহ্বার আগা ও ওপরের তালু",
       titleEn: "Makhraj 10: Tongue tip & upper palate",
@@ -172,6 +204,7 @@ class MakhrajPreset {
       numberBn: "১১",
       zoneKey: "lisan",
       zoneNameBn: "লিসান (জিহ্বা)",
+      zoneNameEn: "Al-Lisan (Tongue)",
       letters: "ر",
       titleBn: "মাখরাজ ১১: জিহ্বার আগার পিঠ",
       titleEn: "Makhraj 11: Top side of the tongue tip",
@@ -183,6 +216,7 @@ class MakhrajPreset {
       numberBn: "১২",
       zoneKey: "lisan",
       zoneNameBn: "লিসান (জিহ্বা)",
+      zoneNameEn: "Al-Lisan (Tongue)",
       letters: "ت, د, ط",
       titleBn: "মাখরাজ ১২: জিহ্বার আগা ও ওপরের দুই দাঁতের গোড়া",
       titleEn: "Makhraj 12: Tongue tip & upper incisor roots",
@@ -194,6 +228,7 @@ class MakhrajPreset {
       numberBn: "১৩",
       zoneKey: "lisan",
       zoneNameBn: "লিসান (জিহ্বা)",
+      zoneNameEn: "Al-Lisan (Tongue)",
       letters: "ز, س, ص",
       titleBn: "মাখরাজ ১৩: জিহ্বার আগা ও নিচের দুই দাঁতের পেট",
       titleEn: "Makhraj 13: Tongue tip & lower incisors",
@@ -205,6 +240,7 @@ class MakhrajPreset {
       numberBn: "১৪",
       zoneKey: "lisan",
       zoneNameBn: "লিসান (জিহ্বা)",
+      zoneNameEn: "Al-Lisan (Tongue)",
       letters: "ث, ذ, ظ",
       titleBn: "মাখরাজ ১৪: জিহ্বার আগা ও ওপরের দুই দাঁতের আগা",
       titleEn: "Makhraj 14: Tongue tip & upper incisor edges",
@@ -216,6 +252,7 @@ class MakhrajPreset {
       numberBn: "১৫",
       zoneKey: "shafatan",
       zoneNameBn: "শাফাতান (দুই ঠোঁট)",
+      zoneNameEn: "Ash-Shafatan (Both Lips)",
       letters: "ف",
       titleBn: "মাখরাজ ১৫: নিচের ঠোঁটের পেট ও ওপরের দাঁতের আগা",
       titleEn: "Makhraj 15: Lower lip & upper teeth",
@@ -227,6 +264,7 @@ class MakhrajPreset {
       numberBn: "১৬",
       zoneKey: "shafatan",
       zoneNameBn: "শাফাতান (দুই ঠোঁট)",
+      zoneNameEn: "Ash-Shafatan (Both Lips)",
       letters: "ب, م, و",
       titleBn: "মাখরাজ ১৬: দুই ঠোঁট",
       titleEn: "Makhraj 16: Both lips",
@@ -238,6 +276,7 @@ class MakhrajPreset {
       numberBn: "১৭",
       zoneKey: "khaishum",
       zoneNameBn: "খাইশুম (নাকের বাঁশি)",
+      zoneNameEn: "Al-Khaishum (Nasal Cavity)",
       letters: "نّ, مّ",
       titleBn: "মাখরাজ ১৭: নাকের বাঁশি (গুন্নাহ)",
       titleEn: "Makhraj 17: Nasal cavity (Ghunnah)",

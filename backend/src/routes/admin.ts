@@ -111,7 +111,7 @@ adminRouter.post('/users', requireRole('admin'), async (c) => {
   }
 
   const role: StaffRole =
-    body.role && ['admin', 'scholar', 'qari', 'reviewer'].includes(body.role)
+    body.role && ['admin', 'scholar', 'qari', 'reviewer', 'teacher'].includes(body.role)
       ? body.role
       : 'qari';
 
@@ -248,4 +248,153 @@ adminRouter.post('/applications/:id/review', requireRole('admin'), async (c) => 
     message: `Approved ${app.name} as ${role}.`,
     user: newUser,
   });
+});
+
+// GET /api/v1/admin/publications/pending (Pending public teacher lesson submissions)
+adminRouter.get(
+  '/publications/pending',
+  requireRole('admin', 'scholar', 'reviewer'),
+  async (c) => {
+    const db = new DbRepository(c.env.DB);
+    const publications = await db.listPendingLessonPublications();
+    return c.json({
+      success: true,
+      count: publications.length,
+      publications,
+    });
+  }
+);
+
+// POST /api/v1/admin/publications/:reciterId/:trackId/:lessonId/review
+adminRouter.post(
+  '/publications/:reciterId/:trackId/:lessonId/review',
+  requireRole('admin', 'scholar', 'reviewer'),
+  async (c) => {
+    const authUser = c.get('authUser')!;
+    const { reciterId, trackId, lessonId } = c.req.param();
+    let body: { decision?: 'approved' | 'rejected' | 'suspended'; reviewNotes?: string };
+    try {
+      body = await c.req.json();
+    } catch {
+      return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
+    }
+
+    const decision = body.decision;
+    if (!decision || !['approved', 'rejected', 'suspended'].includes(decision)) {
+      return c.json(
+        { success: false, error: 'Decision must be approved, rejected, or suspended.' },
+        400
+      );
+    }
+
+    const db = new DbRepository(c.env.DB);
+    const updated = await db.reviewLessonPublication({
+      reciterId,
+      trackId,
+      lessonId,
+      decision,
+      reviewedBy: authUser.email,
+      reviewNotes: body.reviewNotes,
+    });
+
+    if (!updated) {
+      return c.json({ success: false, error: 'Lesson submission not found.' }, 404);
+    }
+
+    await db.logAudit({
+      actorEmail: authUser.email,
+      actorRole: authUser.role,
+      action: `publication_${decision}`,
+      targetType: 'reciter_lesson_publication',
+      targetId: updated.id,
+      details: { reviewNotes: body.reviewNotes },
+    });
+
+    return c.json({
+      success: true,
+      message: `Lesson submission marked as ${decision}.`,
+      publication: updated,
+    });
+  }
+);
+
+// POST /api/v1/admin/reciters/:reciterId/suspend
+adminRouter.post('/reciters/:reciterId/suspend', requireRole('admin'), async (c) => {
+  const authUser = c.get('authUser')!;
+  const { reciterId } = c.req.param();
+  if (reciterId === 'default') {
+    return c.json({ success: false, error: 'Default reciter cannot be suspended.' }, 400);
+  }
+
+  let body: { reason?: string } = {};
+  try {
+    body = await c.req.json();
+  } catch {
+    // optional body
+  }
+
+  const db = new DbRepository(c.env.DB);
+  const ok = await db.suspendReciter(reciterId, authUser.email, body.reason);
+  if (!ok) {
+    return c.json({ success: false, error: 'Reciter not found.' }, 404);
+  }
+
+  await db.logAudit({
+    actorEmail: authUser.email,
+    actorRole: authUser.role,
+    action: 'suspend_reciter',
+    targetType: 'reciter',
+    targetId: reciterId,
+    details: { reason: body.reason },
+  });
+
+  return c.json({ success: true, message: `Reciter ${reciterId} suspended.` });
+});
+
+// GET /api/v1/admin/reports
+adminRouter.get('/reports', requireRole('admin', 'scholar', 'reviewer'), async (c) => {
+  const db = new DbRepository(c.env.DB);
+  const reports = await db.listContentReports(c.req.query('status'));
+  return c.json({
+    success: true,
+    count: reports.length,
+    reports,
+  });
+});
+
+// PATCH /api/v1/admin/reports/:id
+adminRouter.patch('/reports/:id', requireRole('admin', 'scholar', 'reviewer'), async (c) => {
+  const authUser = c.get('authUser')!;
+  const { id } = c.req.param();
+  let body: { status?: 'dismissed' | 'action_taken'; suspendReciter?: boolean };
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
+  }
+
+  const status = body.status;
+  if (!status || !['dismissed', 'action_taken'].includes(status)) {
+    return c.json({ success: false, error: 'Status must be dismissed or action_taken.' }, 400);
+  }
+
+  const db = new DbRepository(c.env.DB);
+  const resolved = await db.resolveContentReport(id, status, authUser.email);
+  if (!resolved) {
+    return c.json({ success: false, error: 'Report not found.' }, 404);
+  }
+
+  if (status === 'action_taken' && body.suspendReciter && resolved.reciterId !== 'default') {
+    await db.suspendReciter(resolved.reciterId, authUser.email, `Report ${id}: ${resolved.reason}`);
+  }
+
+  await db.logAudit({
+    actorEmail: authUser.email,
+    actorRole: authUser.role,
+    action: `report_${status}`,
+    targetType: 'content_report',
+    targetId: id,
+  });
+
+  return c.json({ success: true, report: resolved });
 });

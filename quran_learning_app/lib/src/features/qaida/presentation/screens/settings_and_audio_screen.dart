@@ -5,17 +5,23 @@ import "package:material_ui/material_ui.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
 import "package:gap/gap.dart";
 import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_audio_cache_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_curriculum_local_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_manifest_remote_ds.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
+import "package:quran_learning/src/features/qaida/data/services/google_teacher_auth_service.dart";
 import "package:quran_learning/src/features/qaida/domain/adapters/qaida_host_bridge.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_lesson.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_track.dart";
 import "package:quran_learning/src/features/qaida/domain/repositories/i_qaida_repository.dart";
 import "package:quran_learning/src/features/qaida/presentation/cubit/app_preferences_cubit.dart";
+import "package:quran_learning/src/features/qaida/presentation/screens/audio_teacher_selector_screen.dart";
 import "package:quran_learning/src/features/qaida/presentation/screens/qaida_admin_dashboard_screen.dart";
+import "package:quran_learning/src/features/qaida/presentation/widgets/teacher_profile_setup_dialog.dart";
 
 /// Tab 4: Role Switcher, Reading Preferences, Offline Audio Cache Manager,
 /// and Teacher Voice Studio access.
@@ -33,6 +39,8 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
       getIt<QaidaCurriculumLocalDataSource>();
   final QaidaManifestRemoteDataSource _manifestDs =
       getIt<QaidaManifestRemoteDataSource>();
+  final QaidaProgressHiveDataSource _hiveDs =
+      getIt<QaidaProgressHiveDataSource>();
   final IQaidaRepository _repo = getIt<IQaidaRepository>();
   final QaidaHostBridge _hostBridge = getIt<QaidaHostBridge>();
 
@@ -45,6 +53,7 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
   String? _downloadingTrackId;
   double _trackDownloadProgress = 0.0;
   CancelToken? _cancelToken;
+  bool _isGoogleSigningIn = false;
 
   @override
   void initState() {
@@ -109,12 +118,18 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
     });
 
     try {
+      final prefs = context.read<AppPreferencesCubit>().state;
       for (int i = 0; i < lessons.length; i++) {
         if (_cancelToken?.isCancelled == true) break;
         final lesson = lessons[i];
+        final reciterId = prefs.effectiveReciterIdForLesson(lesson.lessonId);
+        final joined = _hiveDs.getJoinedReciterByIdSync(reciterId);
         final manifest = await _manifestDs.getLessonManifest(
           lesson.lessonId,
           trackId: trackId,
+          reciterId: reciterId,
+          joinCode: joined?.joinCode,
+          fallbackToDefault: prefs.fallbackToDefaultAudio,
         );
         if (manifest.isNotEmpty) {
           await _repo.downloadLessonAudio(
@@ -145,87 +160,86 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
     await _loadAudioOverview();
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            "রিমোট অডিও ক্যাশ পরিষ্কার হয়েছে (লোকাল রেকর্ডিং সুরক্ষিত আছে)",
-          ),
+        SnackBar(
+          content: Text(context.l10n.remoteCacheCleared),
         ),
       );
     }
   }
 
   Future<void> _configureOptionalQariEmail() async {
-    final emailCtrl = TextEditingController(
-      text: _hostBridge.currentUserEmail ?? "",
-    );
-    final passCtrl = TextEditingController();
+    final l10n = context.l10n;
+    String emailInput = _hostBridge.currentUserEmail ?? "";
+    String passcodeInput = "";
     final hasToken =
         (_hostBridge.cloudSessionToken?.trim().isNotEmpty ?? false);
 
     final action = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text("ক্লাউড ক্বারী লগইন (ঐচ্ছিক)"),
+        title: Text(l10n.cloudQariLoginTitle),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              "অফলাইন রেকর্ডিংয়ের জন্য লগইন প্রয়োজন নেই। ক্লাউড R2-তে প্রকাশ করতে অনুমোদিত ক্বারী ইমেইল ও স্টুডিও পাসকোড দিয়ে লগইন করুন।",
-              style: TextStyle(fontSize: 12.5),
+            Text(
+              l10n.cloudQariLoginDesc,
+              style: const TextStyle(fontSize: 12.5),
             ),
             const Gap(12),
-            TextField(
-              controller: emailCtrl,
+            TextFormField(
+              initialValue: emailInput,
               keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(
-                labelText: "ক্বারী ইমেইল",
+              onChanged: (v) => emailInput = v,
+              decoration: InputDecoration(
+                labelText: l10n.qariEmailLabel,
                 hintText: "qari@example.com",
               ),
             ),
             const Gap(10),
-            TextField(
-              controller: passCtrl,
+            TextFormField(
               obscureText: true,
+              onChanged: (v) => passcodeInput = v,
               decoration: InputDecoration(
-                labelText: "স্টুডিও পাসকোড",
+                labelText: l10n.studioPasscodeLabel,
                 hintText: hasToken
-                    ? "সেশন পরিবর্তন করতে পাসকোড দিন"
-                    : "পাসকোড লিখুন",
+                    ? l10n.enterPasscodeToSwitch
+                    : l10n.enterPasscodeHint,
               ),
             ),
           ],
         ),
         actions: [
-          if (hasToken || emailCtrl.text.trim().isNotEmpty)
+          if (hasToken || emailInput.trim().isNotEmpty)
             TextButton(
               onPressed: () => Navigator.of(ctx).pop("logout"),
-              child: const Text("লগআউট"),
+              child: Text(l10n.logout),
             ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop("cancel"),
-            child: const Text("বাতিল"),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop("save"),
-            child: const Text("লগইন / সংরক্ষণ"),
+            child: Text(l10n.loginSave),
           ),
         ],
       ),
     );
 
-    final email = emailCtrl.text.trim();
-    final passcode = passCtrl.text.trim();
-    emailCtrl.dispose();
-    passCtrl.dispose();
+    final email = emailInput.trim();
+    final passcode = passcodeInput.trim();
 
     if (action == "logout" || (action == "save" && email.isEmpty)) {
       await _hostBridge.setActiveQariEmail(null);
       await _hostBridge.setCloudSessionToken(null);
+      await _hiveDs.setLinkedReciterId(null);
+      await _hiveDs.setActiveUserRole(null);
+      await _hiveDs.setActiveTeacherJoinCode(null);
       if (mounted) {
         setState(() {});
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("ক্লাউড সেশন মুছে ফেলা হয়েছে")),
+          SnackBar(content: Text(l10n.cloudSessionCleared)),
         );
       }
       return;
@@ -241,12 +255,15 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
         );
         await _hostBridge.setActiveQariEmail(session.email);
         await _hostBridge.setCloudSessionToken(session.token);
+        await _hiveDs.setLinkedReciterId(session.linkedReciterId);
+        await _hiveDs.setActiveUserRole(session.role);
+        await _hiveDs.setActiveTeacherJoinCode(session.joinCode);
         if (mounted) {
           setState(() {});
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                "ক্লাউড লগইন সফল: ${session.name ?? session.email}",
+                l10n.cloudLoginSuccess(session.name ?? session.email),
               ),
             ),
           );
@@ -268,6 +285,59 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
     }
   }
 
+  Future<void> _signInTeacherWithGoogle() async {
+    if (_isGoogleSigningIn) return;
+    final l10n = context.l10n;
+    setState(() => _isGoogleSigningIn = true);
+    try {
+      final result = await getIt<GoogleTeacherAuthService>().signInWithGoogle();
+      if (!mounted || result == null) return;
+      setState(() {});
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            l10n.cloudLoginSuccess(result.suggestedName),
+          ),
+        ),
+      );
+      if ((result.isNewProfile ||
+              !_hiveDs.hasConfirmedTeacherNameSync(result.email)) &&
+          mounted) {
+        await TeacherProfileSetupDialog.show(
+          context,
+          email: result.email,
+          initialName: result.suggestedName,
+          initialQualification: result.reciter.qualification,
+          initialCountry: result.reciter.country,
+          initialBio: result.reciter.bio,
+          isPostSignInPrompt: true,
+        );
+        if (mounted) setState(() {});
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(e.toString().replaceFirst("Exception: ", "")),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isGoogleSigningIn = false);
+    }
+  }
+
+  Future<void> _signOutCloudTeacher() async {
+    final l10n = context.l10n;
+    await getIt<GoogleTeacherAuthService>().signOut();
+    if (mounted) {
+      setState(() {});
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.cloudSessionCleared)),
+      );
+    }
+  }
+
   String _formatBytes(int bytes) {
     if (bytes < 1024) return "$bytes B";
     if (bytes < 1024 * 1024) {
@@ -279,6 +349,7 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final prefsCubit = context.read<AppPreferencesCubit>();
     final prefs = context.watch<AppPreferencesCubit>().state;
 
@@ -291,7 +362,7 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
             children: [
               Text(
-                "অডিও ক্যাশ ও সেটিংস",
+                l10n.settingsTitle,
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -300,7 +371,7 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
               ),
               const Gap(2),
               Text(
-                "সব ডাটা লোকাল · শুধুমাত্র অডিও অনলাইন থেকে ক্যাশ হয়",
+                l10n.settingsSubtitle,
                 style: TextStyle(fontSize: 12.5, color: p.mutedInk),
               ),
               const Gap(18),
@@ -326,8 +397,8 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                         Expanded(
                           child: Text(
                             prefs.isTeacherMode
-                                ? "বর্তমান ভূমিকা: উস্তাদ / ক্বারী মোড"
-                                : "বর্তমান ভূমিকা: শিক্ষার্থী মোড",
+                                ? l10n.currentRoleTeacher
+                                : l10n.currentRoleLearner,
                             style: TextStyle(
                               fontWeight: FontWeight.w800,
                               fontSize: 15,
@@ -340,17 +411,17 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                     const Gap(6),
                     Text(
                       prefs.isTeacherMode
-                          ? "শিক্ষার্থী তালিকা, সবক লগ, ক্লাসরুম বোর্ড এবং ভয়েস স্টুডিও সক্রিয়।"
-                          : "ধারাবাহিক চর্চা, দুর্বল হরফ পুনরাবৃত্তি, লেখা মশক ও কুইজ সক্রিয়।",
+                          ? l10n.teacherModeDesc
+                          : l10n.learnerModeDesc,
                       style: TextStyle(fontSize: 12, color: p.mutedInk),
                     ),
                     const Gap(12),
                     _SegmentedPillRow<bool>(
                       selectedValue: prefs.isTeacherMode,
                       onChanged: (v) => prefsCubit.setTeacherMode(v),
-                      options: const [
-                        (value: false, label: "শিক্ষার্থী মোড"),
-                        (value: true, label: "উস্তাদ মোড"),
+                      options: [
+                        (value: false, label: l10n.learnerModePill),
+                        (value: true, label: l10n.teacherModePill),
                       ],
                     ),
                   ],
@@ -359,11 +430,13 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
               const Gap(20),
 
               // Audio Cache Overview
-              const SectionHeader(
-                title: kIsWeb ? "ওয়েব অডিও স্ট্রিমিং" : "অফলাইন অডিও ক্যাশ",
+              SectionHeader(
+                title: kIsWeb
+                    ? l10n.webAudioStreaming
+                    : l10n.offlineAudioCache,
                 subtitle: kIsWeb
-                    ? "ব্রাউজারে তিলাওয়াত সরাসরি অনলাইন থেকে স্ট্রিম হয়"
-                    : "ক্যাশ করলে ইন্টারনেট ছাড়াই তিলাওয়াত শোনা যাবে",
+                    ? l10n.webAudioStreamingSub
+                    : l10n.offlineAudioCacheSub,
                 padding: EdgeInsets.zero,
               ),
               const Gap(10),
@@ -382,7 +455,7 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                       const Gap(12),
                       Expanded(
                         child: Text(
-                          "ওয়েব সংস্করণে ক্বারীর তিলাওয়াত সরাসরি ক্লাউড থেকে চলে; অফলাইন ফাইল ডাউনলোড শুধু মোবাইল অ্যাপে সক্রিয় থাকে।",
+                          l10n.webAudioNotice,
                           style: TextStyle(
                             fontSize: 12.5,
                             height: 1.45,
@@ -403,19 +476,17 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                         children: [
                           Expanded(
                             child: _CacheStatTile(
-                              label: "ডাউনলোড ক্যাশ",
+                              label: l10n.downloadCacheLabel,
                               value: _formatBytes(_remoteBytes),
-                              sub:
-                                  "${BanglaNumeralHelper.toBanglaDigits(_cachedFiles)}টি ফাইল",
+                              sub: l10n.filesCount(_cachedFiles),
                             ),
                           ),
                           const Gap(12),
                           Expanded(
                             child: _CacheStatTile(
-                              label: "উস্তাদ রেকর্ডিং",
+                              label: l10n.teacherRecordingsLabel,
                               value: _formatBytes(_localRecBytes),
-                              sub:
-                                  "${BanglaNumeralHelper.toBanglaDigits(_localRecCount)}টি ফাইল",
+                              sub: l10n.filesCount(_localRecCount),
                             ),
                           ),
                         ],
@@ -433,7 +504,7 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      track.titleBn,
+                                      track.localizedTitle(l10n),
                                       style: TextStyle(
                                         fontWeight: FontWeight.w700,
                                         fontSize: 13.5,
@@ -456,7 +527,7 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                               if (isThisDownloading)
                                 TextButton(
                                   onPressed: () => _cancelToken?.cancel(),
-                                  child: const Text("বাতিল"),
+                                  child: Text(l10n.cancel),
                                 )
                               else
                                 OutlinedButton.icon(
@@ -468,7 +539,7 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                                     FluentIcons.arrow_download_20_regular,
                                     size: 16,
                                   ),
-                                  label: const Text("সব ডাউনলোড"),
+                                  label: Text(l10n.downloadAll),
                                 ),
                             ],
                           ),
@@ -484,7 +555,7 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                             FluentIcons.delete_20_regular,
                             size: 17,
                           ),
-                          label: const Text("রিমোট ক্যাশ পরিষ্কার করুন"),
+                          label: Text(l10n.clearRemoteCache),
                         ),
                       ],
                     ],
@@ -493,8 +564,8 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
               const Gap(20),
 
               // Appearance & Reading Preferences
-              const SectionHeader(
-                title: "পড়ার ও প্রদর্শনী সেটিংস",
+              SectionHeader(
+                title: l10n.readingDisplaySettings,
                 padding: EdgeInsets.zero,
               ),
               const Gap(10),
@@ -504,7 +575,25 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "থিম",
+                      l10n.languageLabel,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                        color: p.mutedInk,
+                      ),
+                    ),
+                    const Gap(8),
+                    _SegmentedPillRow<String>(
+                      selectedValue: prefs.languageCode,
+                      onChanged: (code) => prefsCubit.setLanguage(code),
+                      options: [
+                        (value: "en", label: l10n.langEnglishOption),
+                        (value: "bn", label: l10n.langBanglaOption),
+                      ],
+                    ),
+                    const Gap(12),
+                    Text(
+                      l10n.themeLabel,
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
@@ -515,15 +604,15 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                     _SegmentedPillRow<ThemeMode>(
                       selectedValue: prefs.themeMode,
                       onChanged: prefsCubit.setThemeMode,
-                      options: const [
-                        (value: ThemeMode.system, label: "সিস্টেম"),
-                        (value: ThemeMode.light, label: "আলো"),
-                        (value: ThemeMode.dark, label: "তাহাজ্জুদ"),
+                      options: [
+                        (value: ThemeMode.system, label: l10n.themeSystem),
+                        (value: ThemeMode.light, label: l10n.themeLight),
+                        (value: ThemeMode.dark, label: l10n.themeDark),
                       ],
                     ),
                     const Gap(12),
                     Text(
-                      "আরবি হরফের ধরন",
+                      l10n.arabicScriptType,
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
@@ -534,21 +623,21 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                     _SegmentedPillRow<String>(
                       selectedValue: prefs.scriptType,
                       onChanged: prefsCubit.setScriptType,
-                      options: const [
-                        (value: "indopak", label: "ইন্দোপাক"),
-                        (value: "uthmani", label: "উসমানী"),
+                      options: [
+                        (value: "indopak", label: l10n.indopakShort),
+                        (value: "uthmani", label: l10n.uthmaniShort),
                       ],
                     ),
                     const Gap(6),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text("বাংলা উচ্চারণ দেখান"),
+                      title: Text(l10n.showTransliteration),
                       value: prefs.showTransliteration,
                       onChanged: prefsCubit.setShowTransliteration,
                     ),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: const Text("তাজবীদ রং চিহ্ন দেখান"),
+                      title: Text(l10n.showTajweedColors),
                       value: prefs.showTajweedColors,
                       onChanged: prefsCubit.setShowTajweedColors,
                     ),
@@ -556,10 +645,121 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                 ),
               ),
 
+              const Gap(20),
+
+              // Audio Teacher (Qari) Selector
+              SectionHeader(
+                title: l10n.audioTeacherSectionTitle,
+                padding: EdgeInsets.zero,
+              ),
+              const Gap(10),
+              MushafCard(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: Icon(
+                        FluentIcons.person_voice_24_filled,
+                        color: p.emerald,
+                      ),
+                      title: Text(
+                        l10n.currentAudioTeacherLabel,
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      subtitle: Text(
+                        () {
+                          final meta =
+                              prefs.resolveReciterMeta(prefs.selectedReciterId);
+                          if (prefs.selectedReciterId == "default") {
+                            return l10n.officialDefaultQari;
+                          }
+                          return meta?.displayName(
+                                preferEnglish: !prefs.isBangla,
+                              ) ??
+                              prefs.selectedReciterId;
+                        }(),
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const AudioTeacherSelectorScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                    const Gap(6),
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => const AudioTeacherSelectorScreen(),
+                          ),
+                        );
+                      },
+                      icon: const Icon(FluentIcons.search_20_regular, size: 17),
+                      label: Text(l10n.chooseTeacherOrJoinBtn),
+                    ),
+                    const Gap(4),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(
+                        l10n.fallbackToDefaultTitle,
+                        style: const TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      subtitle: Text(
+                        l10n.fallbackToDefaultSub,
+                        style: TextStyle(fontSize: 11.5, color: p.mutedInk),
+                      ),
+                      value: prefs.fallbackToDefaultAudio,
+                      onChanged: prefsCubit.setFallbackToDefaultAudio,
+                    ),
+                    if (!prefs.isTeacherMode) ...[
+                      Divider(color: p.border),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: Icon(
+                          FluentIcons.person_board_24_filled,
+                          color: p.gold,
+                        ),
+                        title: Text(
+                          l10n.areYouATeacherCta,
+                          style: const TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        trailing: const Icon(Icons.chevron_right_rounded),
+                        onTap: () {
+                          prefsCubit.setTeacherMode(true);
+                          final allLessons = [
+                            ...?_lessonsByTrack["noorani"],
+                            ...?_lessonsByTrack["nadiatul"],
+                          ];
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => QaidaAdminDashboardScreen(
+                                tracks: _tracks,
+                                allLessons: allLessons,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+
               if (prefs.isTeacherMode) ...[
                 const Gap(20),
-                const SectionHeader(
-                  title: "উস্তাদ অডিও স্টুডিও",
+                SectionHeader(
+                  title: l10n.teacherAudioStudio,
                   padding: EdgeInsets.zero,
                 ),
                 const Gap(10),
@@ -574,13 +774,11 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                           FluentIcons.mic_sparkle_24_filled,
                           color: p.gold,
                         ),
-                        title: const Text(
-                          "ক্বারী অডিও ড্যাশবোর্ড",
-                          style: TextStyle(fontWeight: FontWeight.w700),
+                        title: Text(
+                          l10n.qariAudioDashboard,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        subtitle: const Text(
-                          "নূরানী ও নাদিয়াতুল কায়দার অডিও কভারেজ ও রেকর্ডিং",
-                        ),
+                        subtitle: Text(l10n.qariAudioDashboardSub),
                         trailing: const Icon(Icons.chevron_right_rounded),
                         onTap: () {
                           final allLessons = [
@@ -600,11 +798,62 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                       Divider(color: p.border),
                       ListTile(
                         contentPadding: EdgeInsets.zero,
-                        leading: Icon(
-                          FluentIcons.mail_24_regular,
-                          color: p.emerald,
+                        leading: _isGoogleSigningIn
+                            ? SizedBox(
+                                width: 22,
+                                height: 22,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2.2,
+                                  color: p.emerald,
+                                ),
+                              )
+                            : Icon(
+                                FluentIcons.person_accounts_24_filled,
+                                color: p.emerald,
+                              ),
+                        title: Text(
+                          l10n.signInWithGoogleTeacherBtn,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
-                        title: const Text("ক্লাউড ক্বারী লগইন (ঐচ্ছিক)"),
+                        subtitle: Text(
+                          () {
+                            final email = _hostBridge.currentUserEmail;
+                            final hasToken =
+                                _hostBridge.cloudSessionToken?.isNotEmpty ??
+                                    false;
+                            final joinCode =
+                                _hiveDs.getActiveTeacherJoinCodeSync();
+                            final teacherName =
+                                _hiveDs.getActiveTeacherNameSync();
+                            if (email != null && hasToken) {
+                              final who = (teacherName != null &&
+                                      teacherName.isNotEmpty)
+                                  ? "$teacherName ($email)"
+                                  : email;
+                              return joinCode != null
+                                  ? "${l10n.signedInActive(who)} · $joinCode"
+                                  : l10n.signedInActive(who);
+                            }
+                            return l10n.signInWithGoogleTeacherSub;
+                          }(),
+                        ),
+                        trailing:
+                            (_hostBridge.cloudSessionToken?.isNotEmpty ?? false)
+                                ? TextButton(
+                                    onPressed: _signOutCloudTeacher,
+                                    child: Text(l10n.logout),
+                                  )
+                                : const Icon(Icons.chevron_right_rounded),
+                        onTap: _signInTeacherWithGoogle,
+                      ),
+                      Divider(color: p.border),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: Icon(
+                          FluentIcons.key_24_regular,
+                          color: p.mutedInk,
+                        ),
+                        title: Text(l10n.staffPasscodeSignInBtn),
                         subtitle: Text(
                           () {
                             final email = _hostBridge.currentUserEmail;
@@ -612,12 +861,12 @@ class _SettingsAndAudioScreenState extends State<SettingsAndAudioScreen> {
                                 _hostBridge.cloudSessionToken?.isNotEmpty ??
                                     false;
                             if (email != null && hasToken) {
-                              return "সাইন-ইন সক্রিয় • $email";
+                              return l10n.signedInActive(email);
                             }
                             if (email != null) {
-                              return "শুধু ইমেইল সংরক্ষিত ($email) • আপলোডের জন্য পাসকোড দিন";
+                              return l10n.emailSavedPasscodeNeeded(email);
                             }
-                            return "অফলাইন মোড (লগইন ঐচ্ছিক)";
+                            return l10n.offlineModeLoginOptional;
                           }(),
                         ),
                         trailing: const Icon(Icons.edit_outlined, size: 18),

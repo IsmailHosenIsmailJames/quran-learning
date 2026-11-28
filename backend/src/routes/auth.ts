@@ -6,6 +6,7 @@ import {
   requireRole,
   sha256Hex,
   verifyFirebaseIdToken,
+  verifyGoogleIdToken,
   verifyPasscode,
 } from '../middleware/auth';
 import { AppVariables, Env } from '../types';
@@ -164,8 +165,90 @@ authRouter.post('/firebase', async (c) => {
   });
 });
 
+// POST /api/v1/auth/teacher-google (Global Teacher self-onboarding via Google Sign-In)
+authRouter.post('/teacher-google', async (c) => {
+  const rlKey = getRateLimitKey(c.req.header('cf-connecting-ip'), 'teacher-google');
+  const rl = checkRateLimit(rlKey, 20);
+  if (!rl.allowed) {
+    c.header('Retry-After', String(rl.retryAfterSec));
+    return c.json(
+      { success: false, error: 'Too many sign-in attempts. Please try again later.' },
+      429
+    );
+  }
+  recordRateLimitHit(rlKey, LOGIN_WINDOW_MS);
+
+  let body: { idToken?: string; displayName?: string; avatarUrl?: string };
+  try {
+    body = await c.req.json();
+  } catch {
+    return c.json({ success: false, error: 'Invalid JSON payload' }, 400);
+  }
+
+  const idToken = (body.idToken || '').trim();
+  if (!idToken) {
+    return c.json({ success: false, error: 'Google idToken is required.' }, 400);
+  }
+
+  const allowedAudiences = (c.env.GOOGLE_OAUTH_CLIENT_IDS || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  let verified: { email: string; uid: string; name?: string; picture?: string } | null =
+    await verifyGoogleIdToken(idToken, allowedAudiences);
+
+  if (!verified) {
+    const projectId = c.env.FIREBASE_PROJECT_ID || 'alquranwithaudio';
+    const fbVerified = await verifyFirebaseIdToken(idToken, projectId);
+    if (fbVerified) {
+      verified = fbVerified;
+    }
+  }
+
+  if (!verified) {
+    return c.json({ success: false, error: 'Invalid or expired Google ID token.' }, 401);
+  }
+
+  const db = new DbRepository(c.env.DB);
+  let provisioned;
+  try {
+    provisioned = await db.findOrProvisionGoogleTeacher({
+      email: verified.email,
+      uid: verified.uid,
+      name: body.displayName?.trim() || verified.name,
+      avatarUrl: body.avatarUrl?.trim() || verified.picture,
+    });
+  } catch (e: any) {
+    return c.json({ success: false, error: e?.message || 'Account unavailable.' }, 403);
+  }
+
+  if (provisioned.reciter.visibility === 'suspended') {
+    return c.json(
+      {
+        success: false,
+        error: 'This teacher profile has been suspended by an administrator.',
+      },
+      403
+    );
+  }
+
+  const token = generateSessionToken();
+  const tokenHash = await sha256Hex(token);
+  const expiresAt = await db.createSession(tokenHash, provisioned.user, THIRTY_DAYS_MS);
+
+  return c.json({
+    success: true,
+    token,
+    expiresAt,
+    user: provisioned.user,
+    reciter: provisioned.reciter,
+    isNewProfile: provisioned.isNewProfile,
+  });
+});
+
 // GET /api/v1/auth/me
-authRouter.get('/me', requireRole('admin', 'scholar', 'qari', 'reviewer'), async (c) => {
+authRouter.get('/me', requireRole('admin', 'scholar', 'qari', 'reviewer', 'teacher'), async (c) => {
   const user = c.get('authUser')!;
   const db = new DbRepository(c.env.DB);
   const reciter = user.linkedReciterId ? await db.getReciterById(user.linkedReciterId) : null;
@@ -177,7 +260,7 @@ authRouter.get('/me', requireRole('admin', 'scholar', 'qari', 'reviewer'), async
 });
 
 // POST /api/v1/auth/logout
-authRouter.post('/logout', requireRole('admin', 'scholar', 'qari', 'reviewer'), async (c) => {
+authRouter.post('/logout', requireRole('admin', 'scholar', 'qari', 'reviewer', 'teacher'), async (c) => {
   const authHeader = c.req.header('authorization') || '';
   const token = authHeader.replace(/^Bearer\s+/i, '').trim();
   if (token) {
@@ -188,7 +271,7 @@ authRouter.post('/logout', requireRole('admin', 'scholar', 'qari', 'reviewer'), 
 });
 
 // POST /api/v1/auth/change-passcode
-authRouter.post('/change-passcode', requireRole('admin', 'scholar', 'qari', 'reviewer'), async (c) => {
+authRouter.post('/change-passcode', requireRole('admin', 'scholar', 'qari', 'reviewer', 'teacher'), async (c) => {
   const user = c.get('authUser')!;
   let body: { currentPasscode?: string; newPasscode?: string };
   try {

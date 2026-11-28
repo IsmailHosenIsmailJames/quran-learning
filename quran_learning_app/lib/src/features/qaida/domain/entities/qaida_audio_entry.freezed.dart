@@ -17,6 +17,8 @@ T _$identity<T>(T value) => value;
 mixin _$QaidaAudioEntry {
   String get storageKey;
   String get url;
+  String get reciterId;
+  bool get isFallback;
   int get version;
   int? get durationMs;
   String? get uploadedBy;
@@ -42,6 +44,10 @@ mixin _$QaidaAudioEntry {
             (identical(other.storageKey, _this.storageKey) ||
                 other.storageKey == _this.storageKey) &&
             (identical(other.url, _this.url) || other.url == _this.url) &&
+            (identical(other.reciterId, _this.reciterId) ||
+                other.reciterId == _this.reciterId) &&
+            (identical(other.isFallback, _this.isFallback) ||
+                other.isFallback == _this.isFallback) &&
             (identical(other.version, _this.version) ||
                 other.version == _this.version) &&
             (identical(other.durationMs, _this.durationMs) ||
@@ -56,14 +62,22 @@ mixin _$QaidaAudioEntry {
   @override
   int get hashCode {
     final _this = this as QaidaAudioEntry;
-    return Object.hash(runtimeType, _this.storageKey, _this.url, _this.version,
-        _this.durationMs, _this.uploadedBy, _this.updatedAt);
+    return Object.hash(
+        runtimeType,
+        _this.storageKey,
+        _this.url,
+        _this.reciterId,
+        _this.isFallback,
+        _this.version,
+        _this.durationMs,
+        _this.uploadedBy,
+        _this.updatedAt);
   }
 
   @override
   String toString() {
     final _this = this as QaidaAudioEntry;
-    return 'QaidaAudioEntry(storageKey: ${_this.storageKey}, url: ${_this.url}, version: ${_this.version}, durationMs: ${_this.durationMs}, uploadedBy: ${_this.uploadedBy}, updatedAt: ${_this.updatedAt})';
+    return 'QaidaAudioEntry(storageKey: ${_this.storageKey}, url: ${_this.url}, reciterId: ${_this.reciterId}, isFallback: ${_this.isFallback}, version: ${_this.version}, durationMs: ${_this.durationMs}, uploadedBy: ${_this.uploadedBy}, updatedAt: ${_this.updatedAt})';
   }
 }
 
@@ -76,6 +90,8 @@ abstract mixin class $QaidaAudioEntryCopyWith<$Res> {
   $Res call(
       {String storageKey,
       String url,
+      String reciterId,
+      bool isFallback,
       int version,
       int? durationMs,
       String? uploadedBy,
@@ -97,6 +113,8 @@ class _$QaidaAudioEntryCopyWithImpl<$Res>
   $Res call({
     Object? storageKey = null,
     Object? url = null,
+    Object? reciterId = null,
+    Object? isFallback = null,
     Object? version = null,
     Object? durationMs = freezed,
     Object? uploadedBy = freezed,
@@ -111,6 +129,14 @@ class _$QaidaAudioEntryCopyWithImpl<$Res>
           ? _self.url
           : url // ignore: cast_nullable_to_non_nullable
               as String,
+      reciterId: null == reciterId
+          ? _self.reciterId
+          : reciterId // ignore: cast_nullable_to_non_nullable
+              as String,
+      isFallback: null == isFallback
+          ? _self.isFallback
+          : isFallback // ignore: cast_nullable_to_non_nullable
+              as bool,
       version: null == version
           ? _self.version
           : version // ignore: cast_nullable_to_non_nullable
@@ -224,16 +250,30 @@ extension QaidaAudioEntryPatterns on QaidaAudioEntry {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(String storageKey, String url, int version,
-            int? durationMs, String? uploadedBy, int? updatedAt)?
+    TResult Function(
+            String storageKey,
+            String url,
+            String reciterId,
+            bool isFallback,
+            int version,
+            int? durationMs,
+            String? uploadedBy,
+            int? updatedAt)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _QaidaAudioEntry() when $default != null:
-        return $default(_that.storageKey, _that.url, _that.version,
-            _that.durationMs, _that.uploadedBy, _that.updatedAt);
+        return $default(
+            _that.storageKey,
+            _that.url,
+            _that.reciterId,
+            _that.isFallback,
+            _that.version,
+            _that.durationMs,
+            _that.uploadedBy,
+            _that.updatedAt);
       case _:
         return orElse();
     }
@@ -254,15 +294,29 @@ extension QaidaAudioEntryPatterns on QaidaAudioEntry {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(String storageKey, String url, int version,
-            int? durationMs, String? uploadedBy, int? updatedAt)
+    TResult Function(
+            String storageKey,
+            String url,
+            String reciterId,
+            bool isFallback,
+            int version,
+            int? durationMs,
+            String? uploadedBy,
+            int? updatedAt)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _QaidaAudioEntry():
-        return $default(_that.storageKey, _that.url, _that.version,
-            _that.durationMs, _that.uploadedBy, _that.updatedAt);
+        return $default(
+            _that.storageKey,
+            _that.url,
+            _that.reciterId,
+            _that.isFallback,
+            _that.version,
+            _that.durationMs,
+            _that.uploadedBy,
+            _that.updatedAt);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -282,15 +336,29 @@ extension QaidaAudioEntryPatterns on QaidaAudioEntry {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(String storageKey, String url, int version,
-            int? durationMs, String? uploadedBy, int? updatedAt)?
+    TResult? Function(
+            String storageKey,
+            String url,
+            String reciterId,
+            bool isFallback,
+            int version,
+            int? durationMs,
+            String? uploadedBy,
+            int? updatedAt)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _QaidaAudioEntry() when $default != null:
-        return $default(_that.storageKey, _that.url, _that.version,
-            _that.durationMs, _that.uploadedBy, _that.updatedAt);
+        return $default(
+            _that.storageKey,
+            _that.url,
+            _that.reciterId,
+            _that.isFallback,
+            _that.version,
+            _that.durationMs,
+            _that.uploadedBy,
+            _that.updatedAt);
       case _:
         return null;
     }
@@ -304,6 +372,8 @@ class _QaidaAudioEntry implements QaidaAudioEntry {
   const _QaidaAudioEntry(
       {required this.storageKey,
       required this.url,
+      this.reciterId = "default",
+      this.isFallback = false,
       this.version = 1,
       this.durationMs,
       this.uploadedBy,
@@ -315,6 +385,12 @@ class _QaidaAudioEntry implements QaidaAudioEntry {
   final String storageKey;
   @override
   final String url;
+  @override
+  @JsonKey()
+  final String reciterId;
+  @override
+  @JsonKey()
+  final bool isFallback;
   @override
   @JsonKey()
   final int version;
@@ -348,6 +424,10 @@ class _QaidaAudioEntry implements QaidaAudioEntry {
             (identical(other.storageKey, storageKey) ||
                 other.storageKey == storageKey) &&
             (identical(other.url, url) || other.url == url) &&
+            (identical(other.reciterId, reciterId) ||
+                other.reciterId == reciterId) &&
+            (identical(other.isFallback, isFallback) ||
+                other.isFallback == isFallback) &&
             (identical(other.version, version) || other.version == version) &&
             (identical(other.durationMs, durationMs) ||
                 other.durationMs == durationMs) &&
@@ -360,13 +440,13 @@ class _QaidaAudioEntry implements QaidaAudioEntry {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode {
-    return Object.hash(runtimeType, storageKey, url, version, durationMs,
-        uploadedBy, updatedAt);
+    return Object.hash(runtimeType, storageKey, url, reciterId, isFallback,
+        version, durationMs, uploadedBy, updatedAt);
   }
 
   @override
   String toString() {
-    return 'QaidaAudioEntry(storageKey: $storageKey, url: $url, version: $version, durationMs: $durationMs, uploadedBy: $uploadedBy, updatedAt: $updatedAt)';
+    return 'QaidaAudioEntry(storageKey: $storageKey, url: $url, reciterId: $reciterId, isFallback: $isFallback, version: $version, durationMs: $durationMs, uploadedBy: $uploadedBy, updatedAt: $updatedAt)';
   }
 }
 
@@ -381,6 +461,8 @@ abstract mixin class _$QaidaAudioEntryCopyWith<$Res>
   $Res call(
       {String storageKey,
       String url,
+      String reciterId,
+      bool isFallback,
       int version,
       int? durationMs,
       String? uploadedBy,
@@ -402,6 +484,8 @@ class __$QaidaAudioEntryCopyWithImpl<$Res>
   $Res call({
     Object? storageKey = null,
     Object? url = null,
+    Object? reciterId = null,
+    Object? isFallback = null,
     Object? version = null,
     Object? durationMs = freezed,
     Object? uploadedBy = freezed,
@@ -416,6 +500,14 @@ class __$QaidaAudioEntryCopyWithImpl<$Res>
           ? _self.url
           : url // ignore: cast_nullable_to_non_nullable
               as String,
+      reciterId: null == reciterId
+          ? _self.reciterId
+          : reciterId // ignore: cast_nullable_to_non_nullable
+              as String,
+      isFallback: null == isFallback
+          ? _self.isFallback
+          : isFallback // ignore: cast_nullable_to_non_nullable
+              as bool,
       version: null == version
           ? _self.version
           : version // ignore: cast_nullable_to_non_nullable

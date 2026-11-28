@@ -410,6 +410,7 @@ mixin _$QaidaItem {
   List<String>? get breakdownComponents;
   String? get vowelCategory;
   String? get hintBn;
+  String? get hintEn;
   int get displayOrder;
   bool get isCustom;
 
@@ -451,6 +452,8 @@ mixin _$QaidaItem {
                 other.vowelCategory == _this.vowelCategory) &&
             (identical(other.hintBn, _this.hintBn) ||
                 other.hintBn == _this.hintBn) &&
+            (identical(other.hintEn, _this.hintEn) ||
+                other.hintEn == _this.hintEn) &&
             (identical(other.displayOrder, _this.displayOrder) ||
                 other.displayOrder == _this.displayOrder) &&
             (identical(other.isCustom, _this.isCustom) ||
@@ -474,6 +477,7 @@ mixin _$QaidaItem {
         const DeepCollectionEquality().hash(_this.breakdownComponents),
         _this.vowelCategory,
         _this.hintBn,
+        _this.hintEn,
         _this.displayOrder,
         _this.isCustom);
   }
@@ -481,7 +485,7 @@ mixin _$QaidaItem {
   @override
   String toString() {
     final _this = this as QaidaItem;
-    return 'QaidaItem(itemId: ${_this.itemId}, arabicIndopak: ${_this.arabicIndopak}, arabicUthmani: ${_this.arabicUthmani}, transliterationEn: ${_this.transliterationEn}, transliterationBn: ${_this.transliterationBn}, tajweedTag: ${_this.tajweedTag}, makhraj: ${_this.makhraj}, forms: ${_this.forms}, breakdownComponents: ${_this.breakdownComponents}, vowelCategory: ${_this.vowelCategory}, hintBn: ${_this.hintBn}, displayOrder: ${_this.displayOrder}, isCustom: ${_this.isCustom})';
+    return 'QaidaItem(itemId: ${_this.itemId}, arabicIndopak: ${_this.arabicIndopak}, arabicUthmani: ${_this.arabicUthmani}, transliterationEn: ${_this.transliterationEn}, transliterationBn: ${_this.transliterationBn}, tajweedTag: ${_this.tajweedTag}, makhraj: ${_this.makhraj}, forms: ${_this.forms}, breakdownComponents: ${_this.breakdownComponents}, vowelCategory: ${_this.vowelCategory}, hintBn: ${_this.hintBn}, hintEn: ${_this.hintEn}, displayOrder: ${_this.displayOrder}, isCustom: ${_this.isCustom})';
   }
 }
 
@@ -502,6 +506,7 @@ abstract mixin class $QaidaItemCopyWith<$Res> {
       List<String>? breakdownComponents,
       String? vowelCategory,
       String? hintBn,
+      String? hintEn,
       int displayOrder,
       bool isCustom});
 
@@ -532,6 +537,7 @@ class _$QaidaItemCopyWithImpl<$Res> implements $QaidaItemCopyWith<$Res> {
     Object? breakdownComponents = freezed,
     Object? vowelCategory = freezed,
     Object? hintBn = freezed,
+    Object? hintEn = freezed,
     Object? displayOrder = null,
     Object? isCustom = null,
   }) {
@@ -579,6 +585,10 @@ class _$QaidaItemCopyWithImpl<$Res> implements $QaidaItemCopyWith<$Res> {
       hintBn: freezed == hintBn
           ? _self.hintBn
           : hintBn // ignore: cast_nullable_to_non_nullable
+              as String?,
+      hintEn: freezed == hintEn
+          ? _self.hintEn
+          : hintEn // ignore: cast_nullable_to_non_nullable
               as String?,
       displayOrder: null == displayOrder
           ? _self.displayOrder
@@ -725,6 +735,7 @@ extension QaidaItemPatterns on QaidaItem {
             List<String>? breakdownComponents,
             String? vowelCategory,
             String? hintBn,
+            String? hintEn,
             int displayOrder,
             bool isCustom)?
         $default, {
@@ -745,6 +756,7 @@ extension QaidaItemPatterns on QaidaItem {
             _that.breakdownComponents,
             _that.vowelCategory,
             _that.hintBn,
+            _that.hintEn,
             _that.displayOrder,
             _that.isCustom);
       case _:
@@ -779,6 +791,7 @@ extension QaidaItemPatterns on QaidaItem {
             List<String>? breakdownComponents,
             String? vowelCategory,
             String? hintBn,
+            String? hintEn,
             int displayOrder,
             bool isCustom)
         $default,
@@ -798,6 +811,7 @@ extension QaidaItemPatterns on QaidaItem {
             _that.breakdownComponents,
             _that.vowelCategory,
             _that.hintBn,
+            _that.hintEn,
             _that.displayOrder,
             _that.isCustom);
       case _:
@@ -831,6 +845,7 @@ extension QaidaItemPatterns on QaidaItem {
             List<String>? breakdownComponents,
             String? vowelCategory,
             String? hintBn,
+            String? hintEn,
             int displayOrder,
             bool isCustom)?
         $default,
@@ -850,6 +865,7 @@ extension QaidaItemPatterns on QaidaItem {
             _that.breakdownComponents,
             _that.vowelCategory,
             _that.hintBn,
+            _that.hintEn,
             _that.displayOrder,
             _that.isCustom);
       case _:
@@ -874,6 +890,7 @@ class _QaidaItem implements QaidaItem {
       List<String>? breakdownComponents,
       this.vowelCategory,
       this.hintBn,
+      this.hintEn,
       required this.displayOrder,
       this.isCustom = false})
       : _breakdownComponents = breakdownComponents;
@@ -912,6 +929,8 @@ class _QaidaItem implements QaidaItem {
   final String? vowelCategory;
   @override
   final String? hintBn;
+  @override
+  final String? hintEn;
   @override
   final int displayOrder;
   @override
@@ -956,6 +975,7 @@ class _QaidaItem implements QaidaItem {
             (identical(other.vowelCategory, vowelCategory) ||
                 other.vowelCategory == vowelCategory) &&
             (identical(other.hintBn, hintBn) || other.hintBn == hintBn) &&
+            (identical(other.hintEn, hintEn) || other.hintEn == hintEn) &&
             (identical(other.displayOrder, displayOrder) ||
                 other.displayOrder == displayOrder) &&
             (identical(other.isCustom, isCustom) ||
@@ -978,13 +998,14 @@ class _QaidaItem implements QaidaItem {
         const DeepCollectionEquality().hash(_breakdownComponents),
         vowelCategory,
         hintBn,
+        hintEn,
         displayOrder,
         isCustom);
   }
 
   @override
   String toString() {
-    return 'QaidaItem(itemId: $itemId, arabicIndopak: $arabicIndopak, arabicUthmani: $arabicUthmani, transliterationEn: $transliterationEn, transliterationBn: $transliterationBn, tajweedTag: $tajweedTag, makhraj: $makhraj, forms: $forms, breakdownComponents: $breakdownComponents, vowelCategory: $vowelCategory, hintBn: $hintBn, displayOrder: $displayOrder, isCustom: $isCustom)';
+    return 'QaidaItem(itemId: $itemId, arabicIndopak: $arabicIndopak, arabicUthmani: $arabicUthmani, transliterationEn: $transliterationEn, transliterationBn: $transliterationBn, tajweedTag: $tajweedTag, makhraj: $makhraj, forms: $forms, breakdownComponents: $breakdownComponents, vowelCategory: $vowelCategory, hintBn: $hintBn, hintEn: $hintEn, displayOrder: $displayOrder, isCustom: $isCustom)';
   }
 }
 
@@ -1008,6 +1029,7 @@ abstract mixin class _$QaidaItemCopyWith<$Res>
       List<String>? breakdownComponents,
       String? vowelCategory,
       String? hintBn,
+      String? hintEn,
       int displayOrder,
       bool isCustom});
 
@@ -1040,6 +1062,7 @@ class __$QaidaItemCopyWithImpl<$Res> implements _$QaidaItemCopyWith<$Res> {
     Object? breakdownComponents = freezed,
     Object? vowelCategory = freezed,
     Object? hintBn = freezed,
+    Object? hintEn = freezed,
     Object? displayOrder = null,
     Object? isCustom = null,
   }) {
@@ -1087,6 +1110,10 @@ class __$QaidaItemCopyWithImpl<$Res> implements _$QaidaItemCopyWith<$Res> {
       hintBn: freezed == hintBn
           ? _self.hintBn
           : hintBn // ignore: cast_nullable_to_non_nullable
+              as String?,
+      hintEn: freezed == hintEn
+          ? _self.hintEn
+          : hintEn // ignore: cast_nullable_to_non_nullable
               as String?,
       displayOrder: null == displayOrder
           ? _self.displayOrder

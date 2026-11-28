@@ -24,7 +24,8 @@
         "أَفَاْئِنْ مَّاتَ",
         "أَفَئِنْ مَّاتَ"
       ],
-      "hintBn": "হামযার পর গোল শূন্যযুক্ত খালি আলিফ উচ্চারণে বাদ পড়ে (আলিফ টানা যাবে না)"
+      "hintBn": "হামযার পর গোল শূন্যযুক্ত খালি আলিফ উচ্চারণে বাদ পড়ে (আলিফ টানা যাবে না)",
+      "hintEn": "Rasmul Khat: The silent Alif marked with a small circle after Hamza is dropped in recitation (do not stretch Alif)"
     },
     {
       "itemId": "nadiatul_l17_i02",
@@ -39,7 +40,8 @@
         "لَاْ اِلٰى اللّٰهِ",
         "لَإِلَى اللّٰهِ"
       ],
-      "hintBn": "সূরা আলে-ইমরানে لَاِ إِلَى (বইয়ে لَاْ اِلٰى) — অতিরিক্ত আলিফ পড়া যাবে না, সরাসরি লাম-হামযাহ"
+      "hintBn": "সূরা আলে-ইমরানে لَاِ إِلَى (বইয়ে لَاْ اِلٰى) — অতিরিক্ত আলিফ পড়া যাবে না, সরাসরি লাম-হামযাহ",
+      "hintEn": "In Surah Al-'Imran (written لَاِ إِلَى / in book لَاْ اِلٰى), do not read the extra Alif — connect Lam directly to Hamza"
     },
     {
       "itemId": "nadiatul_l17_i03",
@@ -54,7 +56,8 @@
         "اَنْ تَبُوْاْءَا",
         "اَنْ تَبُوْٓءَا"
       ],
-      "hintBn": "ওয়াও মাদের পর গোল চিহ্নযুক্ত অতিরিক্ত আলিফ পড়া যাবে না"
+      "hintBn": "ওয়াও মাদের পর গোল চিহ্নযুক্ত অতিরিক্ত আলিফ পড়া যাবে না",
+      "hintEn": "Do not pronounce the extra Alif marked with a small circle after Waw Madd"
     },
     {
       "itemId": "nadiatul_l17_i04",
@@ -69,7 +72,8 @@
         "مِنْ نَّبَاْئِى الْمُرْسَلِيْنَ",
         "مِنْ نَّبَئِ الْمُرْسَلِيْنَ"
       ],
-      "hintBn": "বা যবরের পর অতিরিক্ত আলিফ ও শেষে অতিরিক্ত ইয়া পড়া যাবে না"
+      "hintBn": "বা যবরের পর অতিরিক্ত আলিফ ও শেষে অতিরিক্ত ইয়া পড়া যাবে না",
+      "hintEn": "Do not pronounce the extra Alif after Ba with Fathah or the extra Ya at the end"
     },
     {
       "itemId": "nadiatul_l17_i05",
@@ -84,7 +88,8 @@
         "لَاْ اَوْضَعُوْا",
         "لَأَوْضَعُوْا"
       ],
-      "hintBn": "লাম যবরের পর অতিরিক্ত আলিফ বাদ দিয়ে সরাসরি লা-আও"
+      "hintBn": "লাম যবরের পর অতিরিক্ত আলিফ বাদ দিয়ে সরাসরি লা-আও",
+      "hintEn": "Skip the extra Alif after Lam with Fathah and read 'La-aw' directly"
     },
     {
       "itemId": "nadiatul_l17_i06",
@@ -99,7 +104,8 @@
         "اِنَّ ثَمُوْدَاْ",
         "اِنَّ ثَمُوْدَ"
       ],
-      "hintBn": "ছামূদা শব্দের শেষে আলিফে গোল চিহ্ন থাকায় টানা যাবে না (ছামূদা দ্রুত)"
+      "hintBn": "ছামূদা শব্দের শেষে আলিফে গোল চিহ্ন থাকায় টানা যাবে না (ছামূদা দ্রুত)",
+      "hintEn": "Because the Alif at the end of 'Thamooda' has a small circle, do not stretch it (read 'Thamooda' quickly)"
     },
     {
       "itemId": "nadiatul_l17_i07",
@@ -114,7 +120,8 @@
         "اُمَمٌ لِّتَتْلُوَاْ",
         "اُمَمٌ لِّتَتْلُوَ"
       ],
-      "hintBn": "শেষের খালি আলিফ বাদ দিয়ে ওয়াও যবর দ্রুত পড়ুন"
+      "hintBn": "শেষের খালি আলিফ বাদ দিয়ে ওয়াও যবর দ্রুত পড়ুন",
+      "hintEn": "Skip the silent Alif at the end and read Waw with Fathah quickly"
     },
     {
       "itemId": "nadiatul_l17_i08",
@@ -129,7 +136,8 @@
         "لَنْ نَّدْعُوَاْ",
         "لَنْ نَّدْعُوَ"
       ],
-      "hintBn": "শেষের গোল শূন্যযুক্ত আলিফ পড়া যাবে না"
+      "hintBn": "শেষের গোল শূন্যযুক্ত আলিফ পড়া যাবে না",
+      "hintEn": "Do not pronounce the ending Alif marked with a small circle"
     },
     {
       "itemId": "nadiatul_l17_i09",
@@ -144,7 +152,8 @@
         "لٰكِنَّاْ هُوَ اللّٰهُ",
         "لٰكِنَّ هُوَ اللّٰهُ"
       ],
-      "hintBn": "সূরা কাহ্ফ ৩৮: মিলিয়ে পড়লে নূনে টান হবে না; ওয়াকফ করলে ১ আলিফ টান"
+      "hintBn": "সূরা কাহ্ফ ৩৮: মিলিয়ে পড়লে নূনে টান হবে না; ওয়াকফ করলে ১ আলিফ টান",
+      "hintEn": "Surah Al-Kahf 18:38: Do not stretch Noon when continuing; stretch 1 Alif when stopping (Waqf)"
     },
     {
       "itemId": "nadiatul_l17_i10",
@@ -159,7 +168,8 @@
         "أَفَاْئِنْ مِّتَّ",
         "أَفَئِنْ مِّتَّ"
       ],
-      "hintBn": "ফায়ের পরের খালি আলিফ বাদ ও নূন মীমে ইদগাম বা-গুন্নাহ"
+      "hintBn": "ফায়ের পরের খালি আলিফ বাদ ও নূন মীমে ইদগাম বা-গুন্নাহ",
+      "hintEn": "Skip the silent Alif after Fa, and apply Idgham bi-Ghunnah from Noon into Meem"
     },
     {
       "itemId": "nadiatul_l17_i11",
@@ -174,7 +184,8 @@
         "لَاْاَذْبَحَنَّهٗ",
         "لَأَذْبَحَنَّهٗ"
       ],
-      "hintBn": "লাম যবরের পর অতিরিক্ত আলিফ বাদ দিয়ে দ্রুত লা-আয্বা"
+      "hintBn": "লাম যবরের পর অতিরিক্ত আলিফ বাদ দিয়ে দ্রুত লা-আয্বা",
+      "hintEn": "Skip the extra Alif after Lam with Fathah and read 'La-adhba' quickly"
     },
     {
       "itemId": "nadiatul_l17_i12",
@@ -189,7 +200,8 @@
         "لِيَرْبُوَاْ فِىْ",
         "لِيَرْبُوَ فِىْ"
       ],
-      "hintBn": "ওয়াও যবরের পর অতিরিক্ত আলিফ পড়া যাবে না"
+      "hintBn": "ওয়াও যবরের পর অতিরিক্ত আলিফ পড়া যাবে না",
+      "hintEn": "Do not pronounce the extra Alif after Waw with Fathah"
     },
     {
       "itemId": "nadiatul_l17_i13",
@@ -204,7 +216,8 @@
         "لَاْ اِلَى الْجَحِيْمِ",
         "لَإِلَى الْجَحِيْمِ"
       ],
-      "hintBn": "সূরা ছফ্ফাত: লাম যবরের পর অতিরিক্ত আলিফ বাদ"
+      "hintBn": "সূরা ছফ্ফাত: লাম যবরের পর অতিরিক্ত আলিফ বাদ",
+      "hintEn": "Surah As-Saffat: Skip the extra Alif after Lam with Fathah"
     },
     {
       "itemId": "nadiatul_l17_i14",
@@ -219,7 +232,8 @@
         "سَلٰسِلَاْ",
         "سَلٰسِلَ"
       ],
-      "hintBn": "সূরা দাহ্র ৪: মিলিয়ে পড়লে শেষে আলিফ বাদ; ওয়াকফে ১ আলিফ টান বা সাকিন"
+      "hintBn": "সূরা দাহ্র ৪: মিলিয়ে পড়লে শেষে আলিফ বাদ; ওয়াকফে ১ আলিফ টান বা সাকিন",
+      "hintEn": "Surah Ad-Dahr (Al-Insan) 76:4: Drop the final Alif when continuing; stretch 1 Alif or stop with Sukoon at Waqf"
     },
     {
       "itemId": "nadiatul_l17_i15",
@@ -234,7 +248,8 @@
         "قَوَارِيْرَاْ",
         "قَوَارِيْرَ"
       ],
-      "hintBn": "প্রথম ক্বাওয়ারীরা: মিলিয়ে পড়লে শেষ আলিফ বাদ, ওয়াকফে ১ আলিফ টান"
+      "hintBn": "প্রথম ক্বাওয়ারীরা: মিলিয়ে পড়লে শেষ আলিফ বাদ, ওয়াকফে ১ আলিফ টান",
+      "hintEn": "First 'Qawaareera': Drop the final Alif when continuing; stretch 1 Alif at Waqf"
     },
     {
       "itemId": "nadiatul_l17_i16",
@@ -249,7 +264,8 @@
         "اَنَا عَابِدٌ مَّا",
         "اَنَ عَابِدٌ مَّا"
       ],
-      "hintBn": "কুরআনে যেখানেই اَنَا সর্বনাম আসবে, মিলিয়ে পড়লে নূনের পর আলিফ পড়া যায় না"
+      "hintBn": "কুরআনে যেখানেই اَنَا সর্বনাম আসবে, মিলিয়ে পড়লে নূনের পর আলিফ পড়া যায় না",
+      "hintEn": "Wherever the pronoun 'Ana' (اَنَا) appears in the Quran, do not pronounce the Alif after Noon when continuing"
     },
     {
       "itemId": "nadiatul_l17_i17",
@@ -264,7 +280,8 @@
         "اُولٰٓئِكَ",
         "اُلٰٓئِكَ"
       ],
-      "hintBn": "হামযাহর পর খালি ওয়াও পড়া যায় না, শুধু উলা-ইকা (৪ আলিফ মুত্তাসিল)"
+      "hintBn": "হামযাহর পর খালি ওয়াও পড়া যায় না, শুধু উলা-ইকা (৪ আলিফ মুত্তাসিল)",
+      "hintEn": "Do not pronounce the silent Waw after Hamza; read simply 'Ulaaa'ika' (4-Alif Madd al-Muttasil)"
     },
     {
       "itemId": "nadiatul_l17_i18",
@@ -279,7 +296,8 @@
         "مَجْرٰهَا",
         "مَجْر۪يهَا"
       ],
-      "hintBn": "সমগ্র কুরআনে একমাত্র সূরা হুদ ৪১ আয়াতে ر ইমালাহ (যবর-যেরের মাঝে ঝুকিয়ে) পড়তে হয়"
+      "hintBn": "সমগ্র কুরআনে একমাত্র সূরা হুদ ৪১ আয়াতে ر ইমালাহ (যবর-যেরের মাঝে ঝুকিয়ে) পড়তে হয়",
+      "hintEn": "Only in Surah Hud 11:41 throughout the entire Quran, Raa is read with Imalah (tilting the vowel between Fathah and Kasrah)"
     },
     {
       "itemId": "nadiatul_l17_i19",
@@ -294,7 +312,8 @@
         "يَبْصُۜطُ / بَصْۜطَةً",
         "يَبْسُطُ / بَسْطَةً"
       ],
-      "hintBn": "ছোয়াদের উপর ছোট সীন থাকায় ছোয়াদ বাদ দিয়ে পাতলা সীন (س) পড়তে হবে"
+      "hintBn": "ছোয়াদের উপর ছোট সীন থাকায় ছোয়াদ বাদ দিয়ে পাতলা সীন (س) পড়তে হবে",
+      "hintEn": "Because a small Seen sits above Sad, omit Sad and pronounce the light Seen (س)"
     },
     {
       "itemId": "nadiatul_l17_i20",
@@ -309,7 +328,8 @@
         "هُمُ الْمُصَۜيْطِرُوْنَ / بِمُصَيْطِرٍ",
         "الْمُسَيْطِرُوْنَ / بِمُصَيْطِرٍ"
       ],
-      "hintBn": "الْمُصَيْطِرُوْنَ শব্দে সীন/ছোয়াদ উভয় জায়েয, তবে بِمُصَيْطِرٍ শব্দে ছোয়াদের নিচে সীন নেই তাই ছোয়াদই পড়তে হবে"
+      "hintBn": "الْمُصَيْطِرُوْنَ শব্দে সীন/ছোয়াদ উভয় জায়েয, তবে بِمُصَيْطِرٍ শব্দে ছোয়াদের নিচে সীন নেই তাই ছোয়াদই পড়তে হবে",
+      "hintEn": "In الْـمُصَيْطِرُوْنَ both Seen and Sad are permissible, whereas in بِمُصَيْطِرٍ there is no Seen under Sad so only Sad is read"
     }
   ]
 }

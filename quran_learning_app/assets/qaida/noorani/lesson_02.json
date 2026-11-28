@@ -25,7 +25,8 @@
         "إِ",
         "أُ"
       ],
-      "hintBn": "আলিফে হরকত বা জযম হলে হামযাহ হয়। তাড়াতাড়ি পড়ুন: আ - ই - উ"
+      "hintBn": "আলিফে হরকত বা জযম হলে হামযাহ হয়। তাড়াতাড়ি পড়ুন: আ - ই - উ",
+      "hintEn": "When Alif carries a Harakat or Jazm, it becomes Hamzah. Read briskly: A - I - U"
     },
     {
       "itemId": "noorani_l02_i02",
@@ -41,7 +42,8 @@
         "بِ",
         "بُ"
       ],
-      "hintBn": "দুই ঠোঁটের ভিজা অংশ মিলিয়ে তাড়াতাড়ি পড়ুন: বা - বি - বু"
+      "hintBn": "দুই ঠোঁটের ভিজা অংশ মিলিয়ে তাড়াতাড়ি পড়ুন: বা - বি - বু",
+      "hintEn": "Press the wet inner part of both lips together and read briskly: Ba - Bi - Bu"
     },
     {
       "itemId": "noorani_l02_i03",
@@ -57,7 +59,8 @@
         "تِ",
         "تُ"
       ],
-      "hintBn": "পাতলা উচ্চারণে তাড়াতাড়ি পড়ুন: তা - তি - তু"
+      "hintBn": "পাতলা উচ্চারণে তাড়াতাড়ি পড়ুন: তা - তি - তু",
+      "hintEn": "Read briskly with a light pronunciation: Ta - Ti - Tu"
     },
     {
       "itemId": "noorani_l02_i04",
@@ -73,7 +76,8 @@
         "ثِ",
         "ثُ"
       ],
-      "hintBn": "জিহ্বার আগা সামনের উপরের দাঁতের আগায় লাগিয়ে নরম সুরে: ছা - ছি - ছু"
+      "hintBn": "জিহ্বার আগা সামনের উপরের দাঁতের আগায় লাগিয়ে নরম সুরে: ছা - ছি - ছু",
+      "hintEn": "Touch the tip of the tongue to the edges of the upper front teeth softly: Tha - Thi - Thu"
     },
     {
       "itemId": "noorani_l02_i05",
@@ -89,7 +93,8 @@
         "جِ",
         "جُ"
       ],
-      "hintBn": "জিহ্বার মধ্যভাগ তালুতে শক্ত করে লাগিয়ে: জা - জি - জু"
+      "hintBn": "জিহ্বার মধ্যভাগ তালুতে শক্ত করে লাগিয়ে: জা - জি - জু",
+      "hintEn": "Press the middle of the tongue firmly against the upper palate: Ja - Ji - Ju"
     },
     {
       "itemId": "noorani_l02_i06",
@@ -105,7 +110,8 @@
         "حِ",
         "حُ"
       ],
-      "hintBn": "হলকের মধ্যখান থেকে বাতাসসহ পরিষ্কার হা: হা - হি - হু"
+      "hintBn": "হলকের মধ্যখান থেকে বাতাসসহ পরিষ্কার হা: হা - হি - হু",
+      "hintEn": "Clear Haa with breath from the middle of the throat: Ha - Hi - Hu"
     },
     {
       "itemId": "noorani_l02_i07",
@@ -121,7 +127,8 @@
         "خِ",
         "خُ"
       ],
-      "hintBn": "হলকের শেষ থেকে মোটা ও খসখসে উচ্চারণে: খা - খি - খু"
+      "hintBn": "হলকের শেষ থেকে মোটা ও খসখসে উচ্চারণে: খা - খি - খু",
+      "hintEn": "Heavy, raspy sound from the upper throat: Kha - Khi - Khu"
     },
     {
       "itemId": "noorani_l02_i08",
@@ -137,7 +144,8 @@
         "دِ",
         "دُ"
       ],
-      "hintBn": "জিহ্বার আগা উপরের দুই দাঁতের গোড়ায় লাগিয়ে: দা - দি - দু"
+      "hintBn": "জিহ্বার আগা উপরের দুই দাঁতের গোড়ায় লাগিয়ে: দা - দি - দু",
+      "hintEn": "Touch the tip of the tongue to the base of the upper two front teeth: Da - Di - Du"
     },
     {
       "itemId": "noorani_l02_i09",
@@ -153,7 +161,8 @@
         "ذِ",
         "ذُ"
       ],
-      "hintBn": "জিহ্বার আগা উপরের দাঁতের আগায় লাগিয়ে নরম উচ্চারণে: যা - যি - যু"
+      "hintBn": "জিহ্বার আগা উপরের দাঁতের আগায় লাগিয়ে নরম উচ্চারণে: যা - যি - যু",
+      "hintEn": "Touch the tip of the tongue to the edges of the upper front teeth softly: Dha - Dhi - Dhu"
     },
     {
       "itemId": "noorani_l02_i10",
@@ -169,7 +178,8 @@
         "رِ",
         "رُ"
       ],
-      "hintBn": "যবর ও পেশে র পুর (মোটা), যের-এ বারিক (চিকন): রা - রি - রু"
+      "hintBn": "যবর ও পেশে র পুর (মোটা), যের-এ বারিক (চিকন): রা - রি - রু",
+      "hintEn": "Raa is heavy (Tafkheem) with Fathah and Dammah, and light (Tarqeeq) with Kasrah: Ra - Ri - Ru"
     },
     {
       "itemId": "noorani_l02_i11",
@@ -185,7 +195,8 @@
         "زِ",
         "زُ"
       ],
-      "hintBn": "নিচের দাঁতের পেটে জিহ্বার আগা লাগিয়ে শিসসহ: যা - যি - যু"
+      "hintBn": "নিচের দাঁতের পেটে জিহ্বার আগা লাগিয়ে শিসসহ: যা - যি - যু",
+      "hintEn": "Place the tip of the tongue against the inner face of the lower teeth with a buzz: Za - Zi - Zu"
     },
     {
       "itemId": "noorani_l02_i12",
@@ -201,7 +212,8 @@
         "سِ",
         "سُ"
       ],
-      "hintBn": "পাতলা শিস ধ্বনি সহকারে তাড়াতাড়ি: সা - সি - সু"
+      "hintBn": "পাতলা শিস ধ্বনি সহকারে তাড়াতাড়ি: সা - সি - সু",
+      "hintEn": "Read briskly with a light whistling sound: Sa - Si - Su"
     },
     {
       "itemId": "noorani_l02_i13",
@@ -217,7 +229,8 @@
         "شِ",
         "شُ"
       ],
-      "hintBn": "জিহ্বার মধ্যভাগ থেকে বাতাস ছড়িয়ে: শা - শি - শু"
+      "hintBn": "জিহ্বার মধ্যভাগ থেকে বাতাস ছড়িয়ে: শা - শি - শু",
+      "hintEn": "Spread the breath from the middle of the tongue: Sha - Shi - Shu"
     },
     {
       "itemId": "noorani_l02_i14",
@@ -233,7 +246,8 @@
         "صِ",
         "صُ"
       ],
-      "hintBn": "মোটা শিস ধ্বনিতে ভারী করে: ছ্ব - ছ্বি - ছ্বু"
+      "hintBn": "মোটা শিস ধ্বনিতে ভারী করে: ছ্ব - ছ্বি - ছ্বু",
+      "hintEn": "Read heavily with a thick whistling sound: Sa - Si - Su (heavy)"
     },
     {
       "itemId": "noorani_l02_i15",
@@ -249,7 +263,8 @@
         "ضِ",
         "ضُ"
       ],
-      "hintBn": "জিহ্বার গোড়ার কিনারা মাড়ির দাঁতে জমিয়ে মোটা: দ্ব - দ্বি - দ্বু"
+      "hintBn": "জিহ্বার গোড়ার কিনারা মাড়ির দাঁতে জমিয়ে মোটা: দ্ব - দ্বি - দ্বু",
+      "hintEn": "Press the side of the back of the tongue firmly against the upper molars heavily: Da - Di - Du (heavy)"
     },
     {
       "itemId": "noorani_l02_i16",
@@ -265,7 +280,8 @@
         "طِ",
         "طُ"
       ],
-      "hintBn": "সর্বাধিক মোটা ও ভরাট আওয়াজে: ত্ব - ত্বি - ত্বু"
+      "hintBn": "সর্বাধিক মোটা ও ভরাট আওয়াজে: ত্ব - ত্বি - ত্বু",
+      "hintEn": "With the heaviest and fullest sound: Twa - Twi - Twu"
     },
     {
       "itemId": "noorani_l02_i17",
@@ -281,7 +297,8 @@
         "ظِ",
         "ظُ"
       ],
-      "hintBn": "জিহ্বার আগা দাঁতের আগায় লাগিয়ে মোটা উচ্চারণে: য্ব - য্বি - য্বু"
+      "hintBn": "জিহ্বার আগা দাঁতের আগায় লাগিয়ে মোটা উচ্চারণে: য্ব - য্বি - য্বু",
+      "hintEn": "Touch the tip of the tongue to the edges of the upper teeth with a heavy sound: Zwa - Zwi - Zwu"
     },
     {
       "itemId": "noorani_l02_i18",
@@ -297,7 +314,8 @@
         "عِ",
         "عُ"
       ],
-      "hintBn": "হলকের মধ্যখান চেপে ধরে গভীর স্বরে: 'আ - 'ই - 'উ"
+      "hintBn": "হলকের মধ্যখান চেপে ধরে গভীর স্বরে: 'আ - 'ই - 'উ",
+      "hintEn": "Squeeze the middle of the throat for a deep tone: 'A - 'I - 'U"
     },
     {
       "itemId": "noorani_l02_i19",
@@ -313,7 +331,8 @@
         "غِ",
         "غُ"
       ],
-      "hintBn": "হলকের শেষ থেকে মোটা করে: গা - গি - গু"
+      "hintBn": "হলকের শেষ থেকে মোটা করে: গা - গি - গু",
+      "hintEn": "Pronounce heavily from the upper throat: Gha - Ghi - Ghu"
     },
     {
       "itemId": "noorani_l02_i20",
@@ -329,7 +348,8 @@
         "فِ",
         "فُ"
       ],
-      "hintBn": "নিচের ঠোঁটের পেট উপরের দাঁতের আগায় লাগিয়ে: ফা - ফি - ফু"
+      "hintBn": "নিচের ঠোঁটের পেট উপরের দাঁতের আগায় লাগিয়ে: ফা - ফি - ফু",
+      "hintEn": "Touch the inner lower lip to the edges of the upper front teeth: Fa - Fi - Fu"
     },
     {
       "itemId": "noorani_l02_i21",
@@ -345,7 +365,8 @@
         "قِ",
         "قُ"
       ],
-      "hintBn": "জিহ্বার গোড়া নরম তালুতে লাগিয়ে মোটা আওয়াজে: ক্বা - ক্বি - ক্বু"
+      "hintBn": "জিহ্বার গোড়া নরম তালুতে লাগিয়ে মোটা আওয়াজে: ক্বা - ক্বি - ক্বু",
+      "hintEn": "Touch the back of the tongue to the soft palate with a heavy sound: Qa - Qi - Qu"
     },
     {
       "itemId": "noorani_l02_i22",
@@ -361,7 +382,8 @@
         "كِ",
         "كُ"
       ],
-      "hintBn": "শক্ত তালু থেকে পাতলা আওয়াজে: কা - কি - কু"
+      "hintBn": "শক্ত তালু থেকে পাতলা আওয়াজে: কা - কি - কু",
+      "hintEn": "From the hard palate with a light sound: Ka - Ki - Ku"
     },
     {
       "itemId": "noorani_l02_i23",
@@ -377,7 +399,8 @@
         "لِ",
         "لُ"
       ],
-      "hintBn": "জিহ্বার আগার কিনারা উপরের মাড়িতে লাগিয়ে: লা - লি - লু"
+      "hintBn": "জিহ্বার আগার কিনারা উপরের মাড়িতে লাগিয়ে: লা - লি - লু",
+      "hintEn": "Touch the front edge of the tongue to the upper gums: La - Li - Lu"
     },
     {
       "itemId": "noorani_l02_i24",
@@ -393,7 +416,8 @@
         "مِ",
         "مُ"
       ],
-      "hintBn": "দুই ঠোঁটের শুকনো অংশ মিলিয়ে: মা - মি - মু"
+      "hintBn": "দুই ঠোঁটের শুকনো অংশ মিলিয়ে: মা - মি - মু",
+      "hintEn": "Press the dry part of both lips together: Ma - Mi - Mu"
     },
     {
       "itemId": "noorani_l02_i25",
@@ -409,7 +433,8 @@
         "نِ",
         "نُ"
       ],
-      "hintBn": "জিহ্বার আগা উপরের তালুতে লাগিয়ে: না - নি - নু"
+      "hintBn": "জিহ্বার আগা উপরের তালুতে লাগিয়ে: না - নি - নু",
+      "hintEn": "Touch the tip of the tongue to the upper palate/gums: Na - Ni - Nu"
     },
     {
       "itemId": "noorani_l02_i26",
@@ -425,7 +450,8 @@
         "وِ",
         "وُ"
       ],
-      "hintBn": "দুই ঠোঁট গোল করে পাতলা আওয়াজে: ওয়া - উই - উ"
+      "hintBn": "দুই ঠোঁট গোল করে পাতলা আওয়াজে: ওয়া - উই - উ",
+      "hintEn": "Round both lips with a light sound: Wa - Wi - Wu"
     },
     {
       "itemId": "noorani_l02_i27",
@@ -441,7 +467,8 @@
         "هِ",
         "هُ"
       ],
-      "hintBn": "হলকের শুরু (বুকের দিক) থেকে সহজ বাতাসে: হা - হি - হু"
+      "hintBn": "হলকের শুরু (বুকের দিক) থেকে সহজ বাতাসে: হা - হি - হু",
+      "hintEn": "From the lower throat (chest side) with easy breath: Ha - Hi - Hu"
     },
     {
       "itemId": "noorani_l02_i28",
@@ -457,7 +484,8 @@
         "يِ",
         "يُ"
       ],
-      "hintBn": "জিহ্বার মধ্যভাগ তালুতে তুলে: ইয়া - ই - ইউ"
+      "hintBn": "জিহ্বার মধ্যভাগ তালুতে তুলে: ইয়া - ই - ইউ",
+      "hintEn": "Raise the middle of the tongue toward the palate: Ya - Yi - Yu"
     },
     {
       "itemId": "noorani_l02_i29",
@@ -468,7 +496,8 @@
       "tajweedTag": "none",
       "displayOrder": 29,
       "vowelCategory": "word_practice",
-      "hintBn": "সবগুলো এক হরকত: দ্রুত এবং স্পষ্ট পড়ুন"
+      "hintBn": "সবগুলো এক হরকত: দ্রুত এবং স্পষ্ট পড়ুন",
+      "hintEn": "All single Harakat (short vowels): read briskly and clearly"
     },
     {
       "itemId": "noorani_l02_i30",
@@ -479,7 +508,8 @@
       "tajweedTag": "none",
       "displayOrder": 30,
       "vowelCategory": "word_practice",
-      "hintBn": "বা-এ যের, আইনে যবর ও কাফ পাতলা"
+      "hintBn": "বা-এ যের, আইনে যবর ও কাফ পাতলা",
+      "hintEn": "Kasrah on Baa, Fathah on Ayn, and light Kaaf"
     },
     {
       "itemId": "noorani_l02_i31",
@@ -490,7 +520,8 @@
       "tajweedTag": "none",
       "displayOrder": 31,
       "vowelCategory": "word_practice",
-      "hintBn": "য-তে শিস, হ-তে বুকের হা, ক্ব-তে মোটা"
+      "hintBn": "য-তে শিস, হ-তে বুকের হা, ক্ব-তে মোটা",
+      "hintEn": "Whistle on Zaa, chest Haa, and heavy Qaaf"
     },
     {
       "itemId": "noorani_l02_i32",
@@ -501,7 +532,8 @@
       "tajweedTag": "none",
       "displayOrder": 32,
       "vowelCategory": "word_practice",
-      "hintBn": "খ মোটা, শীন-এ যের ও ইয়া-তে যবর"
+      "hintBn": "খ মোটা, শীন-এ যের ও ইয়া-তে যবর",
+      "hintEn": "Heavy Khaa, Kasrah on Sheen, and Fathah on Yaa"
     },
     {
       "itemId": "noorani_l02_i33",
@@ -512,7 +544,8 @@
       "tajweedTag": "none",
       "displayOrder": 33,
       "vowelCategory": "word_practice",
-      "hintBn": "র পেশে মোটা, সীন ও লাম পাতলা"
+      "hintBn": "র পেশে মোটা, সীন ও লাম পাতলা",
+      "hintEn": "Heavy Raa with Dammah; light Seen and Laam"
     },
     {
       "itemId": "noorani_l02_i34",
@@ -523,7 +556,8 @@
       "tajweedTag": "none",
       "displayOrder": 34,
       "vowelCategory": "word_practice",
-      "hintBn": "হা পরিষ্কার, ত্বোয়া সর্বদা মোটা"
+      "hintBn": "হা পরিষ্কার, ত্বোয়া সর্বদা মোটা",
+      "hintEn": "Clear throat Haa; Twaa is always heavy"
     },
     {
       "itemId": "noorani_l02_i35",
@@ -534,7 +568,8 @@
       "tajweedTag": "none",
       "displayOrder": 35,
       "vowelCategory": "word_practice",
-      "hintBn": "আইন হলকের মধ্যখান থেকে চেপে পড়ুন"
+      "hintBn": "আইন হলকের মধ্যখান থেকে চেপে পড়ুন",
+      "hintEn": "Pronounce Ayn clearly by squeezing the middle of the throat"
     },
     {
       "itemId": "noorani_l02_i36",
@@ -545,7 +580,8 @@
       "tajweedTag": "none",
       "displayOrder": 36,
       "vowelCategory": "word_practice",
-      "hintBn": "সীন পাতলা শিস, ক্বফ মোটা"
+      "hintBn": "সীন পাতলা শিস, ক্বফ মোটা",
+      "hintEn": "Light whistling Seen; heavy Qaaf"
     },
     {
       "itemId": "noorani_l02_i37",
@@ -556,7 +592,8 @@
       "tajweedTag": "none",
       "displayOrder": 37,
       "vowelCategory": "word_practice",
-      "hintBn": "খ ও র (যবরযুক্ত) উভয়ই মোটা"
+      "hintBn": "খ ও র (যবরযুক্ত) উভয়ই মোটা",
+      "hintEn": "Both Khaa and Raa (with Fathah) are heavy"
     },
     {
       "itemId": "noorani_l02_i38",
@@ -567,7 +604,8 @@
       "tajweedTag": "none",
       "displayOrder": 38,
       "vowelCategory": "word_practice",
-      "hintBn": "শেষে দুই পেশ তানবীন দ্রুত নূন সাকিনসহ"
+      "hintBn": "শেষে দুই পেশ তানবীন দ্রুত নূন সাকিনসহ",
+      "hintEn": "Double Dammah Tanween at the end pronounced briskly with a Noon Sakinah sound"
     },
     {
       "itemId": "noorani_l02_i39",
@@ -578,7 +616,8 @@
       "tajweedTag": "none",
       "displayOrder": 39,
       "vowelCategory": "word_practice",
-      "hintBn": "খ ও ক্বফ মোটা; শেষের কাফ পাতলা"
+      "hintBn": "খ ও ক্বফ মোটা; শেষের কাফ পাতলা",
+      "hintEn": "Khaa and Qaaf are heavy; final Kaaf is light"
     },
     {
       "itemId": "noorani_l02_i40",
@@ -589,7 +628,8 @@
       "tajweedTag": "none",
       "displayOrder": 40,
       "vowelCategory": "word_practice",
-      "hintBn": "র যবরে মোটা এবং দ্বোয়াদ মোটা হরফ"
+      "hintBn": "র যবরে মোটা এবং দ্বোয়াদ মোটা হরফ",
+      "hintEn": "Raa is heavy with Fathah, and Daad is a heavy letter"
     }
   ]
 }

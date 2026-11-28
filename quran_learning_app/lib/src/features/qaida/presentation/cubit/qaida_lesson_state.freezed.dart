@@ -31,6 +31,9 @@ mixin _$QaidaLessonState {
   bool get isFullyDownloaded;
   bool get isDownloading;
   double get downloadProgress;
+  String get activeReciterId;
+  bool get isLessonReciterOverride;
+  String? get activeReciterName;
   String? get errorMessage;
 
   /// Create a copy of QaidaLessonState
@@ -79,6 +82,14 @@ mixin _$QaidaLessonState {
                 other.isDownloading == _this.isDownloading) &&
             (identical(other.downloadProgress, _this.downloadProgress) ||
                 other.downloadProgress == _this.downloadProgress) &&
+            (identical(other.activeReciterId, _this.activeReciterId) ||
+                other.activeReciterId == _this.activeReciterId) &&
+            (identical(other.isLessonReciterOverride,
+                    _this.isLessonReciterOverride) ||
+                other.isLessonReciterOverride ==
+                    _this.isLessonReciterOverride) &&
+            (identical(other.activeReciterName, _this.activeReciterName) ||
+                other.activeReciterName == _this.activeReciterName) &&
             (identical(other.errorMessage, _this.errorMessage) ||
                 other.errorMessage == _this.errorMessage));
   }
@@ -86,31 +97,35 @@ mixin _$QaidaLessonState {
   @override
   int get hashCode {
     final _this = this as QaidaLessonState;
-    return Object.hash(
-        runtimeType,
-        _this.lesson,
-        _this.isLoading,
-        _this.scriptType,
-        _this.showTransliteration,
-        _this.showTajweedColors,
-        _this.activePlayingItemId,
-        _this.isPlaying,
-        _this.isSequencePlaying,
-        _this.playbackSpeed,
-        _this.repeatCount,
-        const DeepCollectionEquality().hash(_this.manifest),
-        _this.progress,
-        const DeepCollectionEquality().hash(_this.practiceCounts),
-        _this.isFullyDownloaded,
-        _this.isDownloading,
-        _this.downloadProgress,
-        _this.errorMessage);
+    return Object.hashAll([
+      runtimeType,
+      _this.lesson,
+      _this.isLoading,
+      _this.scriptType,
+      _this.showTransliteration,
+      _this.showTajweedColors,
+      _this.activePlayingItemId,
+      _this.isPlaying,
+      _this.isSequencePlaying,
+      _this.playbackSpeed,
+      _this.repeatCount,
+      const DeepCollectionEquality().hash(_this.manifest),
+      _this.progress,
+      const DeepCollectionEquality().hash(_this.practiceCounts),
+      _this.isFullyDownloaded,
+      _this.isDownloading,
+      _this.downloadProgress,
+      _this.activeReciterId,
+      _this.isLessonReciterOverride,
+      _this.activeReciterName,
+      _this.errorMessage
+    ]);
   }
 
   @override
   String toString() {
     final _this = this as QaidaLessonState;
-    return 'QaidaLessonState(lesson: ${_this.lesson}, isLoading: ${_this.isLoading}, scriptType: ${_this.scriptType}, showTransliteration: ${_this.showTransliteration}, showTajweedColors: ${_this.showTajweedColors}, activePlayingItemId: ${_this.activePlayingItemId}, isPlaying: ${_this.isPlaying}, isSequencePlaying: ${_this.isSequencePlaying}, playbackSpeed: ${_this.playbackSpeed}, repeatCount: ${_this.repeatCount}, manifest: ${_this.manifest}, progress: ${_this.progress}, practiceCounts: ${_this.practiceCounts}, isFullyDownloaded: ${_this.isFullyDownloaded}, isDownloading: ${_this.isDownloading}, downloadProgress: ${_this.downloadProgress}, errorMessage: ${_this.errorMessage})';
+    return 'QaidaLessonState(lesson: ${_this.lesson}, isLoading: ${_this.isLoading}, scriptType: ${_this.scriptType}, showTransliteration: ${_this.showTransliteration}, showTajweedColors: ${_this.showTajweedColors}, activePlayingItemId: ${_this.activePlayingItemId}, isPlaying: ${_this.isPlaying}, isSequencePlaying: ${_this.isSequencePlaying}, playbackSpeed: ${_this.playbackSpeed}, repeatCount: ${_this.repeatCount}, manifest: ${_this.manifest}, progress: ${_this.progress}, practiceCounts: ${_this.practiceCounts}, isFullyDownloaded: ${_this.isFullyDownloaded}, isDownloading: ${_this.isDownloading}, downloadProgress: ${_this.downloadProgress}, activeReciterId: ${_this.activeReciterId}, isLessonReciterOverride: ${_this.isLessonReciterOverride}, activeReciterName: ${_this.activeReciterName}, errorMessage: ${_this.errorMessage})';
   }
 }
 
@@ -137,6 +152,9 @@ abstract mixin class $QaidaLessonStateCopyWith<$Res> {
       bool isFullyDownloaded,
       bool isDownloading,
       double downloadProgress,
+      String activeReciterId,
+      bool isLessonReciterOverride,
+      String? activeReciterName,
       String? errorMessage});
 
   $QaidaLessonCopyWith<$Res>? get lesson;
@@ -172,6 +190,9 @@ class _$QaidaLessonStateCopyWithImpl<$Res>
     Object? isFullyDownloaded = null,
     Object? isDownloading = null,
     Object? downloadProgress = null,
+    Object? activeReciterId = null,
+    Object? isLessonReciterOverride = null,
+    Object? activeReciterName = freezed,
     Object? errorMessage = freezed,
   }) {
     return _then(QaidaLessonState(
@@ -239,6 +260,18 @@ class _$QaidaLessonStateCopyWithImpl<$Res>
           ? _self.downloadProgress
           : downloadProgress // ignore: cast_nullable_to_non_nullable
               as double,
+      activeReciterId: null == activeReciterId
+          ? _self.activeReciterId
+          : activeReciterId // ignore: cast_nullable_to_non_nullable
+              as String,
+      isLessonReciterOverride: null == isLessonReciterOverride
+          ? _self.isLessonReciterOverride
+          : isLessonReciterOverride // ignore: cast_nullable_to_non_nullable
+              as bool,
+      activeReciterName: freezed == activeReciterName
+          ? _self.activeReciterName
+          : activeReciterName // ignore: cast_nullable_to_non_nullable
+              as String?,
       errorMessage: freezed == errorMessage
           ? _self.errorMessage
           : errorMessage // ignore: cast_nullable_to_non_nullable
@@ -385,6 +418,9 @@ extension QaidaLessonStatePatterns on QaidaLessonState {
             bool isFullyDownloaded,
             bool isDownloading,
             double downloadProgress,
+            String activeReciterId,
+            bool isLessonReciterOverride,
+            String? activeReciterName,
             String? errorMessage)?
         $default, {
     required TResult orElse(),
@@ -409,6 +445,9 @@ extension QaidaLessonStatePatterns on QaidaLessonState {
             _that.isFullyDownloaded,
             _that.isDownloading,
             _that.downloadProgress,
+            _that.activeReciterId,
+            _that.isLessonReciterOverride,
+            _that.activeReciterName,
             _that.errorMessage);
       case _:
         return orElse();
@@ -447,6 +486,9 @@ extension QaidaLessonStatePatterns on QaidaLessonState {
             bool isFullyDownloaded,
             bool isDownloading,
             double downloadProgress,
+            String activeReciterId,
+            bool isLessonReciterOverride,
+            String? activeReciterName,
             String? errorMessage)
         $default,
   ) {
@@ -470,6 +512,9 @@ extension QaidaLessonStatePatterns on QaidaLessonState {
             _that.isFullyDownloaded,
             _that.isDownloading,
             _that.downloadProgress,
+            _that.activeReciterId,
+            _that.isLessonReciterOverride,
+            _that.activeReciterName,
             _that.errorMessage);
       case _:
         throw StateError('Unexpected subclass');
@@ -507,6 +552,9 @@ extension QaidaLessonStatePatterns on QaidaLessonState {
             bool isFullyDownloaded,
             bool isDownloading,
             double downloadProgress,
+            String activeReciterId,
+            bool isLessonReciterOverride,
+            String? activeReciterName,
             String? errorMessage)?
         $default,
   ) {
@@ -530,6 +578,9 @@ extension QaidaLessonStatePatterns on QaidaLessonState {
             _that.isFullyDownloaded,
             _that.isDownloading,
             _that.downloadProgress,
+            _that.activeReciterId,
+            _that.isLessonReciterOverride,
+            _that.activeReciterName,
             _that.errorMessage);
       case _:
         return null;
@@ -557,6 +608,9 @@ class _QaidaLessonState implements QaidaLessonState {
       this.isFullyDownloaded = false,
       this.isDownloading = false,
       this.downloadProgress = 0.0,
+      this.activeReciterId = "default",
+      this.isLessonReciterOverride = false,
+      this.activeReciterName,
       this.errorMessage})
       : _manifest = manifest,
         _practiceCounts = practiceCounts;
@@ -619,6 +673,14 @@ class _QaidaLessonState implements QaidaLessonState {
   @JsonKey()
   final double downloadProgress;
   @override
+  @JsonKey()
+  final String activeReciterId;
+  @override
+  @JsonKey()
+  final bool isLessonReciterOverride;
+  @override
+  final String? activeReciterName;
+  @override
   final String? errorMessage;
 
   /// Create a copy of QaidaLessonState
@@ -664,36 +726,47 @@ class _QaidaLessonState implements QaidaLessonState {
                 other.isDownloading == isDownloading) &&
             (identical(other.downloadProgress, downloadProgress) ||
                 other.downloadProgress == downloadProgress) &&
+            (identical(other.activeReciterId, activeReciterId) ||
+                other.activeReciterId == activeReciterId) &&
+            (identical(
+                    other.isLessonReciterOverride, isLessonReciterOverride) ||
+                other.isLessonReciterOverride == isLessonReciterOverride) &&
+            (identical(other.activeReciterName, activeReciterName) ||
+                other.activeReciterName == activeReciterName) &&
             (identical(other.errorMessage, errorMessage) ||
                 other.errorMessage == errorMessage));
   }
 
   @override
   int get hashCode {
-    return Object.hash(
-        runtimeType,
-        lesson,
-        isLoading,
-        scriptType,
-        showTransliteration,
-        showTajweedColors,
-        activePlayingItemId,
-        isPlaying,
-        isSequencePlaying,
-        playbackSpeed,
-        repeatCount,
-        const DeepCollectionEquality().hash(_manifest),
-        progress,
-        const DeepCollectionEquality().hash(_practiceCounts),
-        isFullyDownloaded,
-        isDownloading,
-        downloadProgress,
-        errorMessage);
+    return Object.hashAll([
+      runtimeType,
+      lesson,
+      isLoading,
+      scriptType,
+      showTransliteration,
+      showTajweedColors,
+      activePlayingItemId,
+      isPlaying,
+      isSequencePlaying,
+      playbackSpeed,
+      repeatCount,
+      const DeepCollectionEquality().hash(_manifest),
+      progress,
+      const DeepCollectionEquality().hash(_practiceCounts),
+      isFullyDownloaded,
+      isDownloading,
+      downloadProgress,
+      activeReciterId,
+      isLessonReciterOverride,
+      activeReciterName,
+      errorMessage
+    ]);
   }
 
   @override
   String toString() {
-    return 'QaidaLessonState(lesson: $lesson, isLoading: $isLoading, scriptType: $scriptType, showTransliteration: $showTransliteration, showTajweedColors: $showTajweedColors, activePlayingItemId: $activePlayingItemId, isPlaying: $isPlaying, isSequencePlaying: $isSequencePlaying, playbackSpeed: $playbackSpeed, repeatCount: $repeatCount, manifest: $manifest, progress: $progress, practiceCounts: $practiceCounts, isFullyDownloaded: $isFullyDownloaded, isDownloading: $isDownloading, downloadProgress: $downloadProgress, errorMessage: $errorMessage)';
+    return 'QaidaLessonState(lesson: $lesson, isLoading: $isLoading, scriptType: $scriptType, showTransliteration: $showTransliteration, showTajweedColors: $showTajweedColors, activePlayingItemId: $activePlayingItemId, isPlaying: $isPlaying, isSequencePlaying: $isSequencePlaying, playbackSpeed: $playbackSpeed, repeatCount: $repeatCount, manifest: $manifest, progress: $progress, practiceCounts: $practiceCounts, isFullyDownloaded: $isFullyDownloaded, isDownloading: $isDownloading, downloadProgress: $downloadProgress, activeReciterId: $activeReciterId, isLessonReciterOverride: $isLessonReciterOverride, activeReciterName: $activeReciterName, errorMessage: $errorMessage)';
   }
 }
 
@@ -722,6 +795,9 @@ abstract mixin class _$QaidaLessonStateCopyWith<$Res>
       bool isFullyDownloaded,
       bool isDownloading,
       double downloadProgress,
+      String activeReciterId,
+      bool isLessonReciterOverride,
+      String? activeReciterName,
       String? errorMessage});
 
   @override
@@ -759,6 +835,9 @@ class __$QaidaLessonStateCopyWithImpl<$Res>
     Object? isFullyDownloaded = null,
     Object? isDownloading = null,
     Object? downloadProgress = null,
+    Object? activeReciterId = null,
+    Object? isLessonReciterOverride = null,
+    Object? activeReciterName = freezed,
     Object? errorMessage = freezed,
   }) {
     return _then(_QaidaLessonState(
@@ -826,6 +905,18 @@ class __$QaidaLessonStateCopyWithImpl<$Res>
           ? _self.downloadProgress
           : downloadProgress // ignore: cast_nullable_to_non_nullable
               as double,
+      activeReciterId: null == activeReciterId
+          ? _self.activeReciterId
+          : activeReciterId // ignore: cast_nullable_to_non_nullable
+              as String,
+      isLessonReciterOverride: null == isLessonReciterOverride
+          ? _self.isLessonReciterOverride
+          : isLessonReciterOverride // ignore: cast_nullable_to_non_nullable
+              as bool,
+      activeReciterName: freezed == activeReciterName
+          ? _self.activeReciterName
+          : activeReciterName // ignore: cast_nullable_to_non_nullable
+              as String?,
       errorMessage: freezed == errorMessage
           ? _self.errorMessage
           : errorMessage // ignore: cast_nullable_to_non_nullable

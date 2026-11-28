@@ -20,7 +20,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 1,
       "vowelCategory": "qalqalah",
-      "hintBn": "ক্বলক্বলাহ ৫ হরফের একটি (ب): সাকিনে ধাক্কা দিয়ে প্রতিধ্বনি করুন"
+      "hintBn": "ক্বলক্বলাহ ৫ হরফের একটি (ب): সাকিনে ধাক্কা দিয়ে প্রতিধ্বনি করুন",
+      "hintEn": "One of the 5 Qalqalah letters (ب): bounce and echo it clearly on Sukoon"
     },
     {
       "itemId": "nadiatul_l09_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 2,
       "vowelCategory": "qalqalah",
-      "hintBn": "বা সাকিনে প্রতিধ্বনি সহ উচ্চারণ"
+      "hintBn": "বা সাকিনে প্রতিধ্বনি সহ উচ্চারণ",
+      "hintEn": "Pronounce Baa Sakin with a Qalqalah echo"
     },
     {
       "itemId": "nadiatul_l09_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 3,
       "vowelCategory": "qalqalah",
-      "hintBn": "জীম সাকিনে ক্বলক্বলাহ (ق ط ب ج د)"
+      "hintBn": "জীম সাকিনে ক্বলক্বলাহ (ق ط ب ج د)",
+      "hintEn": "Qalqalah on Jeem Sakin (ق ط ب ج د)"
     },
     {
       "itemId": "nadiatul_l09_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 4,
       "vowelCategory": "qalqalah",
-      "hintBn": "জীম সাকিনে শক্ত করে ধরে ধাক্কা দিয়ে ছাড়ুন"
+      "hintBn": "জীম সাকিনে শক্ত করে ধরে ধাক্কা দিয়ে ছাড়ুন",
+      "hintEn": "Hold Jeem Sakin firmly and release with a crisp bounce"
     },
     {
       "itemId": "nadiatul_l09_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 5,
       "vowelCategory": "qalqalah",
-      "hintBn": "জীম ও বা সাকিনে ক্বলক্বলাহর ধাক্কা"
+      "hintBn": "জীম ও বা সাকিনে ক্বলক্বলাহর ধাক্কা",
+      "hintEn": "Qalqalah bounce on Jeem Sakin and Baa Sakin"
     },
     {
       "itemId": "nadiatul_l09_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 6,
       "vowelCategory": "qalqalah",
-      "hintBn": "জীম সাকিনে প্রতিধ্বনি করুন"
+      "hintBn": "জীম সাকিনে প্রতিধ্বনি করুন",
+      "hintEn": "Make a crisp echo on Jeem Sakin"
     },
     {
       "itemId": "nadiatul_l09_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 7,
       "vowelCategory": "qalqalah",
-      "hintBn": "ক্বফ সাকিনে মোটা ক্বলক্বলাহ"
+      "hintBn": "ক্বফ সাকিনে মোটা ক্বলক্বলাহ",
+      "hintEn": "Heavy Qalqalah on Qaaf Sakin"
     },
     {
       "itemId": "nadiatul_l09_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 8,
       "vowelCategory": "qalqalah",
-      "hintBn": "ক্বফ হরফে জযম হলে জিহ্বার গোড়া তালুতে লাগিয়ে প্রতিধ্বনি"
+      "hintBn": "ক্বফ হরফে জযম হলে জিহ্বার গোড়া তালুতে লাগিয়ে প্রতিধ্বনি",
+      "hintEn": "With Jazm (Sukoon) on Qaaf, press the back of the tongue against the soft palate and echo"
     },
     {
       "itemId": "nadiatul_l09_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 9,
       "vowelCategory": "qalqalah",
-      "hintBn": "ত্বোয়া সাকিনে মোটা ক্বলক্বলাহ"
+      "hintBn": "ত্বোয়া সাকিনে মোটা ক্বলক্বলাহ",
+      "hintEn": "Heavy Qalqalah on Twaa Sakin"
     },
     {
       "itemId": "nadiatul_l09_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 10,
       "vowelCategory": "qalqalah",
-      "hintBn": "দাল সাকিনে ক্বলক্বলাহর প্রতিধ্বনি"
+      "hintBn": "দাল সাকিনে ক্বলক্বলাহর প্রতিধ্বনি",
+      "hintEn": "Qalqalah echo on Daal Sakin"
     },
     {
       "itemId": "nadiatul_l09_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 11,
       "vowelCategory": "qalqalah",
-      "hintBn": "বা সাকিনে ক্বলক্বলাহ ও হা দুই পেশ"
+      "hintBn": "বা সাকিনে ক্বলক্বলাহ ও হা দুই পেশ",
+      "hintEn": "Qalqalah on Baa Sakin followed by Haa with double Dammah (Pesh)"
     },
     {
       "itemId": "nadiatul_l09_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "qalqalah",
       "displayOrder": 12,
       "vowelCategory": "qalqalah",
-      "hintBn": "ক্বফ মোটা এবং দাল সাকিনে ক্বলক্বলাহ"
+      "hintBn": "ক্বফ মোটা এবং দাল সাকিনে ক্বলক্বলাহ",
+      "hintEn": "Heavy Qaaf followed by Qalqalah on Daal Sakin"
     },
     {
       "itemId": "nadiatul_l09_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 13,
       "vowelCategory": "normal_jazm",
-      "hintBn": "দ্বোয়াদ সাকিন: প্রতিধ্বনি ছাড়া মাখরাজে আওয়াজ লম্বা রেখে (ইস্তিতোয়ালাহ)"
+      "hintBn": "দ্বোয়াদ সাকিন: প্রতিধ্বনি ছাড়া মাখরাজে আওয়াজ লম্বা রেখে (ইস্তিতোয়ালাহ)",
+      "hintEn": "Daad Sakin: elongate the sound smoothly at its Makhraj without echoing (Istitalah)"
     },
     {
       "itemId": "nadiatul_l09_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 14,
       "vowelCategory": "normal_jazm",
-      "hintBn": "র সাকিনের ডানে যবরে পুর (মোটা) এবং যের-এ বারিক (পাতলা)"
+      "hintBn": "র সাকিনের ডানে যবরে পুর (মোটা) এবং যের-এ বারিক (পাতলা)",
+      "hintEn": "Raa Sakin is heavy (Tafkheem) after Fathah (Zabar) and light (Tarqeeq) after Kasrah (Zer)"
     },
     {
       "itemId": "nadiatul_l09_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 15,
       "vowelCategory": "normal_jazm",
-      "hintBn": "সাধারণ কাফ সাকিন: প্রতিধ্বনি ছাড়া স্পষ্ট পড়ুন"
+      "hintBn": "সাধারণ কাফ সাকিন: প্রতিধ্বনি ছাড়া স্পষ্ট পড়ুন",
+      "hintEn": "Plain Kaaf Sakin: pronounce clearly without Qalqalah bounce"
     },
     {
       "itemId": "nadiatul_l09_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 16,
       "vowelCategory": "normal_jazm",
-      "hintBn": "মীম সাকিন: দুই ঠোঁট মিলিয়ে সাধারণ জযম"
+      "hintBn": "মীম সাকিন: দুই ঠোঁট মিলিয়ে সাধারণ জযম",
+      "hintEn": "Meem Sakin: plain Jazm (Sukoon) articulated by closing both lips"
     },
     {
       "itemId": "nadiatul_l09_i17",
@@ -196,7 +212,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 17,
       "vowelCategory": "normal_jazm",
-      "hintBn": "লাম সাকিনে কোনো ধাক্কা হবে না"
+      "hintBn": "লাম সাকিনে কোনো ধাক্কা হবে না",
+      "hintEn": "Do not bounce on Laam Sakin"
     },
     {
       "itemId": "nadiatul_l09_i18",
@@ -207,7 +224,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 18,
       "vowelCategory": "normal_jazm",
-      "hintBn": "ক্বফ মোটা করে লাম ও মীম সাকিন পড়ুন"
+      "hintBn": "ক্বফ মোটা করে লাম ও মীম সাকিন পড়ুন",
+      "hintEn": "Pronounce Qaaf heavily, then read Laam Sakin and Meem Sakin cleanly"
     },
     {
       "itemId": "nadiatul_l09_i19",
@@ -218,7 +236,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 19,
       "vowelCategory": "normal_jazm",
-      "hintBn": "নূন সাকিন স্পষ্ট উচ্চারণ"
+      "hintBn": "নূন সাকিন স্পষ্ট উচ্চারণ",
+      "hintEn": "Clear pronunciation of Noon Sakin"
     },
     {
       "itemId": "nadiatul_l09_i20",
@@ -229,7 +248,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 20,
       "vowelCategory": "normal_jazm",
-      "hintBn": "সীন সাকিনে শিস ধ্বনি স্পষ্ট"
+      "hintBn": "সীন সাকিনে শিস ধ্বনি স্পষ্ট",
+      "hintEn": "Clear whistling sound on Seen Sakin"
     },
     {
       "itemId": "nadiatul_l09_i21",
@@ -240,7 +260,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 21,
       "vowelCategory": "normal_jazm",
-      "hintBn": "ছা সাকিনে জিহ্বার আগা দাঁতের আগায় নরমভাবে"
+      "hintBn": "ছা সাকিনে জিহ্বার আগা দাঁতের আগায় নরমভাবে",
+      "hintEn": "Thaa Sakin: place the tip of the tongue softly at the edge of the upper front teeth"
     },
     {
       "itemId": "nadiatul_l09_i22",
@@ -251,7 +272,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 22,
       "vowelCategory": "normal_jazm",
-      "hintBn": "ছোয়াদ সাকিন মোটা শিসসহ"
+      "hintBn": "ছোয়াদ সাকিন মোটা শিসসহ",
+      "hintEn": "Saad Sakin with a heavy whistling sound"
     },
     {
       "itemId": "nadiatul_l09_i23",
@@ -262,7 +284,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 23,
       "vowelCategory": "normal_jazm",
-      "hintBn": "শীন সাকিনে বাতাস ছড়িয়ে"
+      "hintBn": "শীন সাকিনে বাতাস ছড়িয়ে",
+      "hintEn": "Sheen Sakin with spreading air"
     },
     {
       "itemId": "nadiatul_l09_i24",
@@ -273,7 +296,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 24,
       "vowelCategory": "normal_jazm",
-      "hintBn": "ফা সাকিনে ঠোঁট ও দাঁতে নরম বাতাস"
+      "hintBn": "ফা সাকিনে ঠোঁট ও দাঁতে নরম বাতাস",
+      "hintEn": "Faa Sakin with gentle breath between the lower lip and upper teeth"
     },
     {
       "itemId": "nadiatul_l09_i25",
@@ -284,7 +308,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 25,
       "vowelCategory": "normal_jazm",
-      "hintBn": "গাইন সাকিন হলকের শেষ থেকে"
+      "hintBn": "গাইন সাকিন হলকের শেষ থেকে",
+      "hintEn": "Ghayn Sakin from the upper throat"
     },
     {
       "itemId": "nadiatul_l09_i26",
@@ -295,7 +320,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 26,
       "vowelCategory": "normal_jazm",
-      "hintBn": "আইন সাকিন হলকের মধ্যখান চেপে"
+      "hintBn": "আইন সাকিন হলকের মধ্যখান চেপে",
+      "hintEn": "Ayn Sakin by constricting the middle of the throat"
     },
     {
       "itemId": "nadiatul_l09_i27",
@@ -306,7 +332,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 27,
       "vowelCategory": "normal_jazm",
-      "hintBn": "হা সাকিন পরিষ্কার বাতাসসহ"
+      "hintBn": "হা সাকিন পরিষ্কার বাতাসসহ",
+      "hintEn": "Haa Sakin with clear breath"
     },
     {
       "itemId": "nadiatul_l09_i28",
@@ -317,7 +344,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 28,
       "vowelCategory": "normal_jazm",
-      "hintBn": "লাম সাকিনে জিহ্বার আগার কিনারা মাড়িতে"
+      "hintBn": "লাম সাকিনে জিহ্বার আগার কিনারা মাড়িতে",
+      "hintEn": "Laam Sakin with the edge of the tongue tip against the upper gums"
     },
     {
       "itemId": "nadiatul_l09_i29",
@@ -328,7 +356,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 29,
       "vowelCategory": "normal_jazm",
-      "hintBn": "সীন ও শীন সাকিনের পার্থক্য অনুশীলন"
+      "hintBn": "সীন ও শীন সাকিনের পার্থক্য অনুশীলন",
+      "hintEn": "Practice distinguishing between Seen Sakin and Sheen Sakin"
     },
     {
       "itemId": "nadiatul_l09_i30",
@@ -339,7 +368,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 30,
       "vowelCategory": "normal_jazm",
-      "hintBn": "যা সাকিনে তীক্ষ্ণ শিস ধ্বনি"
+      "hintBn": "যা সাকিনে তীক্ষ্ণ শিস ধ্বনি",
+      "hintEn": "Zaa Sakin with a sharp whistling sound"
     },
     {
       "itemId": "nadiatul_l09_i31",
@@ -350,7 +380,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 31,
       "vowelCategory": "normal_jazm",
-      "hintBn": "পেশের পর নূন সাকিন স্পষ্ট"
+      "hintBn": "পেশের পর নূন সাকিন স্পষ্ট",
+      "hintEn": "Clear Noon Sakin after Dammah (Pesh)"
     },
     {
       "itemId": "nadiatul_l09_i32",
@@ -361,7 +392,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 32,
       "vowelCategory": "normal_jazm",
-      "hintBn": "র সাকিন পুর ও গোল হা সাকিন"
+      "hintBn": "র সাকিন পুর ও গোল হা সাকিন",
+      "hintEn": "Heavy Raa Sakin and Round Haa Sakin"
     },
     {
       "itemId": "nadiatul_l09_i33",
@@ -372,7 +404,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 33,
       "vowelCategory": "normal_jazm",
-      "hintBn": "যবরের পর ওয়াও সাকিন: লীন হরফ তাড়াতাড়ি"
+      "hintBn": "যবরের পর ওয়াও সাকিন: লীন হরফ তাড়াতাড়ি",
+      "hintEn": "Waaw Sakin after Fathah (Zabar): Leen letter pronounced smoothly and briskly"
     },
     {
       "itemId": "nadiatul_l09_i34",
@@ -383,7 +416,8 @@
       "tajweedTag": "normal_jazm",
       "displayOrder": 34,
       "vowelCategory": "normal_jazm",
-      "hintBn": "যবরের পর ইয়া সাকিন: লীন হরফ তাড়াতাড়ি"
+      "hintBn": "যবরের পর ইয়া সাকিন: লীন হরফ তাড়াতাড়ি",
+      "hintEn": "Yaa Sakin after Fathah (Zabar): Leen letter pronounced smoothly and briskly"
     },
     {
       "itemId": "nadiatul_l09_i35",
@@ -394,7 +428,8 @@
       "tajweedTag": "hamzah_jazm",
       "displayOrder": 35,
       "vowelCategory": "hamzah_jazm",
-      "hintBn": "হামযাহ সাকিন হলে কণ্ঠনালীর গোড়া চেপে ঝটকা দিয়ে থামান"
+      "hintBn": "হামযাহ সাকিন হলে কণ্ঠনালীর গোড়া চেপে ঝটকা দিয়ে থামান",
+      "hintEn": "With Hamzah Sakin, stop abruptly with a crisp glottal catch from the base of the throat"
     },
     {
       "itemId": "nadiatul_l09_i36",
@@ -405,7 +440,8 @@
       "tajweedTag": "hamzah_jazm",
       "displayOrder": 36,
       "vowelCategory": "hamzah_jazm",
-      "hintBn": "ইয়ায় হামযাহ ও ওয়াওয়ে হামযাহ সাকিন ঝটকা দিয়ে পড়ুন"
+      "hintBn": "ইয়ায় হামযাহ ও ওয়াওয়ে হামযাহ সাকিন ঝটকা দিয়ে পড়ুন",
+      "hintEn": "Pronounce Hamzah Sakin on Yaa and Waaw seats with a crisp glottal stop"
     }
   ]
 }

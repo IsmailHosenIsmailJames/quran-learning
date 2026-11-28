@@ -3,6 +3,8 @@ import "package:material_ui/material_ui.dart";
 import "package:flutter/services.dart";
 import "package:gap/gap.dart";
 import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_manifest_remote_ds.dart";
@@ -105,9 +107,9 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(
-          const SnackBar(
-            content: Text("অডিও এখনো যুক্ত করা হয়নি বা ইন্টারনেট সংযোগ নেই"),
-            duration: Duration(seconds: 2),
+          SnackBar(
+            content: Text(context.l10n.audioNotAddedOrOffline),
+            duration: const Duration(seconds: 2),
           ),
         );
     }
@@ -115,6 +117,7 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
 
   Future<void> _openQuickJumpSheet() async {
     final p = context.palette;
+    final l10n = context.l10n;
     final arabicFont = qaidaArabicFontFamily(widget.scriptType);
     final chosen = await showModalBottomSheet<int>(
       context: context,
@@ -127,7 +130,7 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                "হরফ বাছাই করুন",
+                l10n.chooseLetter,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
@@ -136,7 +139,7 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
               ),
               const Gap(4),
               Text(
-                "সরাসরি যেকোনো হরফ অনুশীলন করতে ট্যাপ করুন",
+                l10n.tapToPracticeLetter,
                 style: TextStyle(fontSize: 12, color: p.mutedInk),
               ),
               const Gap(12),
@@ -185,7 +188,7 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
                                 ),
                                 const Gap(2),
                                 Text(
-                                  it.transliterationBn,
+                                  it.localizedTransliteration(l10n),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
@@ -226,10 +229,11 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     if (widget.items.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: const Text("হরফ লেখা অনুশীলন")),
-        body: const Center(child: Text("কোনো হরফ পাওয়া যায়নি")),
+        appBar: AppBar(title: Text(l10n.letterWritingPractice)),
+        body: Center(child: Text(l10n.noLettersFound)),
       );
     }
 
@@ -239,7 +243,7 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("হরফ লেখা মশক"),
+        title: Text(l10n.letterWritingTitle),
         actions: [
           IconButton(
             onPressed: () => setState(() => _showGhostGuide = !_showGhostGuide),
@@ -249,12 +253,12 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
                   : FluentIcons.eye_off_24_regular,
               color: _showGhostGuide ? p.emerald : p.mutedInk,
             ),
-            tooltip: _showGhostGuide ? "নমুনা লুকান" : "নমুনা দেখান",
+            tooltip: _showGhostGuide ? l10n.hideGuide : l10n.showGuide,
           ),
           IconButton(
             onPressed: _playCurrentLetter,
             icon: Icon(FluentIcons.speaker_2_24_regular, color: p.emerald),
-            tooltip: "উচ্চারণ শুনুন",
+            tooltip: l10n.listenPronunciation,
           ),
         ],
       ),
@@ -273,7 +277,9 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "${item.transliterationBn} (${item.transliterationEn})",
+                            l10n.isBangla
+                                ? "${item.transliterationBn} (${item.transliterationEn})"
+                                : item.transliterationEn,
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
@@ -281,7 +287,7 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
                             ),
                           ),
                           Text(
-                            "আঙুল দিয়ে দাগের ওপর হরফটি লিখুন · ডান থেকে বামে বা ওপর থেকে নিচে",
+                            l10n.tracingHint,
                             style: TextStyle(fontSize: 12, color: p.mutedInk),
                           ),
                         ],
@@ -307,7 +313,7 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              "${BanglaNumeralHelper.toBanglaDigits(_currentIndex + 1)} / ${BanglaNumeralHelper.toBanglaDigits(widget.items.length)}",
+                              "${l10n.digits(_currentIndex + 1)} / ${l10n.digits(widget.items.length)}",
                               style: TextStyle(
                                 fontWeight: FontWeight.w800,
                                 fontSize: 12.5,
@@ -412,67 +418,85 @@ class _LetterTracingScreenState extends State<LetterTracingScreen> {
             // Bottom tools & prev/next
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-              child: Row(
-                children: [
-                  IconButton.filledTonal(
-                    onPressed: _strokes.isEmpty
-                        ? null
-                        : () => setState(() => _strokes.removeLast()),
-                    icon: const Icon(FluentIcons.arrow_undo_20_regular),
-                    tooltip: "পূর্বাবস্থায় ফেরান",
-                  ),
-                  const Gap(6),
-                  IconButton.filledTonal(
-                    onPressed: _strokes.isEmpty
-                        ? null
-                        : () => setState(() {
-                              _strokes.clear();
-                              _activeStroke = [];
-                            }),
-                    icon: const Icon(FluentIcons.eraser_20_regular),
-                    tooltip: "মুছে ফেলুন",
-                  ),
-                  const Gap(6),
-                  ChoiceChip(
-                    label: Text(_strokeWidth > 11 ? "মোটা কলম" : "চিকন কলম"),
-                    selected: _strokeWidth > 11,
-                    onSelected: (v) =>
-                        setState(() => _strokeWidth = v ? 14.0 : 9.0),
-                  ),
-                  const Spacer(),
-                  OutlinedButton(
-                    onPressed: _currentIndex > 0
-                        ? () => _goTo(_currentIndex - 1)
-                        : null,
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 10,
-                      ),
-                    ),
-                    child: const Icon(Icons.chevron_left_rounded),
-                  ),
-                  const Gap(8),
-                  FilledButton(
-                    onPressed: _currentIndex < widget.items.length - 1
-                        ? () => _goTo(_currentIndex + 1)
-                        : null,
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 10,
-                      ),
-                    ),
-                    child: const Row(
+              child: SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text("পরবর্তী"),
-                        Gap(4),
-                        Icon(Icons.chevron_right_rounded, size: 18),
+                        IconButton.filledTonal(
+                          onPressed: _strokes.isEmpty
+                              ? null
+                              : () => setState(() => _strokes.removeLast()),
+                          icon: const Icon(FluentIcons.arrow_undo_20_regular),
+                          tooltip: l10n.undo,
+                        ),
+                        const Gap(6),
+                        IconButton.filledTonal(
+                          onPressed: _strokes.isEmpty
+                              ? null
+                              : () => setState(() {
+                                    _strokes.clear();
+                                    _activeStroke = [];
+                                  }),
+                          icon: const Icon(FluentIcons.eraser_20_regular),
+                          tooltip: l10n.clear,
+                        ),
+                        const Gap(6),
+                        ChoiceChip(
+                          label: Text(
+                            _strokeWidth > 11 ? l10n.thickPen : l10n.thinPen,
+                          ),
+                          selected: _strokeWidth > 11,
+                          onSelected: (v) =>
+                              setState(() => _strokeWidth = v ? 14.0 : 9.0),
+                        ),
                       ],
                     ),
-                  ),
-                ],
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        OutlinedButton(
+                          onPressed: _currentIndex > 0
+                              ? () => _goTo(_currentIndex - 1)
+                              : null,
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 10,
+                            ),
+                          ),
+                          child: const Icon(Icons.chevron_left_rounded),
+                        ),
+                        const Gap(8),
+                        FilledButton(
+                          onPressed: _currentIndex < widget.items.length - 1
+                              ? () => _goTo(_currentIndex + 1)
+                              : null,
+                          style: FilledButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 10,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(l10n.next),
+                              const Gap(4),
+                              const Icon(Icons.chevron_right_rounded, size: 18),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

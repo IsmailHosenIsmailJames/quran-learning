@@ -10,7 +10,10 @@ import { adminRouter } from './routes/admin';
 import { curriculumRouter } from './routes/curriculum';
 import { progressRouter } from './routes/progress';
 import { studioRouter } from './routes/studio';
+import { teacherRouter } from './routes/teacher';
 import { buildStatusPayload, renderLandingHtml } from './routes/landing';
+import { DbRepository } from './db/queries';
+import { decodeAppIconBytes } from './data/appIcon';
 
 const app = new Hono<{ Bindings: Env; Variables: AppVariables }>();
 
@@ -36,12 +39,27 @@ app.use(
       'x-user-email',
       'x-submit-review',
       'x-content-type',
+      'x-join-code',
       'X-Learner-Key',
     ],
     exposeHeaders: ['Content-Range', 'Accept-Ranges', 'ETag', 'Content-Length'],
     maxAge: 86400,
   })
 );
+
+// Auto-migrate D1 schema once per isolate cold start
+app.use('/api/*', async (c, next) => {
+  if (c.env?.DB) {
+    await DbRepository.ensureSchemaOnce(c.env.DB);
+  }
+  await next();
+});
+app.use('/studio*', async (c, next) => {
+  if (c.env?.DB) {
+    await DbRepository.ensureSchemaOnce(c.env.DB);
+  }
+  await next();
+});
 
 // Healthcheck & Service Info
 app.get('/api/v1/status', (c) => c.json(buildStatusPayload(c.env)));
@@ -59,6 +77,17 @@ app.get('/', (c) => {
 
 app.get('/health', (c) => c.text('OK', 200));
 
+const sendAppIcon = () =>
+  new Response(decodeAppIconBytes(), {
+    status: 200,
+    headers: {
+      'Content-Type': 'image/png',
+      'Cache-Control': 'public, max-age=86400',
+    },
+  });
+app.get('/app-icon.png', () => sendAppIcon());
+app.get('/favicon.ico', () => sendAppIcon());
+
 // Built-in Web Scholar & Hafiz Studio
 app.route('/studio', studioRouter);
 
@@ -67,6 +96,7 @@ app.route('/api/v1/auth', authRouter);
 app.route('/api/v1/manifest', manifestRouter);
 app.route('/api/v1/audio', audioRouter);
 app.route('/api/v1/reciters', recitersRouter);
+app.route('/api/v1/teacher', teacherRouter);
 app.route('/api/v1/admin', adminRouter);
 app.route('/api/v1/curriculum', curriculumRouter);
 app.route('/api/v1/progress', progressRouter);

@@ -20,7 +20,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 1,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "র মোটা করে বা তাশদীদ দুইবার পড়ুন (রব্-বা)"
+      "hintBn": "র মোটা করে বা তাশদীদ দুইবার পড়ুন (রব্-বা)",
+      "hintEn": "Pronounce Raa heavily and double Ba with Tashdid (Rab-ba)"
     },
     {
       "itemId": "nadiatul_l12_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 2,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "ছোয়াদ মোটা করে বা তাশদীদে চাপ দিন"
+      "hintBn": "ছোয়াদ মোটা করে বা তাশদীদে চাপ দিন",
+      "hintEn": "Pronounce Sad heavily and stress the Ba Tashdid"
     },
     {
       "itemId": "nadiatul_l12_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 3,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "বা তাশদীদ স্পষ্ট পড়ুন"
+      "hintBn": "বা তাশদীদ স্পষ্ট পড়ুন",
+      "hintEn": "Pronounce Ba Tashdid clearly"
     },
     {
       "itemId": "nadiatul_l12_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 4,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "আইন চেপে দাল তাশদীদ স্পষ্ট"
+      "hintBn": "আইন চেপে দাল তাশদীদ স্পষ্ট",
+      "hintEn": "Press 'Ayn from the throat and pronounce Dal Tashdid clearly"
     },
     {
       "itemId": "nadiatul_l12_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 5,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "মীমের পর দাল তাশদীদে চাপ"
+      "hintBn": "মীমের পর দাল তাশদীদে চাপ",
+      "hintEn": "After Meem, apply firm stress on Dal Tashdid"
     },
     {
       "itemId": "nadiatul_l12_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 6,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "হ পরিষ্কার ও ক্বফ তাশদীদ মোটা"
+      "hintBn": "হ পরিষ্কার ও ক্বফ তাশদীদ মোটা",
+      "hintEn": "Clear Haa (ح) and heavy Qaf Tashdid"
     },
     {
       "itemId": "nadiatul_l12_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 7,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "ক্বফ মোটা ও দাল তাশদীদ"
+      "hintBn": "ক্বফ মোটা ও দাল তাশদীদ",
+      "hintEn": "Heavy Qaf and Dal Tashdid"
     },
     {
       "itemId": "nadiatul_l12_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 8,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "লাম তাশদীদ স্পষ্ট করুন"
+      "hintBn": "লাম তাশদীদ স্পষ্ট করুন",
+      "hintEn": "Pronounce Lam Tashdid clearly"
     },
     {
       "itemId": "nadiatul_l12_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 9,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "মীম যেরের পর তা তাশদীদ"
+      "hintBn": "মীম যেরের পর তা তাশদীদ",
+      "hintEn": "Ta Tashdid following Meem with Kasrah"
     },
     {
       "itemId": "nadiatul_l12_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 10,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "র তাশদীদ ও পেশ হওয়ায় মোটা"
+      "hintBn": "র তাশদীদ ও পেশ হওয়ায় মোটা",
+      "hintEn": "Raa is heavy (Pur) due to Tashdid and Dammah"
     },
     {
       "itemId": "nadiatul_l12_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 11,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "তাশদীদ ও দুই যবর তানবীন"
+      "hintBn": "তাশদীদ ও দুই যবর তানবীন",
+      "hintEn": "Tashdid with double Fathah Tanween"
     },
     {
       "itemId": "nadiatul_l12_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 12,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "মোটা ক্বফ তাশদীদ + দুই যবর"
+      "hintBn": "মোটা ক্বফ তাশদীদ + দুই যবর",
+      "hintEn": "Heavy Qaf Tashdid plus double Fathah"
     },
     {
       "itemId": "nadiatul_l12_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 13,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "ছোয়াদ মোটা + ফা তাশদীদ দুই যবর"
+      "hintBn": "ছোয়াদ মোটা + ফা তাশদীদ দুই যবর",
+      "hintEn": "Heavy Sad plus Fa Tashdid with double Fathah"
     },
     {
       "itemId": "nadiatul_l12_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 14,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "র তাশদীদ দুই যবর তানবীন"
+      "hintBn": "র তাশদীদ দুই যবর তানবীন",
+      "hintEn": "Raa Tashdid with double Fathah Tanween"
     },
     {
       "itemId": "nadiatul_l12_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 15,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "জীম তাশদীদ দুই পেশ"
+      "hintBn": "জীম তাশদীদ দুই পেশ",
+      "hintEn": "Jeem Tashdid with double Dammah"
     },
     {
       "itemId": "nadiatul_l12_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 16,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "ক্বফ তাশদীদ দুই পেশ"
+      "hintBn": "ক্বফ তাশদীদ দুই পেশ",
+      "hintEn": "Qaf Tashdid with double Dammah"
     },
     {
       "itemId": "nadiatul_l12_i17",
@@ -196,7 +212,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 17,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "র তাশদীদ পুর করে দুই পেশ"
+      "hintBn": "র তাশদীদ পুর করে দুই পেশ",
+      "hintEn": "Heavy (Pur) Raa Tashdid with double Dammah"
     },
     {
       "itemId": "nadiatul_l12_i18",
@@ -207,7 +224,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 18,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "লাম তাশদীদে চাপ + ১ আলিফ মাদ"
+      "hintBn": "লাম তাশদীদে চাপ + ১ আলিফ মাদ",
+      "hintEn": "Stress on Lam Tashdid plus 1-Alif Madd"
     },
     {
       "itemId": "nadiatul_l12_i19",
@@ -218,7 +236,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 19,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "তা তাশদীদ + খাড়া যবর ১ আলিফ"
+      "hintBn": "তা তাশদীদ + খাড়া যবর ১ আলিফ",
+      "hintEn": "Ta Tashdid plus 1-Alif standing Fathah"
     },
     {
       "itemId": "nadiatul_l12_i20",
@@ -229,7 +248,8 @@
       "tajweedTag": "normal_tashdid",
       "displayOrder": 20,
       "vowelCategory": "normal_tashdid",
-      "hintBn": "বা তাশদীদ + ইয়া মাদ ১ আলিফ"
+      "hintBn": "বা তাশদীদ + ইয়া মাদ ১ আলিফ",
+      "hintEn": "Ba Tashdid plus 1-Alif Ya Madd"
     },
     {
       "itemId": "nadiatul_l12_i21",
@@ -240,7 +260,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 21,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "মীম তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ"
+      "hintBn": "মীম তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ",
+      "hintEn": "1-Alif Wajib Ghunnah on Meem Tashdid"
     },
     {
       "itemId": "nadiatul_l12_i22",
@@ -251,7 +272,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 22,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "আইন চেপে মীম তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ"
+      "hintBn": "আইন চেপে মীম তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ",
+      "hintEn": "Press 'Ayn from the throat and hold 1-Alif Wajib Ghunnah on Meem Tashdid"
     },
     {
       "itemId": "nadiatul_l12_i23",
@@ -262,7 +284,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 23,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "নূন তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ"
+      "hintBn": "নূন তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ",
+      "hintEn": "1-Alif Wajib Ghunnah on Noon Tashdid"
     },
     {
       "itemId": "nadiatul_l12_i24",
@@ -273,7 +296,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 24,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "যোয়া মোটা + নূন তাশদীদে ওয়াজিব গুন্নাহ"
+      "hintBn": "যোয়া মোটা + নূন তাশদীদে ওয়াজিব গুন্নাহ",
+      "hintEn": "Heavy Zaa (ظ) plus Wajib Ghunnah on Noon Tashdid"
     },
     {
       "itemId": "nadiatul_l12_i25",
@@ -284,7 +308,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 25,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "হামযাহ + নূন তাশদীদে ১ আলিফ গুন্নাহ"
+      "hintBn": "হামযাহ + নূন তাশদীদে ১ আলিফ গুন্নাহ",
+      "hintEn": "Hamza plus 1-Alif Ghunnah on Noon Tashdid"
     },
     {
       "itemId": "nadiatul_l12_i26",
@@ -295,7 +320,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 26,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "নূন তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ"
+      "hintBn": "নূন তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ",
+      "hintEn": "1-Alif Wajib Ghunnah on Noon Tashdid"
     },
     {
       "itemId": "nadiatul_l12_i27",
@@ -306,7 +332,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 27,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "ছা নরম + মীম তাশদীদে ১ আলিফ গুন্নাহ"
+      "hintBn": "ছা নরম + মীম তাশদীদে ১ আলিফ গুন্নাহ",
+      "hintEn": "Soft Tha plus 1-Alif Ghunnah on Meem Tashdid"
     },
     {
       "itemId": "nadiatul_l12_i28",
@@ -317,7 +344,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 28,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "নূন তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ"
+      "hintBn": "নূন তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ",
+      "hintEn": "1-Alif Wajib Ghunnah on Noon Tashdid"
     },
     {
       "itemId": "nadiatul_l12_i29",
@@ -328,7 +356,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 29,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "মীমে ১ আলিফ ওয়াজিব গুন্নাহ ও দুই যবর"
+      "hintBn": "মীমে ১ আলিফ ওয়াজিব গুন্নাহ ও দুই যবর",
+      "hintEn": "1-Alif Wajib Ghunnah on Meem and double Fathah"
     },
     {
       "itemId": "nadiatul_l12_i30",
@@ -339,7 +368,8 @@
       "tajweedTag": "wajib_ghunnah",
       "displayOrder": 30,
       "vowelCategory": "wajib_ghunnah",
-      "hintBn": "নূনে ১ আলিফ ওয়াজিব গুন্নাহ ও ইয়া মাদ ১ আলিফ"
+      "hintBn": "নূনে ১ আলিফ ওয়াজিব গুন্নাহ ও ইয়া মাদ ১ আলিফ",
+      "hintEn": "1-Alif Wajib Ghunnah on Noon and 1-Alif Ya Madd"
     }
   ]
 }

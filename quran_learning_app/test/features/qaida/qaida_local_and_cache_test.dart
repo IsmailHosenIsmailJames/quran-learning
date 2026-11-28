@@ -8,6 +8,7 @@ import "package:quran_learning/src/features/qaida/data/datasources/qaida_audio_c
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/learning_stats.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/qaida_audio_entry.dart";
+import "package:quran_learning/src/features/qaida/domain/entities/qaida_reciter.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/sabak_entry.dart";
 import "package:quran_learning/src/features/qaida/domain/entities/student_profile.dart";
 
@@ -165,6 +166,51 @@ void main() {
         isTrue,
       );
     });
+
+    test("Reciter-scoped disk cache keeps different teachers completely isolated", () async {
+      final defaultBytes = [1, 1, 1];
+      final teacherBytes = [7, 7, 7, 7];
+      final srcDefault = File("${tempDir.path}/def.m4a")
+        ..writeAsBytesSync(defaultBytes);
+      final srcTeacher = File("${tempDir.path}/teacher.m4a")
+        ..writeAsBytesSync(teacherBytes);
+
+      await cacheDs.seedCacheFromFile(
+        reciterId: "default",
+        trackId: "noorani",
+        lessonId: "noorani_l01",
+        itemId: "noorani_l01_i01",
+        version: 1,
+        sourceFile: srcDefault,
+      );
+      await cacheDs.seedCacheFromFile(
+        reciterId: "teacher_abc",
+        trackId: "noorani",
+        lessonId: "noorani_l01",
+        itemId: "noorani_l01_i01",
+        version: 1,
+        sourceFile: srcTeacher,
+      );
+
+      final defResolved = await cacheDs.resolvePlayableFile(
+        reciterId: "default",
+        trackId: "noorani",
+        lessonId: "noorani_l01",
+        itemId: "noorani_l01_i01",
+        version: 1,
+      );
+      final teacherResolved = await cacheDs.resolvePlayableFile(
+        reciterId: "teacher_abc",
+        preferLocalRecording: false,
+        trackId: "noorani",
+        lessonId: "noorani_l01",
+        itemId: "noorani_l01_i01",
+        version: 1,
+      );
+
+      expect(defResolved?.readAsBytesSync(), defaultBytes);
+      expect(teacherResolved?.readAsBytesSync(), teacherBytes);
+    });
   });
 
   group("Quiz-Verified Mastery vs Practice Counts", () {
@@ -203,6 +249,34 @@ void main() {
       expect(afterQuiz?.completedItemIds, contains("i01"));
       expect(afterQuiz?.weakItemIds, contains("i02"));
       expect(afterQuiz?.completedItemIds, isNot(contains("i02")));
+    });
+
+    test("Per-lesson teacher override and joined private reciters persist in Hive", () async {
+      const teacherA = QaidaReciter(
+        id: "teacher_a",
+        name: "Ustad A",
+        joinCode: "USTAD-AA11",
+        visibility: "private",
+      );
+      const teacherB = QaidaReciter(
+        id: "teacher_b",
+        name: "Ustad B",
+        visibility: "public_verified",
+        approvedLessonIds: ["noorani_l02"],
+      );
+
+      await hiveDs.saveJoinedReciter(teacherA);
+      await hiveDs.setSelectedReciterId(teacherA.id);
+      await hiveDs.setLessonReciterOverride("noorani_l02", teacherB.id);
+
+      expect(hiveDs.getSelectedReciterIdSync(), "teacher_a");
+      expect(hiveDs.getEffectiveReciterIdForLessonSync("noorani_l01"), "teacher_a");
+      expect(hiveDs.getEffectiveReciterIdForLessonSync("noorani_l02"), "teacher_b");
+      expect(hiveDs.getJoinedReciterByIdSync("teacher_a")?.joinCode, "USTAD-AA11");
+
+      // Clearing lesson override falls back to global teacher
+      await hiveDs.setLessonReciterOverride("noorani_l02", null);
+      expect(hiveDs.getEffectiveReciterIdForLessonSync("noorani_l02"), "teacher_a");
     });
   });
 }

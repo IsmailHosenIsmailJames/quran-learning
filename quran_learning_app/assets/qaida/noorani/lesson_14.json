@@ -20,7 +20,8 @@
       "tajweedTag": "fatihah",
       "displayOrder": 1,
       "vowelCategory": "fatihah",
-      "hintBn": "আল্লাহ শব্দের লাম বারিক, উভয় র পুর ও শেষে ৩ আলিফ মাদ্দে আরেযীতে ওয়াকফ"
+      "hintBn": "আল্লাহ শব্দের লাম বারিক, উভয় র পুর ও শেষে ৩ আলিফ মাদ্দে আরেযীতে ওয়াকফ",
+      "hintEn": "Meaning: In the name of Allah, the Entirely Merciful, the Especially Merciful. • Tajweed: The Laam of Allah is light (Bareeq), both Raas are heavy (Pur), and stop at the end with a 3 Alif Madd 'Aarid."
     },
     {
       "itemId": "noorani_l14_i02",
@@ -31,7 +32,8 @@
       "tajweedTag": "fatihah",
       "displayOrder": 2,
       "vowelCategory": "fatihah",
-      "hintBn": "হা ও আইন হলকের মধ্যভাগ থেকে স্পষ্ট, লিল্লাহির লাম বারিক, শেষে ৩ আলিফ মাদ্দে আরেযী"
+      "hintBn": "হা ও আইন হলকের মধ্যভাগ থেকে স্পষ্ট, লিল্লাহির লাম বারিক, শেষে ৩ আলিফ মাদ্দে আরেযী",
+      "hintEn": "Meaning: All praise is due to Allah, Lord of the worlds. • Tajweed: Pronounce Haa (ح) and 'Ayn clearly from the middle of the throat, Laam in \"Lillaah\" is light (Bareeq), and end with 3 Alif Madd 'Aarid."
     },
     {
       "itemId": "noorani_l14_i03",
@@ -42,7 +44,8 @@
       "tajweedTag": "fatihah",
       "displayOrder": 3,
       "vowelCategory": "fatihah",
-      "hintBn": "আলিফ-লাম শামসিয়্যাহ বাদ, উভয় র পুর, শেষে ৩ আলিফ মাদ"
+      "hintBn": "আলিফ-লাম শামসিয়্যাহ বাদ, উভয় র পুর, শেষে ৩ আলিফ মাদ",
+      "hintEn": "Meaning: The Entirely Merciful, the Especially Merciful. • Tajweed: Drop the silent Alif-Laam Shamsiyyah, pronounce both Raas heavy (Pur), and end with 3 Alif Madd."
     },
     {
       "itemId": "noorani_l14_i04",
@@ -53,7 +56,8 @@
       "tajweedTag": "fatihah",
       "displayOrder": 4,
       "vowelCategory": "fatihah",
-      "hintBn": "মা খাড়া যবর ১ আলিফ, ইয়াও লীন তাড়াতাড়ি, দাল তাশদীদ স্পষ্ট ও শেষে ৩ আলিফ"
+      "hintBn": "মা খাড়া যবর ১ আলিফ, ইয়াও লীন তাড়াতাড়ি, দাল তাশদীদ স্পষ্ট ও শেষে ৩ আলিফ",
+      "hintEn": "Meaning: Sovereign of the Day of Recompense. • Tajweed: Stretch \"Maa\" (Khada Fathah) for 1 Alif, read \"yaw\" (Leen) quickly, pronounce Daal with Tashdeed clearly, and end with 3 Alif Madd."
     },
     {
       "itemId": "noorani_l14_i05",
@@ -64,7 +68,8 @@
       "tajweedTag": "fatihah",
       "displayOrder": 5,
       "vowelCategory": "fatihah",
-      "hintBn": "ইয়া তাশদীদে চাপ (টান নয়), আইন সাকিনে হলক চাপুন, শেষে ৩ আলিফ মাদ"
+      "hintBn": "ইয়া তাশদীদে চাপ (টান নয়), আইন সাকিনে হলক চাপুন, শেষে ৩ আলিফ মাদ",
+      "hintEn": "Meaning: You alone we worship, and You alone we ask for help. • Tajweed: Press on Yaa with Tashdeed (without stretching it), press the throat on 'Ayn Sakin, and end with 3 Alif Madd."
     },
     {
       "itemId": "noorani_l14_i06",
@@ -75,7 +80,8 @@
       "tajweedTag": "fatihah",
       "displayOrder": 6,
       "vowelCategory": "fatihah",
-      "hintBn": "গোল হা সাকিন স্পষ্ট, ছোয়াদ ও ত্বোয়া মোটা, সীন ও তা পাতলা"
+      "hintBn": "গোল হা সাকিন স্পষ্ট, ছোয়াদ ও ত্বোয়া মোটা, সীন ও তা পাতলা",
+      "hintEn": "Meaning: Guide us to the straight path. • Tajweed: Pronounce round Haa Sakin clearly, Saad and Taa (ط) heavy, and Seen and Taa (ت) light."
     },
     {
       "itemId": "noorani_l14_i07",
@@ -86,7 +92,8 @@
       "tajweedTag": "fatihah",
       "displayOrder": 7,
       "vowelCategory": "fatihah",
-      "hintBn": "আন'আমতায় নূন ও মীম সাকিনে ইযহার (গুন্নাহ ছাড়া স্পষ্ট)"
+      "hintBn": "আন'আমতায় নূন ও মীম সাকিনে ইযহার (গুন্নাহ ছাড়া স্পষ্ট)",
+      "hintEn": "Meaning: The path of those upon whom You have bestowed favor. • Tajweed: Apply Izhar (clear pronunciation without Ghunnah) on both Noon Sakinah and Meem Sakinah in \"an'amta\"."
     },
     {
       "itemId": "noorani_l14_i08",
@@ -97,7 +104,8 @@
       "tajweedTag": "fatihah",
       "displayOrder": 8,
       "vowelCategory": "fatihah",
-      "hintBn": "গাইন-দ্বোয়াদ মোটা, দ্বোয়াদ-লামে ৪ আলিফ মাদ্দে লাযিম কালমী মুছাক্কাল"
+      "hintBn": "গাইন-দ্বোয়াদ মোটা, দ্বোয়াদ-লামে ৪ আলিফ মাদ্দে লাযিম কালমী মুছাক্কাল",
+      "hintEn": "Meaning: Not of those who have evoked Your anger or of those who are astray. • Tajweed: Pronounce Ghayn and Daad (ض) heavy, and apply 4 Alif Madd Laazim Kalimi Muthaqqal on Daad-Laam."
     },
     {
       "itemId": "noorani_l14_i09",
@@ -108,7 +116,8 @@
       "tajweedTag": "naas",
       "displayOrder": 9,
       "vowelCategory": "naas",
-      "hintBn": "নূন তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ ও শেষে ৩ আলিফ মাদ্দে আরেযী"
+      "hintBn": "নূন তাশদীদে ১ আলিফ ওয়াজিব গুন্নাহ ও শেষে ৩ আলিফ মাদ্দে আরেযী",
+      "hintEn": "Meaning: Say, \"I seek refuge in the Lord of mankind.\" • Tajweed: 1 Alif Wajib Ghunnah on Noon with Tashdeed, and 3 Alif Madd 'Aarid at the end."
     },
     {
       "itemId": "noorani_l14_i10",
@@ -119,7 +128,8 @@
       "tajweedTag": "naas",
       "displayOrder": 10,
       "vowelCategory": "naas",
-      "hintBn": "নূন তাশদীদে ওয়াজিব গুন্নাহ ও ৩ আলিফ মাদ"
+      "hintBn": "নূন তাশদীদে ওয়াজিব গুন্নাহ ও ৩ আলিফ মাদ",
+      "hintEn": "Meaning: The Sovereign of mankind. • Tajweed: Wajib Ghunnah on Noon with Tashdeed, and 3 Alif Madd at the end."
     },
     {
       "itemId": "noorani_l14_i11",
@@ -130,7 +140,8 @@
       "tajweedTag": "naas",
       "displayOrder": 11,
       "vowelCategory": "naas",
-      "hintBn": "লামে ১ আলিফ খাড়া যবর ও নূনে ওয়াজিব গুন্নাহ"
+      "hintBn": "লামে ১ আলিফ খাড়া যবর ও নূনে ওয়াজিব গুন্নাহ",
+      "hintEn": "Meaning: The God of mankind. • Tajweed: 1 Alif Khada Fathah on Laam, and Wajib Ghunnah on Noon."
     },
     {
       "itemId": "noorani_l14_i12",
@@ -141,7 +152,8 @@
       "tajweedTag": "naas",
       "displayOrder": 12,
       "vowelCategory": "naas",
-      "hintBn": "মিং-শার্ ইখফা গুন্নাহ, খ মোটা ও নূন তাশদীদে ওয়াজিব গুন্নাহ"
+      "hintBn": "মিং-শার্ ইখফা গুন্নাহ, খ মোটা ও নূন তাশদীদে ওয়াজিব গুন্নাহ",
+      "hintEn": "Meaning: From the evil of the retreating whisperer. • Tajweed: Ikhfa Ghunnah in \"min sharr\", heavy Khaa, and Wajib Ghunnah on Noon with Tashdeed."
     },
     {
       "itemId": "noorani_l14_i13",
@@ -152,7 +164,8 @@
       "tajweedTag": "naas",
       "displayOrder": 13,
       "vowelCategory": "naas",
-      "hintBn": "ছোয়াদ মোটা, দাল ওয়াও মাদ ও নূন তাশদীদে ওয়াজিব গুন্নাহ"
+      "hintBn": "ছোয়াদ মোটা, দাল ওয়াও মাদ ও নূন তাশদীদে ওয়াজিব গুন্নাহ",
+      "hintEn": "Meaning: Who whispers into the chests of mankind. • Tajweed: Heavy Saad, Waw Madd on Daal, and Wajib Ghunnah on Noon with Tashdeed."
     },
     {
       "itemId": "noorani_l14_i14",
@@ -163,7 +176,8 @@
       "tajweedTag": "naas",
       "displayOrder": 14,
       "vowelCategory": "naas",
-      "hintBn": "উভয় নূন তাশদীদে ওয়াজিব গুন্নাহ ও শেষে ৩ আলিফ মাদ"
+      "hintBn": "উভয় নূন তাশদীদে ওয়াজিব গুন্নাহ ও শেষে ৩ আলিফ মাদ",
+      "hintEn": "Meaning: From among the jinn and mankind. • Tajweed: Wajib Ghunnah on both Noons with Tashdeed, and 3 Alif Madd at the end."
     },
     {
       "itemId": "noorani_l14_i15",
@@ -174,7 +188,8 @@
       "tajweedTag": "falaq",
       "displayOrder": 15,
       "vowelCategory": "falaq",
-      "hintBn": "ক্বফ সাকিনে ওয়াকফ করায় জোরালো মোটা ক্বলক্বলাহ"
+      "hintBn": "ক্বফ সাকিনে ওয়াকফ করায় জোরালো মোটা ক্বলক্বলাহ",
+      "hintEn": "Meaning: Say, \"I seek refuge in the Lord of daybreak.\" • Tajweed: Stopping on Qaaf makes it Sakin with a strong, heavy Qalqalah."
     },
     {
       "itemId": "noorani_l14_i16",
@@ -185,7 +200,8 @@
       "tajweedTag": "falaq",
       "displayOrder": 16,
       "vowelCategory": "falaq",
-      "hintBn": "নূন সাকিনে ইখফা, খ মোটা ও শেষে ক্বফ ক্বলক্বলাহ"
+      "hintBn": "নূন সাকিনে ইখফা, খ মোটা ও শেষে ক্বফ ক্বলক্বলাহ",
+      "hintEn": "Meaning: From the evil of that which He created. • Tajweed: Ikhfa on Noon Sakinah, heavy Khaa, and Qalqalah on Qaaf at the end."
     },
     {
       "itemId": "noorani_l14_i17",
@@ -196,7 +212,8 @@
       "tajweedTag": "falaq",
       "displayOrder": 17,
       "vowelCategory": "falaq",
-      "hintBn": "গাসিক্বিন-ইযা ইযহার স্পষ্ট, বা সাকিনে ক্বলক্বলাহ"
+      "hintBn": "গাসিক্বিন-ইযা ইযহার স্পষ্ট, বা সাকিনে ক্বলক্বলাহ",
+      "hintEn": "Meaning: And from the evil of darkness when it settles. • Tajweed: Clear Izhar in \"ghaasiqin idhaa\", and Qalqalah on Baa Sakin."
     },
     {
       "itemId": "noorani_l14_i18",
@@ -207,7 +224,8 @@
       "tajweedTag": "falaq",
       "displayOrder": 18,
       "vowelCategory": "falaq",
-      "hintBn": "নূনে ওয়াজিব গুন্নাহ ও শেষে দাল সাকিনে ক্বলক্বলাহ"
+      "hintBn": "নূনে ওয়াজিব গুন্নাহ ও শেষে দাল সাকিনে ক্বলক্বলাহ",
+      "hintEn": "Meaning: And from the evil of the blowers in knots. • Tajweed: Wajib Ghunnah on Noon, and Qalqalah on Daal Sakin at the end."
     },
     {
       "itemId": "noorani_l14_i19",
@@ -218,7 +236,8 @@
       "tajweedTag": "falaq",
       "displayOrder": 19,
       "vowelCategory": "falaq",
-      "hintBn": "হাসিদিন-ইযা ইযহার স্পষ্ট ও শেষে দাল ক্বলক্বলাহ"
+      "hintBn": "হাসিদিন-ইযা ইযহার স্পষ্ট ও শেষে দাল ক্বলক্বলাহ",
+      "hintEn": "Meaning: And from the evil of an envier when he envies. • Tajweed: Clear Izhar in \"haasidin idhaa\", and Qalqalah on Daal at the end."
     },
     {
       "itemId": "noorani_l14_i20",
@@ -229,7 +248,8 @@
       "tajweedTag": "ikhlas",
       "displayOrder": 20,
       "vowelCategory": "ikhlas",
-      "hintBn": "আল্লাহর লাম পুর ও শেষে দাল সাকিনে ক্বলক্বলাহ"
+      "hintBn": "আল্লাহর লাম পুর ও শেষে দাল সাকিনে ক্বলক্বলাহ",
+      "hintEn": "Meaning: Say, \"He is Allah, the One.\" • Tajweed: The Laam of Allah is heavy (Pur), and Qalqalah on Daal Sakin at the end."
     },
     {
       "itemId": "noorani_l14_i21",
@@ -240,7 +260,8 @@
       "tajweedTag": "ikhlas",
       "displayOrder": 21,
       "vowelCategory": "ikhlas",
-      "hintBn": "আল্লাহর লাম পুর, ছোয়াদ মোটা ও দাল সাকিনে ক্বলক্বলাহ"
+      "hintBn": "আল্লাহর লাম পুর, ছোয়াদ মোটা ও দাল সাকিনে ক্বলক্বলাহ",
+      "hintEn": "Meaning: Allah, the Eternal Refuge. • Tajweed: The Laam of Allah is heavy (Pur), heavy Saad, and Qalqalah on Daal Sakin."
     },
     {
       "itemId": "noorani_l14_i22",
@@ -251,7 +272,8 @@
       "tajweedTag": "ikhlas",
       "displayOrder": 22,
       "vowelCategory": "ikhlas",
-      "hintBn": "মীম সাকিন স্পষ্ট ও উভয় দাল সাকিনে ক্বলক্বলাহ"
+      "hintBn": "মীম সাকিন স্পষ্ট ও উভয় দাল সাকিনে ক্বলক্বলাহ",
+      "hintEn": "Meaning: He neither begets nor is born. • Tajweed: Clear Meem Sakinah, and Qalqalah on both Daal Sakins."
     },
     {
       "itemId": "noorani_l14_i23",
@@ -262,7 +284,8 @@
       "tajweedTag": "ikhlas",
       "displayOrder": 23,
       "vowelCategory": "ikhlas",
-      "hintBn": "নূন-লামে ইদগামে বেলা-গুন্নাহ, কুফুওয়ান-আহাদ ইযহার ও দাল ক্বলক্বলাহ"
+      "hintBn": "নূন-লামে ইদগামে বেলা-গুন্নাহ, কুফুওয়ান-আহাদ ইযহার ও দাল ক্বলক্বলাহ",
+      "hintEn": "Meaning: Nor is there to Him any equivalent. • Tajweed: Idgham bila-Ghunnah between Noon and Laam, clear Izhar in \"kufuwan ahad\", and Qalqalah on Daal."
     },
     {
       "itemId": "noorani_l14_i24",
@@ -273,7 +296,8 @@
       "tajweedTag": "lahab",
       "displayOrder": 24,
       "vowelCategory": "lahab",
-      "hintBn": "ইয়াদা-আবী ৩ আলিফ মুনফাসিল, লাহাবিওঁ-ওয়া ইদগাম বা-গুন্নাহ ও তাশদীদে বড় ক্বলক্বলাহ"
+      "hintBn": "ইয়াদা-আবী ৩ আলিফ মুনফাসিল, লাহাবিওঁ-ওয়া ইদগাম বা-গুন্নাহ ও তাশদীদে বড় ক্বলক্বলাহ",
+      "hintEn": "Meaning: May the hands of Abu Lahab be ruined, and ruined is he. • Tajweed: 3 Alif Madd Munfasil in \"yadaaa abee\", Idgham with Ghunnah in \"Lahabiw-wa\", and strong Qalqalah on Baa with Tashdeed."
     },
     {
       "itemId": "noorani_l14_i25",
@@ -284,7 +308,8 @@
       "tajweedTag": "lahab",
       "displayOrder": 25,
       "vowelCategory": "lahab",
-      "hintBn": "৩ আলিফ মুনফাসিল, 'আন্হু ইযহার স্পষ্ট ও বা সাকিনে ক্বলক্বলাহ"
+      "hintBn": "৩ আলিফ মুনফাসিল, 'আন্হু ইযহার স্পষ্ট ও বা সাকিনে ক্বলক্বলাহ",
+      "hintEn": "Meaning: His wealth will not avail him or that which he gained. • Tajweed: 3 Alif Madd Munfasil, clear Izhar in \"'anhu\", and Qalqalah on Baa Sakin."
     },
     {
       "itemId": "noorani_l14_i26",
@@ -295,7 +320,8 @@
       "tajweedTag": "lahab",
       "displayOrder": 26,
       "vowelCategory": "lahab",
-      "hintBn": "ছোয়াদ মোটা, নারং-যা ইখফা ও শেষে বা ক্বলক্বলাহ"
+      "hintBn": "ছোয়াদ মোটা, নারং-যা ইখফা ও শেষে বা ক্বলক্বলাহ",
+      "hintEn": "Meaning: He will burn in a Fire of blazing flame. • Tajweed: Heavy Saad, Ikhfa in \"naaran dhaa\", and Qalqalah on Baa at the end."
     },
     {
       "itemId": "noorani_l14_i27",
@@ -306,7 +332,8 @@
       "tajweedTag": "lahab",
       "displayOrder": 27,
       "vowelCategory": "lahab",
-      "hintBn": "মীম তাশদীদে ওয়াজিব গুন্নাহ, ত্বোয়া মোটা ও বা ক্বলক্বলাহ"
+      "hintBn": "মীম তাশদীদে ওয়াজিব গুন্নাহ, ত্বোয়া মোটা ও বা ক্বলক্বলাহ",
+      "hintEn": "Meaning: And his wife as well, the carrier of firewood. • Tajweed: Wajib Ghunnah on Meem with Tashdeed, heavy Taa (ط), and Qalqalah on Baa."
     },
     {
       "itemId": "noorani_l14_i28",
@@ -317,7 +344,8 @@
       "tajweedTag": "lahab",
       "displayOrder": 28,
       "vowelCategory": "lahab",
-      "hintBn": "হাব্লুম্ বা ক্বলক্বলাহ ও দুইবার ইদগাম বা-গুন্নাহ শেষে দাল ক্বলক্বলাহ"
+      "hintBn": "হাব্লুম্ বা ক্বলক্বলাহ ও দুইবার ইদগাম বা-গুন্নাহ শেষে দাল ক্বলক্বলাহ",
+      "hintEn": "Meaning: Around her neck is a rope of twisted fiber. • Tajweed: Qalqalah on Baa in \"hablum\", Idgham with Ghunnah twice, and Qalqalah on Daal at the end."
     },
     {
       "itemId": "noorani_l14_i29",
@@ -328,7 +356,8 @@
       "tajweedTag": "nasr",
       "displayOrder": 29,
       "vowelCategory": "nasr",
-      "hintBn": "জা-আ ৪ আলিফ মুত্তাসিল, নাছরুল্ল-হির লাম পুর ও হা সাকিনে স্পষ্ট ওয়াকফ"
+      "hintBn": "জা-আ ৪ আলিফ মুত্তাসিল, নাছরুল্ল-হির লাম পুর ও হা সাকিনে স্পষ্ট ওয়াকফ",
+      "hintEn": "Meaning: When the victory of Allah has come and the conquest. • Tajweed: 4 Alif Madd Muttasil in \"jaaa'a\", the Laam in \"Nasrullaah\" is heavy (Pur), and stop clearly on Haa (ح) Sakin."
     },
     {
       "itemId": "noorani_l14_i30",
@@ -339,7 +368,8 @@
       "tajweedTag": "nasr",
       "displayOrder": 30,
       "vowelCategory": "nasr",
-      "hintBn": "নূনে ওয়াজিব গুন্নাহ, দাল ক্বলক্বলাহ, আল্লাহর লাম বারিক ও শেষে ১ আলিফ মাদ্দে এওয়াজ"
+      "hintBn": "নূনে ওয়াজিব গুন্নাহ, দাল ক্বলক্বলাহ, আল্লাহর লাম বারিক ও শেষে ১ আলিফ মাদ্দে এওয়াজ",
+      "hintEn": "Meaning: And you see the people entering into the religion of Allah in multitudes. • Tajweed: Wajib Ghunnah on Noon, Qalqalah on Daal, the Laam of Allah is light (Bareeq), and 1 Alif Madd 'Iwad at the end."
     },
     {
       "itemId": "noorani_l14_i31",
@@ -350,7 +380,8 @@
       "tajweedTag": "nasr",
       "displayOrder": 31,
       "vowelCategory": "nasr",
-      "hintBn": "র সাকিনের ডানে যের থাকায় বারিক, ইন্নাহূ ওয়াজিব গুন্নাহ ও শেষে মাদ্দে এওয়াজ"
+      "hintBn": "র সাকিনের ডানে যের থাকায় বারিক, ইন্নাহূ ওয়াজিব গুন্নাহ ও শেষে মাদ্দে এওয়াজ",
+      "hintEn": "Meaning: Then exalt Him with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance. • Tajweed: Raa Sakin is light (Bareeq) due to the preceding Kasrah, Wajib Ghunnah in \"innahu\", and Madd 'Iwad at the end."
     },
     {
       "itemId": "noorani_l14_i32",
@@ -361,7 +392,8 @@
       "tajweedTag": "kafirun",
       "displayOrder": 32,
       "vowelCategory": "kafirun",
-      "hintBn": "ইয়া-আইয়ুহা ৩ আলিফ মুনফাসিল ও শেষে ৩ আলিফ মাদ্দে আরেযী"
+      "hintBn": "ইয়া-আইয়ুহা ৩ আলিফ মুনফাসিল ও শেষে ৩ আলিফ মাদ্দে আরেযী",
+      "hintEn": "Meaning: Say, \"O disbelievers,\" • Tajweed: 3 Alif Madd Munfasil in \"yaaa ayyuhaa\", and 3 Alif Madd 'Aarid at the end."
     },
     {
       "itemId": "noorani_l14_i33",
@@ -372,7 +404,8 @@
       "tajweedTag": "kafirun",
       "displayOrder": 33,
       "vowelCategory": "kafirun",
-      "hintBn": "লা-আ'বুদু ৩ আলিফ মুনফাসিল ও আইন হলক থেকে স্পষ্ট"
+      "hintBn": "লা-আ'বুদু ৩ আলিফ মুনফাসিল ও আইন হলক থেকে স্পষ্ট",
+      "hintEn": "Meaning: \"I do not worship what you worship.\" • Tajweed: 3 Alif Madd Munfasil in \"laaa a'budu\", and clear 'Ayn from the throat."
     },
     {
       "itemId": "noorani_l14_i34",
@@ -383,7 +416,8 @@
       "tajweedTag": "kafirun",
       "displayOrder": 34,
       "vowelCategory": "kafirun",
-      "hintBn": "উভয় ৩ আলিফ মুনফাসিল, আংতুম-এ ইখফা ও শেষে দাল ক্বলক্বলাহ"
+      "hintBn": "উভয় ৩ আলিফ মুনফাসিল, আংতুম-এ ইখফা ও শেষে দাল ক্বলক্বলাহ",
+      "hintEn": "Meaning: \"Nor are you worshippers of what I worship.\" • Tajweed: 3 Alif Madd Munfasil in both places, Ikhfa in \"antum\", and Qalqalah on Daal at the end."
     },
     {
       "itemId": "noorani_l14_i35",
@@ -394,7 +428,8 @@
       "tajweedTag": "kafirun",
       "displayOrder": 35,
       "vowelCategory": "kafirun",
-      "hintBn": "আনা শব্দের আলিফ পড়া যাবে না (নূন-এ টান হবে না), দাল তা-র সাথে মিলিয়ে চাপ"
+      "hintBn": "আনা শব্দের আলিফ পড়া যাবে না (নূন-এ টান হবে না), দাল তা-র সাথে মিলিয়ে চাপ",
+      "hintEn": "Meaning: \"Nor will I be a worshipper of what you worship.\" • Tajweed: Do not pronounce the Alif of \"ana\" (do not stretch the Noon), and merge Daal into Taa firmly."
     },
     {
       "itemId": "noorani_l14_i36",
@@ -405,7 +440,8 @@
       "tajweedTag": "kafirun",
       "displayOrder": 36,
       "vowelCategory": "kafirun",
-      "hintBn": "ইখফা, ৩ আলিফ মুনফাসিল ও দাল সাকিনে ক্বলক্বলাহ"
+      "hintBn": "ইখফা, ৩ আলিফ মুনফাসিল ও দাল সাকিনে ক্বলক্বলাহ",
+      "hintEn": "Meaning: \"Nor will you be worshippers of what I worship.\" • Tajweed: Ikhfa, 3 Alif Madd Munfasil, and Qalqalah on Daal Sakin."
     },
     {
       "itemId": "noorani_l14_i37",
@@ -416,7 +452,8 @@
       "tajweedTag": "kafirun",
       "displayOrder": 37,
       "vowelCategory": "kafirun",
-      "hintBn": "উভয় মীম সাকিনে ইযহারে শাফাবী স্পষ্ট ও শেষে ৩ আলিফ মাদ"
+      "hintBn": "উভয় মীম সাকিনে ইযহারে শাফাবী স্পষ্ট ও শেষে ৩ আলিফ মাদ",
+      "hintEn": "Meaning: \"For you is your religion, and for me is my religion.\" • Tajweed: Clear Izhar Shafawi on both Meem Sakinahs, and 3 Alif Madd at the end."
     },
     {
       "itemId": "noorani_l14_i38",
@@ -427,7 +464,8 @@
       "tajweedTag": "kawsar",
       "displayOrder": 38,
       "vowelCategory": "kawsar",
-      "hintBn": "নূনে ওয়াজিব গুন্নাহ + ৩ আলিফ মুনফাসিল, ত্বোয়াই লীন ও র পুর"
+      "hintBn": "নূনে ওয়াজিব গুন্নাহ + ৩ আলিফ মুনফাসিল, ত্বোয়াই লীন ও র পুর",
+      "hintEn": "Meaning: Indeed, We have granted you Al-Kawthar. • Tajweed: Wajib Ghunnah on Noon + 3 Alif Madd Munfasil, Leen on Taa (ط), and heavy Raa."
     },
     {
       "itemId": "noorani_l14_i39",
@@ -438,7 +476,8 @@
       "tajweedTag": "kawsar",
       "displayOrder": 39,
       "vowelCategory": "kawsar",
-      "hintBn": "ছোয়াদ মোটা, ওয়ান্হার নূন সাকিন স্পষ্ট (ইযহার) ও র পুর"
+      "hintBn": "ছোয়াদ মোটা, ওয়ান্হার নূন সাকিন স্পষ্ট (ইযহার) ও র পুর",
+      "hintEn": "Meaning: So pray to your Lord and sacrifice. • Tajweed: Heavy Saad, clear Noon Sakinah (Izhar) in \"wanhar\", and heavy Raa."
     },
     {
       "itemId": "noorani_l14_i40",
@@ -449,7 +488,8 @@
       "tajweedTag": "kawsar",
       "displayOrder": 40,
       "vowelCategory": "kawsar",
-      "hintBn": "নূনে ওয়াজিব গুন্নাহ, বা সাকিনে ক্বলক্বলাহ ও র পুর"
+      "hintBn": "নূনে ওয়াজিব গুন্নাহ, বা সাকিনে ক্বলক্বলাহ ও র পুর",
+      "hintEn": "Meaning: Indeed, your enemy is the one cut off. • Tajweed: Wajib Ghunnah on Noon, Qalqalah on Baa Sakin, and heavy Raa."
     },
     {
       "itemId": "noorani_l14_i41",
@@ -460,7 +500,8 @@
       "tajweedTag": "maun",
       "displayOrder": 41,
       "vowelCategory": "maun",
-      "hintBn": "র পুর, আই লীন ও শেষে ৩ আলিফ মাদ্দে আরেযী"
+      "hintBn": "র পুর, আই লীন ও শেষে ৩ আলিফ মাদ্দে আরেযী",
+      "hintEn": "Meaning: Have you seen the one who denies the Recompense? • Tajweed: Heavy Raa, Leen on Hamzah-Yaa, and 3 Alif Madd 'Aarid at the end."
     },
     {
       "itemId": "noorani_l14_i42",
@@ -471,7 +512,8 @@
       "tajweedTag": "maun",
       "displayOrder": 42,
       "vowelCategory": "maun",
-      "hintBn": "আইন তাশদীদ ভালোভাবে চেপে ধরুন ও শেষে ৩ আলিফ মাদ"
+      "hintBn": "আইন তাশদীদ ভালোভাবে চেপে ধরুন ও শেষে ৩ আলিফ মাদ",
+      "hintEn": "Meaning: For that is the one who drives away the orphan. • Tajweed: Press firmly on 'Ayn with Tashdeed, and end with 3 Alif Madd."
     },
     {
       "itemId": "noorani_l14_i43",
@@ -482,7 +524,8 @@
       "tajweedTag": "maun",
       "displayOrder": 43,
       "vowelCategory": "maun",
-      "hintBn": "দ্বোয়াদ তাশদীদ ও ত্বোয়া মোটা করে পড়ুন"
+      "hintBn": "দ্বোয়াদ তাশদীদ ও ত্বোয়া মোটা করে পড়ুন",
+      "hintEn": "Meaning: And does not encourage the feeding of the poor. • Tajweed: Pronounce Daad (ض) with Tashdeed and Taa (ط) heavy."
     },
     {
       "itemId": "noorani_l14_i44",
@@ -493,7 +536,8 @@
       "tajweedTag": "maun",
       "displayOrder": 44,
       "vowelCategory": "maun",
-      "hintBn": "তানবীনের পর লাম আসায় ইদগাম বেলা-গুন্নাহ"
+      "hintBn": "তানবীনের পর লাম আসায় ইদগাম বেলা-গুন্নাহ",
+      "hintEn": "Meaning: So woe to those who pray. • Tajweed: Idgham bila-Ghunnah as Tanween is followed by Laam."
     },
     {
       "itemId": "noorani_l14_i45",
@@ -504,7 +548,8 @@
       "tajweedTag": "maun",
       "displayOrder": 45,
       "vowelCategory": "maun",
-      "hintBn": "মীম সাকিন স্পষ্ট, নূন সাকিনের পর ছোয়াদ আসায় মোটা ইখফা"
+      "hintBn": "মীম সাকিন স্পষ্ট, নূন সাকিনের পর ছোয়াদ আসায় মোটা ইখফা",
+      "hintEn": "Meaning: Those who are heedless of their prayer. • Tajweed: Clear Meem Sakinah, and heavy Ikhfa as Noon Sakinah is followed by Saad."
     },
     {
       "itemId": "noorani_l14_i46",
@@ -515,7 +560,8 @@
       "tajweedTag": "maun",
       "displayOrder": 46,
       "vowelCategory": "maun",
-      "hintBn": "মীম সাকিন স্পষ্ট ও ইউরা-ঊনে ৪ আলিফ মুত্তাসিল"
+      "hintBn": "মীম সাকিন স্পষ্ট ও ইউরা-ঊনে ৪ আলিফ মুত্তাসিল",
+      "hintEn": "Meaning: Those who make show of their deeds. • Tajweed: Clear Meem Sakinah, and 4 Alif Madd Muttasil in \"yuraaa'oon\"."
     },
     {
       "itemId": "noorani_l14_i47",
@@ -526,7 +572,8 @@
       "tajweedTag": "maun",
       "displayOrder": 47,
       "vowelCategory": "maun",
-      "hintBn": "মীম সাকিন স্পষ্ট ও শেষে ৩ আলিফ মাদ্দে আরেযী"
+      "hintBn": "মীম সাকিন স্পষ্ট ও শেষে ৩ আলিফ মাদ্দে আরেযী",
+      "hintEn": "Meaning: And withhold simple assistance. • Tajweed: Clear Meem Sakinah, and 3 Alif Madd 'Aarid at the end."
     },
     {
       "itemId": "noorani_l14_i48",
@@ -537,7 +584,8 @@
       "tajweedTag": "quraish",
       "displayOrder": 48,
       "vowelCategory": "quraish",
-      "hintBn": "হামযাহ ও লাম ১ আলিফ মাদ, শেষে ১ আলিফ মাদ্দে লীন"
+      "hintBn": "হামযাহ ও লাম ১ আলিফ মাদ, শেষে ১ আলিফ মাদ্দে লীন",
+      "hintEn": "Meaning: For the accustomed security of the Quraysh. • Tajweed: 1 Alif Madd on Hamzah and Laam, and 1 Alif Madd Leen at the end."
     },
     {
       "itemId": "noorani_l14_i49",
@@ -548,7 +596,8 @@
       "tajweedTag": "quraish",
       "displayOrder": 49,
       "vowelCategory": "quraish",
-      "hintBn": "শিতা-ই ৪ আলিফ মুত্তাসিল, শেষে ১ আলিফ মাদ্দে লীন"
+      "hintBn": "শিতা-ই ৪ আলিফ মুত্তাসিল, শেষে ১ আলিফ মাদ্দে লীন",
+      "hintEn": "Meaning: Their accustomed security in the caravan of winter and summer. • Tajweed: 4 Alif Madd Muttasil in \"shitaaa'i\", and 1 Alif Madd Leen at the end."
     },
     {
       "itemId": "noorani_l14_i50",
@@ -559,7 +608,8 @@
       "tajweedTag": "quraish",
       "displayOrder": 50,
       "vowelCategory": "quraish",
-      "hintBn": "দূরবর্তী লাম সাকিন স্পষ্ট ও শেষে ১ আলিফ মাদ্দে লীন"
+      "hintBn": "দূরবর্তী লাম সাকিন স্পষ্ট ও শেষে ১ আলিফ মাদ্দে লীন",
+      "hintEn": "Meaning: Let them worship the Lord of this House. • Tajweed: Clear Laam Sakinah (far from Alif-Laam), and 1 Alif Madd Leen at the end."
     },
     {
       "itemId": "noorani_l14_i51",
@@ -570,7 +620,8 @@
       "tajweedTag": "quraish",
       "displayOrder": 51,
       "vowelCategory": "quraish",
-      "hintBn": "ত্বোয়া ক্বলক্বলাহ, ২ বার ইদগাম শাফাবী, ইখফা, ইদগাম বা-গুন্নাহ, ইযহার ও শেষে মাদ্দে লীন"
+      "hintBn": "ত্বোয়া ক্বলক্বলাহ, ২ বার ইদগাম শাফাবী, ইখফা, ইদগাম বা-গুন্নাহ, ইযহার ও শেষে মাদ্দে লীন",
+      "hintEn": "Meaning: Who has fed them, saving them from hunger, and made them safe, saving them from fear. • Tajweed: Qalqalah on Taa (ط), Idgham Shafawi twice, Ikhfa, Idgham with Ghunnah, Izhar, and Madd Leen at the end."
     },
     {
       "itemId": "noorani_l14_i52",
@@ -581,7 +632,8 @@
       "tajweedTag": "feel",
       "displayOrder": 52,
       "vowelCategory": "feel",
-      "hintBn": "মীম সাকিনে ইযহারে শাফাবী, ছোয়াদ মোটা ও শেষে ৩ আলিফ মাদ"
+      "hintBn": "মীম সাকিনে ইযহারে শাফাবী, ছোয়াদ মোটা ও শেষে ৩ আলিফ মাদ",
+      "hintEn": "Meaning: Have you not considered how your Lord dealt with the companions of the elephant? • Tajweed: Izhar Shafawi on Meem Sakinah, heavy Saad, and 3 Alif Madd at the end."
     },
     {
       "itemId": "noorani_l14_i53",
@@ -592,7 +644,8 @@
       "tajweedTag": "feel",
       "displayOrder": 53,
       "vowelCategory": "feel",
-      "hintBn": "জীমে ক্বলক্বলাহ, মীম সাকিনের পর ফা আসায় দ্রুত ঠোঁট খুলে স্পষ্ট ও দ্বোয়াদ মোটা"
+      "hintBn": "জীমে ক্বলক্বলাহ, মীম সাকিনের পর ফা আসায় দ্রুত ঠোঁট খুলে স্পষ্ট ও দ্বোয়াদ মোটা",
+      "hintEn": "Meaning: Did He not make their plan into misguidance? • Tajweed: Qalqalah on Jeem, pronounce Meem Sakinah clearly by opening the lips quickly before Faa, and heavy Daad (ض)."
     },
     {
       "itemId": "noorani_l14_i54",
@@ -603,7 +656,8 @@
       "tajweedTag": "feel",
       "displayOrder": 54,
       "vowelCategory": "feel",
-      "hintBn": "র সাকিন পুর, ত্বইরন্-আবা ইযহার স্পষ্ট ও শেষে ৩ আলিফ"
+      "hintBn": "র সাকিন পুর, ত্বইরন্-আবা ইযহার স্পষ্ট ও শেষে ৩ আলিফ",
+      "hintEn": "Meaning: And He sent against them birds in flocks. • Tajweed: Heavy Raa Sakin, clear Izhar in \"tayran abaa\", and 3 Alif Madd at the end."
     },
     {
       "itemId": "noorani_l14_i55",
@@ -614,7 +668,8 @@
       "tajweedTag": "feel",
       "displayOrder": 55,
       "vowelCategory": "feel",
-      "hintBn": "র পুর, ইখফায়ে শাফাবী, ইদগাম বা-গুন্নাহ ও মিং-সিজ্জীল ইখফা"
+      "hintBn": "র পুর, ইখফায়ে শাফাবী, ইদগাম বা-গুন্নাহ ও মিং-সিজ্জীল ইখফা",
+      "hintEn": "Meaning: Striking them with stones of hard clay. • Tajweed: Heavy Raa, Ikhfa Shafawi, Idgham with Ghunnah, and Ikhfa in \"min sijjeel\"."
     },
     {
       "itemId": "noorani_l14_i56",
@@ -625,7 +680,8 @@
       "tajweedTag": "feel",
       "displayOrder": 56,
       "vowelCategory": "feel",
-      "hintBn": "তানবীনের পর মীম আসায় ইদগাম বা-গুন্নাহ, হামযায় ঝটকা ও শেষে ৩ আলিফ"
+      "hintBn": "তানবীনের পর মীম আসায় ইদগাম বা-গুন্নাহ, হামযায় ঝটকা ও শেষে ৩ আলিফ",
+      "hintEn": "Meaning: And He made them like eaten straw. • Tajweed: Idgham with Ghunnah as Tanween is followed by Meem, glottal stop (jerk) on Hamzah, and 3 Alif Madd at the end."
     }
   ]
 }

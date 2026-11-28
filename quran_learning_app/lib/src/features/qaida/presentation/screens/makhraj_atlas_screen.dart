@@ -5,6 +5,8 @@ import "package:material_ui/material_ui.dart";
 import "package:flutter/services.dart";
 import "package:gap/gap.dart";
 import "package:quran_learning/src/core/di/injection.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/core/l10n/qaida_localized_extensions.dart";
 import "package:quran_learning/src/core/theme/app_colors.dart";
 import "package:quran_learning/src/core/widgets/mushaf_widgets.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/qaida_manifest_remote_ds.dart";
@@ -36,37 +38,22 @@ class _MakhrajAtlasScreenState extends State<MakhrajAtlasScreen> {
   Map<String, QaidaItem> _letterItemMap = const {};
   Map<String, QaidaAudioEntry> _manifest = const {};
 
-  static const List<({String key, String label})> _zones = [
-    (key: "all", label: "সব (১৭টি)"),
-    (key: "jauf", label: "জাওফ (মুখের খালি)"),
-    (key: "halq", label: "হলক (কণ্ঠনালী)"),
-    (key: "lisan", label: "লিসান (জিহ্বা)"),
-    (key: "shafatan", label: "শাফাতান (দুই ঠোঁট)"),
-    (key: "khaishum", label: "খাইশুম (নাক)"),
-  ];
+  List<({String key, String label})> _zones(AppStrings l10n) => [
+        (key: "all", label: l10n.zoneAll),
+        (key: "jauf", label: l10n.zoneJaufFilter),
+        (key: "halq", label: l10n.zoneHalqFilter),
+        (key: "lisan", label: l10n.zoneLisanFilter),
+        (key: "shafatan", label: l10n.zoneShafatanFilter),
+        (key: "khaishum", label: l10n.zoneKhaishumFilter),
+      ];
 
-  static const Map<String, ({String title, String detail})> _zoneInfo = {
-    "jauf": (
-      title: "জাওফ — মুখের খালি জায়গা (১টি)",
-      detail: "মুখ ও গলার ভেতরের শূন্যস্থান থেকে মাদের ৩টি হরফ (ا, و, ي) টেনে উচ্চারিত হয়।",
-    ),
-    "halq": (
-      title: "হলক — কণ্ঠনালী (৩টি)",
-      detail: "শুরু (বুকের দিক: ء, هـ), মধ্যভাগ (ع, ح) এবং শেষ (মুখের দিক: غ, خ) — মোট ৬ হরফ।",
-    ),
-    "lisan": (
-      title: "লিসান — জিহ্বা (১০টি)",
-      detail: "জিহ্বার গোড়া, মধ্যভাগ, কিনারা ও আগা মিলিয়ে সর্বাধিক ১০টি মাখরাজের ১৮টি হরফ।",
-    ),
-    "shafatan": (
-      title: "শাফাতান — দুই ঠোঁট (২টি)",
-      detail: "নিচের ঠোঁট ও ওপরের দাঁত (ف) এবং দুই ঠোঁটের ব্যবহার (ب, م, و) — ৪টি হরফ।",
-    ),
-    "khaishum": (
-      title: "খাইশুম — নাকের বাঁশি (১টি)",
-      detail: "গুন্নাহর সব ধ্বনি (নূন-মীম তাশদীদ, ইদগাম, ইখফা, ইক্বলাব) নাকের বাঁশি থেকে বের হয়।",
-    ),
-  };
+  ({String title, String detail})? _zoneInfo(AppStrings l10n, String zoneKey) {
+    if (zoneKey == "all") return null;
+    final title = l10n.makhrajZoneTitle(zoneKey);
+    final detail = l10n.makhrajZoneDetail(zoneKey);
+    if (title.isEmpty) return null;
+    return (title: title, detail: detail);
+  }
 
   // Authentic 29 Arabic letters ordered for Quick Lookup strip
   static const List<String> _arabicLookupAlphabet = [
@@ -184,9 +171,9 @@ class _MakhrajAtlasScreenState extends State<MakhrajAtlasScreen> {
         ScaffoldMessenger.of(context)
           ..clearSnackBars()
           ..showSnackBar(
-            const SnackBar(
-              content: Text("অডিও এখনো যুক্ত করা হয়নি বা ইন্টারনেট সংযোগ নেই"),
-              duration: Duration(seconds: 2),
+            SnackBar(
+              content: Text(context.l10n.audioNotAddedOrOffline),
+              duration: const Duration(seconds: 2),
             ),
           );
       }
@@ -210,6 +197,7 @@ class _MakhrajAtlasScreenState extends State<MakhrajAtlasScreen> {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final presets = MakhrajPreset.authentic17Presets;
     final List<MakhrajPreset> filtered;
     if (_selectedLetter != null) {
@@ -240,7 +228,7 @@ class _MakhrajAtlasScreenState extends State<MakhrajAtlasScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "মাখরাজ ও তাজবীদ নির্দেশিকা",
+                                l10n.makhrajAtlasTitle,
                                 style: TextStyle(
                                   fontSize: 21,
                                   fontWeight: FontWeight.w800,
@@ -249,7 +237,7 @@ class _MakhrajAtlasScreenState extends State<MakhrajAtlasScreen> {
                               ),
                               const Gap(2),
                               Text(
-                                "১৭টি বিশুদ্ধ মাখরাজ ও তাজবীদের মূল কায়দাসমূহ",
+                                l10n.makhrajAtlasSubtitle,
                                 style: TextStyle(
                                   fontSize: 12.5,
                                   color: p.mutedInk,
@@ -266,9 +254,9 @@ class _MakhrajAtlasScreenState extends State<MakhrajAtlasScreen> {
                               FluentIcons.quiz_new_24_regular,
                               size: 18,
                             ),
-                            label: const Text(
-                              "কুইজ",
-                              style: TextStyle(fontSize: 12.5),
+                            label: Text(
+                              l10n.quiz,
+                              style: const TextStyle(fontSize: 12.5),
                             ),
                             style: FilledButton.styleFrom(
                               padding: const EdgeInsets.symmetric(
@@ -292,12 +280,12 @@ class _MakhrajAtlasScreenState extends State<MakhrajAtlasScreen> {
                       child: Row(
                         children: [
                           _TabButton(
-                            label: "১৭ মাখরাজ",
+                            label: l10n.makharij17Tab,
                             selected: _activeTab == 0,
                             onTap: () => setState(() => _activeTab = 0),
                           ),
                           _TabButton(
-                            label: "তাজবীদ সারসংক্ষেপ",
+                            label: l10n.tajweedSummaryTab,
                             selected: _activeTab == 1,
                             onTap: () => setState(() => _activeTab = 1),
                           ),
@@ -314,7 +302,7 @@ class _MakhrajAtlasScreenState extends State<MakhrajAtlasScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: _VocalTractZoneCard(
                     selectedZone: _selectedZone,
-                    zoneInfo: _zoneInfo[_selectedZone],
+                    zoneInfo: _zoneInfo(l10n, _selectedZone),
                     onZoneSelected: (z) => setState(() {
                       _selectedLetter = null;
                       _selectedZone = z == _selectedZone ? "all" : z;
@@ -340,8 +328,8 @@ class _MakhrajAtlasScreenState extends State<MakhrajAtlasScreen> {
                                 ? FluentIcons.dismiss_16_regular
                                 : FluentIcons.search_16_regular,
                             label: _selectedLetter != null
-                                ? "হরফ: $_selectedLetter"
-                                : "হরফ খুঁজুন",
+                                ? l10n.letterPicked(_selectedLetter!)
+                                : l10n.findLetter,
                             selected:
                                 _showLetterLookup || _selectedLetter != null,
                             onTap: () => setState(() {
@@ -358,7 +346,7 @@ class _MakhrajAtlasScreenState extends State<MakhrajAtlasScreen> {
                             margin: const EdgeInsets.symmetric(horizontal: 8),
                             color: p.border,
                           ),
-                          ..._zones.map((z) {
+                          ..._zones(l10n).map((z) {
                             return Padding(
                               padding: const EdgeInsets.only(right: 8),
                               child: _AtlasFilterPill(
@@ -459,76 +447,22 @@ class _MakhrajAtlasScreenState extends State<MakhrajAtlasScreen> {
             ] else
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(16, 6, 16, 28),
-                sliver: SliverList.list(
-                  children: [
-                    _TajweedSummaryCard(
-                      title: "৭টি মোটা (ইস্তিলা) হরফ",
-                      arabic: "خ ص ض ط ظ غ ق",
-                      rule:
-                          "সর্বদা জিহ্বার গোড়া উপরের তালুর দিকে তুলে মুখ ভরে মোটা করে পড়তে হয় (সংক্ষেপে: خُصَّ ضَغْطٍ قِظْ)।",
-                      tag: "heavy",
-                      playingLetter: _playingLetter,
-                      onLetterTap: _playLetter,
-                    ),
-                    const Gap(10),
-                    _TajweedSummaryCard(
-                      title: "৫টি ক্বলক্বলাহ হরফ",
-                      arabic: "ق ط ب ج د",
-                      rule:
-                          "এই ৫টি হরফে জযম (সুকূন) বা থামার কারণে সাকিন হলে প্রতিধ্বনি বা ধাক্কাসহ স্পষ্ট উচ্চারণ করতে হয় (সংক্ষেপে: قُطْبُ جَدٍّ)।",
-                      tag: "qalqalah",
-                      playingLetter: _playingLetter,
-                      onLetterTap: _playLetter,
-                    ),
-                    const Gap(10),
-                    const _TajweedSummaryCard(
-                      title: "নূন সাকিন ও তানবীনের ৪টি নিয়ম",
-                      arabic: "نْ / ً ٍ ٌ",
-                      rule:
-                          "১. ইযহার (৬ হরফে স্পষ্ট: \u2067ء هـ ع ح غ خ\u2069)\n২. ইদগাম (৬ হরফে মিলানো: \u2067ي ر م ل و ن\u2069)\n৩. ইক্বলাব (\u2067ب\u2069 আসলে মীম দিয়ে গুন্নাহ)\n৪. ইখফা (বাকি ১৫ হরফে নাক দিয়ে গুন্নাহ)।",
-                      tag: "ghunnah",
-                    ),
-                    const Gap(10),
-                    const _TajweedSummaryCard(
-                      title: "মীম সাকিনের ৩টি নিয়ম",
-                      arabic: "مْ",
-                      rule:
-                          "১. ইখফায়ে শাফাবী (পরে ب আসলে ঠোঁট নরম করে গুন্নাহ)\n২. ইদগামে শাফাবী (পরে م আসলে মিলিয়ে গুন্নাহ)\n৩. ইযহারে শাফাবী (অন্য ২৬ হরফে গুন্নাহ ছাড়া স্পষ্ট)।",
-                      tag: "ikhfa",
-                    ),
-                    const Gap(10),
-                    const _TajweedSummaryCard(
-                      title: "মাদের পরিমাণ",
-                      arabic: "ا و ي · ٓ",
-                      rule:
-                          "• ১ আলিফ: মাদের হরফ, খাড়া হরকত, মাদ্দে বদল, মাদ্দে এওয়াজ।\n• ৩ আলিফ: মাদ্দে মুনফাসিল ও মাদ্দে আরেযী।\n• ৪ আলিফ: মাদ্দে মুত্তাসিল ও মাদ্দে লাযিম।",
-                      tag: "madd",
-                    ),
-                    const Gap(10),
-                    const _TajweedSummaryCard(
-                      title: "‘র’ (ر) পুর ও বারিক নিয়ম",
-                      arabic: "رَ رُ · رِ",
-                      rule:
-                          "• পুর (মোটা): র-এ যবর বা পেশ থাকলে, অথবা র সাকিনের ডানে যবর/পেশ থাকলে।\n• বারিক (চিকন): র-এ যের থাকলে, অথবা র সাকিনের ডানে আসল যের থাকলে ও পরে মোটা হরফ না থাকলে।",
-                      tag: "pur",
-                    ),
-                    const Gap(10),
-                    const _TajweedSummaryCard(
-                      title: "আল্লাহ (اللّٰه) শব্দের লাম",
-                      arabic: "اللّٰه",
-                      rule:
-                          "আল্লাহ শব্দের ডানে যবর বা পেশ থাকলে লাম মোটা (পুর) হয়, আর ডানে যের থাকলে লাম চিকন (বারিক) করে পড়তে হয়।",
-                      tag: "lam_allah_pur",
-                    ),
-                    const Gap(10),
-                    const _TajweedSummaryCard(
-                      title: "ওয়াকফ (থামার) মূল চিহ্নসমূহ",
-                      arabic: "مـ · ط · ج · ز · لا",
-                      rule:
-                          "• مـ (লাযিম): থামা আবশ্যক • ط (মুতলাক্ব): থামা উত্তম • ج (জায়েয): থামা বা পড়া উভয়ই জায়েয • ز/ص: মিলিয়ে পড়া উত্তম • لا: এখানে থামা নিষেধ।",
-                      tag: "symbol",
-                    ),
-                  ],
+                sliver: SliverList.separated(
+                  itemCount: l10n.tajweedSummaryCards.length,
+                  separatorBuilder: (_, __) => const Gap(10),
+                  itemBuilder: (context, index) {
+                    final card = l10n.tajweedSummaryCards[index];
+                    final interactive =
+                        card.tag == "heavy" || card.tag == "qalqalah";
+                    return _TajweedSummaryCard(
+                      title: card.title,
+                      arabic: card.arabic,
+                      rule: card.rule,
+                      tag: card.tag,
+                      playingLetter: interactive ? _playingLetter : null,
+                      onLetterTap: interactive ? _playLetter : null,
+                    );
+                  },
                 ),
               ),
           ],
@@ -593,43 +527,17 @@ class _VocalTractZoneCard extends StatelessWidget {
     required this.onResetZone,
   });
 
-  static const List<
-      ({String key, String numBn, String shortLabel, Offset pos})> _hotspots = [
-    (
-      key: "jauf",
-      numBn: "১",
-      shortLabel: "জাওফ",
-      pos: Offset(0.61, 0.53),
-    ),
-    (
-      key: "halq",
-      numBn: "২",
-      shortLabel: "হলক",
-      pos: Offset(0.49, 0.77),
-    ),
-    (
-      key: "lisan",
-      numBn: "৩",
-      shortLabel: "লিসান",
-      pos: Offset(0.61, 0.67),
-    ),
-    (
-      key: "shafatan",
-      numBn: "৪",
-      shortLabel: "শাফাতান",
-      pos: Offset(0.77, 0.61),
-    ),
-    (
-      key: "khaishum",
-      numBn: "৫",
-      shortLabel: "খাইশুম",
-      pos: Offset(0.66, 0.43),
-    ),
+  static const List<({String key, int num, Offset pos})> _hotspots = [
+    (key: "jauf", num: 1, pos: Offset(0.61, 0.53)),
+    (key: "halq", num: 2, pos: Offset(0.49, 0.77)),
+    (key: "lisan", num: 3, pos: Offset(0.61, 0.67)),
+    (key: "shafatan", num: 4, pos: Offset(0.77, 0.61)),
+    (key: "khaishum", num: 5, pos: Offset(0.66, 0.43)),
   ];
 
-  Widget _buildDiagramBox(AppPalette p, double boxExtent) {
+  Widget _buildDiagramBox(AppStrings l10n, AppPalette p, double boxExtent) {
     final selectedSpot = _hotspots
-        .cast<({String key, String numBn, String shortLabel, Offset pos})?>()
+        .cast<({String key, int num, Offset pos})?>()
         .firstWhere(
           (h) => h?.key == selectedZone,
           orElse: () => null,
@@ -675,7 +583,7 @@ class _VocalTractZoneCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
-                    "${selectedSpot.numBn} · ${selectedSpot.shortLabel}",
+                    "${l10n.digits(selectedSpot.num)} · ${l10n.makhrajZoneShortLabel(selectedSpot.key)}",
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -715,7 +623,7 @@ class _VocalTractZoneCard extends StatelessWidget {
                       ],
                     ),
                     child: Text(
-                      spot.numBn,
+                      l10n.digits(spot.num),
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
@@ -732,7 +640,11 @@ class _VocalTractZoneCard extends StatelessWidget {
     );
   }
 
-  Widget _buildLegendPills(AppPalette p, {required WrapAlignment alignment}) {
+  Widget _buildLegendPills(
+    AppStrings l10n,
+    AppPalette p, {
+    required WrapAlignment alignment,
+  }) {
     return Wrap(
       spacing: 6,
       runSpacing: 6,
@@ -757,7 +669,7 @@ class _VocalTractZoneCard extends StatelessWidget {
               ),
             ),
             child: Text(
-              "${spot.numBn} ${spot.shortLabel}",
+              "${l10n.digits(spot.num)} ${l10n.makhrajZoneShortLabel(spot.key)}",
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w700,
@@ -773,6 +685,7 @@ class _VocalTractZoneCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final info = zoneInfo;
 
     return MushafCard(
@@ -785,7 +698,7 @@ class _VocalTractZoneCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  info?.title ?? "৫টি মূল মাখরাজ অঞ্চল",
+                  info?.title ?? l10n.fiveMakhrajZonesTitle,
                   style: TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 14.5,
@@ -804,18 +717,17 @@ class _VocalTractZoneCard extends StatelessWidget {
                     minimumSize: Size.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                  child: const Text(
-                    "সব ১৭টি",
+                  child: Text(
+                    l10n.all17Btn,
                     style:
-                        TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                        const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                   ),
                 ),
             ],
           );
 
           final detailText = Text(
-            info?.detail ??
-                "যেকোনো নম্বর বা অঞ্চলে চাপ দিয়ে সংশ্লিষ্ট মাখরাজ ও হরফ দেখুন।",
+            info?.detail ?? l10n.tapZoneInstruction,
             textAlign: isWide ? TextAlign.start : TextAlign.center,
             style: TextStyle(
               fontSize: 12,
@@ -828,7 +740,7 @@ class _VocalTractZoneCard extends StatelessWidget {
             return Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                _buildDiagramBox(p, 236.0),
+                _buildDiagramBox(l10n, p, 236.0),
                 const Gap(18),
                 Expanded(
                   child: Column(
@@ -836,7 +748,11 @@ class _VocalTractZoneCard extends StatelessWidget {
                     children: [
                       headerRow,
                       const Gap(10),
-                      _buildLegendPills(p, alignment: WrapAlignment.start),
+                      _buildLegendPills(
+                        l10n,
+                        p,
+                        alignment: WrapAlignment.start,
+                      ),
                       const Gap(12),
                       detailText,
                     ],
@@ -851,9 +767,9 @@ class _VocalTractZoneCard extends StatelessWidget {
             children: [
               headerRow,
               const Gap(10),
-              Center(child: _buildDiagramBox(p, 224.0)),
+              Center(child: _buildDiagramBox(l10n, p, 224.0)),
               const Gap(10),
-              _buildLegendPills(p, alignment: WrapAlignment.center),
+              _buildLegendPills(l10n, p, alignment: WrapAlignment.center),
               const Gap(8),
               detailText,
             ],
@@ -938,9 +854,11 @@ class _MakhrajCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
+    final l10n = context.l10n;
     final letters = preset.letterList;
-    final String? contextBadge =
-        preset.id == 1 ? "মাদের হরফ" : (preset.id == 17 ? "গুন্নাহ" : null);
+    final String? contextBadge = preset.id == 1
+        ? l10n.maddLettersBadge
+        : (preset.id == 17 ? l10n.ghunnahBadge : null);
 
     return MushafCard(
       padding: const EdgeInsets.all(14),
@@ -956,7 +874,7 @@ class _MakhrajCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      preset.titleBn,
+                      preset.localizedTitle(l10n),
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 14.5,
@@ -968,7 +886,7 @@ class _MakhrajCard extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            preset.zoneNameBn,
+                            preset.localizedZoneName(l10n),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -1047,7 +965,7 @@ class _MakhrajCard extends StatelessWidget {
           ),
           const Gap(10),
           Text(
-            preset.guideBn,
+            preset.localizedGuide(l10n),
             style: TextStyle(
               fontSize: 13.5,
               height: 1.5,

@@ -2,6 +2,8 @@ import "dart:io";
 import "package:dio/dio.dart";
 import "package:flutter/foundation.dart";
 import "package:injectable/injectable.dart";
+import "package:quran_learning/src/core/l10n/app_strings.dart";
+import "package:quran_learning/src/features/qaida/data/datasources/qaida_progress_hive_ds.dart";
 import "package:quran_learning/src/features/qaida/data/datasources/storage/qaida_audio_uploader.dart";
 import "package:quran_learning/src/features/qaida/domain/adapters/qaida_host_bridge.dart";
 
@@ -9,8 +11,9 @@ import "package:quran_learning/src/features/qaida/domain/adapters/qaida_host_bri
 class CloudflareR2AudioUploader implements IQaidaAudioUploader {
   final Dio _dio = Dio();
   final QaidaHostBridge _hostBridge;
+  final QaidaProgressHiveDataSource _hiveDs;
 
-  CloudflareR2AudioUploader(this._hostBridge);
+  CloudflareR2AudioUploader(this._hostBridge, this._hiveDs);
 
   static const String defaultApiUrl =
       "https://quran-learning-backend.albayan-quran.workers.dev";
@@ -24,9 +27,7 @@ class CloudflareR2AudioUploader implements IQaidaAudioUploader {
   }) async {
     final email = _hostBridge.currentUserEmail?.trim();
     if (email == null || email.isEmpty) {
-      throw Exception(
-        "ক্লাউডে আপলোড করতে অনুগ্রহ করে সেটিংস থেকে অনুমোদিত ক্বারী ইমেইল যুক্ত করুন।",
-      );
+      throw Exception(AppStrings.current.errUploadMissingEmail);
     }
 
     final studioToken = _hostBridge.cloudSessionToken?.trim();
@@ -39,9 +40,7 @@ class CloudflareR2AudioUploader implements IQaidaAudioUploader {
             ? studioToken
             : firebaseToken;
     if (token == null || token.isEmpty) {
-      throw Exception(
-        "ক্লাউডে আপলোড করতে অনুগ্রহ করে সেটিংস থেকে ক্বারী ইমেইল ও পাসকোড দিয়ে লগইন করুন।",
-      );
+      throw Exception(AppStrings.current.errUploadMissingSession);
     }
 
     final parts = storageKey.split("/");
@@ -50,6 +49,7 @@ class CloudflareR2AudioUploader implements IQaidaAudioUploader {
     final filename = parts.length > 2 ? parts[2] : parts.last;
     final itemId = filename.split("_v").first;
 
+    final reciterId = _hiveDs.getLinkedReciterIdSync() ?? "default";
     final fileBytes = await localFile.length();
     final fileStream = localFile.openRead();
 
@@ -64,7 +64,7 @@ class CloudflareR2AudioUploader implements IQaidaAudioUploader {
           "x-track-id": trackId,
           "x-lesson-id": lessonId,
           "x-item-id": itemId,
-          "x-reciter-id": "default",
+          "x-reciter-id": reciterId,
           "x-uploaded-by": email,
           "x-duration-ms": "1200",
         },
